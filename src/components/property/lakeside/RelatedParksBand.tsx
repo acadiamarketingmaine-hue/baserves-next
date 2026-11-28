@@ -66,6 +66,7 @@ export default async function RelatedParksBand({
                   src={park.photo.src}
                   alt={park.photo.alt}
                   fill
+                  loading="eager"
                   sizes="(min-width: 768px) 33vw, 100vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
