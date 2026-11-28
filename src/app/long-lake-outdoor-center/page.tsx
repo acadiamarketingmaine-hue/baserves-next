@@ -33,6 +33,7 @@ import {
   mapsUrl,
   telHref,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'long-lake-outdoor-center'
 
@@ -309,6 +310,9 @@ export default async function LongLakePage() {
           primary={ctas.footerPrimary}
           phone={phone}
           secondary={ctas.footerSecondary}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/long-lake-outdoor-center')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Concession management'}

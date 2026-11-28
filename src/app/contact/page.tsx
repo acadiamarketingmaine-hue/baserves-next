@@ -112,6 +112,7 @@ export default function ContactPage() {
         {/* Sticky CTA keeps the booking door open while the form is being filled. */}
         <StickyBooking
           name="BA Services"
+          mobileBar={false}
           cta={{ label: 'Book Your Adventure', url: '/experiences', kind: 'booking' }}
           phone="+1 207 307-7903"
         />

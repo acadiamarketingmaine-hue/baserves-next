@@ -25,6 +25,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 export const metadata: Metadata = {
   title: { absolute: 'Corinth Recreation Area | Bankhead Forest | BA Services' },
@@ -282,6 +283,9 @@ export default function CorinthPage() {
           text="Experience the beauty of Lewis Smith Lake at this modern campground in the Bankhead National Forest."
           primary={BOOK}
           secondary={{ label: 'See Clear Creek Nearby', url: '/experiences/clear-creek-recreation-area', kind: 'internal' }}
+          availability={{ place: 'Corinth Recreation Area' }}
+          placeName="Corinth Recreation Area"
+          siblings={siblingsFor('/experiences/corinth-recreation-area')}
         />
         <StickyBooking name="Corinth Recreation Area" cta={BOOK} />
       </LakesideShell>

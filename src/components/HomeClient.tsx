@@ -1666,6 +1666,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
             it; the three funnel pages get the same bar. */}
         <StickyBooking
           name="BA Services"
+          mobileBar={false}
           cta={{ label: 'Book Your Adventure', url: '/experiences', kind: 'booking' }}
           phone="+1 207 307-7903"
         />

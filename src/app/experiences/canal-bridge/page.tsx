@@ -7,6 +7,7 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import {
+  AvailabilityCheck,
   CardRow,
   ClosingCta,
   Gallery,
@@ -26,6 +27,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 export const metadata: Metadata = {
   title: { absolute: 'Canal Bridge Campground | Fryeburg, Maine | BA Services' },
@@ -168,6 +170,10 @@ export default function CanalBridgePage() {
           }}
         />
 
+        <div className={`${frame} relative z-10 mt-4`}>
+          <AvailabilityCheck bookingUrl={BOOK.url} phone={PHONE} place="Canal Bridge Campground" />
+        </div>
+
         <IntroFacts
           eyebrowRule
           heading="About Canal Bridge Campground"
@@ -268,6 +274,9 @@ export default function CanalBridgePage() {
           primary={BOOK}
           phone={PHONE}
           secondary={{ label: 'View All Experiences', url: '/experiences', kind: 'internal' }}
+          availability={{ place: 'Canal Bridge Campground' }}
+          placeName="Canal Bridge Campground"
+          siblings={siblingsFor('/experiences/canal-bridge')}
         />
         <OfficialDisclosure
           label="Statement of Work"

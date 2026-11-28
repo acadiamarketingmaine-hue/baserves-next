@@ -27,6 +27,7 @@ import {
   mapsUrl,
   telHref,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'monongahela-national-forest'
 
@@ -245,6 +246,9 @@ export default async function MonongahelaNationalForestPage() {
           primary={ctas.footerExperiences}
           phone={phone}
           secondary={{ label: 'Browse all campgrounds', url: '#campgrounds', kind: 'internal' }}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/monongahela-national-forest')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Statement of Work'}

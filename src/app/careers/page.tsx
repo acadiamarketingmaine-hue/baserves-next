@@ -351,6 +351,7 @@ export default function CareersPage() {
         />
         <StickyBooking
           name="BA Services Careers"
+          mobileBar={false}
           cta={{ label: 'Book Your Stay', url: '/experiences', kind: 'internal' }}
           phone="+1 207 307-7903"
         />

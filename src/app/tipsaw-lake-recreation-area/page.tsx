@@ -26,6 +26,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'tipsaw-lake-recreation-area'
 
@@ -214,6 +215,9 @@ export default async function TipsawLakePage() {
           primary={ctas.footer}
           phone={phone}
           secondary={ctas.footerForest}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/tipsaw-lake-recreation-area')}
         />
         <StickyBooking name={content.name} cta={ctas.hero} phone={phone} />
       </LakesideShell>

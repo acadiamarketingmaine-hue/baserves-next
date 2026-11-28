@@ -6,6 +6,7 @@ import { PARK_FAQS } from '@/content/park-faqs'
 import type { PropertyContent } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
+  AvailabilityCheck,
   CardRow,
   ClosingCta,
   Hero,
@@ -22,6 +23,7 @@ import {
   telHref,
 } from '@/components/property/lakeside'
 import type { SiblingCampground } from './siblings'
+import { siblingsFor } from '@/data/experience-links'
 
 export interface CampgroundTemplateProps {
   content: PropertyContent
@@ -80,6 +82,10 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
             phone,
           }}
         />
+
+        <div className={`${frame} relative z-10 mt-4`}>
+          <AvailabilityCheck bookingUrl={ctas.hero.url} phone={phone} place={content.name} />
+        </div>
 
         <IntroFacts
           eyebrow={ctas.parentForest.label}
@@ -147,6 +153,9 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
           primary={ctas.footer}
           phone={phone}
           secondary={ctas.footerBack}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor(url)}
         />
 
         <StickyBooking name={content.name} cta={ctas.reserve} phone={phone} />

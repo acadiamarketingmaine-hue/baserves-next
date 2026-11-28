@@ -18,6 +18,7 @@ import {
   bandWhite,
   frame,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 // The company number shown on every property in this template's sidebar
 // ("Call +1 207 307-7903"), unchanged.
@@ -268,6 +269,9 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
           text={`Book your stay and experience everything ${experience.name} has to offer.`}
           primary={bookCta}
           phone={COMPANY_PHONE}
+          availability={{ place: experience.name }}
+          placeName={experience.name}
+          siblings={siblingsFor(`/experiences/${params.slug}`)}
         />
         <StickyBooking name={experience.name} cta={bookCta} phone={COMPANY_PHONE} />
       </LakesideShell>

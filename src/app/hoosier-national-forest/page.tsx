@@ -24,6 +24,7 @@ import {
   bandWhite,
   frame,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'hoosier-national-forest'
 
@@ -173,6 +174,9 @@ export default async function HoosierNationalForestPage() {
           primary={ctas.footerHardinRidge}
           phone={phone}
           secondary={ctas.sidebar}
+          availability={{ place: content.name, bookingUrl: 'https://www.recreation.gov/camping/campgrounds/232056' }}
+          placeName={content.name}
+          siblings={siblingsFor('/hoosier-national-forest')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Statement of Work'}
@@ -180,7 +184,7 @@ export default async function HoosierNationalForestPage() {
           intro={sections.scopeOfServices.intro}
           groups={scopeOfWork.map((c) => ({ key: c.key, title: c.title ?? '', body: c.body, items: c.items ?? [] }))}
         />
-        <StickyBooking name={content.name} cta={ctas.sidebar} phone={phone} />
+        <StickyBooking name={content.name} cta={ctas.footerHardinRidge} phone={phone} />
       </LakesideShell>
 
       <Footer />

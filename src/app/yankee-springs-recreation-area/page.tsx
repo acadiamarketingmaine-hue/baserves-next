@@ -27,6 +27,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'yankee-springs-recreation-area'
 
@@ -209,6 +210,9 @@ export default async function YankeeSpringsPage() {
           primary={ctas.footerChiefNoonday}
           phone={phone}
           secondary={ctas.footerLongLake}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/yankee-springs-recreation-area')}
         />
         <StickyBooking name={content.name} cta={ctas.heroChiefNoonday} phone={phone} />
       </LakesideShell>

@@ -17,12 +17,14 @@ import {
   RuledRows,
   SectionActions,
   SectionHeader,
+  StickyBooking,
   body,
   bandTint,
   bandWhite,
   frame,
   h3,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 /** Metadata for a gated page: noindex,nofollow until NEW_FORESTS_PUBLIC. */
 export function newForestMetadata(content: PropertyContent, path: string): Metadata {
@@ -179,7 +181,11 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
           primary={closing}
           phone={phone}
           secondary={back}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor(path)}
         />
+        <StickyBooking name={content.name} cta={closing} phone={phone} />
       </LakesideShell>
 
       <Footer />

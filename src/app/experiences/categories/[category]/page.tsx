@@ -8,6 +8,7 @@ import { ID, ORIGIN, offer, ref, type Node } from '@/lib/schema'
 import { ClosingCta, Eyebrow, Hero, IntroFacts, LakesideShell, SectionActions, SectionHeader, StickyBooking, bandTint, bandWhite, frame, h2 as h2Class } from '@/components/property/lakeside'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import LocationCard from '@/components/pages/experiences/LocationCard'
+import { BOOKING_ORIGIN } from '@/lib/booking'
 
 const categoryData: Record<string, any> = {
   'kayak-and-watercraft-rentals': {
@@ -347,14 +348,13 @@ export default async function CategoryPage({ params }: { params: { category: str
           primary={{ label: 'Choose a Location', url: '#available-experiences', kind: 'internal' }}
           phone="+1 207 307-7903"
           secondary={{ label: 'Contact Our Team', url: '/contact', kind: 'internal' }}
+          availability={{ place: category.name, bookingUrl: BOOKING_ORIGIN }}
+          placeName={category.name}
+          siblings={(category.experiences as any[]).slice(0, 3).map((exp: any) => ({ label: exp.name, href: exp.href }))}
         />
         <StickyBooking
           name={category.name}
-          cta={{
-            label: params.category === 'campground-rentals' ? 'Reserve / Check Availability' : 'Explore & Reserve',
-            url: '#available-experiences',
-            kind: 'internal',
-          }}
+          cta={{ label: 'Book Your Stay', url: BOOKING_ORIGIN, kind: 'booking' }}
           phone="+1 207 307-7903"
         />
       </LakesideShell>

@@ -26,6 +26,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 export const metadata: Metadata = {
   title: { absolute: 'Clear Creek Recreation Area | Bankhead Forest, Alabama' },
@@ -312,6 +313,9 @@ export default function ClearCreekPage() {
           text="Reserve your campsite and experience the beauty of Lewis Smith Lake in Bankhead National Forest."
           primary={BOOK}
           secondary={{ label: 'View All Experiences', url: '/experiences', kind: 'internal' }}
+          availability={{ place: 'Clear Creek Recreation Area' }}
+          placeName="Clear Creek Recreation Area"
+          siblings={siblingsFor('/experiences/clear-creek-recreation-area')}
         />
         <StickyBooking name="Clear Creek Recreation Area" cta={BOOK} />
       </LakesideShell>

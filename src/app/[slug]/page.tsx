@@ -9,6 +9,7 @@ import { getPropertyContent, getSiteSettings, SLUG_TEMPLATE_SLUGS } from '@/cont
 import { PARK_FAQS } from '@/content/park-faqs'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
+  AvailabilityCheck,
   ClosingCta,
   Gallery,
   Hero,
@@ -113,6 +114,10 @@ export default async function LocationPage({ params }: { params: { slug: string 
             phone,
           }}
         />
+
+        <div className={`${frame} relative z-10 mt-4`}>
+          <AvailabilityCheck bookingUrl={content.ctas.hero.url} phone={phone} place={content.name} />
+        </div>
 
         <IntroFacts
           eyebrow={built ? `${built.label} ${built.value}` : undefined}

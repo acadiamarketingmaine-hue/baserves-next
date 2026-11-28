@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Cta, Photo } from '@/content'
+import AvailabilityCheck from './AvailabilityCheck'
 import { externalProps, pillGhost, pillGhostLight, pillLight, pillPrimary, telHref } from './styles'
 
 export interface ClosingCtaProps {
@@ -11,13 +12,40 @@ export interface ClosingCtaProps {
   phone?: string
   /** A quieter text link under the buttons. */
   secondary?: Cta
+  /**
+   * The closing door's stay picker: arrival, departure and party size carried
+   * straight into the booking platform. Defaults to this section's own
+   * destination and phone.
+   */
+  availability?: {
+    /** Place name used in the picker's legend; defaults to `placeName`. */
+    place?: string
+    /** Booking destination; defaults to `primary.url`. */
+    bookingUrl?: string
+    /** Display phone; defaults to `phone`. */
+    phone?: string
+  }
+  /** Up to three internal links to sibling experiences at this place. */
+  siblings?: { label: string; href: string }[]
+  /** Plain place name for the picker legend (defaults to `heading`). */
+  placeName?: string
 }
 
 /**
  * The last word: a centred serif line and two pills. On desktop it sits over
  * a full-bleed photo; on phones it is set on paper, as in the design.
  */
-export default function ClosingCta({ photo, heading, text, primary, phone, secondary }: ClosingCtaProps) {
+export default function ClosingCta({
+  photo,
+  heading,
+  text,
+  primary,
+  phone,
+  secondary,
+  availability,
+  siblings,
+  placeName,
+}: ClosingCtaProps) {
   return (
     <section
       data-lk-closing=""
@@ -67,6 +95,36 @@ export default function ClosingCta({ photo, heading, text, primary, phone, secon
               {secondary.label}
             </Link>
           </p>
+        )}
+
+        {availability && (
+          <div className="mx-auto mt-8 w-full max-w-[620px]">
+            <AvailabilityCheck
+              bookingUrl={availability.bookingUrl ?? primary.url}
+              phone={availability.phone ?? phone}
+              place={availability.place ?? placeName ?? heading}
+            />
+          </div>
+        )}
+
+        {siblings && siblings.length > 0 && (
+          <div className="mt-8">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-lake-mute md:text-white/80">
+              More at this location
+            </p>
+            <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+              {siblings.map((s) => (
+                <li key={s.href + s.label}>
+                  <Link
+                    href={s.href}
+                    className="inline-flex min-h-[44px] items-center text-[15px] font-medium underline decoration-1 underline-offset-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce md:focus-visible:outline-white"
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
     </section>

@@ -26,6 +26,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'washington-state-park'
 
@@ -224,6 +225,9 @@ export default async function WashingtonStateParkPage() {
           text={content.sections.closingCta.intro}
           primary={content.ctas.footer}
           secondary={content.ctas.footerExperiences}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/washington-state-park')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Statement of Work'}

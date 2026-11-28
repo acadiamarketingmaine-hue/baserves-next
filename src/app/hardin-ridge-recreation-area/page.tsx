@@ -26,6 +26,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'hardin-ridge-recreation-area'
 
@@ -212,6 +213,9 @@ export default async function HardinRidgePage() {
           primary={ctas.footer}
           phone={phone}
           secondary={ctas.footerForest}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/hardin-ridge-recreation-area')}
         />
         <StickyBooking name={content.name} cta={ctas.hero} phone={phone} />
       </LakesideShell>

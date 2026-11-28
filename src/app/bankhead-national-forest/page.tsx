@@ -28,6 +28,7 @@ import {
   frame,
   mapsUrl,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'bankhead-national-forest'
 
@@ -302,6 +303,9 @@ export default async function BankheadNationalForestPage() {
           primary={ctas.reserveClearCreek}
           phone={rangerPhone}
           secondary={ctas.footerExperiences}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/bankhead-national-forest')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Statement of Work'}

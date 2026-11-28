@@ -17,6 +17,8 @@ import {
   frame,
   h2 as h2Class,
 } from '@/components/property/lakeside'
+import { BOOKING_ORIGIN } from '@/lib/booking'
+import { siblingsFor } from '@/data/experience-links'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import LocationCard from '@/components/pages/experiences/LocationCard'
 import { listedNewForests } from '@/data/new-forests'
@@ -349,10 +351,13 @@ export default async function ExperiencesPage() {
           primary={{ label: 'Reserve / Check Availability', url: '#all-recreation-areas', kind: 'internal' }}
           phone="+1 207 307-7903"
           secondary={{ label: 'Leave a review after your visit', url: '/leave-a-review', kind: 'internal' }}
+          availability={{ place: 'BA Services recreation areas', bookingUrl: BOOKING_ORIGIN }}
+          placeName="BA Services recreation areas"
+          siblings={siblingsFor('/experiences')}
         />
         <StickyBooking
           name="BA Services"
-          cta={{ label: 'Reserve / Check Availability', url: '#all-recreation-areas', kind: 'internal' }}
+          cta={{ label: 'Book Your Stay', url: BOOKING_ORIGIN, kind: 'booking' }}
           phone="+1 207 307-7903"
         />
       </LakesideShell>

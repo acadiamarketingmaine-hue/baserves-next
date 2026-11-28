@@ -10,6 +10,12 @@ export interface StickyBookingProps {
   name: string
   cta: Cta
   phone?: string
+  /**
+   * Set false on pages that are not stay pages (home, contact, careers):
+   * the desktop pill still works, but the persistent phone booking bar is
+   * reserved for park, forest, campground, experience and category pages.
+   */
+  mobileBar?: boolean
 }
 
 const phoneIcon = (
@@ -18,37 +24,73 @@ const phoneIcon = (
   </svg>
 )
 
+/** Height reserved under the fixed phone bar, including the iOS home-indicator inset. */
+const BAR_LIFT = 'calc(56px + env(safe-area-inset-bottom, 0px))'
+
+/** Chat-dock/reader widgets consume one of these two names. */
+const LIFT_VARS: [string, string][] = [
+  ['--ba-bookbar-lift', BAR_LIFT],
+  ['--ba-banner-lift', BAR_LIFT],
+]
+
 /**
- * Appears once the hero has scrolled away and steps aside again when the
- * closing call-to-action comes into view. Desktop: a compact paper pill at the
- * top right, under the site header. Phone: one compact pill bottom-left (Check
- * availability + call), with the chat assistant button lifted above it.
- * Nothing here is server-rendered as visible, so no-JS pages are unchanged.
+ * The persistent booking affordance for park, forest, campground, experience
+ * and category pages.
+ *
+ * Phone: a full-width 56px bar pinned to the bottom, "Book Your Stay" plus a
+ * one-tap call, sitting above the iOS safe area and stepping aside whenever
+ * the footer is on screen so it never covers it. Its lift is published as
+ * `--ba-bookbar-lift` so the chat assistant and reader pill sit above it.
+ *
+ * Desktop: the existing compact paper pill under the header, which appears
+ * once the hero has scrolled away and steps aside at the closing band.
  */
-export default function StickyBooking({ name, cta, phone }: StickyBookingProps) {
-  const [shown, setShown] = useState(false)
+export default function StickyBooking({ name, cta, phone, mobileBar = true }: StickyBookingProps) {
+  const [desktopShown, setDesktopShown] = useState(false)
+  const [phoneShown, setPhoneShown] = useState(false)
   const [top, setTop] = useState(88)
+
+  const href = cta.url
 
   useEffect(() => {
     const hero = document.querySelector('[data-lk-hero-section]')
     const closing = document.querySelector('[data-lk-closing]')
-    if (!hero) return
+    const footer = document.querySelector('footer')
+
+    // Phone bar: visible from the start, hidden only while the footer is on screen.
+    let atFooter = !footer
+    const syncPhone = () => setPhoneShown(mobileBar && !atFooter)
+    let footerIo: IntersectionObserver | undefined
+    if (mobileBar && footer) {
+      footerIo = new IntersectionObserver(([e]) => {
+        atFooter = e.isIntersecting
+        syncPhone()
+      })
+      footerIo.observe(footer)
+      syncPhone()
+    }
+
+    // Desktop pill: after the hero, never over the closing band.
     let pastHero = false
     let atClosing = false
-    const sync = () => setShown(pastHero && !atClosing)
-
-    const heroIo = new IntersectionObserver(([e]) => {
-      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0
-      sync()
-    })
-    heroIo.observe(hero)
-
-    // "Reached" stays true once the closing band is on screen or above it.
-    const closingIo = new IntersectionObserver(([e]) => {
-      atClosing = e.isIntersecting || e.boundingClientRect.top < 0
-      sync()
-    })
-    if (closing) closingIo.observe(closing)
+    const syncDesktop = () => setDesktopShown(pastHero && !atClosing)
+    let heroIo: IntersectionObserver | undefined
+    let closingIo: IntersectionObserver | undefined
+    if (hero) {
+      heroIo = new IntersectionObserver(([e]) => {
+        pastHero = !e.isIntersecting && e.boundingClientRect.top < 0
+        syncDesktop()
+      })
+      heroIo.observe(hero)
+    }
+    if (closing) {
+      // "Reached" stays true once the closing band is on screen or above it.
+      closingIo = new IntersectionObserver(([e]) => {
+        atClosing = e.isIntersecting || e.boundingClientRect.top < 0
+        syncDesktop()
+      })
+      closingIo.observe(closing)
+    }
 
     const header = document.querySelector('header')
     const measure = () => setTop(Math.round((header?.getBoundingClientRect().bottom ?? 72) + 16))
@@ -56,21 +98,33 @@ export default function StickyBooking({ name, cta, phone }: StickyBookingProps) 
     window.addEventListener('resize', measure, { passive: true })
 
     return () => {
-      heroIo.disconnect()
-      closingIo.disconnect()
+      footerIo?.disconnect()
+      heroIo?.disconnect()
+      closingIo?.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [])
+  }, [mobileBar])
 
-  // inert keeps the hidden bar out of the tab order (React 18 passes it through as an attribute).
-  const hiddenProps = (shown ? {} : { 'aria-hidden': true, inert: '' }) as Record<string, unknown>
+  // Publish the bar's height so other fixed controls (chat assistant, reader
+  // pill) clear it, and clear it again when the bar is gone.
+  useEffect(() => {
+    const root = document.documentElement
+    if (phoneShown) LIFT_VARS.forEach(([k, v]) => root.style.setProperty(k, v))
+    else LIFT_VARS.forEach(([k]) => root.style.removeProperty(k))
+    return () => {
+      LIFT_VARS.forEach(([k]) => root.style.removeProperty(k))
+    }
+  }, [phoneShown])
+
+  // inert keeps a hidden bar out of the tab order (React 18 passes it through as an attribute).
+  const hiddenProps = (shown: boolean) => (shown ? {} : { 'aria-hidden': true, inert: '' }) as Record<string, unknown>
 
   return (
     <>
       {/* Desktop: floating pill under the header. */}
       <div
-        data-shown={shown}
-        {...hiddenProps}
+        data-shown={desktopShown}
+        {...hiddenProps(desktopShown)}
         style={{ top }}
         className="lk-sticky lk-sticky--top fixed right-6 z-40 hidden items-center gap-1 rounded-full bg-lake-paper/[0.97] py-1.5 pl-5 pr-1.5 text-lake-ink shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] ring-1 ring-lake-line md:flex"
       >
@@ -85,8 +139,8 @@ export default function StickyBooking({ name, cta, phone }: StickyBookingProps) 
           </a>
         )}
         <a
-          href={cta.url}
-          {...externalProps(cta.url)}
+          href={href}
+          {...externalProps(href)}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-lake-spruce px-5 text-[15px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
         >
           {cta.label}
@@ -94,30 +148,36 @@ export default function StickyBooking({ name, cta, phone }: StickyBookingProps) 
         </a>
       </div>
 
-      {/* Phone: compact pill group, bottom-left, clearing ProSiteWidgets (mobileBottomOffset=76) and chat assistant bottom-right. */}
+      {/* Phone: one 56px bar across the bottom, above the safe-area inset. Stay pages only. */}
+      {mobileBar && (
       <div
-        data-shown={shown}
-        {...hiddenProps}
-        className="lk-sticky lk-sticky--bottom fixed bottom-[calc(14px+env(safe-area-inset-bottom,0px))] left-4 z-40 inline-flex items-center gap-2 md:hidden"
+        data-ba-bookbar=""
+        data-shown={phoneShown}
+        {...hiddenProps(phoneShown)}
+        className="lk-sticky lk-sticky--bar fixed inset-x-0 bottom-0 z-40 md:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
-        <a
-          href={cta.url}
-          {...externalProps(cta.url)}
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-lake-spruce px-5 text-[15px] font-medium text-lake-paper shadow-[0_12px_28px_-10px_rgba(20,30,24,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-        >
-          {cta.label}
-          <Arrow className="h-4 w-4" />
-        </a>
-        {phone && (
+        <div className="flex h-14 items-center gap-2 border-t border-lake-line bg-lake-paper/[0.98] px-3 shadow-[0_-10px_30px_-18px_rgba(20,30,24,0.55)]">
           <a
-            href={telHref(phone)}
-            aria-label={`Call ${phone}`}
-            className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-lake-paper/[0.97] text-lake-ink shadow-[0_12px_28px_-10px_rgba(20,30,24,0.45)] ring-1 ring-lake-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+            href={href}
+            {...externalProps(href)}
+            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-lake-spruce px-4 text-[15px] font-semibold text-lake-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
           >
-            {phoneIcon}
+            Book Your Stay
+            <Arrow className="h-4 w-4" />
           </a>
-        )}
+          {phone && (
+            <a
+              href={telHref(phone)}
+              aria-label={`Call ${phone}`}
+              className="inline-flex h-11 w-12 shrink-0 items-center justify-center rounded-full border border-lake-ink/25 text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+            >
+              {phoneIcon}
+            </a>
+          )}
+        </div>
       </div>
+      )}
     </>
   )
 }

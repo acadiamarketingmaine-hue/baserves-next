@@ -26,6 +26,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'indian-celina-lakes-recreation-area'
 
@@ -203,6 +204,9 @@ export default async function IndianCelinaLakesPage() {
           primary={ctas.footer}
           phone={phone}
           secondary={ctas.footerForest}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/indian-celina-lakes-recreation-area')}
         />
         <StickyBooking name={content.name} cta={ctas.hero} phone={phone} />
       </LakesideShell>

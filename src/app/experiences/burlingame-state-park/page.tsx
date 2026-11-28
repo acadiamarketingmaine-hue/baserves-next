@@ -7,6 +7,7 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import {
+  AvailabilityCheck,
   CardRow,
   ClosingCta,
   Gallery,
@@ -27,6 +28,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 export const metadata: Metadata = {
   title: { absolute: 'Burlingame State Park Campground | Charlestown, RI' },
@@ -234,6 +236,10 @@ export default function BurlingamePage() {
           }}
         />
 
+        <div className={`${frame} relative z-10 mt-4`}>
+          <AvailabilityCheck bookingUrl={RESERVE.url} phone={PHONE} place="Burlingame State Park" />
+        </div>
+
         <IntroFacts eyebrowRule heading="About Burlingame" lead="Rhode Island's largest camping facility, on the shores of Watchaug Pond." facts={stats}>
           <p className="mt-6 text-[16px] leading-[1.65] text-lake-mute md:text-[17px]">
             Named after Edwin A. Burlingame, the long-standing chair of the Metropolitan Park Commission, the park has evolved from a wildlife preserve in 1930 to Rhode Island&apos;s premier campground with 755 campsites and 20 rustic cabins.
@@ -369,6 +375,9 @@ export default function BurlingamePage() {
           text="From its CCC-era origins to today, Burlingame State Park offers 755 campsites on the shores of Watchaug Pond. Reserve your spot today."
           primary={RESERVE}
           secondary={{ label: 'View All Experiences', url: '/experiences', kind: 'internal' }}
+          availability={{ place: 'Burlingame State Park' }}
+          placeName="Burlingame State Park"
+          siblings={siblingsFor('/experiences/burlingame-state-park')}
         />
         <OfficialDisclosure
           label="Statement of Work"
