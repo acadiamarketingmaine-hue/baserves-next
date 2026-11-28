@@ -174,6 +174,11 @@ const experienceFaqs = [
     answer:
       'Yes. Depending on the park, we offer full-hookup RV sites, tent loops, rustic cabins, group camps, conference lodges, and kayak or pontoon rentals.',
   },
+  {
+    question: 'Are rates published up front, and what if my plans change?',
+    answer:
+      'Every park prints its rates before you pick dates, and you can compare cabin, motel, watercraft, shelter, and wedding rates on our Pricing page. Standard cancellations 14+ days before arrival receive a full refund minus a $10 processing fee, and severe weather closures earn a full refund, credit, or free reschedule.',
+  },
 ]
 
 export const metadata = {
@@ -285,8 +290,10 @@ export default async function ExperiencesPage() {
               heading="All Recreation Areas"
               intro={
                 <>
-                  Learn about <Link href="/about" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">our story</Link> and the{' '}
-                  <Link href="/services" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">services</Link> that make it possible.
+                  Every park below links straight to live availability. Compare published rates on our{' '}
+                  <Link href="/pricing" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">pricing page</Link>{' '}
+                  or explore our{' '}
+                  <Link href="/services" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">park management services</Link>.
                 </>
               }
             />
@@ -357,7 +364,7 @@ export default async function ExperiencesPage() {
         />
         <StickyBooking
           name="BA Services"
-          cta={{ label: 'Book Your Stay', url: BOOKING_ORIGIN, kind: 'booking' }}
+          cta={{ label: 'Reserve / Check Availability', url: BOOKING_ORIGIN, kind: 'booking' }}
           phone="+1 207 307-7903"
         />
       </LakesideShell>

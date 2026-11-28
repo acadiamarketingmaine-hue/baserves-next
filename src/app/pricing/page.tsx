@@ -10,6 +10,7 @@ import {
   SectionHeader,
   RuledRows,
   ClosingCta,
+  StickyBooking,
   frame,
   bandWhite,
   pillLight,
@@ -17,6 +18,7 @@ import {
   textLink,
   eyebrow as eyebrowClass,
 } from '@/components/property/lakeside'
+import { BOOKING_ORIGIN } from '@/lib/booking'
 
 export const metadata = {
   title: { absolute: 'BA Services Pricing | Cabin, Campground & Wedding Rates' },
@@ -234,8 +236,8 @@ export default function PricingPage() {
                 Cabins, watercraft, range passes, shelters, and wedding weekends — printed, not quoted.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link href="/experiences" className={pillLight}>
-                  Browse Parks &amp; Campgrounds
+                <Link href="/experiences#all-recreation-areas" className={pillLight}>
+                  Reserve / Check Availability
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
@@ -358,7 +360,7 @@ export default function PricingPage() {
         </section>
 
         {/* Band 4 — Deep specifics: the board + AI-ready answers */}
-        <section className="py-16 md:py-20">
+        <section id="rate-board" className="py-16 md:py-20 scroll-mt-28">
           <div className={frame}>
             <SectionHeader
               heading="The full rate board"
@@ -409,9 +411,16 @@ export default function PricingPage() {
           photo={{ src: '/images/long-lake/fall-aerial.jpg', alt: 'Long Lake Outdoor Center and the surrounding forest in autumn, from above' }}
           heading="Pick your dates. The price is already printed."
           text="Choose your park, read its rate, and reserve — or call and we will set it up together."
-          primary={{ label: 'Browse Parks & Campgrounds', url: '/experiences', kind: 'internal' }}
+          primary={{ label: 'Reserve / Check Availability', url: '/experiences#all-recreation-areas', kind: 'internal' }}
           phone="+1 207 307-7903"
           secondary={{ label: 'Read the refund & cancellation policy', url: '/refund_returns', kind: 'internal' }}
+          availability={{ place: 'BA Services recreation areas', bookingUrl: BOOKING_ORIGIN }}
+          placeName="BA Services recreation areas"
+        />
+        <StickyBooking
+          name="BA Services"
+          cta={{ label: 'Reserve / Check Availability', url: BOOKING_ORIGIN, kind: 'booking' }}
+          phone="+1 207 307-7903"
         />
       </LakesideShell>
 
