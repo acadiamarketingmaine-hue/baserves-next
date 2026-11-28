@@ -254,7 +254,7 @@ export default function ContactPage() {
 
         {/* Band 5: Inspire Frictionless Action */}
         <ClosingCta
-          photo={{ src: '/images/long-lake/weddings/lake-dock-wide.jpg', alt: 'Lakeside dock at Long Lake Outdoor Center managed by BA Services' }}
+          photo={{ src: '/images/monongahela/spruce-knob-panorama.jpg', alt: 'Spruce Knob panorama in Monongahela National Forest managed by BA Services' }}
           heading="Ready to Reserve a Stay or Partner With BA Services?"
           text="Explore our managed campgrounds and parks across nine states, or call our Bangor headquarters directly."
           primary={{ label: 'Explore Locations', url: '/experiences', kind: 'internal' }}
