@@ -175,7 +175,7 @@ const experienceFaqs = [
 ]
 
 export const metadata = {
-  title: 'Experiences',
+  title: { absolute: 'Recreation Areas & Campgrounds | BA Services' },
   description: 'Explore 12+ BA Services recreation areas — campgrounds, national forests, and state parks across AL, IN, ME, MI, MO, RI, and WV. Reserve your stay online.',
   alternates: {
     canonical: '/experiences',
