@@ -4,9 +4,74 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import ContactForm from '@/components/ContactForm'
 import { og } from '@/lib/seo'
+import { ORIGIN } from '@/lib/schema'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ListenButton } from '@/components/reader'
-import { LakesideShell, SectionActions, Eyebrow, frame, h2 as h2Class, pillLight, pillGhostLight, StickyBooking } from '@/components/property/lakeside'
+import {
+  LakesideShell,
+  ClosingCta,
+  SectionActions,
+  Eyebrow,
+  bandTint,
+  frame,
+  h2 as h2Class,
+  body as bodyClass,
+  pillLight,
+  pillGhostLight,
+  StickyBooking,
+} from '@/components/property/lakeside'
+
+const contactPaths = [
+  {
+    title: 'Campground & Cabin Reservations',
+    description:
+      'Reserve campsites, lakeside cabins, pavilions, and watercraft directly online across our managed parks.',
+    primary: { label: 'Browse All Parks', href: '/experiences' },
+    links: [
+      { label: 'Campground Rentals', href: '/experiences/categories/campground-rentals' },
+      { label: 'Meramec State Park', href: '/experiences/meramec-state-park' },
+      { label: 'Long Lake Outdoor Center', href: '/long-lake-outdoor-center' },
+    ],
+  },
+  {
+    title: 'Agency & Municipal Partnerships',
+    description:
+      'Federal, state, and DOT leaders can request a concession, campground, or rest area management proposal.',
+    primary: { label: 'Start Partnership Inquiry', href: '#inquiry-form' },
+    links: [
+      { label: 'Management Services', href: '/services' },
+      { label: 'About BA Services', href: '/about' },
+    ],
+  },
+  {
+    title: 'Careers & Rest Area Feedback',
+    description:
+      'Apply for seasonal or year-round site roles across nine states, or send feedback directly to a facility manager.',
+    primary: { label: 'Apply for Careers', href: '/careers' },
+    links: [
+      { label: 'Leave Rest Area Feedback', href: '/leave-a-review' },
+    ],
+  },
+]
+
+const contactFaqs = [
+  {
+    q: 'How do I book or modify a campsite, cabin, or watercraft reservation?',
+    a: 'Select your park on our Experiences directory to reserve online in minutes, or call our Bangor office at (207) 307-7903 Monday through Friday, 9:00 AM to 5:00 PM ET for booking support.',
+  },
+  {
+    q: 'How can a federal, state, or municipal agency request a management proposal?',
+    a: 'Use the partnership inquiry form on this page or email andrew@baserves.com with your facility location, agency name, and operational scope. Our leadership team responds promptly from Bangor, Maine.',
+  },
+  {
+    q: 'Where do I submit feedback about a highway rest area or campground stay?',
+    a: 'Use our Leave a Review page to select the specific rest area or park so your note routes directly to the responsible area manager.',
+  },
+  {
+    q: 'How do I apply for seasonal campground host or maintenance positions?',
+    a: 'Complete our online employment application on the Careers page or email your resume to OfficeManager@BAServes.com.',
+  },
+]
 
 export const metadata = {
   title: { absolute: 'Contact BA Services in Bangor, Maine' },
@@ -26,9 +91,21 @@ export default function ContactPage() {
         description="Reach BA Services for career opportunities, partnership inquiries, or rest area feedback. Call +1-207-307-7903 or email us from Bangor, Maine."
         type="ContactPage"
         image="/images/long-lake/weddings/lake-dock-wide.jpg"
+        nodes={[
+          {
+            '@type': 'FAQPage',
+            '@id': `${ORIGIN}/contact#faq`,
+            mainEntity: contactFaqs.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a },
+            })),
+          },
+        ]}
       />
 
       <LakesideShell>
+        {/* Band 1: Hook */}
         <section data-lk-hero-section="" className="relative pt-32 pb-16 bg-lake-spruce overflow-hidden">
           {/* CSS background keeps the lakeside wash without a priority fill Image as LCP */}
           <div
@@ -64,7 +141,54 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="py-14 md:py-24 lg:py-[120px]">
+        {/* Band 2: Direct Park Reservation & Agency Paths */}
+        <section className={`py-14 md:py-20 ${bandTint}`}>
+          <div className={frame}>
+            <div className="max-w-3xl mb-10">
+              <Eyebrow label="Fast Routing" rule className="mb-4" />
+              <h2 className={`${h2Class} text-lake-ink mb-4`}>Choose the Fastest Path for Your Request</h2>
+              <p className={bodyClass}>
+                Whether you are reserving a weekend campsite, evaluating a public-land management
+                partner, or joining our field crew, start directly with the right team.
+              </p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-3">
+              {contactPaths.map((path) => (
+                <div key={path.title} className="lk-card flex flex-col justify-between rounded-md border border-lake-line bg-white p-6">
+                  <div>
+                    <h3 className="font-lake-serif text-[22px] leading-snug text-lake-ink mb-3">
+                      {path.title}
+                    </h3>
+                    <p className="text-[15px] leading-[1.6] text-lake-mute mb-5">
+                      {path.description}
+                    </p>
+                    <ul className="space-y-2 mb-6">
+                      {path.links.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            className="text-sm font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[5px] hover:decoration-lake-ink"
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <Link
+                    href={path.primary.href}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-lake-spruce px-6 text-sm font-medium text-lake-paper hover:bg-lake-spruce-dark transition-colors"
+                  >
+                    {path.primary.label}
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Band 3: Peak Interest & Frictionless Inquiry Form */}
+        <section id="inquiry-form" className="py-14 md:py-24 lg:py-[112px]">
           <div className={`${frame} max-w-4xl`}>
             <Suspense fallback={<div className="text-center py-8 text-lake-mute">Loading...</div>}>
               <ContactForm />
@@ -109,6 +233,35 @@ export default function ContactPage() {
             />
           </div>
         </section>
+
+        {/* Band 4: Authority & Common Questions */}
+        <section className={`py-14 md:py-20 ${bandTint}`}>
+          <div className={frame}>
+            <div className="max-w-3xl">
+              <Eyebrow label="Common Questions" rule className="mb-4" />
+              <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Contact Questions</h2>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2">
+              {contactFaqs.map((item) => (
+                <div key={item.q} className="rounded-md border border-lake-line bg-white p-6">
+                  <h3 className="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2">{item.q}</h3>
+                  <p className="text-[15px] leading-[1.6] text-lake-mute">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Band 5: Inspire Frictionless Action */}
+        <ClosingCta
+          photo={{ src: '/images/long-lake/weddings/lake-dock-wide.jpg', alt: 'Lakeside dock at Long Lake Outdoor Center managed by BA Services' }}
+          heading="Ready to Reserve a Stay or Partner With BA Services?"
+          text="Explore our managed campgrounds and parks across nine states, or call our Bangor headquarters directly."
+          primary={{ label: 'Explore Locations', url: '/experiences', kind: 'internal' }}
+          phone="+1 207 307-7903"
+          secondary={{ label: 'View Services', url: '/services', kind: 'internal' }}
+        />
+
         {/* Sticky CTA keeps the booking door open while the form is being filled. */}
         <StickyBooking
           name="BA Services"

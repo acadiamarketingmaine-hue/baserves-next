@@ -132,6 +132,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/locations',
+        destination: '/experiences',
+        statusCode: 301,
+      },
+      {
         source: '/:alias(kayaks|watercraft)',
         destination: '/experiences/categories/kayak-and-watercraft-rentals',
         permanent: true,
