@@ -171,7 +171,16 @@ export default function ServicesPage() {
                   Call +1 207 307-7903
                 </a>
               </div>
-              <div className="mt-6">
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link
+                  href="/experiences"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-white/95 underline decoration-white/40 decoration-1 underline-offset-[6px] hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Planning a visit? Browse campgrounds &amp; parks
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </Link>
                 <ListenButton variant="light" />
               </div>
             </div>

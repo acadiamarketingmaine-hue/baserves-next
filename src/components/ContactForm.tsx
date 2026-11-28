@@ -12,11 +12,14 @@ const topics = [
 ]
 
 const partnerInput = (hasError: string | undefined) =>
-  `w-full px-4 py-2.5 pr-12 border rounded-lg text-base transition-colors ${
+  `w-full min-h-[44px] px-4 py-2.5 pr-12 border rounded-lg text-base transition-colors ${
     hasError
       ? 'border-red-400 ring-2 ring-red-200 focus:ring-red-300 focus:border-red-500'
       : 'border-lake-line focus:ring-2 focus:ring-lake-spruce/30 focus:border-lake-spruce'
   }`
+
+const optionalInput =
+  'w-full min-h-[44px] px-4 py-2.5 border border-lake-line rounded-lg text-base bg-white focus:ring-2 focus:ring-lake-spruce/30 focus:border-lake-spruce'
 
 /** Wraps a missed required field with the crisp vector `!` badge + one-line hint. */
 function FieldShell({ error, children }: { error?: string; children: React.ReactNode }) {
@@ -164,7 +167,7 @@ export default function ContactForm() {
       <div className="grid sm:grid-cols-3 gap-3 mb-8">
         {topics.map((t) => {
           const isActive = topic === t.id
-          const className = `rounded-md p-4 border transition-all text-left group ${
+          const className = `min-h-[44px] rounded-md p-4 border transition-all text-left group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce ${
             isActive
               ? 'bg-lake-tint border-lake-spruce shadow-sm'
               : 'bg-white border-lake-line hover:border-lake-spruce/40 hover:shadow-sm'
@@ -247,7 +250,7 @@ export default function ContactForm() {
             </div>
             <div>
               <label htmlFor="partner-organization" className="block text-sm font-medium text-gray-700 mb-1">Organization</label>
-              <input id="partner-organization" type="text" autoComplete="organization" value={partnerForm.organization} onChange={e => setPartnerForm(p => ({ ...p, organization: e.target.value }))} className="w-full px-4 py-2.5 border border-lake-line rounded-lg focus:ring-2 focus:ring-lake-spruce/30 focus:border-lake-spruce" />
+              <input id="partner-organization" type="text" autoComplete="organization" value={partnerForm.organization} onChange={e => setPartnerForm(p => ({ ...p, organization: e.target.value }))} className={optionalInput} />
             </div>
             <div>
               <label htmlFor="partner-email" className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
@@ -257,11 +260,11 @@ export default function ContactForm() {
             </div>
             <div>
               <label htmlFor="partner-phone" className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
-              <input id="partner-phone" type="tel" autoComplete="tel" value={partnerForm.phone} onChange={e => setPartnerForm(p => ({ ...p, phone: e.target.value }))} className="w-full px-4 py-2.5 border border-lake-line rounded-lg focus:ring-2 focus:ring-lake-spruce/30 focus:border-lake-spruce" />
+              <input id="partner-phone" type="tel" autoComplete="tel" value={partnerForm.phone} onChange={e => setPartnerForm(p => ({ ...p, phone: e.target.value }))} className={optionalInput} />
             </div>
             <div>
               <label htmlFor="partner-property-type" className="block text-sm font-medium text-gray-700 mb-1">Property/Facility Type</label>
-              <select id="partner-property-type" value={partnerForm.propertyType} onChange={e => setPartnerForm(p => ({ ...p, propertyType: e.target.value }))} className="w-full px-4 py-2.5 border border-lake-line rounded-lg focus:ring-2 focus:ring-lake-spruce/30 focus:border-lake-spruce">
+              <select id="partner-property-type" value={partnerForm.propertyType} onChange={e => setPartnerForm(p => ({ ...p, propertyType: e.target.value }))} className={optionalInput}>
                 <option value="">Select type...</option>
                 <option>Campground / Recreation Area</option>
                 <option>State / National Park</option>
@@ -273,7 +276,7 @@ export default function ContactForm() {
             </div>
             <div>
               <label htmlFor="partner-location" className="block text-sm font-medium text-gray-700 mb-1">Location (State/City)</label>
-              <input id="partner-location" type="text" value={partnerForm.location} onChange={e => setPartnerForm(p => ({ ...p, location: e.target.value }))} className="w-full px-4 py-2.5 border border-lake-line rounded-lg focus:ring-2 focus:ring-lake-spruce/30 focus:border-lake-spruce" />
+              <input id="partner-location" type="text" value={partnerForm.location} onChange={e => setPartnerForm(p => ({ ...p, location: e.target.value }))} className={optionalInput} />
             </div>
           </div>
           <div>
