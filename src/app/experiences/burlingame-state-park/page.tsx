@@ -29,7 +29,7 @@ import {
 } from '@/components/property/lakeside'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Burlingame State Park & Campground | Rhode Island | BA Services' },
+  title: { absolute: 'Burlingame State Park Campground | Charlestown, RI' },
   description: 'Explore Burlingame State Park in Charlestown, RI — 755 campsites, 20 rustic cabins, Watchaug Pond swimming, trails, and rich history since 1702.',
   alternates: { canonical: '/experiences/burlingame-state-park' },
   openGraph: og('/experiences/burlingame-state-park'),

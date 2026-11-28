@@ -60,6 +60,25 @@ const nextConfig = {
         has: [{ type: 'host', value: '(.*)\\.(vercel\\.app|fly\\.dev)' }],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
+      {
+        // Park maps, forest facts and activity guides are downloads, not landing
+        // pages: they stay served inline and stay linked from their park pages,
+        // but they carry no <title>/description, so they are kept out of the
+        // index and out of sitemap.xml (see src/app/sitemap.ts).
+        source: '/downloads/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Content-Disposition', value: 'inline' },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+        ],
+      },
+      {
+        source: '/employment-application.pdf',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Content-Disposition', value: 'inline' },
+        ],
+      },
     ]
   },
   async redirects() {

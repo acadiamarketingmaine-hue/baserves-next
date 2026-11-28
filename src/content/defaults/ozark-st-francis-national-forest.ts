@@ -20,7 +20,7 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
   seo: {
     title: 'Ozark-St. Francis National Forests | Arkansas | BA Services',
     description:
-      'The Ozark-St. Francis National Forests cover more than 1.2 million acres across Arkansas. BA Services takes over the White Rock Mountain concession on January 1, 2027.',
+      'The Ozark-St. Francis National Forests cover 1.2 million acres of Arkansas. BA Services begins operating the White Rock Mountain concession January 1, 2027.',
   },
   hero: {
     src: '/images/ozark-st-francis/blanchard-springs.jpg',

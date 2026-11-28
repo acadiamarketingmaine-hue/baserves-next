@@ -27,7 +27,7 @@ export const monongahelaNationalForest: PropertyContent = {
   summary:
     'Explore Monongahela National Forest — 921,000 acres of Allegheny Mountain wilderness with 800+ miles of trails, 5 wilderness areas, Spruce Knob, Seneca Rocks, highland bogs, and spruce forests.',
   seo: {
-    title: 'Monongahela National Forest | Eastern West Virginia | BA Services',
+    title: 'Monongahela National Forest | West Virginia | BA Services',
     description:
       'Monongahela National Forest: 921,000 acres in eastern West Virginia, with 800+ miles of trails, five wilderness areas, and Spruce Knob.',
   },

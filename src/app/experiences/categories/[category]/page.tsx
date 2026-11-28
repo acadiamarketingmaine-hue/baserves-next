@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import { og } from '@/lib/seo'
+import { og, twitter } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ID, ORIGIN, offer, ref, type Node } from '@/lib/schema'
 import { ClosingCta, Eyebrow, Hero, IntroFacts, LakesideShell, SectionActions, SectionHeader, StickyBooking, bandTint, bandWhite, frame, h2 as h2Class } from '@/components/property/lakeside'
@@ -15,6 +15,9 @@ const categoryData: Record<string, any> = {
     priceLabel: 'Rates',
     name: 'Kayak & Watercraft Rentals',
     description: 'Get out on the water with our selection of kayaks, canoes, rafts, and paddleboards available at multiple locations.',
+    seoTitle: 'Kayak, Canoe & Paddleboard Rentals | 3 Rivers & Lakes',
+    seoDescription:
+      'Rent kayaks, canoes, rafts, and paddleboards at Meramec River, Washington State Park, and Burlingame State Park. Book online and launch same day.',
     image: '/images/burlingame-kayaks.png',
     experiences: [
       { name: 'Meramec River Float Trips', location: 'Meramec State Park, Sullivan, MO', duration: 'Half day – Full day', price: 'Canoe from $54 / Kayak from $42', image: '/images/Meramec-State-Park-Overview-Image.jpg', href: '/experiences/meramec-state-park' },
@@ -27,6 +30,9 @@ const categoryData: Record<string, any> = {
     priceLabel: 'Sites',
     name: 'Campground Rentals',
     description: 'From primitive tent sites to full-hookup RV spots and rustic cabins, find the perfect stay for your outdoor adventure.',
+    seoTitle: 'Campground Rentals in 9 States | Cabins, RV & Tent Sites',
+    seoDescription:
+      'Primitive tent sites, full-hookup RV pads, and rustic cabins across 12 BA Services recreation areas in national forests and state parks. Book online.',
     image: '/images/corinth-boat-ramp.jpg',
     experiences: [
       { name: 'Clear Creek Recreation Area', location: 'Bankhead National Forest, AL', duration: 'Nightly', price: '102 sites — 4 loops', image: '/images/clear-creek-swimming.jpg', href: '/experiences/clear-creek-recreation-area' },
@@ -48,6 +54,9 @@ const categoryData: Record<string, any> = {
     priceLabel: 'Cost',
     name: 'Hiking Trails',
     description: 'Discover hundreds of miles of scenic trails through forests, along lakeshores, and into wilderness areas.',
+    seoTitle: 'Hiking Trails in Bankhead, Hoosier & Monongahela Forests',
+    seoDescription:
+      'Hike 800+ miles of trails in Bankhead, Hoosier, Monongahela, and Yankee Springs, from the 2.5-mile Raven Trail to Spruce Knob. Plan your route.',
     image: '/images/bankhead-bicycle-trail.jpg',
     experiences: [
       { name: 'Monongahela National Forest Trails', location: 'Eastern West Virginia', duration: '800+ miles', price: 'Free', image: '/images/monongahela/spruce-treetops.jpg', href: '/monongahela-national-forest' },
@@ -67,6 +76,9 @@ const categoryData: Record<string, any> = {
     priceLabel: 'Cost',
     name: 'Scenic Drives',
     description: 'Scenic drives on BA Services land, including the 43-mile Highland Scenic Highway in Monongahela National Forest and forest roads in Alabama and Indiana.',
+    seoTitle: 'Scenic Drives in Bankhead & Hoosier National Forests',
+    seoDescription:
+      'Drive the 43-mile Highland Scenic Highway in Monongahela National Forest plus forest roads in Bankhead and Hoosier. Routes, stops, and trip timing.',
     image: '/images/monongahela/scenic-drive.jpg',
     experiences: [
       { name: 'Highland Scenic Highway', location: 'Monongahela National Forest, WV', duration: '43 miles', price: 'Free', image: '/images/monongahela/scenic-drive.jpg', href: '/monongahela-national-forest' },
@@ -79,6 +91,9 @@ const categoryData: Record<string, any> = {
     priceLabel: 'Details',
     name: 'Conference Center Rentals',
     description: 'Conference and event space at Long Lake Outdoor Center, Meramec State Park, and the 100-person Corinth Pavilion in Bankhead National Forest.',
+    seoTitle: 'Conference Center Rentals | Michigan, Missouri & Alabama',
+    seoDescription:
+      'Book conference and event space at Long Lake Outdoor Center, Meramec State Park, and the 100-person Corinth Pavilion in Bankhead National Forest.',
     image: '/images/long-lake/weddings/dining-hall.jpg',
     experiences: [
       { name: 'Long Lake Outdoor Center', location: 'Middleville, MI', duration: 'Daily / Weekly', price: 'Contact for rates', image: '/images/long-lake/weddings/dining-hall.jpg', href: '/long-lake-outdoor-center' },
@@ -91,6 +106,9 @@ const categoryData: Record<string, any> = {
     priceLabel: 'Details',
     name: 'Lookout Pavilions',
     description: 'Reserve scenic overlooks and covered pavilions for picnics, gatherings, and enjoying panoramic views.',
+    seoTitle: 'Lookout Pavilions & Picnic Shelters | Reserve by Location',
+    seoDescription:
+      'Reserve covered picnic pavilions and scenic overlooks at Meramec, Hardin Ridge, Clear Creek, and Tipsaw Lake. Capacities, rates, and booking links.',
     image: '/images/meramec-state-park/overlook-pavilion.jpg',
     experiences: [
       { name: 'Meramec Overlook Pavilion', location: 'Meramec State Park, Sullivan, MO', duration: 'Daily', price: 'Contact for rates', image: '/images/meramec-state-park/overlook-pavilion.jpg', href: '/experiences/meramec-state-park' },
@@ -126,7 +144,8 @@ function printedOffers(category: any): Node[] {
   return offers
 }
 
-export async function generateMetadata({ params }: { params: { category: string } }): Promise<Metadata> {  const category = categoryData[params.category]
+export async function generateMetadata({ params }: { params: { category: string } }): Promise<Metadata> {
+  const category = categoryData[params.category]
   if (!category) {
     return {
       title: { absolute: 'Category Not Found | BA Services' },
@@ -134,11 +153,18 @@ export async function generateMetadata({ params }: { params: { category: string 
       openGraph: og(`/experiences/categories/${params.category}`),
     }
   }
+  const title = category.seoTitle ?? `${category.name} | BA Services`
+  const description = category.seoDescription ?? category.description
+  const path = `/experiences/categories/${params.category}`
   return {
-    title: { absolute: `${category.name} | BA Services` },
-    description: category.description,
-    alternates: { canonical: `/experiences/categories/${params.category}` },
-    openGraph: og(`/experiences/categories/${params.category}`),
+    title: { absolute: title },
+    description,
+    alternates: { canonical: path },
+    // Per-category card: app/experiences/categories/[category]/opengraph-image.tsx
+    // (and twitter-image.tsx) render one 1200x630 card per category from the
+    // category name, so no two category pages share the site-wide card.
+    openGraph: og(path, { title, description, image: null }),
+    twitter: twitter(title, description, null),
   }
 }
 
@@ -192,13 +218,13 @@ export default async function CategoryPage({ params }: { params: { category: str
       <PageSchema
         url={`/experiences/categories/${params.category}`}
         routeKey="/experiences/categories/[category]"
-        name={`${category.name} | BA Services`}
+        name={category.seoTitle ?? `${category.name} | BA Services`}
         crumbName={category.name}
-        description={category.description}
+        description={category.seoDescription ?? category.description}
         type="CollectionPage"
         image={category.image}
         crumbs={[{ name: 'Experiences', url: '/experiences' }]}
-        mainEntity={`${ORIGIN}/experiences/categories/${params.category}#service`}
+        mainEntity={`${ORIGIN}/experiences/categories/${params.category}#experiences`}
         nodes={[
           {
             '@type': 'Service',
@@ -209,6 +235,21 @@ export default async function CategoryPage({ params }: { params: { category: str
             url: `/experiences/categories/${params.category}`,
             provider: ref(ID.business),
             ...(offers.length ? { offers } : {}),
+          },
+          {
+            '@type': 'ItemList',
+            '@id': `${ORIGIN}/experiences/categories/${params.category}#experiences`,
+            name: `${category.name} at BA Services recreation areas`,
+            description: category.description,
+            numberOfItems: category.experiences.length,
+            itemListOrder: 'https://schema.org/ItemListUnordered',
+            about: ref(`${ORIGIN}/experiences/categories/${params.category}#service`),
+            itemListElement: (category.experiences as any[]).map((exp: any, i: number) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: exp.name,
+              item: `${ORIGIN}${exp.href}`,
+            })),
           },
           {
             '@type': 'FAQPage',
