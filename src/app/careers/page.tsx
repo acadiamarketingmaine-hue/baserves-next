@@ -165,12 +165,15 @@ export default function CareersPage() {
               <p className="mt-4 max-w-xl text-[16px] leading-[1.6] text-white/90 md:text-[18px]">
                 Campground hosts, maintenance techs, and recreation coordinators, hired locally and trained on site.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#apply" className={pillLight}>
                   Apply Online Now
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                   </svg>
+                </a>
+                <a href="tel:+12073077903" className={pillGhostLight}>
+                  Call (207) 307-7903
                 </a>
                 <a
                   href="/employment-application.pdf"
@@ -198,7 +201,7 @@ export default function CareersPage() {
           <Mosaic
             photos={[
               { src: '/images/clear-creek-swimming.jpg', alt: 'The swimming beach on Lewis Smith Lake at Clear Creek Recreation Area in Alabama' },
-              { src: '/images/long-lake/weddings/dining-hall.jpg', alt: 'The timber-truss dining hall at Long Lake Outdoor Center in Michigan' },
+              { src: '/images/long-lake/lake.jpg', alt: 'Quiet shoreline and forest view at Long Lake Outdoor Center in Michigan' },
               { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'A stone-and-timber cabin at Meramec State Park in Missouri' },
             ]}
             caption="Work crews live where guests vacation — national forests, state parks, and DOT rest areas from Alabama to Rhode Island."
@@ -246,7 +249,7 @@ export default function CareersPage() {
                   meta: p.type,
                   body: p.description,
                   badge: p.location,
-                  href: '#apply',
+                  href: `?position=${encodeURIComponent(p.title)}#apply`,
                   linkLabel: 'Apply Now',
                 }))}
               />

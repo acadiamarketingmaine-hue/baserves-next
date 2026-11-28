@@ -11,6 +11,7 @@ import {
   LakesideShell,
   ClosingCta,
   Eyebrow,
+  Mosaic,
   SectionActions,
   StickyBooking,
   bandTint,
@@ -157,16 +158,16 @@ export default function AboutPage() {
           <div className={`relative ${frame}`}>
             <div className="max-w-3xl">
               <span className="badge bg-white/10 text-white mb-4">About BA Services</span>
-              <h1 className="font-lake-serif headline-xl text-white mb-6">
+              <h1 className="font-lake-serif headline-xl text-white mb-5">
                 Connecting People with Nature Across America&apos;s Public Lands
               </h1>
-              <div className="mb-6">
-                <ListenButton variant="light" />
-              </div>
-              <p className="text-xl text-white/90 leading-relaxed">
+              <h2 className="font-lake-serif text-[22px] leading-snug text-white md:text-[28px]">
+                15+ campgrounds, national forests, state parks, and DOT rest areas across 9 states.
+              </h2>
+              <p className="mt-4 max-w-2xl text-[17px] text-white/90 leading-relaxed">
                 From the rockbound coast of Maine to the high ridges of West Virginia and the
-                scenic corridors of Utah, we operate campgrounds, parks, and rest areas built
-                for effortless <Link href="/" className="underline hover:text-white transition-colors">outdoor stays</Link>.
+                scenic corridors of Utah, our on-site teams keep public recreation areas clean,
+                stocked, and ready for effortless <Link href="/" className="underline hover:text-white transition-colors">outdoor stays</Link>.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link href="/experiences" className={pillLight}>
@@ -181,6 +182,9 @@ export default function AboutPage() {
                 <Link href="/contact" className={pillGhostLight}>
                   Partner With Us
                 </Link>
+              </div>
+              <div className="mt-6">
+                <ListenButton variant="light" />
               </div>
             </div>
           </div>
@@ -198,6 +202,23 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+        </section>
+
+        <section className="pt-14 md:pt-20">
+          <div className="mx-auto mb-8 w-full max-w-[1440px] px-5 md:mb-10 md:px-12 lg:px-24">
+            <div className="max-w-2xl">
+              <Eyebrow label="Across Nine States" rule className="mb-4" />
+              <h2 className={`${h2Class} text-lake-ink`}>Public Lands Kept Ready for Every Season</h2>
+            </div>
+          </div>
+          <Mosaic
+            photos={[
+              { src: '/images/long-lake/dock.jpg', alt: 'Wooden dock overlooking calm water at Long Lake Outdoor Center in Michigan' },
+              { src: '/images/clear-creek-swimming.jpg', alt: 'Swimming beach on Lewis Smith Lake at Clear Creek Recreation Area in Alabama' },
+              { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'Stone-and-timber cabin nestled in the trees at Meramec State Park in Missouri' },
+            ]}
+            caption="Lakeside campgrounds, national forest trailheads, and highway rest areas staffed by local BA Services crews."
+          />
         </section>
 
         {/* Band 3: Peak Interest & How We Operate */}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import TurnstileWidget from '@/components/TurnstileWidget'
 import { RECREATION_SITES } from '@/data/managers'
 
@@ -117,6 +117,22 @@ export default function EmploymentApplicationForm() {
   const [turnstileReset, setTurnstileReset] = useState(0)
   const formOpenedAt = useRef<number>(Date.now())
 
+  // Pre-fill position when an applicant clicks "Apply Now" on a specific role above.
+  useEffect(() => {
+    const syncPositionFromUrl = () => {
+      const params = new URLSearchParams(window.location.search)
+      const pos = params.get('position')
+      if (pos) setPositionApplyingFor(pos)
+    }
+    syncPositionFromUrl()
+    window.addEventListener('popstate', syncPositionFromUrl)
+    window.addEventListener('hashchange', syncPositionFromUrl)
+    return () => {
+      window.removeEventListener('popstate', syncPositionFromUrl)
+      window.removeEventListener('hashchange', syncPositionFromUrl)
+    }
+  }, [])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
@@ -124,12 +140,24 @@ export default function EmploymentApplicationForm() {
     // noValidate + scroll to the first missed field: a 45-question application
     // must never "do nothing" on submit, and native bubbles are unreliable here.
     const form = e.currentTarget as HTMLFormElement
-    form.querySelectorAll('.field-miss').forEach((el) => el.classList.remove('field-miss'))
+    form.querySelectorAll('.field-miss').forEach((el) => {
+      el.classList.remove('field-miss')
+      el.removeAttribute('aria-invalid')
+    })
     if (!form.checkValidity()) {
-      const first = form.querySelector(':invalid') as HTMLElement | null
-      setError('Some required fields still need an answer. We\u2019ve highlighted the first one.')
+      const invalidFields = Array.from(form.querySelectorAll(':invalid')) as HTMLElement[]
+      invalidFields.forEach((el) => {
+        el.classList.add('field-miss')
+        el.setAttribute('aria-invalid', 'true')
+      })
+      const first = invalidFields[0] ?? null
+      const count = invalidFields.length
+      setError(
+        count === 1
+          ? '1 required field still needs an answer. We\u2019ve highlighted it for you.'
+          : `${count} required fields still need an answer. We\u2019ve highlighted them and scrolled to the first one.`,
+      )
       if (first) {
-        first.classList.add('field-miss')
         first.scrollIntoView({ behavior: 'smooth', block: 'center' })
         first.focus({ preventScroll: true })
       }
@@ -193,7 +221,16 @@ export default function EmploymentApplicationForm() {
   const sectionClass = 'border-t-2 border-lake-line pt-6 mt-8'
 
   return (
-    <form onSubmit={handleSubmit} noValidate onInput={(e) => (e.target as HTMLElement).classList.remove('field-miss')} className="space-y-8">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      onInput={(e) => {
+        const el = e.target as HTMLElement
+        el.classList.remove('field-miss')
+        el.removeAttribute('aria-invalid')
+      }}
+      className="space-y-8"
+    >
       {/* Honeypot: hidden from people and from screen readers; bots fill it. */}
       <div aria-hidden="true" className="absolute left-[-9999px] top-auto w-px h-px overflow-hidden">
         <label htmlFor="app-website">Website</label>
