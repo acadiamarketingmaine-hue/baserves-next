@@ -66,7 +66,7 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3' }: Rule
                 src={row.image.src}
                 alt={row.image.alt}
                 fill
-                loading="lazy"
+                loading="eager"
                 sizes="(min-width: 1024px) 120px, (min-width: 768px) 104px, 72px"
                 className="object-cover"
               />

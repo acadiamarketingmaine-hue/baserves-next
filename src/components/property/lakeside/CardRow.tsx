@@ -45,7 +45,7 @@ export default function CardRow({ items, columns = 3, shape = 'tall' }: CardRowP
               data-reveal="wipe"
               className={`lk-zoom relative overflow-hidden rounded-md ${shape === 'tall' ? 'aspect-[350/240] md:aspect-[4/5]' : 'aspect-[3/2]'}`}
             >
-              <Image src={item.photo.src} alt={item.photo.alt} fill sizes={sizes[columns]} className="object-cover" />
+              <Image src={item.photo.src} alt={item.photo.alt} fill loading="eager" sizes={sizes[columns]} className="object-cover" />
             </div>
           )}
           {item.meta && <p className={`${eyebrowClass} mt-6 text-lake-moss`}>{item.meta}</p>}
