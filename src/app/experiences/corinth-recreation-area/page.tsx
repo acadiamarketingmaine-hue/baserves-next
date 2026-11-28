@@ -8,6 +8,7 @@ import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -276,6 +277,8 @@ export default function CorinthPage() {
         </section>
 
         <ParkFaqBand items={PARK_FAQS['corinth-recreation-area']} cta={BOOK} />
+
+        <RelatedParksBand currentSlug="corinth-recreation-area" />
 
         <ClosingCta
           photo={{ src: '/images/corinth-boat-ramp.jpg', alt: 'Corinth Recreation Area on Lewis Smith Lake' }}

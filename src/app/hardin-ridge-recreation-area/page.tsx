@@ -10,6 +10,7 @@ import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -206,6 +207,8 @@ export default async function HardinRidgePage() {
         </section>
 
         <ParkFaqBand items={PARK_FAQS['hardin-ridge-recreation-area']} cta={ctas.hero} />
+
+        <RelatedParksBand currentSlug={SLUG} />
 
         <ClosingCta
           heading={sections.closingCta.heading ?? content.name}

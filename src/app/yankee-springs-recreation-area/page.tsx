@@ -10,6 +10,7 @@ import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -202,6 +203,8 @@ export default async function YankeeSpringsPage() {
         </section>
 
         <ParkFaqBand items={PARK_FAQS['yankee-springs-recreation-area']} cta={ctas.heroChiefNoonday} />
+
+        <RelatedParksBand currentSlug={SLUG} />
 
         <ClosingCta
           photo={{ src: '/images/yankee-springs/mansion-house.jpg', alt: 'Mansion House bunkhouse at Yankee Springs' }}

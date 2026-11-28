@@ -10,6 +10,7 @@ import {
   AvailabilityCheck,
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -266,6 +267,8 @@ export default function CanalBridgePage() {
         </section>
 
         <ParkFaqBand items={PARK_FAQS['canal-bridge']} cta={BOOK} />
+
+        <RelatedParksBand currentSlug="canal-bridge" />
 
         <ClosingCta
           photo={{ src: '/images/canal-bridge/beach-1.jpg', alt: 'Sandy beach on the Saco River at Canal Bridge Campground' }}

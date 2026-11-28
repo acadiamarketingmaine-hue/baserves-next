@@ -8,6 +8,7 @@ import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -306,6 +307,8 @@ export default function ClearCreekPage() {
         </section>
 
         <ParkFaqBand items={PARK_FAQS['clear-creek-recreation-area']} cta={BOOK} />
+
+        <RelatedParksBand currentSlug="clear-creek-recreation-area" />
 
         <ClosingCta
           photo={{ src: '/images/clear-creek-swimming.jpg', alt: 'Swimming beach on Lewis Smith Lake at Clear Creek Recreation Area' }}

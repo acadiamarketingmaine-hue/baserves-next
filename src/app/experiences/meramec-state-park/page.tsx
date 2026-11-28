@@ -10,6 +10,7 @@ import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   HeritageBand,
@@ -271,6 +272,8 @@ export default async function MeramecStateParkPage() {
         </section>
 
         <ParkFaqBand items={PARK_FAQS['meramec-state-park']} cta={content.ctas.footer} />
+
+        <RelatedParksBand currentSlug={SLUG} />
 
         <ClosingCta
           photo={content.hero}

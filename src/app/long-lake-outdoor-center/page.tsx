@@ -10,6 +10,7 @@ import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   HeritageBand,
   Hero,
@@ -302,6 +303,8 @@ export default async function LongLakePage() {
           tone="tint"
           cta={ctas.hero}
         />
+
+        <RelatedParksBand currentSlug={SLUG} />
 
         <ClosingCta
           photo={closingPhoto}

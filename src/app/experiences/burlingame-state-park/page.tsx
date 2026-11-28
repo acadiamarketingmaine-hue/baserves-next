@@ -10,6 +10,7 @@ import {
   AvailabilityCheck,
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -368,6 +369,8 @@ export default function BurlingamePage() {
         </section>
 
         <ParkFaqBand items={PARK_FAQS['burlingame-state-park']} cta={RESERVE} />
+
+        <RelatedParksBand currentSlug="burlingame-state-park" />
 
         <ClosingCta
           photo={{ src: '/images/burlingame-picnic-area.png', alt: 'Picnic area with tables under trees at Burlingame State Park' }}

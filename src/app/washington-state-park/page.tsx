@@ -10,6 +10,7 @@ import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -218,6 +219,8 @@ export default async function WashingtonStateParkPage() {
         )}
 
         <ParkFaqBand items={PARK_FAQS['washington-state-park']} cta={content.ctas.footer} />
+
+        <RelatedParksBand currentSlug={SLUG} />
 
         <ClosingCta
           photo={content.hero}

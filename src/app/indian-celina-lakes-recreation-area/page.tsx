@@ -10,6 +10,7 @@ import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -196,6 +197,8 @@ export default async function IndianCelinaLakesPage() {
         </section>
 
         <ParkFaqBand items={PARK_FAQS['indian-celina-lakes-recreation-area']} cta={ctas.hero} />
+
+        <RelatedParksBand currentSlug={SLUG} />
 
         <ClosingCta
           photo={{ src: '/images/indian-celina/fishing-pier.jpg', alt: 'Accessible fishing pier overlooking Celina Lake at Indian-Celina Lakes' }}

@@ -10,6 +10,7 @@ import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -207,6 +208,8 @@ export default async function TipsawLakePage() {
         </section>
 
         <ParkFaqBand items={PARK_FAQS['tipsaw-lake-recreation-area']} cta={ctas.hero} />
+
+        <RelatedParksBand currentSlug={SLUG} />
 
         <ClosingCta
           photo={{ src: '/images/tipsaw-lake/rickenbaugh-house.jpg', alt: 'Historic Rickenbaugh House surrounded by trees at Tipsaw Lake Recreation Area' }}

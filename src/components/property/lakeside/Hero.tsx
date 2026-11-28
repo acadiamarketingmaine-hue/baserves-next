@@ -2,7 +2,7 @@ import Image from 'next/image'
 import type { Photo } from '@/content'
 import { ListenButton } from '@/components/reader'
 import BookingCard, { type BookingCardProps } from './BookingCard'
-import { externalProps, eyebrow as eyebrowClass, frame, pillLight } from './styles'
+import { externalProps, eyebrow as eyebrowClass, frame, pillGhostLight, pillLight, telHref } from './styles'
 
 export interface HeroProps {
   photo: Photo
@@ -73,6 +73,11 @@ export default function Hero({ photo, eyebrow, title, subhead, subline, booking,
             <a href={booking.cta.url} {...externalProps(booking.cta.url)} className={`${pillLight} w-full sm:w-auto`}>
               {booking.cta.label}
             </a>
+            {booking.phone && (
+              <a href={telHref(booking.phone)} className={`${pillGhostLight} w-full sm:w-auto lg:hidden`}>
+                Call {booking.phone}
+              </a>
+            )}
             {listen && <ListenButton variant="light" />}
           </div>
         </div>
