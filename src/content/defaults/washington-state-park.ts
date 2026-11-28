@@ -26,8 +26,8 @@ export const washingtonStatePark: PropertyContent = {
       'Washington State Park in De Soto, Missouri: 2,157 acres, 11 cabins, a swimming pool, 9.7 miles of trails, and 140 bird species.',
   },
   hero: {
-    src: '/images/washington-thunderbird-lodge.png',
-    alt: 'Stone Thunderbird Lodge at Washington State Park in De Soto, Missouri',
+    src: '/images/washington-state-park/store.jpg',
+    alt: 'Camp store and visitor hub at Washington State Park in De Soto, Missouri',
   },
   gallery: [
     { src: '/images/washington-thunderbird-lodge.png', alt: 'Thunderbird Lodge at Washington State Park' },
