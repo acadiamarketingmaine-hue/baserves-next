@@ -889,6 +889,7 @@ function StatesGrid() {
                     src={state.icon}
                     alt={state.name}
                     fill
+                    loading="eager"
                     sizes="(min-width: 768px) 112px, 96px"
                     className="object-contain opacity-70 group-hover:opacity-100 transition-opacity"
                   />

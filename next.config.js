@@ -137,6 +137,16 @@ const nextConfig = {
         statusCode: 301,
       },
       {
+        source: '/partners',
+        destination: '/services',
+        statusCode: 301,
+      },
+      {
+        source: '/partners/:path*',
+        destination: '/services',
+        statusCode: 301,
+      },
+      {
         source: '/:alias(kayaks|watercraft)',
         destination: '/experiences/categories/kayak-and-watercraft-rentals',
         permanent: true,
