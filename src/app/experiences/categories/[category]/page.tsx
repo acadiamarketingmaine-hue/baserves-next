@@ -30,7 +30,16 @@ const categoryData: Record<string, any> = {
     detailLabel: 'Stays',
     priceLabel: 'Sites',
     name: 'Campground Rentals',
+    subhead: 'Cabins, Full-Hookup RV Pads & Tent Sites Across 9 States',
     description: 'From primitive tent sites to full-hookup RV spots and rustic cabins, find the perfect stay for your outdoor adventure.',
+    introLead:
+      'Every campground is professionally operated by BA Services with on-site hosts, maintained bathhouses, and direct online date lookup—so you spend less time guessing and more time outdoors.',
+    availabilityCue: '12 parks across 9 states — live online dates',
+    bookingText: 'Pick a national forest or state park below to check open dates and confirm your reservation online.',
+    extraFacts: [
+      { key: 'states', value: '9', label: 'States' },
+      { key: 'sites', value: '1,400+', label: 'Sites & Cabins' },
+    ],
     seoTitle: 'Campground Rentals in 9 States | Cabins, RV & Tent Sites',
     seoDescription:
       'Primitive tent sites, full-hookup RV pads, and rustic cabins across 12 BA Services recreation areas in national forests and state parks. Book online.',
@@ -269,9 +278,12 @@ export default async function CategoryPage({ params }: { params: { category: str
           photo={{ src: category.image, alt: category.name }}
           eyebrow="Experiences"
           title={category.name}
+          subhead={category.subhead}
           subline={category.description}
           booking={{
             title: `Reserve ${category.name}`,
+            text: category.bookingText,
+            availabilityCue: category.availabilityCue ?? `${category.experiences.length} managed destinations — live online dates`,
             cta: {
               label: params.category === 'campground-rentals' ? 'Reserve / Check Availability' : 'Explore & Reserve',
               url: '#available-experiences',
@@ -284,8 +296,11 @@ export default async function CategoryPage({ params }: { params: { category: str
         <IntroFacts
           eyebrowRule
           heading={`Why Book ${category.name} With BA Services`}
-          lead={category.description}
-          facts={[{ key: 'count', value: String(category.experiences.length), label: 'Locations' }]}
+          lead={category.introLead ?? category.description}
+          facts={[
+            { key: 'count', value: String(category.experiences.length), label: 'Locations' },
+            ...(category.extraFacts ?? []),
+          ]}
         >
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {bookingSteps.map((item) => (

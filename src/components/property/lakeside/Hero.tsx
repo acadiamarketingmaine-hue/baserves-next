@@ -69,6 +69,15 @@ export default function Hero({ photo, eyebrow, title, subhead, subline, booking,
               {subline}
             </p>
           )}
+          {(booking.availabilityCue || booking.cta.kind === 'booking') && (
+            <p
+              data-lk-hero=""
+              className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.02em] text-white/95 lg:hidden"
+            >
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+              <span>{booking.availabilityCue ?? 'Live online dates — instant confirmation'}</span>
+            </p>
+          )}
           <div data-lk-hero="" className="mt-6 flex flex-wrap items-center gap-3">
             <a href={booking.cta.url} {...externalProps(booking.cta.url)} className={`${pillLight} w-full sm:w-auto`}>
               {booking.cta.label}
