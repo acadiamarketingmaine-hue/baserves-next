@@ -9,6 +9,9 @@ export interface HeroProps {
   eyebrow?: string
   /** The page's one <h1>. */
   title: string
+  /** One-line promise under the name. Rendered as the hero's <h2>. */
+  subhead?: string
+  /** One short supporting sentence. Keep it under ~14 words. */
   subline?: string
   booking: BookingCardProps
   /** Shows the inline "Listen to this page" pill under the subline. Default on. */
@@ -23,7 +26,7 @@ export interface HeroProps {
  * Motion hooks (LakesideMotion): the photo wrapper settles from 1.06 to 1, and
  * each [data-lk-hero] rises and fades in turn. Nothing clips the photo.
  */
-export default function Hero({ photo, eyebrow, title, subline, booking, listen = true }: HeroProps) {
+export default function Hero({ photo, eyebrow, title, subhead, subline, booking, listen = true }: HeroProps) {
   return (
     <section
       data-lk-hero-section=""
@@ -53,8 +56,16 @@ export default function Hero({ photo, eyebrow, title, subline, booking, listen =
           >
             {title}
           </h1>
+          {subhead && (
+            <h2
+              data-lk-hero=""
+              className="mt-5 max-w-[620px] font-lake-serif text-[22px] leading-[1.25] text-white [text-wrap:balance] md:mt-6 md:text-[30px]"
+            >
+              {subhead}
+            </h2>
+          )}
           {subline && (
-            <p data-lk-hero="" className="mt-5 max-w-[560px] text-[16px] leading-[1.55] text-white/95 md:mt-7 md:text-[19px]">
+            <p data-lk-hero="" className="mt-3 max-w-[540px] text-[16px] leading-[1.55] text-white/90 md:mt-4 md:text-[18px]">
               {subline}
             </p>
           )}
@@ -65,7 +76,8 @@ export default function Hero({ photo, eyebrow, title, subline, booking, listen =
             {listen && <ListenButton variant="light" />}
           </div>
         </div>
-        <div data-lk-hero="" className="hidden shrink-0 lg:block">
+        {/* lg:mb-28 keeps the booking card, its CTA and its phone line clear of the fixed assistant dock. */}
+        <div data-lk-hero="" className="hidden shrink-0 lg:mb-28 lg:block">
           <BookingCard {...booking} />
         </div>
       </div>

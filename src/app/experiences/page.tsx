@@ -228,7 +228,8 @@ export default async function ExperiencesPage() {
           photo={{ src: '/images/Burlingame1-2048x1365.jpg', alt: 'Watchaug Pond, one of the twelve recreation areas BA Services manages' }}
           eyebrow="Our Locations"
           title="Explore Our Recreation Areas"
-          subline="From coast to coast, discover pristine outdoor destinations managed with care and dedication to preserving natural beauty while providing exceptional visitor experiences."
+          subhead="Campgrounds, national forests, and state parks in seven states."
+          subline="Pick a destination and reserve your site, cabin, or watercraft online."
           booking={{
             title: 'Find Your Experience',
             text: 'Twelve recreation areas across seven states — campgrounds, national forests, and state parks.',

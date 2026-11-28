@@ -12,6 +12,7 @@ import {
   ClosingCta,
   StickyBooking,
   Eyebrow,
+  Mosaic,
   RuledRows,
   SectionActions,
   bandTint,
@@ -155,15 +156,14 @@ export default function CareersPage() {
           <div className={`relative ${frame}`}>
             <div className="max-w-3xl">
               <span className="badge bg-white/10 text-white mb-4">Careers Across 9 States</span>
-              <h1 className="font-lake-serif headline-xl text-white mb-6">
+              <h1 className="font-lake-serif headline-xl text-white mb-5">
                 Build Your Career Outdoors
               </h1>
-              <div className="mb-6">
-                <ListenButton variant="light" />
-              </div>
-              <p className="text-xl text-white/90 leading-relaxed">
-                Join our team of campground hosts, maintenance technicians, and recreation specialists creating memorable{' '}
-                <Link href="/experiences" className="underline hover:text-white transition-colors">experiences</Link> across national forests, state parks, and rest areas.
+              <h2 className="font-lake-serif text-[24px] leading-snug text-white md:text-[30px]">
+                Seasonal and full-time jobs at campgrounds, parks, and rest areas.
+              </h2>
+              <p className="mt-4 max-w-xl text-[16px] leading-[1.6] text-white/90 md:text-[18px]">
+                Campground hosts, maintenance techs, and recreation coordinators, hired locally and trained on site.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <a href="#apply" className={pillLight}>
@@ -180,8 +180,29 @@ export default function CareersPage() {
                   Download PDF Application
                 </a>
               </div>
+              <div className="mt-6">
+                <ListenButton variant="light" />
+              </div>
             </div>
           </div>
+        </section>
+
+        {/* Band 2 — Visual awe: the properties these crews work at */}
+        <section className="py-14 md:py-24">
+          <div className="mx-auto mb-8 w-full max-w-[1440px] px-5 md:mb-12 md:px-12 lg:px-24">
+            <div className="max-w-2xl">
+              <Eyebrow label="Where You'd Work" rule className="mb-4" />
+              <h2 className={`${h2Class} text-lake-ink`}>Nine states, four seasons, one crew.</h2>
+            </div>
+          </div>
+          <Mosaic
+            photos={[
+              { src: '/images/clear-creek-swimming.jpg', alt: 'The swimming beach on Lewis Smith Lake at Clear Creek Recreation Area in Alabama' },
+              { src: '/images/long-lake/weddings/dining-hall.jpg', alt: 'The timber-truss dining hall at Long Lake Outdoor Center in Michigan' },
+              { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'A stone-and-timber cabin at Meramec State Park in Missouri' },
+            ]}
+            caption="Work crews live where guests vacation — national forests, state parks, and DOT rest areas from Alabama to Rhode Island."
+          />
         </section>
 
         {/* Band 2 — Why Work With Us */}

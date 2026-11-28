@@ -230,10 +230,8 @@ export default function PricingPage() {
               <h2 className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
                 Every published rate for the parks BA Services manages.
               </h2>
-              <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
-                Cabins and a motel at Meramec State Park, canoe and kayak rentals, shooting-range
-                admission at Bankhead, reservable shelters in Indiana, and wedding weekends at Long
-                Lake — the same figures printed on every park page, gathered in one place.
+              <p className="text-base md:text-lg text-white/90 leading-relaxed max-w-xl">
+                Cabins, watercraft, range passes, shelters, and wedding weekends — printed, not quoted.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link href="/experiences" className={pillLight}>
