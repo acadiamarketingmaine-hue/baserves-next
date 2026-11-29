@@ -24,6 +24,8 @@ const nextConfig = {
     // Pictures are served and resized by Cloudflare Images; see cloudflare-image-loader.js.
     // Source photos are at most 2048px wide; never advertise a candidate larger than that.
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048],
+    // 80 = 2x the 40px list thumbnails, so retina picks w=80 instead of w=96.
+    imageSizes: [16, 32, 48, 64, 80, 96, 128, 256, 384],
     loader: 'custom',
     loaderFile: './cloudflare-image-loader.js',
     remotePatterns: [

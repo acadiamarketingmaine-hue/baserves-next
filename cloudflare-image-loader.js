@@ -29,5 +29,7 @@ export default function cloudflareImageLoader({ src, width, quality }) {
     // small derivatives from other PoPs; this gives every URL a fresh key.
     // format=auto lets the edge serve WebP/AVIF wherever the plan negotiates it.
     const path = src.split('?')[0].replace(/^\//, '')
+    // 40px list thumbnails (w=80, 2x retina) carry no dpr=1.
+    if (width === 80) return `${DELIVERY}/${path}/w=${width},q=${quality || 75},fit=scale-down,format=auto`
     return `${DELIVERY}/${path}/w=${width},q=${quality || 75},fit=scale-down,dpr=1,format=auto`
 }
