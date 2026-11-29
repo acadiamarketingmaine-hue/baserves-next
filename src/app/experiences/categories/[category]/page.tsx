@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
@@ -313,8 +314,17 @@ export default async function CategoryPage({ params }: { params: { category: str
           </div>
           <SectionActions
             className="mt-8 md:mt-10"
-            primary={{ label: 'Explore & Reserve', url: '#available-experiences', kind: 'internal' }}
-            secondary={[{ label: 'View All Experiences', url: '/experiences', kind: 'internal', style: 'link' }]}
+            primary={{
+              label: params.category === 'campground-rentals' ? 'Reserve / Check Availability' : 'Explore & Reserve',
+              url: '#available-experiences',
+              kind: 'internal',
+            }}
+            secondary={[
+              { label: 'View All Experiences', url: '/experiences', kind: 'internal', style: 'link' },
+              ...(params.category === 'campground-rentals'
+                ? [{ label: 'Reservation FAQs', url: '/faq', kind: 'internal' as const, style: 'link' as const }]
+                : []),
+            ]}
           />
         </IntroFacts>
 
@@ -352,6 +362,14 @@ export default async function CategoryPage({ params }: { params: { category: str
                   <p className="text-[15px] leading-[1.6] text-lake-mute">{item.a}</p>
                 </div>
               ))}
+            </div>
+            <div className="mt-8">
+              <Link
+                href="/faq"
+                className="inline-flex min-h-[44px] items-center text-[14px] font-medium text-lake-spruce underline underline-offset-4 hover:text-lake-spruce-dark"
+              >
+                Read all campground &amp; park FAQs
+              </Link>
             </div>
           </div>
         </section>
