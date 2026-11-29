@@ -297,7 +297,7 @@ export default async function StatesPage() {
         crumbName="States"
         description={metadata.description}
         type="CollectionPage"
-        image="/images/Burlingame1-2048x1365.jpg"
+        image="/images/meramec-state-park/float-takeout.jpg"
         nodes={[
           {
             '@type': 'ItemList',
@@ -322,8 +322,8 @@ export default async function StatesPage() {
       <LakesideShell>
         <Hero
           photo={{
-            src: '/images/Burlingame1-2048x1365.jpg',
-            alt: 'Lakeside campground managed by BA Services across nine states',
+            src: '/images/meramec-state-park/float-takeout.jpg',
+            alt: 'River float take-out below a wooded bank at Meramec State Park, Missouri',
           }}
           eyebrow="9-State Directory"
           title="Parks & Campgrounds by State"
