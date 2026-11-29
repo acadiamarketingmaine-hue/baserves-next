@@ -138,6 +138,7 @@ const searchIndex: SearchItem[] = [
   { title: 'Preventive Maintenance & Repairs', description: 'Equipment and infrastructure repair services', href: '/services/preventive-maintenance-and-repairs', category: 'Services', keywords: ['maintenance', 'repairs', 'preventive', 'equipment', 'infrastructure', 'plumbing', 'electrical'] },
 
   // Locations
+  { title: 'Parks by State', description: 'Campgrounds, parks, and rest areas in nine states', href: '/states', category: 'Locations', keywords: ['states', 'state', 'alabama', 'indiana', 'iowa', 'maine', 'michigan', 'missouri', 'rhode island', 'utah', 'west virginia', 'near me'] },
   { title: 'All Locations', description: 'Explore all our recreation areas', href: '/experiences', category: 'Locations', keywords: ['locations', 'all', 'explore', 'recreation areas'] },
   { title: 'Hoosier National Forest', description: 'Southern Indiana — 200,000 acres with 3 recreation areas, trails, and camping', href: '/hoosier-national-forest', category: 'Locations', keywords: ['hoosier', 'indiana', 'national forest', 'southern indiana', 'hiking', 'camping'] },
   { title: 'Tipsaw Lake Recreation Area', description: 'Hoosier National Forest, Indiana — boating, fishing, swimming, camping', href: '/tipsaw-lake-recreation-area', category: 'Locations', keywords: ['tipsaw', 'lake', 'indiana', 'hoosier', 'boating', 'fishing', 'swimming', 'camping'] },

@@ -16,6 +16,7 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
+import { BOOKING_ORIGIN } from '@/lib/booking'
 import StatesDirectoryClient, { type StateGroup } from '@/components/pages/states/StatesDirectoryClient'
 
 interface RawDestination {
@@ -85,7 +86,7 @@ const RAW_STATES: RawStateGroup[] = [
       {
         name: 'Indian-Celina Lakes Recreation Area',
         meta: 'Hoosier National Forest · IN',
-        description: 'Two peaceful forest lakes with electric campsites, shoreline fishing, and scenic hiking loops.',
+        description: '59 campsites between two quiet forest lakes with electric-motor boating, shoreline fishing, and the Two Lakes Loop trail.',
         image: '/images/indian-celina/campsite2.jpg',
         href: '/indian-celina-lakes-recreation-area',
       },
@@ -106,7 +107,7 @@ const RAW_STATES: RawStateGroup[] = [
       {
         name: 'Iowa DOT Interstate Rest Areas',
         meta: 'Statewide Interstate Corridors · IA',
-        description: '24/7 rest area cleaning, groundskeeping, and preventive facility maintenance across Iowa highways.',
+        description: 'Two I-29 rest areas in Sergeant Bluff with 24/7 janitorial, grounds maintenance, and facility management.',
         image: '/images/iowa-dot-collage-web.jpg',
         href: '/services/iowa-dot',
         ctaLabel: 'View DOT Operations',
@@ -149,8 +150,8 @@ const RAW_STATES: RawStateGroup[] = [
       {
         name: 'Chief Noonday Outdoor Center',
         meta: 'Yankee Springs · MI',
-        description: 'Group cabins, private lakefront, and historic gathering hall ideal for camps and family reunions.',
-        image: '/images/long-lake/weddings/dining-hall.jpg',
+        description: 'Four semi-rustic lakeside cabins sleeping 26 guests, suited to scout outings, church retreats, and family reunions.',
+        image: '/images/chief-noonday/mess-hall.jpg',
         href: '/chief-noonday-outdoor-center',
       },
     ],
@@ -198,7 +199,7 @@ const RAW_STATES: RawStateGroup[] = [
       {
         name: 'Utah DOT Interstate Rest Areas',
         meta: 'Statewide Highway Corridors · UT',
-        description: 'Full-service highway rest area sanitation, landscaping, and facility upkeep across Utah corridors.',
+        description: '28 UDOT rest areas, view areas, and welcome centers on I-15, I-80, I-70, and scenic byways.',
         image: '/images/utah-welcome-sign-1600.jpg',
         href: '/services/utah-dot',
         ctaLabel: 'View DOT Operations',
@@ -229,13 +230,13 @@ const bookingSteps = [
   },
   {
     step: '02',
-    title: 'Check Live Dates & Rates',
-    description: 'Click Reserve on any park card to see live campsite and cabin availability with published rates and instant confirmation.',
+    title: 'Check Your Dates',
+    description: 'Reserve opens the booking calendar for that property, where you can check campsite and cabin dates and rates.',
   },
   {
     step: '03',
     title: 'Arrive to Ready Facilities',
-    description: 'Pull into maintained sites, clean bathhouses, and on-site campground hosts ready to welcome your group.',
+    description: 'Read the park page for check-in times, site details, and maps, then pack up and head for the water or the woods.',
   },
 ]
 
@@ -248,7 +249,7 @@ const stateFaqs = [
   {
     question: 'How do I reserve a campsite or cabin in my chosen state?',
     answer:
-      'Select your state in the filter bar above and click Reserve on any park card to open its live booking calendar with published nightly rates and immediate confirmation.',
+      'Select your state in the filter bar above, then click Reserve on a park card to open its booking calendar. Cards without a Reserve button link to the park page with booking details for each campground.',
   },
   {
     question: 'Do BA Services parks offer full-hookup RV sites and group cabins?',
@@ -258,7 +259,7 @@ const stateFaqs = [
   {
     question: 'Can agencies contact BA Services about park or rest area management in other states?',
     answer:
-      'Yes. Federal, state, and municipal agencies can reach our operations team at +1 (207) 307-7903 or through our Contact page to discuss campground concession and rest area contracts nationwide.',
+      'Yes. Federal, state, and municipal agencies can reach our operations team at +1 (207) 307-7903 or through our Contact page to discuss campground concession and rest area contracts.',
   },
 ]
 
@@ -326,8 +327,8 @@ export default async function StatesPage() {
           }}
           eyebrow="9-State Directory"
           title="Parks & Campgrounds by State"
-          subhead="Nine states of managed campgrounds, national forests, and interstate rest areas."
-          subline="Filter by state to compare lakeside campsites, cabins, and full-hookup RV pads — then reserve online in minutes."
+          subhead="Lakeside sites, forest loops, riverside camps, and historic cabins across nine states."
+          subline="Pick your state, compare parks, and reserve your dates online."
           booking={{
             title: 'Find Your State',
             text: 'Filter 9 states of BA Services campgrounds, state parks, national forests, and DOT rest areas.',
@@ -342,8 +343,8 @@ export default async function StatesPage() {
             <SectionHeader
               eyebrowRule
               eyebrow="State Directory"
-              heading="Browse All 9 States"
-              intro="Select a state below to jump straight to its managed campgrounds, cabins, national forests, or DOT rest area operations."
+              heading="Find Your Park by State"
+              intro="Choose a state to see its campgrounds, cabins, national forests, or DOT rest area operations."
             />
             <div className="mt-10">
               <StatesDirectoryClient groups={groups} />
@@ -365,7 +366,7 @@ export default async function StatesPage() {
                   key={item.step}
                   className="rounded-md border border-lake-line bg-lake-paper p-7"
                 >
-                  <Eyebrow>{item.step}</Eyebrow>
+                  <Eyebrow label={item.step} />
                   <h3 className="mt-3 font-serif text-[22px] font-medium leading-[1.25] text-lake-ink">
                     {item.title}
                   </h3>
@@ -382,7 +383,7 @@ export default async function StatesPage() {
         <section className={`py-14 md:py-24 lg:py-[104px] ${bandWhite}`}>
           <div className={frame}>
             <div className="max-w-3xl">
-              <Eyebrow>Questions</Eyebrow>
+              <Eyebrow label="Questions" />
               <h2 className={`${h2Class} mt-3 text-lake-ink`}>Frequently Asked Questions</h2>
               <dl className="mt-8 divide-y divide-lake-line">
                 {stateFaqs.map((item) => (
@@ -403,16 +404,20 @@ export default async function StatesPage() {
         </section>
 
         <ClosingCta
-          eyebrow="Ready to Camp"
-          heading="Reserve Your Campsite or Cabin Today"
-          text="Compare campground rentals across all BA Services parks or reach our team for group retreats and agency partnerships."
-          primary={{ label: 'View All Campground Rentals', url: '/experiences/categories/campground-rentals', kind: 'internal' }}
+          photo={{ src: '/images/monongahela/spruce-knob-panorama.jpg', alt: 'Spruce Knob panorama in the Monongahela National Forest, West Virginia' }}
+          heading="Pick Your Park and Reserve Your Dates"
+          text="Compare campground rentals across BA Services parks, or call us about group stays and agency partnerships."
+          primary={{ label: 'View Campground Rentals', url: '/experiences/categories/campground-rentals', kind: 'internal' }}
+          phone="+1 207 307-7903"
           secondary={{ label: 'Contact Our Team', url: '/contact', kind: 'internal' }}
+          availability={{ place: 'BA Services Campgrounds', bookingUrl: BOOKING_ORIGIN }}
+          placeName="BA Services"
         />
 
         <StickyBooking
-          label="9 States · Campgrounds & Parks"
-          cta={{ label: 'Browse States', url: '#browse-by-state', kind: 'internal' }}
+          name="Parks in 9 States"
+          cta={{ label: 'Choose a State', url: '#browse-by-state', kind: 'internal' }}
+          phone="+1 207 307-7903"
         />
       </LakesideShell>
       <Footer />

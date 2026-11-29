@@ -95,6 +95,7 @@ const footerLinks = {
     { name: 'About Us', href: '/about' },
     { name: 'Our Services', href: '/services' },
     { name: 'Pricing', href: '/pricing' },
+    { name: 'Parks by State', href: '/states' },
     { name: 'Careers', href: '/careers' },
     { name: 'Contact', href: '/contact' },
   ],

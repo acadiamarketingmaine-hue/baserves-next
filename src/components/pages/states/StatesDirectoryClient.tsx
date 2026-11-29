@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Cta } from '@/content'
@@ -26,6 +26,20 @@ export interface StateGroup {
 
 export default function StatesDirectoryClient({ groups }: { groups: StateGroup[] }) {
   const [selected, setSelected] = useState<string>('ALL')
+
+  // Deep links such as /states#state-me open with that state already filtered.
+  useEffect(() => {
+    const apply = () => {
+      const code = window.location.hash.match(/^#state-([a-z]{2})$/)?.[1]?.toUpperCase()
+      if (code && groups.some((g) => g.code === code)) {
+        setSelected(code)
+        requestAnimationFrame(() => document.getElementById(`state-${code.toLowerCase()}`)?.scrollIntoView())
+      }
+    }
+    apply()
+    window.addEventListener('hashchange', apply)
+    return () => window.removeEventListener('hashchange', apply)
+  }, [groups])
 
   const visibleGroups = selected === 'ALL' ? groups : groups.filter((g) => g.code === selected)
 
@@ -118,16 +132,19 @@ export default function StatesDirectoryClient({ groups }: { groups: StateGroup[]
                     {dest.description}
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-3 pt-1">
-                    <a
-                      href={dest.book.url}
-                      {...externalProps(dest.book.url)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                    >
-                      {dest.ctaLabel ?? 'Reserve'}
-                      <Arrow className="h-3.5 w-3.5" />
-                    </a>
+                    {dest.book.kind === 'booking' && (
+                      <a
+                        href={dest.book.url}
+                        {...externalProps(dest.book.url)}
+                        aria-label={`Reserve ${dest.name}`}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                      >
+                        Reserve
+                        <Arrow className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                     <Link href={dest.href} className={`${textLink} min-h-[44px]`}>
-                      Explore
+                      {dest.ctaLabel ?? `Explore ${dest.book.kind === 'booking' ? '' : 'this destination'}`.trim()}
                       <Arrow className="h-4 w-4" />
                     </Link>
                   </div>
