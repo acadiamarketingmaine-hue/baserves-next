@@ -87,7 +87,7 @@ export const BUNDLED_SOCIAL_POSTS: SocialFeedPost[] = [
 
 function stripEmojis(text: string): string {
   return text
-    .replace(new RegExp('\\p{Extended_Pictographic}', 'gu'), '')
+    .replace(new RegExp('(?![©®™])[\\p{Extended_Pictographic}\\p{Emoji_Presentation}\\u200D\\uFE0F\\u20E3]', 'gu'), '')
     .replace(/\uFE0F|\u200D/g, '')
     .replace(/\s+/g, ' ')
     .trim();
