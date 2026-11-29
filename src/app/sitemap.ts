@@ -18,6 +18,7 @@ const ROUTES: [string, string, Freq, number][] = [
   ['/pricing', '2026-11-28', 'monthly', 0.7],
   ['/faq', '2026-11-29', 'monthly', 0.7],
   ['/experiences', '2026-04-24', 'weekly', 0.9],
+  ['/states', '2026-11-29', 'weekly', 0.9],
   ['/privacy', '2026-03-21', 'yearly', 0.3],
   ['/refund_returns', '2026-03-21', 'yearly', 0.3],
   ['/sms-terms', '2026-03-21', 'yearly', 0.3],

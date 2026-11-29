@@ -1,0 +1,142 @@
+'use client'
+
+import { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import type { Cta } from '@/content'
+import Arrow from '@/components/property/lakeside/Arrow'
+import { externalProps, eyebrow as eyebrowClass, h3, textLink } from '@/components/property/lakeside'
+
+export interface StateDestination {
+  name: string
+  meta: string
+  description: string
+  image: string
+  href: string
+  book: Cta
+  ctaLabel?: string
+}
+
+export interface StateGroup {
+  code: string
+  name: string
+  summary: string
+  destinations: StateDestination[]
+}
+
+export default function StatesDirectoryClient({ groups }: { groups: StateGroup[] }) {
+  const [selected, setSelected] = useState<string>('ALL')
+
+  const visibleGroups = selected === 'ALL' ? groups : groups.filter((g) => g.code === selected)
+
+  return (
+    <div>
+      {/* Instant State Filter Bar */}
+      <div
+        role="group"
+        aria-label="Filter parks and facilities by state"
+        className="flex flex-wrap gap-2"
+      >
+        <button
+          type="button"
+          onClick={() => setSelected('ALL')}
+          aria-pressed={selected === 'ALL'}
+          className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce ${
+            selected === 'ALL'
+              ? 'bg-lake-spruce text-lake-paper'
+              : 'border border-lake-line bg-lake-paper text-lake-ink hover:border-lake-spruce hover:text-lake-spruce'
+          }`}
+        >
+          All 9 States
+        </button>
+        {groups.map((g) => {
+          const active = selected === g.code
+          return (
+            <button
+              key={g.code}
+              type="button"
+              onClick={() => setSelected(g.code)}
+              aria-pressed={active}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce ${
+                active
+                  ? 'bg-lake-spruce text-lake-paper'
+                  : 'border border-lake-line bg-lake-paper text-lake-ink hover:border-lake-spruce hover:text-lake-spruce'
+              }`}
+            >
+              <span>{g.name}</span>
+              <span
+                className={`text-[12px] ${
+                  active ? 'text-lake-paper/80' : 'text-lake-mute'
+                }`}
+              >
+                ({g.destinations.length})
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      {/* State Sections */}
+      <div className="mt-10 space-y-14">
+        {visibleGroups.map((group) => (
+          <div
+            key={group.code}
+            id={`state-${group.code.toLowerCase()}`}
+            className="scroll-mt-28 border-t border-lake-line pt-10 first:border-t-0 first:pt-0"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className={`${h3} text-lake-ink`}>{group.name}</h3>
+              <p className="text-[14px] font-medium text-lake-moss">{group.summary}</p>
+            </div>
+
+            <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+              {group.destinations.map((dest) => (
+                <li key={dest.href} className="lk-card flex flex-col">
+                  <Link
+                    href={dest.href}
+                    className="lk-zoom relative block aspect-[3/2] overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                  >
+                    <Image
+                      src={dest.image}
+                      alt={dest.name}
+                      fill
+                      loading="eager"
+                      sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
+                      className="object-cover"
+                    />
+                  </Link>
+                  <p className={`${eyebrowClass} mt-5 text-lake-moss`}>{dest.meta}</p>
+                  <h4 className="mt-2 font-serif text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-lake-ink">
+                    <Link
+                      href={dest.href}
+                      className="hover:underline hover:decoration-lake-line hover:underline-offset-4"
+                    >
+                      {dest.name}
+                    </Link>
+                  </h4>
+                  <p className="mt-2.5 text-[15px] leading-[1.6] text-lake-mute">
+                    {dest.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-3 pt-1">
+                    <a
+                      href={dest.book.url}
+                      {...externalProps(dest.book.url)}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                    >
+                      {dest.ctaLabel ?? 'Reserve'}
+                      <Arrow className="h-3.5 w-3.5" />
+                    </a>
+                    <Link href={dest.href} className={`${textLink} min-h-[44px]`}>
+                      Explore
+                      <Arrow className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
