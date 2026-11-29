@@ -142,7 +142,7 @@ export default function AboutPage() {
 
       <LakesideShell>
         {/* Band 1: Hook */}
-        <section data-lk-hero-section="" className="relative pt-32 pb-20">
+        <section data-lk-hero-section="" className="relative pt-24 pb-16 md:pt-32 md:pb-20">
           <div className="absolute inset-0">
             <Image
               src="/images/monongahela/spruce-knob-panorama.jpg"
@@ -179,7 +179,7 @@ export default function AboutPage() {
                 <a href="tel:+12073077903" className={pillGhostLight}>
                   Call (207) 307-7903
                 </a>
-                <Link href="/contact" className={pillGhostLight}>
+                <Link href="/contact?topic=partnership" className={pillGhostLight}>
                   Partner With Us
                 </Link>
               </div>
@@ -258,7 +258,7 @@ export default function AboutPage() {
                 <SectionActions
                   className="mt-8"
                   primary={{ label: 'Explore Locations', url: '/experiences', kind: 'internal' }}
-                  secondary={[{ label: 'Contact our team', url: '/contact', kind: 'internal' }]}
+                  secondary={[{ label: 'Request Agency RFP', url: '/contact?topic=partnership', kind: 'internal' }]}
                 />
               </div>
               <div className="relative aspect-square overflow-hidden rounded-md">
