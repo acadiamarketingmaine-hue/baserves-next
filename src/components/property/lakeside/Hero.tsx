@@ -30,7 +30,7 @@ export default function Hero({ photo, eyebrow, title, subhead, subline, booking,
   return (
     <section
       data-lk-hero-section=""
-      className="relative isolate flex h-[640px] items-end overflow-hidden bg-lake-spruce md:h-[880px]"
+      className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-lake-spruce pt-24 md:min-h-[880px] md:pt-32"
     >
       <div data-lk-hero-img="" className="absolute inset-0 -z-10">
         <Image src={photo.src} alt={photo.alt} fill priority sizes="130vw" className="object-cover" />

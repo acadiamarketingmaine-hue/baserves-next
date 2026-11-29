@@ -158,7 +158,7 @@ export default function FaqPage() {
           eyebrow="Help & Answers"
           title="Frequently Asked Questions"
           subhead="Campground Reservations, Park Operations & Agency RFPs"
-          subline="Clear answers for campers booking a stay and government agencies evaluating BA Services for recreation area or DOT rest area management."
+          subline="Answers for campers booking a stay and agencies evaluating BA Services."
           booking={{
             title: 'Need Immediate Help?',
             text: 'Jump straight to reservation answers, browse open campgrounds, or call our Bangor office.',
