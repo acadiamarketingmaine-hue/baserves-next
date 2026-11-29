@@ -24,7 +24,7 @@ export const stuartRecreationArea: PropertyContent = {
   locationLine: '',
   summary: 'Stuart Recreation Area offers family-friendly camping along the shores of a scenic mountain lake in the Monongahela National Forest. The area features both tent',
   seo: {
-    title: 'Stuart Recreation Area | Monongahela National Forest | BA Services',
+    title: 'Stuart Recreation Area | Monongahela Forest | BA Services',
     description: 'Stuart Recreation Area offers family-friendly camping along the shores of a scenic mountain lake in the Monongahela National Forest. The area features both tent',
   },
   hero: {

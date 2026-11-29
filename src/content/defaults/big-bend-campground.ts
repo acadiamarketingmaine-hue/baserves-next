@@ -24,7 +24,7 @@ export const bigBendCampground: PropertyContent = {
   locationLine: '',
   summary: 'Big Bend Campground is nestled in a sweeping bend of the South Branch Potomac River within the Monongahela National Forest. The campground offers a mix of tent ',
   seo: {
-    title: 'Big Bend Campground | Monongahela National Forest | BA Services',
+    title: 'Big Bend Campground | Monongahela Forest | BA Services',
     description: 'Big Bend Campground is nestled in a sweeping bend of the South Branch Potomac River within the Monongahela National Forest. The campground offers a mix of tent ',
   },
   hero: {
