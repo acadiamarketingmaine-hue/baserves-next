@@ -183,7 +183,7 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
           secondary={back}
           availability={{ place: content.name }}
           placeName={content.name}
-          siblings={siblingsFor(path)}
+          siblings={[...(siblingsFor(path) ?? []).slice(0, 2), { label: 'Parks by State', href: '/states' }]}
         />
         <StickyBooking name={content.name} cta={closing} phone={phone} />
       </LakesideShell>
