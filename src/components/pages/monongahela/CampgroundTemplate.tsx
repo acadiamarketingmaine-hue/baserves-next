@@ -1,7 +1,7 @@
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { PageSchema } from '@/components/SchemaMarkup'
-import { faq } from '@/lib/schema'
+import { faq, recreationArea } from '@/lib/schema'
 import { PARK_FAQS } from '@/content/park-faqs'
 import type { PropertyContent } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
@@ -65,7 +65,17 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
         description={content.seo.description}
         image={content.hero.src}
         crumbs={[{ name: 'Monongahela National Forest', url: '/monongahela-national-forest' }]}
-        nodes={faqs.length ? [faq(url, faqs)] : undefined}
+        nodes={[
+          recreationArea({
+            url,
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            campground: true,
+            containedInName: 'Monongahela National Forest',
+          }),
+          ...(faqs.length ? [faq(url, faqs)] : []),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 

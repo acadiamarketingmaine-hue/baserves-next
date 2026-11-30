@@ -309,7 +309,7 @@ export function recreationArea(r: {
 }): Node {
   const url = abs(r.url);
   return {
-    '@type': r.campground ? ['TouristAttraction', 'Campground'] : 'TouristAttraction',
+    '@type': r.campground ? ['TouristAttraction', 'Place', 'Campground'] : ['TouristAttraction', 'Place'],
     '@id': `${url}#place`,
     name: r.name,
     url,
