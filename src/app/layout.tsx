@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'BA Services | Recreation Area Management & DOT Rest Areas',
     description: 'Professional campground, national forest, state park, and DOT rest area management across 9 states.',
-    images: ['https://baserves.com/images/logo.png'],
+    images: ['https://baserves.com/opengraph-image'],
   },
 }
 
