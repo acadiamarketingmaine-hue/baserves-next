@@ -108,8 +108,8 @@ const aboutFaqs = [
 ]
 
 export const metadata = {
-  title: { absolute: 'About BA Services Recreation Management' },
-  description: 'BA Services, Inc. manages 15+ campgrounds, national forests, state parks, and DOT rest areas across 9 states with 100+ dedicated team members.',
+  title: { absolute: 'About BA Services | Campground and Park Management' },
+  description: 'BA Services, Inc. manages 15+ campgrounds, national forests, state parks, and DOT rest areas across 9 states with 100+ team members.',
   alternates: {
     canonical: '/about',
   },

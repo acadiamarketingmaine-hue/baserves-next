@@ -22,8 +22,8 @@ import {
 const RestAreaMap = dynamic(() => import('@/components/RestAreaMap'), { ssr: false })
 
 export const metadata = {
-  title: 'Utah DOT Rest Area Management',
-  description: 'BA Services manages 28 rest areas across Utah for UDOT — statewide coverage on I-15, I-80, I-70, and scenic byways with full facility management services.',
+  title: 'Utah DOT Rest Areas: 28 Sites Statewide',
+  description: 'BA Services manages 28 Utah rest areas, view areas, and welcome centers for UDOT on I-15, I-80, I-70, and scenic byways, with full facility management.',
   alternates: { canonical: '/services/utah-dot' },
   openGraph: og('/services/utah-dot'),
 }

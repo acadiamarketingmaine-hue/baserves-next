@@ -24,8 +24,8 @@ export const spruceKnobLakeCampground: PropertyContent = {
   locationLine: '',
   summary: 'Spruce Knob Lake Campground is perched at high elevation near the summit of Spruce Knob — the highest point in West Virginia at 4,863 feet. The campground surro',
   seo: {
-    title: 'Spruce Knob Lake Campground | West Virginia',
-    description: 'Spruce Knob Lake Campground is perched at high elevation near the summit of Spruce Knob — the highest point in West Virginia at 4,863 feet. The campground surro',
+    title: 'Spruce Knob Lake Campground | West Virginia Camping',
+    description: "Camp near the summit of Spruce Knob, West Virginia's highest point at 4,863 feet: 42 campsites with walk-in tent sites in Monongahela National Forest.",
   },
   hero: {
     src: '/images/monongahela/entrance-sign.jpg',

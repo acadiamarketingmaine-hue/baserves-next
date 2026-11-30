@@ -19,9 +19,9 @@ export const hoosierNationalForest: PropertyContent = {
   summary:
     'Explore Hoosier National Forest in southern Indiana. Three recreation areas with camping, swimming, fishing, boating, and hundreds of miles of trails.',
   seo: {
-    title: 'Hoosier National Forest | Southern Indiana | BA Services',
+    title: 'Hoosier National Forest Camping | Southern Indiana',
     description:
-      'Explore Hoosier National Forest in southern Indiana. Three recreation areas with camping, swimming, fishing, boating, and hundreds of miles of trails.',
+      'Camp in Hoosier National Forest in southern Indiana: three recreation areas with swimming, fishing, boating, and hundreds of miles of hiking trails.',
   },
   hero: {
     src: '/images/indian-celina/boat-launch.jpg',

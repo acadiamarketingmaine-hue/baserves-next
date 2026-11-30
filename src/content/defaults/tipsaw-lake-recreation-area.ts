@@ -25,9 +25,9 @@ export const tipsawLakeRecreationArea: PropertyContent = {
   summary:
     'Explore Tipsaw Lake Recreation Area in Hoosier National Forest. 131-acre lake with camping, swimming beach, fishing, amphitheater, and 8+ miles of trails.',
   seo: {
-    title: 'Tipsaw Lake Recreation Area | Indiana | BA Services',
+    title: 'Tipsaw Lake Camping | Hoosier National Forest, Indiana',
     description:
-      'Explore Tipsaw Lake Recreation Area in Hoosier National Forest. 131-acre lake with camping, swimming beach, fishing, amphitheater, and 8+ miles of trails.',
+      'Camp at Tipsaw Lake Recreation Area in Hoosier National Forest: a 131-acre lake with camping, swimming beach, fishing, and 8+ miles of trails.',
   },
   hero: {
     src: '/images/tipsaw-lake/beach-swimming.jpg',

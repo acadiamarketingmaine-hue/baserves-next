@@ -29,8 +29,8 @@ import {
 import { siblingsFor } from '@/data/experience-links'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Corinth Recreation Area | Bankhead Forest | BA Services' },
-  description: 'Camp at Corinth Recreation Area on Lewis Smith Lake in Bankhead National Forest: 52 full-hookup sites, tent sites, swimming beach, boat ramp, and trails.',
+  title: { absolute: 'Corinth Camping on Lewis Smith Lake | Alabama' },
+  description: 'Camp at Corinth Recreation Area on Lewis Smith Lake in Bankhead National Forest, Alabama: 52 full-hookup sites, swimming beach, and boat ramp.',
   alternates: { canonical: '/experiences/corinth-recreation-area' },
   openGraph: og('/experiences/corinth-recreation-area'),
 }

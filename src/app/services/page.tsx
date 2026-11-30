@@ -119,8 +119,8 @@ const PAGE_DESCRIPTION =
   'Campground maintenance, landscaping, rest area cleaning, and preventive repairs for federal forests, state parks, and DOT facilities nationwide.'
 
 export const metadata = {
-  title: { absolute: 'Recreation Facility Management Services' },
-  description: PAGE_DESCRIPTION,
+  title: { absolute: 'Campground and Rest Area Maintenance | BA Services' },
+  description: 'Campground maintenance, landscaping, rest area cleaning, and preventive repairs for federal forests, state parks, and DOT facilities nationwide.',
   alternates: {
     canonical: '/services',
   },

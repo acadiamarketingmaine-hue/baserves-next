@@ -30,8 +30,8 @@ import {
 import { siblingsFor } from '@/data/experience-links'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Clear Creek Recreation Area | Bankhead Forest, Alabama' },
-  description: 'Clear Creek Recreation Area on Lewis Smith Lake in Bankhead National Forest: 102 campsites, a swimming beach, and a boat ramp.',
+  title: { absolute: 'Clear Creek Camping on Lewis Smith Lake | Alabama' },
+  description: 'Camp at Clear Creek Recreation Area on Lewis Smith Lake in Bankhead National Forest, Alabama: 102 campsites, a swimming beach, and a boat ramp.',
   alternates: { canonical: '/experiences/clear-creek-recreation-area' },
   openGraph: og('/experiences/clear-creek-recreation-area'),
 }

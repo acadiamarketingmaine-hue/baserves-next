@@ -21,9 +21,9 @@ export const yankeeSpringsRecreationArea: PropertyContent = {
   summary:
     'Explore Yankee Springs Recreation Area in Barry County, Michigan. 5,200+ acres, 200+ campsites, 30+ miles of trails, historic CCC cabins, and year-round outdoor recreation.',
   seo: {
-    title: 'Yankee Springs Recreation Area | Michigan',
+    title: 'Yankee Springs Camping and Trails | Michigan',
     description:
-      'Yankee Springs Recreation Area in Barry County, Michigan: 5,200+ acres, 200+ campsites, 30+ miles of trails, and CCC cabins.',
+      'Camp at Yankee Springs Recreation Area in Barry County, Michigan: 5,200+ acres, 200+ campsites, 30+ miles of trails, and historic CCC cabins.',
   },
   hero: {
     src: '/images/yankee-springs/hill-cabins.jpg',

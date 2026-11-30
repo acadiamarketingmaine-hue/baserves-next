@@ -23,9 +23,9 @@ export const bankheadNationalForest: PropertyContent = {
   locationLine: 'Lawrence, Winston & Franklin Counties, Alabama — Cumberland Plateau',
   summary: 'The Land of a Thousand Waterfalls',
   seo: {
-    title: 'Bankhead National Forest | Alabama | BA Services',
+    title: 'Bankhead National Forest Camping | Alabama',
     description:
-      'Bankhead National Forest in Alabama: 180,000+ acres, the Sipsey Wilderness, campgrounds, and 84 breeding bird species.',
+      'Plan a trip to Bankhead National Forest in Alabama: 180,000+ acres, waterfalls, the Sipsey Wilderness, campgrounds, and 84 breeding bird species.',
   },
   hero: {
     src: '/images/clear-creek-swimming.jpg',

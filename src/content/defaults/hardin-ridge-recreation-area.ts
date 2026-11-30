@@ -27,9 +27,9 @@ export const hardinRidgeRecreationArea: PropertyContent = {
   summary:
     'Explore Hardin Ridge Recreation Area on Monroe Lake in Hoosier National Forest. 195 campsites, swimming beach, boat ramp, and 12+ miles of trails.',
   seo: {
-    title: 'Hardin Ridge Recreation Area | Indiana | BA Services',
+    title: 'Hardin Ridge Camping on Monroe Lake | Indiana',
     description:
-      'Explore Hardin Ridge Recreation Area on Monroe Lake in Hoosier National Forest. 195 campsites, swimming beach, boat ramp, and 12+ miles of trails.',
+      'Camp at Hardin Ridge Recreation Area on Monroe Lake in Hoosier National Forest, Indiana: 195 campsites, swimming beach, boat ramp, and 12+ miles of trails.',
   },
   hero: {
     src: '/images/indian-celina/fishing-pier.jpg',

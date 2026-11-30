@@ -23,9 +23,9 @@ export const meramecStatePark: PropertyContent = {
   summary:
     'Explore Meramec State Park along the Meramec River in Sullivan, Missouri. 19 cabins, motel lodging, 40+ caves, Fisher Cave tours, float trips, and CCC-built historic architecture across 6,896 acres.',
   seo: {
-    title: 'Meramec State Park | Sullivan, Missouri | BA Services',
+    title: 'Meramec State Park Cabins and Caves | Missouri',
     description:
-      'Meramec State Park in Sullivan, Missouri: 19 cabins, motel lodging, 40+ caves, float trips, and 6,896 acres on the Meramec River.',
+      'Stay at Meramec State Park in Sullivan, Missouri: 19 cabins, motel lodging, 40+ caves, float trips, and 6,896 acres on the Meramec River.',
   },
   hero: {
     src: '/images/meramec-state-park/cabin-2.jpg',

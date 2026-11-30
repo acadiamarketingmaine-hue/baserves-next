@@ -16,9 +16,9 @@ export const indianCelinaLakesRecreationArea: PropertyContent = {
   summary:
     'Explore Indian-Celina Lakes Recreation Area in Hoosier National Forest. Two scenic lakes with camping, accessible fishing pier, boat launch, and hiking trails.',
   seo: {
-    title: 'Indian-Celina Lakes | Hoosier National Forest',
+    title: 'Indian-Celina Lakes Camping | Hoosier National Forest',
     description:
-      'Explore Indian-Celina Lakes Recreation Area in Hoosier National Forest. Two scenic lakes with camping, accessible fishing pier, boat launch, and hiking trails.',
+      'Camp at Indian-Celina Lakes in Hoosier National Forest, Indiana: two scenic lakes, an accessible fishing pier, boat launch, and hiking trails.',
   },
   hero: {
     src: '/images/indian-celina/boat-launch.jpg',
