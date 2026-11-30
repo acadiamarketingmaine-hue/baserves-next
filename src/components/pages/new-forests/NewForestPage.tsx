@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { recreationArea } from '@/lib/schema'
 import { siteSettings } from '@/content/defaults/site'
 import type { Blurb, PropertyContent, Section } from '@/content/types'
 import { newForestRobots } from '@/data/new-forests'
@@ -128,6 +129,14 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
         crumbName={content.name}
         description={content.seo.description}
         image={content.hero.src}
+        nodes={[
+          recreationArea({
+            url: path,
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+          }),
+        ]}
       />
 
       <LakesideShell>

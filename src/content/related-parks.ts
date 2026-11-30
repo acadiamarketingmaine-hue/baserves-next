@@ -3,6 +3,40 @@ export interface RelatedParkRef {
   href: string
 }
 
+export interface StateHubRef {
+  code: string
+  name: string
+  href: string
+}
+
+/**
+ * State hub deep-links for park & recreation area pages so every park links
+ * back to its state section on /states (or /states for newly added forests).
+ */
+export const PARK_STATE_HUB: Record<string, StateHubRef> = {
+  'hardin-ridge-recreation-area': { code: 'IN', name: 'Indiana', href: '/states#state-in' },
+  'tipsaw-lake-recreation-area': { code: 'IN', name: 'Indiana', href: '/states#state-in' },
+  'indian-celina-lakes-recreation-area': { code: 'IN', name: 'Indiana', href: '/states#state-in' },
+  'hoosier-national-forest': { code: 'IN', name: 'Indiana', href: '/states#state-in' },
+  'yankee-springs-recreation-area': { code: 'MI', name: 'Michigan', href: '/states#state-mi' },
+  'long-lake-outdoor-center': { code: 'MI', name: 'Michigan', href: '/states#state-mi' },
+  'burlingame-state-park': { code: 'RI', name: 'Rhode Island', href: '/states#state-ri' },
+  'canal-bridge': { code: 'ME', name: 'Maine', href: '/states#state-me' },
+  'clear-creek-recreation-area': { code: 'AL', name: 'Alabama', href: '/states#state-al' },
+  'corinth-recreation-area': { code: 'AL', name: 'Alabama', href: '/states#state-al' },
+  'bankhead-national-forest': { code: 'AL', name: 'Alabama', href: '/states#state-al' },
+  'meramec-state-park': { code: 'MO', name: 'Missouri', href: '/states#state-mo' },
+  'washington-state-park': { code: 'MO', name: 'Missouri', href: '/states#state-mo' },
+  'monongahela-national-forest': { code: 'WV', name: 'West Virginia', href: '/states#state-wv' },
+  'big-bend-campground': { code: 'WV', name: 'West Virginia', href: '/states#state-wv' },
+  'gatewood-group-campground': { code: 'WV', name: 'West Virginia', href: '/states#state-wv' },
+  'jess-judy-group-campground': { code: 'WV', name: 'West Virginia', href: '/states#state-wv' },
+  'seneca-shadows-campground': { code: 'WV', name: 'West Virginia', href: '/states#state-wv' },
+  'spruce-knob-lake-campground': { code: 'WV', name: 'West Virginia', href: '/states#state-wv' },
+  'stuart-recreation-area': { code: 'WV', name: 'West Virginia', href: '/states#state-wv' },
+  'white-rock-mountain': { code: 'AR', name: 'Arkansas', href: '/states' },
+}
+
 /**
  * Curated nearby-park & related-recreation cross-links for Lakeside detail pages.
  * Every slug resolves via `getPropertyContent(slug)` so photos, names, and

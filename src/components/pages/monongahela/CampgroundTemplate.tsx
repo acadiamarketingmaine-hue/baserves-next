@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { PageSchema } from '@/components/SchemaMarkup'
@@ -147,6 +148,20 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
                   linkLabel: 'Explore',
                 }))}
               />
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lake-line pt-6 text-[15px] font-medium">
+                <Link
+                  href="/monongahela-national-forest"
+                  className="inline-flex min-h-[44px] items-center text-lake-spruce underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  Monongahela National Forest overview &rarr;
+                </Link>
+                <Link
+                  href="/states#state-wv"
+                  className="inline-flex min-h-[44px] items-center text-lake-mute underline-offset-4 hover:text-lake-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  Explore all West Virginia parks &amp; campgrounds &rarr;
+                </Link>
+              </div>
             </div>
           </section>
         )}

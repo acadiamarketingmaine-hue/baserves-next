@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { getPropertyContent } from '@/content'
-import { RELATED_PARKS } from '@/content/related-parks'
+import { PARK_STATE_HUB, RELATED_PARKS } from '@/content/related-parks'
 import Arrow from './Arrow'
 import SectionHeader from './SectionHeader'
 import { bandTint, bandWhite, body, eyebrow as eyebrowClass, frame, h3 } from './styles'
@@ -46,6 +46,7 @@ export default async function RelatedParksBand({
 
   const cards = resolved.filter((item): item is NonNullable<typeof item> => item !== null)
   if (!cards.length) return null
+  const stateHub = PARK_STATE_HUB[currentSlug]
 
   return (
     <section
@@ -89,6 +90,26 @@ export default async function RelatedParksBand({
             </Link>
           ))}
         </div>
+        {stateHub && (
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lake-line pt-6 text-[15px] font-medium">
+            <Link
+              href={stateHub.href}
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-lake-spruce underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+            >
+              Explore all {stateHub.name} parks &amp; campgrounds
+              <Arrow className="h-4 w-4" />
+            </Link>
+            {stateHub.href !== '/states' && (
+              <Link
+                href="/states"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-lake-mute underline-offset-4 hover:text-lake-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+              >
+                Browse parks across all 9 states
+                <Arrow className="h-4 w-4" />
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </section>
   )
