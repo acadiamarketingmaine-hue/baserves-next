@@ -485,6 +485,31 @@ export default function LandscapingGroundskeepingPage() {
           </div>
         </section>
 
+        <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
+          <div className={frame}>
+            <SectionHeader
+              eyebrow="Working around visitors"
+              eyebrowRule
+              heading="Keeping the property beautiful while the public is still using it"
+              intro="A recreation area never really closes — it just changes pace. This is how grounds crews keep working through the season without turning a maintained property back into a construction zone for the people visiting it."
+            />
+            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+              <p className={body}>
+                Timing is the whole game. Mowing happens in windows — early morning before the beach fills, midweek when occupancy dips, shoulder hours when day-use traffic is lightest. Trail work gets scheduled the same way: a corridor that sees a hundred hikers on a Saturday is cleared on a Tuesday, and the crew plans the approach so equipment never blocks the tread for longer than a visit requires. On campgrounds the same logic applies to loops and spurs — crews work one section at a time so a family arriving to their site never finds their whole row torn up.
+              </p>
+              <p className={body}>
+                Communication fills the gaps timing cannot. Before any visible work begins, crews check the site's event calendar, talk to the office or host about scheduled programs, and post simple signage where a project will run more than a day. Visitors forgive a mowing crew they can see coming; they do not forgive a washed-out path they discover at the trailhead. When a job cannot be hidden — a large tree removal, a shoreline stabilization — the schedule is built around minimizing the window, and the site staff get a heads-up before visitors do.
+              </p>
+              <p className={body}>
+                Safety during active work is treated as seriously as the finished result. Crews mask or sign hazard zones, keep power tools away from foot traffic, and route equipment through service roads and parking areas rather than across lawns visitors are using. On steep slopes and lakebanks, work gets sequenced so erosion controls are in place before the next rain, not after it. The goal is a property that is always safe and always presentable — because on a public recreation site, those two things are the same requirement.
+              </p>
+              <p className={body}>
+                The payoff is that visitors never see the machinery behind the scenery. They see a trail that is clear, a shoreline that is stable, a lawn that is mowed, and a property that feels cared for — which is exactly the impression a well-run recreation area is supposed to give.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Band 5 — FAQ + Inspire action */}
         <ParkFaqBand
           eyebrow="Landscaping & groundskeeping FAQ"

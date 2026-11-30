@@ -506,6 +506,31 @@ export default function RestAreaCleaningUpkeepPage() {
           </div>
         </section>
 
+        <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
+          <div className={frame}>
+            <SectionHeader
+              eyebrow="Working with your team"
+              eyebrowRule
+              heading="How cleaning crews fit alongside park staff and agency rules"
+              intro="A cleaning contract only works when it respects the people already on the property. This is how our crews coordinate with interpretive staff, law enforcement, concessionaires, and the agency's own rules — so cleanliness never comes at the cost of the site's operations."
+            />
+            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+              <p className={body}>
+                Most recreation areas already have someone — an interpretive ranger, a maintenance lead, a district crew — who knows the property better than any contractor ever will. Our crews treat that person as the local expert, not a handoff. Before routes are finalized, we sit down with the site staff and learn the unwritten rules: which shelter stays closed for a festival, where school groups pile in on Tuesdays, which restroom the agency wants checked twice a day during an event. Those details never appear in a scope document, and ignoring them is how a good cleaning schedule turns into a bad neighbor.
+              </p>
+              <p className={body}>
+                Coordination also means respecting boundaries. Crews work inside the contracted areas and do not wander into operational spaces — the maintenance shop, the gated equipment yard, the housing area — unless the scope says so. When a cleaning route crosses a zone that another crew or contractor uses, we schedule around them rather than through them, and we flag anything we find that is not ours to fix: a leaking faucet is a work order for the maintenance lead, a leaning sign is a note in the log, not a silent repair.
+              </p>
+              <p className={body}>
+                For DOT rest areas the coordination partner is different but the principle is the same. State DOT districts run inspection programs of their own, and our crews learn the district's checklist — the specific measurements, the photo documentation requirements, the reporting format — so the facility is ready when the district inspector arrives, not scrambling after. The same applies to federal forest sites, where USFS permits and special-use stipulations can dictate everything from where supplies are staged to how wastewater is handled near a watershed.
+              </p>
+              <p className={body}>
+                The end result is a facility that looks effortless to visitors because the work behind it is coordinated. Clean restrooms, fresh trash service, and tidy grounds are the visible part; the invisible part is a crew that shows up on time, follows the site's rules, documents everything, and calls the right person when something needs more than a mop and a bucket.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Band 5 — FAQ */}
         <ParkFaqBand
           eyebrow="Rest area upkeep FAQ"
