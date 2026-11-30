@@ -14,9 +14,15 @@ ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_GA_ID
 ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
-ARG NEXT_DEPLOYMENT_ID=dev
+ARG NEXT_DEPLOYMENT_ID
 ENV NEXT_DEPLOYMENT_ID=$NEXT_DEPLOYMENT_ID
-RUN if [ -f pnpm-lock.yaml ]; then pnpm run build; elif [ -f yarn.lock ]; then yarn build; else npm run build; fi
+# NEXT_DEPLOYMENT_ID (?dpl= skew guard) must never be the 'dev' fallback: scripts/deploy-fly.sh
+# passes the deployed commit's short sha; a plain deploy gets a unique per-build id instead.
+RUN set -eu; \
+    DEPLOYMENT_ID="${NEXT_DEPLOYMENT_ID:-}"; \
+    case "$DEPLOYMENT_ID" in ""|dev) DEPLOYMENT_ID="auto-$(date +%s)";; esac; \
+    export NEXT_DEPLOYMENT_ID="$DEPLOYMENT_ID"; \
+    if [ -f pnpm-lock.yaml ]; then pnpm run build; elif [ -f yarn.lock ]; then yarn build; else npm run build; fi
 
 FROM node:${NODE_VERSION}-bookworm-slim AS runtime
 WORKDIR /app
