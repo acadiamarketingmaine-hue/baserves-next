@@ -122,7 +122,7 @@ const sites = [
     title: 'Hardin Ridge Recreation Area, West Virginia',
     body: 'An Allegheny Forest site of campgrounds, cabins, a bathhouse, and a beach — a maintenance portfolio that spans buildings, utilities, steep terrain, and lakefront grounds across a wide footprint.',
     meta: 'West Virginia',
-    photo: { src: '/images/hardin-ridge/entrance.jpg', alt: 'Entrance sign at Hardin Ridge Recreation Area' },
+    photo: { src: '/images/hardin-ridge/bathhouse.jpg', alt: 'Bathhouse at Hardin Ridge Recreation Area' },
     href: '/hardin-ridge-recreation-area',
     linkLabel: 'About this recreation area',
   },

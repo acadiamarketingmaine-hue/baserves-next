@@ -78,8 +78,8 @@ const SUB_SERVICES = [
 ]
 
 const awePhoto = {
-  src: '/images/tipsaw-lake/restroom.jpg',
-  alt: 'Restroom facility at Tipsaw Lake Recreation Area — a clean, maintained visitor restroom building serving a Missouri recreation area',
+  src: '/images/canal-bridge-bath-house.jpg',
+  alt: 'Bath house at Canal Bridge Recreation Area — a maintained visitor restroom building serving a West Virginia recreation area',
 }
 
 const mechanismSteps = [
@@ -517,7 +517,7 @@ export default function RestAreaCleaningUpkeepPage() {
 
         {/* Band 5 — Closing CTA */}
         <ClosingCta
-          photo={{ src: '/images/tipsaw-lake/restroom.jpg', alt: 'Restroom facility at Tipsaw Lake Recreation Area' }}
+          photo={{ src: '/images/long-lake/bathhouse.jpg', alt: 'Bathhouse at Long Lake Outdoor Center' }}
           heading="Ready to talk about your rest areas?"
           text="Tell us about your facilities — forest restrooms, picnic grounds, or highway rest stops — and we will put together a cleaning and upkeep scope built around how your visitors actually use them."
           primary={estimateCta}
