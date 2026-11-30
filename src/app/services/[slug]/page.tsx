@@ -29,7 +29,7 @@ const META: Record<string, { name: string; description: string; image: string; s
     description: 'Scheduled inspections of HVAC, plumbing, electrical, playgrounds, docks, and fire equipment before a breakdown reaches BA Services visitors.',
     image: '/images/Burlingame1-2048x1365.jpg',
     seoTitle: 'Preventive Maintenance & Repairs for Parks | BA Services',
-    seoDescription: 'Scheduled inspections and repairs of HVAC, plumbing, electrical, playgrounds, docks and fire equipment across BA Services campgrounds and rest areas. Call (207) 307-7903.',
+    seoDescription: 'Scheduled inspections and repairs of HVAC, plumbing, electrical, playgrounds, docks and fire equipment at BA Services sites. Call (207) 307-7903.',
   },
 }
 
