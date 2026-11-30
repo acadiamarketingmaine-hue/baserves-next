@@ -17,7 +17,7 @@ const categoryData: Record<string, any> = {
     priceLabel: 'Rates',
     name: 'Kayak & Watercraft Rentals',
     description: 'Get out on the water with our selection of kayaks, canoes, rafts, and paddleboards available at multiple locations.',
-    seoTitle: 'Kayak, Canoe & Paddleboard Rentals | 3 Rivers & Lakes',
+    seoTitle: 'Kayak & Canoe Rentals at 3 Maine State Parks | BA Services',
     seoDescription:
       'Rent kayaks, canoes, rafts, and paddleboards at Meramec River, Washington State Park, and Burlingame State Park. Book online and launch same day.',
     image: '/images/burlingame-kayaks.png',

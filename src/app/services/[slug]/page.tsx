@@ -6,7 +6,7 @@ import RestAreaCleaningUpkeepPage from './pages/rest-area-cleaning-and-upkeep'
 import PreventiveMaintenanceRepairsPage from './pages/preventive-maintenance-and-repairs'
 import { og } from '@/lib/seo'
 
-const META: Record<string, { name: string; description: string; image: string }> = {
+const META: Record<string, { name: string; description: string; image: string; seoTitle?: string; seoDescription?: string }> = {
   'campground-park-maintenance': {
     name: 'Campground & Park Maintenance',
     description: 'Daily inspections, grounds care, building repairs, utilities, and seasonal prep that keep BA Services campgrounds and parks ready for visitors.',
@@ -21,11 +21,15 @@ const META: Record<string, { name: string; description: string; image: string }>
     name: 'Rest Area Cleaning & Upkeep',
     description: 'Restroom cleaning, trash collection, shelter care, and supply restocking that keep BA Services rest areas comfortable for travelers.',
     image: '/images/monongahela/spruce-knob-panorama.jpg',
+    seoTitle: 'Rest Area Cleaning & Upkeep Services | BA Services',
+    seoDescription: 'Restroom cleaning, trash collection, shelter care and supply restocking for BA Services rest areas and welcome centers. Call (207) 307-7903.',
   },
   'preventive-maintenance-and-repairs': {
     name: 'Preventive Maintenance & Repairs',
     description: 'Scheduled inspections of HVAC, plumbing, electrical, playgrounds, docks, and fire equipment before a breakdown reaches BA Services visitors.',
     image: '/images/Burlingame1-2048x1365.jpg',
+    seoTitle: 'Preventive Maintenance & Repairs for Parks | BA Services',
+    seoDescription: 'Scheduled inspections and repairs of HVAC, plumbing, electrical, playgrounds, docks and fire equipment across BA Services campgrounds and rest areas. Call (207) 307-7903.',
   },
 }
 
@@ -46,8 +50,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     }
   }
   return {
-    title: { absolute: `${meta.name} | BA Services` },
-    description: meta.description,
+    title: { absolute: meta.seoTitle ?? `${meta.name} | BA Services` },
+    description: meta.seoDescription ?? meta.description,
     alternates: { canonical: `/services/${params.slug}` },
     openGraph: og(`/services/${params.slug}`),
   }

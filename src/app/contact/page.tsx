@@ -74,8 +74,8 @@ const contactFaqs = [
 ]
 
 export const metadata = {
-  title: { absolute: 'Contact BA Services in Bangor, Maine' },
-  description: 'Reach BA Services for career opportunities, partnership inquiries, or rest area feedback. Call +1-207-307-7903 or email us from Bangor, Maine.',
+  title: { absolute: 'Contact BA Services | Bangor, Maine Office' },
+  description: 'Reach BA Services for campground reservations, career opportunities, partnership inquiries, or rest area feedback. Call +1-207-307-7903 from Bangor, Maine.',
   alternates: { canonical: '/contact' },
   openGraph: og('/contact'),
 }

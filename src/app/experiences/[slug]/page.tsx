@@ -93,6 +93,8 @@ The campground provides a variety of camping options from basic tent sites to fu
     tagline: 'Twin Lakes in Hoosier National Forest',
     description: 'Peaceful lakeside camping in southern Indiana',
     metaDescription: 'Indian-Celina Lakes in Hoosier National Forest: twin lakes, 59 campsites, shore fishing, and hiking in southern Indiana.',
+    seoTitle: 'Indian-Celina Lakes Recreation Area & Camping | BA Services',
+    seoDescription: 'Indian-Celina Lakes Recreation Area in Hoosier National Forest, Indiana: twin lakes, 59 campsites, shore fishing, hiking and boating. Reserve on Recreation.gov.',
     longDescription: `Indian-Celina Lakes Recreation Area offers a tranquil escape in the heart of Hoosier National Forest. These twin lakes provide excellent fishing opportunities for bass, bluegill, and catfish, while the surrounding forest offers scenic hiking trails.
 
 The campground features well-maintained sites with access to both lakes. Whether you prefer to spend your days fishing from the shore, paddling the calm waters, or exploring the forest trails, Indian-Celina Lakes provides a peaceful retreat from everyday life.`,
@@ -173,9 +175,11 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       openGraph: og(`/experiences/${params.slug}`),
     }
   }
+  const seoTitle = 'seoTitle' in experience ? experience.seoTitle : undefined
+  const seoDescription = 'seoDescription' in experience ? experience.seoDescription : undefined
   return {
-    title: { absolute: `${experience.name} | BA Services` },
-    description: ('metaDescription' in experience ? experience.metaDescription : experience.description),
+    title: { absolute: seoTitle ?? `${experience.name} | BA Services` },
+    description: seoDescription ?? ('metaDescription' in experience ? experience.metaDescription : experience.description),
     alternates: { canonical: `/experiences/${params.slug}` },
     openGraph: og(`/experiences/${params.slug}`),
   }

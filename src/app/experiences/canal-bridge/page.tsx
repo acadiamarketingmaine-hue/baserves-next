@@ -31,8 +31,8 @@ import {
 import { siblingsFor } from '@/data/experience-links'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Canal Bridge Campground | Fryeburg, Maine | BA Services' },
-  description: 'Canal Bridge Campground on the Saco River in Fryeburg, Maine: 36 numbered campsites, river frontage, and White Mountain views.',
+  title: { absolute: 'Canal Bridge Campground in Fryeburg, Maine | BA Services' },
+  description: 'Canal Bridge Campground on the Saco River in Fryeburg, Maine: 36 numbered campsites, river frontage, mountain views and easy kayak access. Call to reserve.',
   alternates: { canonical: '/experiences/canal-bridge' },
   openGraph: og('/experiences/canal-bridge'),
 }
