@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import Arrow from './Arrow'
 import SectionHeader from './SectionHeader'
-import { bandTint, bandWhite, body, eyebrow as eyebrowClass, frame, h3 } from './styles'
+import { bandWhite, body, eyebrow as eyebrowClass, frame, h3 } from './styles'
 
 export interface RelatedPageLink {
   href: string
@@ -19,7 +19,7 @@ export interface RelatedPagesBandProps {
   eyebrow?: string
   heading: string
   intro?: ReactNode
-  tone?: 'white' | 'tint'
+  tone?: 'white' | 'paper'
 }
 
 /**
@@ -27,20 +27,24 @@ export interface RelatedPagesBandProps {
  * (services, pricing, careers, states, about). Every core page gets a clean
  * path to the other core pages and back to contact, without another photo
  * grid or a second closing CTA.
+ *
+ * Tone defaults to paper rather than tint: on states and pricing the band
+ * follows a tint section, so paper keeps the two apart, and the small caps
+ * label keeps its AA contrast on paper in a single step.
  */
 export default function RelatedPagesBand({
   links,
   eyebrow = 'Keep exploring',
   heading,
   intro,
-  tone = 'tint',
+  tone = 'paper',
 }: RelatedPagesBandProps) {
   if (!links.length) return null
 
   return (
     <section
       aria-label={heading}
-      className={`${tone === 'white' ? bandWhite : bandTint} py-14 md:py-20 lg:py-[104px]`}
+      className={`${tone === 'white' ? bandWhite : 'bg-lake-paper'} py-14 md:py-20 lg:py-[104px]`}
     >
       <div className={frame}>
         <SectionHeader eyebrow={eyebrow} eyebrowRule heading={heading} intro={intro} />
