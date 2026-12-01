@@ -302,7 +302,10 @@ export default async function BankheadNationalForestPage() {
         </section>
 
         <ClosingCta
-          photo={sipseyPhoto}
+          photo={{
+            src: '/images/bankhead-corinth-swimming.jpg',
+            alt: 'Swimming beach on Lewis Smith Lake at Corinth Recreation Area',
+          }}
           heading={sections.closingCta.heading ?? content.name}
           text={`${sections.closingCta.intro} ${sections.closingCta.paragraphs?.[0] ?? ''}`.trim()}
           primary={ctas.reserveClearCreek}
