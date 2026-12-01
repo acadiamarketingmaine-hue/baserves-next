@@ -19,6 +19,7 @@ import {
   pillLight,
   pillGhostLight,
   StickyBooking,
+  RelatedPagesBand,
 } from '@/components/property/lakeside'
 
 const contactPaths = [
@@ -258,6 +259,37 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
+
+        {/* Band 4b — Cross-links: the pages visitors ask about next */}
+        <RelatedPagesBand
+          tone="white"
+          eyebrow="Before you write"
+          heading="Most questions are answered on these three pages"
+          intro="The parks we operate, the rates they print, and the services public agencies contract for."
+          links={[
+            {
+              href: '/states',
+              meta: '9-state directory',
+              title: 'Parks & campgrounds by state',
+              description: 'Filter all nine states to find the campground, cabin, state park, or DOT rest area you are asking about.',
+              cta: 'Browse the directory',
+            },
+            {
+              href: '/pricing',
+              meta: 'Published rates',
+              title: 'Cabin, campground & wedding rates',
+              description: 'Every published rate, printed the same way on each park page so you can read it before you call.',
+              cta: 'See the rate board',
+            },
+            {
+              href: '/services',
+              meta: 'What we manage',
+              title: 'Recreation facility management',
+              description: 'Campground operations, landscaping, rest area cleaning, and preventive repairs for federal, state, and DOT partners.',
+              cta: 'See the services',
+            },
+          ]}
+        />
 
         {/* Band 5: Inspire Frictionless Action */}
         <ClosingCta
