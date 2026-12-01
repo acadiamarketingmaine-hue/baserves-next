@@ -75,6 +75,12 @@ const nextConfig = {
         ],
       },
       {
+        // Home hero video and poster: without this they revalidate on every visit.
+        // Names are not hashed, so keep the fresh window to a day.
+        source: '/videos/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
         source: '/employment-application.pdf',
         headers: [
           { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
