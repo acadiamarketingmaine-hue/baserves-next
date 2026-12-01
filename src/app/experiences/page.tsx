@@ -18,6 +18,7 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import { EXPERIENCE_CATEGORIES } from '@/data/experience-categories'
 import { siblingsFor } from '@/data/experience-links'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import LocationCard from '@/components/pages/experiences/LocationCard'
@@ -131,14 +132,7 @@ const locations = [
   })),
 ]
 
-const categories = [
-  { name: 'Campground Rentals', count: 25, slug: 'campground-rentals', image: '/images/indian-celina/campsite2.jpg' },
-  { name: 'Conference Centers', count: 4, slug: 'conference-center-rentals', image: '/images/long-lake/weddings/dining-hall.jpg' },
-  { name: 'Hiking Trails', count: 30, slug: 'hiking', image: '/images/DSC_0103-2048x1365.jpg' },
-  { name: 'Kayak & Watercraft', count: 12, slug: 'kayak-and-watercraft-rentals', image: '/images/burlingame-kayaks.png' },
-  { name: 'Lookout Pavilions', count: 2, slug: 'lookout-pavillions', image: '/images/meramec-state-park/overlook-pavilion.jpg' },
-  { name: 'Scenic Drives', count: 8, slug: 'scenic-drives', image: '/images/monongahela/scenic-drive.jpg' },
-]
+const categories = EXPERIENCE_CATEGORIES
 
 const bookingSteps = [
   {

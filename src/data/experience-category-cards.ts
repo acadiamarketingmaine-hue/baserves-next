@@ -40,4 +40,24 @@ export const CATEGORY_CARDS: Record<string, CategoryCard> = {
     seoTitle: 'Lookout Pavilions & Picnic Shelters | Reserve by Location',
     regions: 'Missouri · Indiana · Alabama',
   },
+  fishing: {
+    name: 'Fishing',
+    seoTitle: 'Fishing Lakes, Rivers & Piers in 7 States | BA Services',
+    regions: 'West Virginia · Alabama · Indiana · Missouri · Michigan',
+  },
+  'swimming-and-beaches': {
+    name: 'Swimming & Beaches',
+    seoTitle: 'Swimming Beaches & Designated Swim Areas | BA Services',
+    regions: 'Alabama · Indiana · Michigan · Rhode Island · Maine',
+  },
+  'boating-and-boat-launches': {
+    name: 'Boating & Boat Launches',
+    seoTitle: 'Boat Launches, Ramps & Kayak Rentals | BA Services',
+    regions: 'Alabama · Indiana · West Virginia · Missouri · Rhode Island',
+  },
+  'day-use-and-picnicking': {
+    name: 'Day-Use & Picnicking',
+    seoTitle: 'Day-Use Areas, Picnic Shelters & Pavilions | BA Services',
+    regions: 'Alabama · Indiana · Michigan · Missouri · Rhode Island',
+  },
 }

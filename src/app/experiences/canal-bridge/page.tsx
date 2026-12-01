@@ -29,6 +29,7 @@ import {
   ParkFaqBand,
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 export const metadata: Metadata = {
   title: { absolute: 'Canal Bridge Campground in Fryeburg, Maine | BA Services' },
@@ -231,6 +232,10 @@ export default function CanalBridgePage() {
           <div className={frame}>
             <SectionHeader heading="Amenities" />
             <IconChipList items={amenities} />
+            <ActivityCategoryLinks
+              features={['River fishing', 'Kayaking', 'Sandy river beach', 'Picnic tables']}
+              className="mt-6"
+            />
           </div>
         </section>
 

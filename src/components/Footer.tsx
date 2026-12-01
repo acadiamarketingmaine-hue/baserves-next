@@ -90,6 +90,10 @@ const footerLinks = {
     { name: 'Scenic Drives', href: '/experiences/categories/scenic-drives' },
     { name: 'Conference Centers', href: '/experiences/categories/conference-center-rentals' },
     { name: 'Lookout Pavilions', href: '/experiences/categories/lookout-pavillions' },
+    { name: 'Fishing', href: '/experiences/categories/fishing' },
+    { name: 'Swimming & Beaches', href: '/experiences/categories/swimming-and-beaches' },
+    { name: 'Boat Launches', href: '/experiences/categories/boating-and-boat-launches' },
+    { name: 'Day-Use & Picnicking', href: '/experiences/categories/day-use-and-picnicking' },
   ],
   company: [
     { name: 'About Us', href: '/about' },

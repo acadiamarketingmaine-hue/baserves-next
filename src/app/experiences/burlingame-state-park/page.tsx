@@ -30,6 +30,7 @@ import {
   ParkFaqBand,
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 export const metadata: Metadata = {
   title: { absolute: 'Burlingame State Park Camping | Charlestown, RI' },
@@ -260,6 +261,10 @@ export default function BurlingamePage() {
           <div className={frame}>
             <SectionHeader heading="Activities" />
             <IconChipList items={activities} />
+            <ActivityCategoryLinks
+              features={['Fishing', 'Freshwater swimming', 'Boating', 'Picnic area']}
+              className="mt-6"
+            />
           </div>
         </section>
 

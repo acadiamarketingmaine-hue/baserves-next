@@ -78,6 +78,11 @@ const ROUTES: [string, string, Freq, number][] = [
   ['/experiences/burlingame-state-park', '2026-04-14', 'weekly', 0.7],
 
   // Category pages (experiences/categories/[category])
+  ['/experiences/categories', '2026-12-01', 'monthly', 0.7],
+  ['/experiences/categories/fishing', '2026-12-01', 'monthly', 0.7],
+  ['/experiences/categories/swimming-and-beaches', '2026-12-01', 'monthly', 0.7],
+  ['/experiences/categories/boating-and-boat-launches', '2026-12-01', 'monthly', 0.7],
+  ['/experiences/categories/day-use-and-picnicking', '2026-12-01', 'monthly', 0.7],
   ['/experiences/categories/kayak-and-watercraft-rentals', '2026-04-14', 'monthly', 0.6],
   ['/experiences/categories/campground-rentals', '2026-04-14', 'monthly', 0.6],
   ['/experiences/categories/hiking', '2026-04-14', 'monthly', 0.6],

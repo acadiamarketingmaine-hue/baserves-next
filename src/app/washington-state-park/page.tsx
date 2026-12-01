@@ -29,6 +29,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'washington-state-park'
@@ -134,6 +135,7 @@ export default async function WashingtonStateParkPage() {
             primary={content.ctas.hero}
             secondary={[{ label: 'Get directions', url: mapsUrl(COORDS.lat, COORDS.lng), kind: 'external' }]}
           />
+          <ActivityCategoryLinks features={content.features} className="mt-6" />
         </IntroFacts>
 
         {/* Ancient Petroglyphs: the park's one real "story" moment, so it

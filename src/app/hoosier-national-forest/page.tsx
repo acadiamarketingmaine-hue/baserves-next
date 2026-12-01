@@ -26,6 +26,7 @@ import {
   bandWhite,
   frame,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'hoosier-national-forest'
@@ -123,6 +124,7 @@ export default async function HoosierNationalForestPage() {
           facts={content.stats}
         >
           <IconChipList items={content.features} className="mt-8" />
+          <ActivityCategoryLinks features={content.features} className="mt-6" />
           <SectionActions className="mt-8 md:mt-10" primary={ctas.sidebar} />
         </IntroFacts>
 

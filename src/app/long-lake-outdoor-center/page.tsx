@@ -36,6 +36,7 @@ import {
   mapsUrl,
   telHref,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'long-lake-outdoor-center'
@@ -198,6 +199,7 @@ export default async function LongLakePage() {
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.amenities.heading}</h3>
             <IconChipList items={content.features} />
+            <ActivityCategoryLinks features={content.features} text={content.paragraphs.join(' ')} className="mt-6" />
 
             <SectionActions className="mt-10" primary={ctas.sidebar} />
           </div>
