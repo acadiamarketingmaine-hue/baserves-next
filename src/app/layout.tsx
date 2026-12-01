@@ -4,6 +4,7 @@ import AssistantChat from '@/components/AssistantChat'
 import { ReaderProvider, ReaderPill } from '@/components/reader'
 import { A11yWidget, A11Y_PREPAINT_SCRIPT } from '@/components/a11y'
 import ProSiteWidgets from '@/components/ProSiteWidgets'
+import Analytics from '@/components/Analytics'
 
 export const metadata: Metadata = {
   title: {
@@ -46,34 +47,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "if(!location.hash){try{history.scrollRestoration='manual';window.scrollTo(0,0)}catch(e){}}" }} />
-        {/* Google tag (gtag.js) — GA4 + Google Ads conversion tracking.
-             Conversion IDs are not yet configured for this account. The data
-             layer and gtag function are initialized here; replace the commented
-             config calls with the real GA4 measurement ID and AW conversion ID
-             once the Google Ads account is provisioned, and add the matching
-             async gtag.js script tags. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              // gtag('config', 'GA_MEASUREMENT_ID');
-              // gtag('config', 'AW_CONVERSION_ID');
-              // Track phone-call clicks as a dedicated phone-call lead conversion.
-              document.addEventListener('click', function(e) {
-                var link = e.target.closest && e.target.closest('a[href^="tel:"]');
-                if (link && typeof gtag === 'function') {
-                  gtag('event', 'conversion', {
-                    send_to: 'AW_CONVERSION_ID/CONVERSION_LABEL', // TODO: replace with real BAServes conversion ID
-                    event_category: 'Lead',
-                    event_label: 'Phone Call',
-                  })
-                }
-              })
-            `,
-          }}
-        />
+        {/* Google tag (gtag.js) — GA4 pageviews and the phone-call conversion.
+            Ids live in fly.toml [build.args]; see src/lib/analytics.ts. */}
+        <Analytics />
       </head>
       <body className="bg-white text-gray-900 antialiased">
         {/* Applies persisted a11y settings (text size, motion, contrast, ...) to

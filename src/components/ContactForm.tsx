@@ -132,14 +132,10 @@ export default function ContactForm() {
         setTurnstileReset(n => n + 1)
         return
       }
-      // Fire Google Ads conversion on a real successful form submit (server confirmed).
-      if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
-        ;(window as any).gtag('event', 'conversion', {
-          send_to: 'AW_CONVERSION_ID/CONVERSION_LABEL', // TODO: replace with real BAServes conversion ID
-          event_category: 'Lead',
-          event_label: 'Contact Form Submit',
-        })
-      }
+      // Report the lead to GA4 (and Google Ads when a conversion label exists);
+      // the fetch above is the server-confirmed submit, so this never fires on a
+      // failed attempt.
+      trackLead('partnership')
       setSubmitted(true)
     } catch {
       setPartnerError('Something went wrong. Please try again, or call (207) 307-7903.')

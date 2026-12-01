@@ -6,6 +6,13 @@ primary_region = "ewr"   # Newark: closest Fly region to Maine
   dockerfile = "Dockerfile"
   [build.args]
     NEXT_PUBLIC_TURNSTILE_SITE_KEY = "0x4AAAAAAGTrobVabEsZUQlM"
+    # Conversion tracking (public ids, not secrets — see src/lib/analytics.ts).
+    # Filled in when the GA4 stream / Google Ads conversion actions exist; an
+    # empty value ships the site with the events queued in window.dataLayer.
+    NEXT_PUBLIC_GA4_ID = ""
+    NEXT_PUBLIC_GOOGLE_ADS_ID = ""
+    NEXT_PUBLIC_GOOGLE_ADS_PHONE_LABEL = ""
+    NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL = ""
 
 [env]
   NODE_ENV = "production"
