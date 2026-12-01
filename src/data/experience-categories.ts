@@ -87,7 +87,7 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategory[] = [
     name: 'Day-Use & Picnicking',
     blurb: 'Reservable shelters and pavilions, beach day passes, grills, and shaded picnic areas.',
     count: 9,
-    image: '/images/tipsaw-lake/shelter.jpg',
+    image: '/images/tipsaw-lake/twin-oaks.jpg',
   },
 ]
 

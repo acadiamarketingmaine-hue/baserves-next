@@ -291,7 +291,7 @@ const categoryData: Record<string, any> = {
     seoDescription:
       'Double-lane ramps, accessible docks, electric-motor lakes, and canoe or kayak rentals across BA Services recreation areas in seven states.',
     ctaLabel: 'Find a Boat Launch',
-    image: '/images/clear-creek-boat-ramp.jpg',
+    image: '/images/indian-celina/boat-launch.jpg',
     extraFacts: [{ key: 'states', value: '7', label: 'States' }],
     steps: [
       {
