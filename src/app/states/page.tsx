@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
@@ -360,6 +361,15 @@ export default async function StatesPage() {
               eyebrowRule
               eyebrow="Simple Booking"
               heading="How Online Campground Booking Works"
+              intro={
+                <>
+                  Prefer one list to nine tabs? See{' '}
+                  <Link href="/experiences" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                    every recreation area in the Experiences directory
+                  </Link>
+                  , then come back here by state.
+                </>
+              }
             />
             <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
               {bookingSteps.map((item) => (
