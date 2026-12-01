@@ -1433,21 +1433,21 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
             </div>
           </div>
 
-          {/* Page dots — each button is a 44x44 hit area (overlapping via negative
-              margin, since 12 dots at full width won't fit at 390px without it);
-              the visible dot inside stays small so the row's look is unchanged. */}
+          {/* Page dots — 44px-tall, 18px-wide hit areas that sit side by side (12 dots
+              won't fit at 390px any wider). Never overlap them: the next button paints
+              on top and takes the click meant for this dot. */}
           <div className="flex justify-center mt-8">
             {Array.from({ length: totalDots }).map((_, i) => (
               <button
                 key={i}
                 onClick={() => goTo(i * cardsPerView)}
-                className="group/dot relative -mx-[13px] flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                className="group/dot flex h-11 w-[18px] items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
                 aria-label={`Show slide ${i + 1} of ${totalDots}`}
                 aria-current={i === activeDot ? 'true' : undefined}
               >
                 <span
                   aria-hidden="true"
-                  className={`block h-2.5 rounded-full transition-all duration-300 ${
+                  className={`block h-2.5 shrink-0 rounded-full transition-all duration-300 ${
                     i === activeDot ? 'bg-lake-spruce w-6' : 'bg-lake-line w-2.5 group-hover/dot:bg-lake-moss'
                   }`}
                 />
