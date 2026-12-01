@@ -12,6 +12,11 @@ export interface HeroProps {
   breadcrumb?: ReactNode
   /** The page's one <h1>. */
   title: string
+  /**
+   * Overrides for the <h1> size classes. Long titles (state hubs) ask for a
+   * smaller size so the hero stays one screen tall; the default is unchanged.
+   */
+  titleClassName?: string
   /** One-line promise under the name. Rendered as the hero's <h2>. */
   subhead?: string
   /** One short supporting sentence. Keep it under ~14 words. */
@@ -29,7 +34,17 @@ export interface HeroProps {
  * Motion hooks (LakesideMotion): the photo wrapper settles from 1.06 to 1, and
  * each [data-lk-hero] rises and fades in turn. Nothing clips the photo.
  */
-export default function Hero({ photo, eyebrow, breadcrumb, title, subhead, subline, booking, listen = true }: HeroProps) {
+export default function Hero({
+  photo,
+  eyebrow,
+  breadcrumb,
+  title,
+  titleClassName,
+  subhead,
+  subline,
+  booking,
+  listen = true,
+}: HeroProps) {
   return (
     <section
       data-lk-hero-section=""
@@ -60,7 +75,10 @@ export default function Hero({ photo, eyebrow, breadcrumb, title, subhead, subli
           <h1
             data-lk-hero=""
             data-lk-hero-title=""
-            className="mt-4 font-lake-serif text-[52px] leading-[0.98] tracking-[-0.015em] [text-wrap:balance] md:text-[88px] lg:text-[120px]"
+            className={
+              titleClassName ??
+              'mt-4 font-lake-serif text-[52px] leading-[0.98] tracking-[-0.015em] [text-wrap:balance] md:text-[88px] lg:text-[120px]'
+            }
           >
             {title}
           </h1>

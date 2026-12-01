@@ -187,10 +187,9 @@ export default async function StateHubPage({ params }: { params: { state: string
         <Hero
           photo={group.hero}
           breadcrumb={<Breadcrumb items={[{ label: 'States', href: '/states' }, { label: group.name }]} />}
-          eyebrow={`${group.name} · ${group.code}`}
           title={`Camping and Recreation Areas in ${group.name}`}
+          titleClassName="mt-4 font-lake-serif text-[40px] leading-[1.02] tracking-[-0.015em] [text-wrap:balance] md:text-[60px] lg:text-[76px]"
           subhead={`Lakes, forest campgrounds, and cabins across ${group.name}.`}
-          subline={group.summary}
           booking={{
             title: `${group.name} Camping`,
             text: `Every BA Services campground, recreation area, and cabin property in ${group.name}, in one place.`,
@@ -237,8 +236,11 @@ export default async function StateHubPage({ params }: { params: { state: string
                   </h3>
                   <p className="mt-2.5 text-[15px] leading-[1.6] text-lake-mute">{card.description}</p>
                   {card.season && (
-                    <p className="mt-3 text-[13px] font-medium uppercase tracking-[0.12em] text-lake-moss">
-                      Season · {card.season}
+                    <p className="mt-3 text-[14px] leading-[1.5] text-lake-mute">
+                      <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-lake-moss">
+                        Season
+                      </span>{' '}
+                      {card.season}
                     </p>
                   )}
                   <div className="mt-4 flex flex-wrap items-center gap-3 pt-1">
@@ -285,8 +287,11 @@ export default async function StateHubPage({ params }: { params: { state: string
                       </h4>
                       <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{campground.description}</p>
                       {campground.season && (
-                        <p className="mt-2 text-[13px] font-medium uppercase tracking-[0.12em] text-lake-moss">
-                          Season · {campground.season}
+                        <p className="mt-2 text-[14px] leading-[1.5] text-lake-mute">
+                          <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-lake-moss">
+                            Season
+                          </span>{' '}
+                          {campground.season}
                         </p>
                       )}
                     </li>
@@ -333,7 +338,7 @@ export default async function StateHubPage({ params }: { params: { state: string
 
         <RelatedPagesBand
           eyebrow="Keep planning"
-          heading={`Before you book a ${group.name} site`}
+          heading={`Before you book your ${group.name} site`}
           intro="The rates, the management, and the crew behind these parks."
           links={[
             {
