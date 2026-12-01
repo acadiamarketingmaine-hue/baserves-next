@@ -38,6 +38,7 @@ export const yankeeSpringsRecreationArea: PropertyContent = {
     { src: '/images/yankee-springs/stage-house.jpg', alt: 'Stage House bunkhouse' },
     { src: '/images/yankee-springs/road-house.jpg', alt: 'Road House bunkhouse' },
     { src: '/images/yankee-springs/infirmary.jpg', alt: 'Infirmary bunkhouse' },
+    { src: '/images/yankee-springs/infirmary-bunkroom.jpg', alt: 'Bunk beds inside the Infirmary at Yankee Springs' },
   ],
   paragraphs: [
     "Yankee Springs Recreation Area encompasses more than 5,200 acres in Barry County, Michigan, offering one of the state's most diverse and historically rich outdoor destinations. Shaped by glacial activity thousands of years ago, the landscape features rolling hills, kettle lakes, bogs, and dense hardwood forests.",

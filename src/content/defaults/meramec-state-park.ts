@@ -46,6 +46,7 @@ export const meramecStatePark: PropertyContent = {
     { src: '/images/meramec-state-park/watercraft-rentals.jpg', alt: 'Parking lot at the watercraft rental area' },
     { src: '/images/meramec-state-park/riverstop-interior.jpg', alt: 'Inside the Riverstop Store' },
     { src: '/images/meramec-state-park/float-takeout.jpg', alt: 'Float trip takeout on the Meramec River' },
+    { src: '/images/meramec-state-park/meramec-river.jpg', alt: 'The Meramec River flowing beneath the Sappington Bridge' },
     { src: '/images/meramec-state-park/ccc-monument.jpg', alt: 'CCC monument at Meramec State Park' },
     { src: '/images/meramec-state-park/fireside-store.jpg', alt: 'Fireside Store & Grill' },
   ],
