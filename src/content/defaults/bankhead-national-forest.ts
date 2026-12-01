@@ -32,7 +32,6 @@ export const bankheadNationalForest: PropertyContent = {
     alt: 'Swimming beach on Lewis Smith Lake at Clear Creek, Bankhead National Forest',
   },
   gallery: [
-    { src: '/images/DSC_0103-2048x1365.jpg', alt: 'Raven Trail sign and wooden steps into the forest' },
     { src: '/images/Bankhead-Waterfall.png', alt: 'Waterfall in the Sipsey Wilderness' },
     { src: '/images/bankhead-bicycle-trail.jpg', alt: 'Paved bicycle trail beside the lake at Clear Creek' },
     { src: '/images/clear-creek-bent-twig.jpg', alt: 'Bent Twig Camp at Clear Creek' },
