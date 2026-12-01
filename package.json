@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test:skew": "node scripts/static-skew-guard.test.mjs",
     "image-dims": "node scripts/gen-image-dims.mjs"
   },
   "dependencies": {
