@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import TurnstileWidget from '@/components/TurnstileWidget'
 import Link from 'next/link'
 import { BriefcaseIcon, HandshakeIcon, ClipboardIcon } from '@/components/Icons'
+import { trackLead } from '@/lib/analytics'
 
 const topics = [
   { id: 'partnership', label: 'Partnerships & Inquiries', icon: <HandshakeIcon className="w-6 h-6" />, description: 'Explore a management partnership or send a message' },
