@@ -21,6 +21,8 @@ export interface StateGroup {
   code: string
   name: string
   summary: string
+  /** Hub page for this state (/states/<slug>) when it has one. */
+  href?: string
   destinations: StateDestination[]
 }
 
@@ -99,9 +101,31 @@ export default function StatesDirectoryClient({ groups }: { groups: StateGroup[]
             className="scroll-mt-28 border-t border-lake-line pt-10 first:border-t-0 first:pt-0"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className={`${h3} text-lake-ink`}>{group.name}</h3>
+              <h2 className={`${h3} text-lake-ink`}>
+                {group.href ? (
+                  <Link
+                    href={group.href}
+                    className="underline decoration-lake-line decoration-1 underline-offset-[8px] transition-colors hover:decoration-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                  >
+                    {group.name}
+                  </Link>
+                ) : (
+                  group.name
+                )}
+              </h2>
               <p className="text-[14px] font-medium text-lake-moss">{group.summary}</p>
             </div>
+            {group.href && (
+              <p className="mt-3">
+                <Link
+                  href={group.href}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-lake-spruce underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  All {group.name} parks &amp; campgrounds
+                  <Arrow className="h-4 w-4" />
+                </Link>
+              </p>
+            )}
 
             <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
               {group.destinations.map((dest) => (
@@ -120,14 +144,14 @@ export default function StatesDirectoryClient({ groups }: { groups: StateGroup[]
                     />
                   </Link>
                   <p className={`${eyebrowClass} mt-5 text-lake-moss`}>{dest.meta}</p>
-                  <h4 className="mt-2 font-serif text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-lake-ink">
+                  <h3 className="mt-2 font-serif text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-lake-ink">
                     <Link
                       href={dest.href}
                       className="hover:underline hover:decoration-lake-line hover:underline-offset-4"
                     >
                       {dest.name}
                     </Link>
-                  </h4>
+                  </h3>
                   <p className="mt-2.5 text-[15px] leading-[1.6] text-lake-mute">
                     {dest.description}
                   </p>

@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
 import { ORIGIN, recreationArea } from '@/lib/schema'
 import { getPropertyContent, getSiteSettings } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
@@ -15,6 +16,7 @@ import {
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   RuledRows,
   OfficialDisclosure,
   SectionActions,
@@ -64,6 +66,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // template; the paragraphs that carry an inline <strong> keep that markup
 // here and read their three text runs from the content layer by key.
 export default async function BankheadNationalForestPage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const { sections, ctas } = content
@@ -99,6 +102,7 @@ export default async function BankheadNationalForestPage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/bankhead-national-forest"
         name={content.seo.title}
         crumbName={content.name}
@@ -123,6 +127,7 @@ export default async function BankheadNationalForestPage() {
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}

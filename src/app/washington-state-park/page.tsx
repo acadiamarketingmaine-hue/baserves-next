@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
 import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import { PARK_FAQS } from '@/content/park-faqs'
 import { getPropertyContent } from '@/content'
@@ -16,6 +17,7 @@ import {
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   OfficialDisclosure,
   RuledRows,
   SectionActions,
@@ -62,6 +64,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // so no call buttons are added here — the kit only wires a phone button off
 // a real value already on the page.
 export default async function WashingtonStateParkPage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const lodgingItems = content.sections.lodging.items ?? []
   const cabinExterior = lodgingItems.find((i) => i.key === 'photo-exterior')!.photo!
@@ -81,6 +84,7 @@ export default async function WashingtonStateParkPage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/washington-state-park"
         name={content.seo.title}
         crumbName={content.name}
@@ -106,6 +110,7 @@ export default async function WashingtonStateParkPage() {
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}

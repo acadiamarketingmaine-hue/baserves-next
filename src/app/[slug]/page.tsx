@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
 import { ORIGIN, faq, recreationArea } from '@/lib/schema'
 import { getPropertyContent, getSiteSettings, SLUG_TEMPLATE_SLUGS } from '@/content'
 import { PARK_FAQS } from '@/content/park-faqs'
@@ -16,6 +17,7 @@ import {
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   ParkFaqBand,
   SectionActions,
   SectionHeader,
@@ -63,6 +65,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 // src/components/PropertyMap.tsx, so there is no "Get directions" button —
 // the kit says skip it rather than guess coordinates.
 export default async function LocationPage({ params }: { params: { slug: string } }) {
+  const stateHub = PARK_STATE_HUB[params.slug]
   const content = await templateContent(params.slug)
 
   if (!content) notFound()
@@ -77,6 +80,7 @@ export default async function LocationPage({ params }: { params: { slug: string 
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url={`/${params.slug}`}
         routeKey="/[slug]"
         name={content.seo.title}
@@ -103,6 +107,7 @@ export default async function LocationPage({ params }: { params: { slug: string 
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={params.slug} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}

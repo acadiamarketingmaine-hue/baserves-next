@@ -28,3 +28,13 @@
 - Long Lake Outdoor Center: https://baserves.com/long-lake-outdoor-center
 - Chief Noonday Outdoor Center: https://baserves.com/chief-noonday-outdoor-center
 - Bankhead National Forest: https://baserves.com/bankhead-national-forest
+
+## Parks & Campgrounds by State
+- States directory (all 9 states): https://baserves.com/states
+- Alabama — Clear Creek, Corinth, Bankhead National Forest: https://baserves.com/states/alabama
+- Indiana — Hardin Ridge, Tipsaw Lake, Indian-Celina Lakes, Hoosier National Forest: https://baserves.com/states/indiana
+- Maine — Canal Bridge Campground: https://baserves.com/states/maine
+- Michigan — Yankee Springs, Long Lake, Chief Noonday: https://baserves.com/states/michigan
+- Missouri — Meramec State Park, Washington State Park: https://baserves.com/states/missouri
+- Rhode Island — Burlingame State Park: https://baserves.com/states/rhode-island
+- West Virginia — Monongahela National Forest campgrounds: https://baserves.com/states/west-virginia

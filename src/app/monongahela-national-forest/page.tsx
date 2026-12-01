@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
 import { getPropertyContent, getSiteSettings } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
@@ -13,6 +14,7 @@ import {
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   OfficialDisclosure,
   RuledRows,
   SectionActions,
@@ -66,6 +68,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // src/content/defaults/monongahela-national-forest.ts. Layout is the
 // Lakeside template (kit-v2 rollout).
 export default async function MonongahelaNationalForestPage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const phone = content.phone ?? settings.phone
@@ -89,6 +92,7 @@ export default async function MonongahelaNationalForestPage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/monongahela-national-forest"
         name={content.seo.title}
         crumbName={content.name}
@@ -99,6 +103,7 @@ export default async function MonongahelaNationalForestPage() {
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}

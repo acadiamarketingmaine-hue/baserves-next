@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
 import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import { PARK_FAQS } from '@/content/park-faqs'
 import { getPropertyContent, getSiteSettings } from '@/content'
@@ -16,6 +17,7 @@ import {
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   SectionActions,
   SectionHeader,
   StickyBooking,
@@ -54,6 +56,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // src/content/defaults/tipsaw-lake-recreation-area.ts. Layout is the
 // Lakeside template.
 export default async function TipsawLakePage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const { sections, ctas } = content
@@ -67,6 +70,7 @@ export default async function TipsawLakePage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/tipsaw-lake-recreation-area"
         name={content.seo.title}
         crumbName={content.name}
@@ -93,6 +97,7 @@ export default async function TipsawLakePage() {
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}

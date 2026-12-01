@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import type { ReactNode } from 'react'
 import type { Photo } from '@/content'
 import { ListenButton } from '@/components/reader'
 import BookingCard, { type BookingCardProps } from './BookingCard'
@@ -7,6 +8,8 @@ import { externalProps, eyebrow as eyebrowClass, frame, pillGhostLight, pillLigh
 export interface HeroProps {
   photo: Photo
   eyebrow?: string
+  /** Visible breadcrumb trail, set above the eyebrow over the photo. */
+  breadcrumb?: ReactNode
   /** The page's one <h1>. */
   title: string
   /** One-line promise under the name. Rendered as the hero's <h2>. */
@@ -26,7 +29,7 @@ export interface HeroProps {
  * Motion hooks (LakesideMotion): the photo wrapper settles from 1.06 to 1, and
  * each [data-lk-hero] rises and fades in turn. Nothing clips the photo.
  */
-export default function Hero({ photo, eyebrow, title, subhead, subline, booking, listen = true }: HeroProps) {
+export default function Hero({ photo, eyebrow, breadcrumb, title, subhead, subline, booking, listen = true }: HeroProps) {
   return (
     <section
       data-lk-hero-section=""
@@ -44,6 +47,11 @@ export default function Hero({ photo, eyebrow, title, subhead, subline, booking,
 
       <div className={`${frame} flex items-end justify-between gap-12 pb-8 md:pb-10 lg:!px-14`}>
         <div className="max-w-[760px] text-white">
+          {breadcrumb && (
+            <div data-lk-hero="" className="mb-4">
+              {breadcrumb}
+            </div>
+          )}
           {eyebrow && (
             <p data-lk-hero="" className={`${eyebrowClass} text-white/90`}>
               {eyebrow}

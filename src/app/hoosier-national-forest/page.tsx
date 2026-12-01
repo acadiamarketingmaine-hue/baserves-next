@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
 import { ORIGIN, recreationArea, faq } from '@/lib/schema'
 import { PARK_FAQS } from '@/content/park-faqs'
 import { getPropertyContent, getSiteSettings } from '@/content'
@@ -14,6 +15,7 @@ import {
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   OfficialDisclosure,
   ParkFaqBand,
   SectionActions,
@@ -51,6 +53,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // template. This page has no gallery of its own (content.gallery is empty —
 // the recreation areas carry their own), so no Gallery section is rendered.
 export default async function HoosierNationalForestPage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const { sections, ctas } = content
@@ -73,6 +76,7 @@ export default async function HoosierNationalForestPage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/hoosier-national-forest"
         name={content.seo.title}
         crumbName={content.name}
@@ -97,6 +101,7 @@ export default async function HoosierNationalForestPage() {
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}
