@@ -361,7 +361,7 @@ const categoryData: Record<string, any> = {
     seoDescription:
       'Reserve picnic shelters and pavilions, swim for the day, and picnic beside the water at BA Services recreation areas in seven states.',
     ctaLabel: 'Reserve a Picnic Shelter',
-    image: '/images/tipsaw-lake/shelter.jpg',
+    image: '/images/corinth-pavilion.jpg',
     extraFacts: [{ key: 'states', value: '7', label: 'States' }],
     steps: [
       {
@@ -400,7 +400,7 @@ const categoryData: Record<string, any> = {
     experiences: [
       { name: 'Corinth Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Group pavilion', price: '100 people; 29 picnic sites', image: '/images/corinth-pavilion.jpg', href: '/experiences/corinth-recreation-area' },
       { name: 'Clear Creek Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Three group shelters', price: 'Large picnic area and playground', image: '/images/clear-creek-shelter.jpg', href: '/experiences/clear-creek-recreation-area' },
-      { name: 'Tipsaw Lake Recreation Area', location: 'Hoosier National Forest, IN', duration: 'Two shelters', price: 'From $40; one with electric', image: '/images/tipsaw-lake/shelter.jpg', href: '/tipsaw-lake-recreation-area' },
+      { name: 'Tipsaw Lake Recreation Area', location: 'Hoosier National Forest, IN', duration: 'Two shelters', price: 'From $40; one with electric', image: '/images/tipsaw-lake/twin-oaks.jpg', href: '/tipsaw-lake-recreation-area' },
       { name: 'Hardin Ridge Recreation Area', location: 'Monroe Lake, IN', duration: 'Picnic shelters', price: 'From $50', image: '/images/hardin-ridge/shelter.jpg', href: '/hardin-ridge-recreation-area' },
       { name: 'Yankee Springs Recreation Area', location: 'Barry County, MI', duration: 'Picnic shelters', price: 'Shelters beside two swim areas', image: '/images/yankee-springs/hill-cabins.jpg', href: '/yankee-springs-recreation-area' },
       { name: 'Meramec State Park', location: 'Sullivan, MO', duration: 'Overlook pavilion', price: 'Contact for rates', image: '/images/meramec-state-park/overlook-pavilion.jpg', href: '/experiences/meramec-state-park' },

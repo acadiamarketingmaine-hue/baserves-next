@@ -87,7 +87,7 @@ export default function CategoryIndexPage() {
         crumbName="Categories"
         description={DESCRIPTION}
         type="CollectionPage"
-        image="/images/burlingame-beach.png"
+        image="/images/clear-creek-swimming.jpg"
         crumbs={[{ name: 'Experiences', url: '/experiences' }]}
         mainEntity={`${ORIGIN}/experiences/categories#categories`}
         nodes={[
@@ -119,7 +119,7 @@ export default function CategoryIndexPage() {
 
       <LakesideShell>
         <Hero
-          photo={{ src: '/images/burlingame-beach.png', alt: 'The swimming beach on Watchaug Pond at Burlingame State Park' }}
+          photo={{ src: '/images/clear-creek-swimming.jpg', alt: 'Swimming beach on Lewis Smith Lake at Clear Creek Recreation Area' }}
           eyebrow="Experiences"
           title="Experiences by Activity"
           subhead="Fishing, swimming, boating, day use and every other reason to visit"
@@ -243,7 +243,7 @@ export default function CategoryIndexPage() {
         </section>
 
         <ClosingCta
-          photo={{ src: '/images/hardin-ridge/beach.jpg', alt: 'The swimming beach at Hardin Ridge Recreation Area on Monroe Lake' }}
+          photo={{ src: '/images/corinth-swimming.jpg', alt: 'The swimming beach at Corinth Recreation Area on Lewis Smith Lake' }}
           heading="Ready to Pick Your Spot?"
           text="Choose a category, open a park, and reserve online in minutes."
           primary={{ label: 'Reserve / Check Availability', url: BOOKING_ORIGIN, kind: 'booking' }}

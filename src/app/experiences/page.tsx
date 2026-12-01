@@ -10,6 +10,7 @@ import {
   Eyebrow,
   Hero,
   LakesideShell,
+  SectionActions,
   SectionHeader,
   StickyBooking,
   bandTint,
@@ -254,6 +255,11 @@ export default async function ExperiencesPage() {
                 href: `/experiences/categories/${c.slug}`,
                 linkLabel: 'Explore',
               }))}
+            />
+            <SectionActions
+              className="mt-10"
+              primary={{ label: 'Browse All Categories', url: '/experiences/categories', kind: 'internal' }}
+              secondary={[{ label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' }]}
             />
           </div>
         </section>

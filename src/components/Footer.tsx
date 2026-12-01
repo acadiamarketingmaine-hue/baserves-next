@@ -84,16 +84,17 @@ const locationsByState = withNewForestStates<{ state: string; icon: string; loca
 
 const footerLinks = {
   experiences: [
+    { name: 'All Experience Categories', href: '/experiences/categories' },
+    { name: 'Fishing', href: '/experiences/categories/fishing' },
+    { name: 'Swimming & Beaches', href: '/experiences/categories/swimming-and-beaches' },
+    { name: 'Boat Launches', href: '/experiences/categories/boating-and-boat-launches' },
+    { name: 'Day-Use & Picnicking', href: '/experiences/categories/day-use-and-picnicking' },
     { name: 'Kayak & Watercraft', href: '/experiences/categories/kayak-and-watercraft-rentals' },
     { name: 'Campground Rentals', href: '/experiences/categories/campground-rentals' },
     { name: 'Hiking Trails', href: '/experiences/categories/hiking' },
     { name: 'Scenic Drives', href: '/experiences/categories/scenic-drives' },
     { name: 'Conference Centers', href: '/experiences/categories/conference-center-rentals' },
     { name: 'Lookout Pavilions', href: '/experiences/categories/lookout-pavillions' },
-    { name: 'Fishing', href: '/experiences/categories/fishing' },
-    { name: 'Swimming & Beaches', href: '/experiences/categories/swimming-and-beaches' },
-    { name: 'Boat Launches', href: '/experiences/categories/boating-and-boat-launches' },
-    { name: 'Day-Use & Picnicking', href: '/experiences/categories/day-use-and-picnicking' },
   ],
   company: [
     { name: 'About Us', href: '/about' },
