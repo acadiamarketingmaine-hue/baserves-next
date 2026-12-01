@@ -77,7 +77,7 @@ export async function verifyTurnstile(
   if (!secret) return 'skipped'
   if (typeof token !== 'string' || token.length < 10 || token.length > 4096) return 'failed'
   try {
-    const body = new URLSearchParams({ secret, response: token })
+    const body = new URLSearchParams({ secret: secret.trim(), response: token })
     if (ip && ip !== 'unknown') body.set('remoteip', ip)
     const res = await fetchImpl(TURNSTILE_VERIFY_URL, {
       method: 'POST',

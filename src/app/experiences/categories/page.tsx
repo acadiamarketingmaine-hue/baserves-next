@@ -45,13 +45,13 @@ const planningSteps = [
     step: '01',
     title: 'Pick the Activity First',
     description:
-      'Every category below names the parks that actually offer it, so you are never sent to a lake without a ramp or a beach without a bathhouse.',
+      'Every category below names the parks that actually offer it.',
   },
   {
     step: '02',
     title: 'Open the Park Page',
     description:
-      'Each park page lists the season, the motor rules, the facilities, and the published rates before you pick a date.',
+      'Check the park page for season and facility details before you pick a date.',
   },
   {
     step: '03',
@@ -72,7 +72,7 @@ const categoryFaqs = [
   },
   {
     q: 'Do I need to camp to visit for the day?',
-    a: 'No. Clear Creek gives full-day access to its swimming beach, boat ramps, shelters, and picnic areas with a Seasonal Day Use Pass, and most parks publish day-use access alongside campsite rates.',
+    a: 'No. Clear Creek gives full-day access to its swimming beach, boat ramps, shelters, and picnic areas with a Seasonal Day Use Pass.',
   },
 ]
 

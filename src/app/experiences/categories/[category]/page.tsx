@@ -177,7 +177,7 @@ const categoryData: Record<string, any> = {
     faqs: [
       {
         q: 'Do I need a boat to fish here?',
-        a: 'No. Indian-Celina Lakes has a barrier-free fishing pier, Spruce Knob Lake has a wooden fishing pier with barrier-free access, and Hardin Ridge has shoreline fishing access for campers and day-use visitors. Every lake we manage has bank access.',
+        a: 'No. Indian-Celina Lakes has a barrier-free fishing pier, Spruce Knob Lake has a wooden fishing pier with barrier-free access, and Hardin Ridge has shoreline fishing access for campers and day-use visitors.',
       },
       {
         q: 'What fish are in these waters?',
@@ -185,7 +185,7 @@ const categoryData: Record<string, any> = {
       },
       {
         q: 'When can I fish at these parks?',
-        a: 'Developed campgrounds in Hoosier National Forest run from early April through late October, and Yankee Springs and Long Lake run spring through autumn. Each park page lists its own season and motor rules before you book.',
+        a: 'Developed campgrounds in Hoosier National Forest run from early April through late October, Yankee Springs is open all seasons (cabins and group camps in season), and Long Lake runs spring through autumn. Check the park page for season and facility details before you book.',
       },
     ],
     experiences: [
@@ -195,7 +195,7 @@ const categoryData: Record<string, any> = {
       { name: 'Hardin Ridge Recreation Area', location: 'Monroe Lake, IN', duration: '10,750-acre reservoir', price: 'Accessible dock and ramp', image: '/images/hardin-ridge/boat-dock.jpg', href: '/hardin-ridge-recreation-area' },
       { name: 'Spruce Knob Lake Campground', location: 'Monongahela National Forest, WV', duration: '25-acre stocked lake', price: 'Trout and bluegill; barrier-free pier', image: '/images/monongahela/spruce-knob-panorama.jpg', href: '/monongahela-national-forest/spruce-knob-lake-campground' },
       { name: 'Meramec State Park', location: 'Meramec River, Sullivan, MO', duration: 'Spring-fed river', price: 'River fishing and float access', image: '/images/meramec-state-park/float-takeout.jpg', href: '/experiences/meramec-state-park' },
-      { name: 'Yankee Springs Recreation Area', location: 'Barry County, MI', duration: '10+ inland lakes', price: 'Accessible fishing piers', image: '/images/yankee-springs/lake-cabins.jpg', href: '/yankee-springs-recreation-area' },
+      { name: 'Yankee Springs Recreation Area', location: 'Barry County, MI', duration: '10+ inland lakes', price: 'Accessible fishing piers', image: '/images/yankee-springs/lake-cabins-shore.jpg', href: '/yankee-springs-recreation-area' },
       { name: 'Burlingame State Park', location: 'Watchaug Pond, Charlestown, RI', duration: 'Freshwater pond', price: 'Pond fishing; boat launch', image: '/images/burlingame-kayaks.png', href: '/experiences/burlingame-state-park' },
       { name: 'Long Lake Outdoor Center', location: 'Middleville, MI', duration: 'Private lakefront', price: 'Fishing through the warm months', image: '/images/long-lake/dock.jpg', href: '/long-lake-outdoor-center' },
     ],
@@ -246,7 +246,7 @@ const categoryData: Record<string, any> = {
     faqs: [
       {
         q: 'Are the beaches lifeguarded?',
-        a: 'No. Clear Creek and Corinth both post swim-at-your-own-risk notices, and swimming is limited to the designated areas inside the roped buoys at every beach we manage.',
+        a: 'No. Clear Creek and Corinth both post swim-at-your-own-risk notices, and swimming is limited to the designated areas inside the roped buoys at those two beaches.',
       },
       {
         q: 'Which beach is best for young kids?',
@@ -262,7 +262,7 @@ const categoryData: Record<string, any> = {
       { name: 'Clear Creek Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Sandy beach', price: 'Designated swim area; no lifeguard', image: '/images/clear-creek-swimming.jpg', href: '/experiences/clear-creek-recreation-area' },
       { name: 'Tipsaw Lake Recreation Area', location: 'Hoosier National Forest, IN', duration: 'Sandy beach', price: 'Bathhouse and changing rooms', image: '/images/tipsaw-lake/beach-swimming.jpg', href: '/tipsaw-lake-recreation-area' },
       { name: 'Hardin Ridge Recreation Area', location: 'Monroe Lake, IN', duration: 'Designated beach', price: 'Lake swimming on 10,750 acres', image: '/images/hardin-ridge/beach.jpg', href: '/hardin-ridge-recreation-area' },
-      { name: 'Yankee Springs Recreation Area', location: 'Barry County, MI', duration: 'Two swim areas', price: 'Deep Lake and Gun Lake beaches', image: '/images/yankee-springs/lake-cabins.jpg', href: '/yankee-springs-recreation-area' },
+      { name: 'Yankee Springs Recreation Area', location: 'Barry County, MI', duration: 'Two swim areas', price: 'Deep Lake and Gun Lake beaches', image: '/images/yankee-springs/lake-cabins-shore.jpg', href: '/yankee-springs-recreation-area' },
       { name: 'Burlingame State Park', location: 'Watchaug Pond, Charlestown, RI', duration: 'Freshwater beach', price: 'Pond swim; ocean minutes away', image: '/images/burlingame-swimming.png', href: '/experiences/burlingame-state-park' },
       { name: 'Canal Bridge Campground', location: 'Saco River, Fryeburg, ME', duration: 'Sandy river beach', price: 'Beach steps from your site', image: '/images/canal-bridge/beach-1.jpg', href: '/experiences/canal-bridge' },
       { name: 'Meramec State Park', location: 'Meramec River, Sullivan, MO', duration: 'Spring-fed river', price: 'Swimming and floating', image: '/images/meramec-state-park/float-takeout.jpg', href: '/experiences/meramec-state-park' },
@@ -304,7 +304,7 @@ const categoryData: Record<string, any> = {
         step: '02',
         title: 'Know the Ramp and the Rules',
         description:
-          'Clear Creek keeps a year-round launch with boat and trailer parking, Corinth keeps a separate launch for campground guests, and every park page lists its own motor rules.',
+          'Clear Creek keeps a year-round launch with boat and trailer parking, Corinth keeps a separate launch for campground guests, and each park page has season and facility details.',
       },
       {
         step: '03',
@@ -368,7 +368,7 @@ const categoryData: Record<string, any> = {
         step: '01',
         title: 'Pick a Shelter or a Beach',
         description:
-          'Group pavilions at Corinth and Clear Creek, reservable shelters at Tipsaw and Hardin Ridge, overlook pavilions at Meramec, and picnic areas at Burlingame and Yankee Springs.',
+          'Group pavilions at Corinth and Clear Creek, reservable shelters at Tipsaw and Hardin Ridge, the Overlook Pavilion at Meramec, and picnic areas at Burlingame and Yankee Springs.',
       },
       {
         step: '02',
@@ -380,7 +380,7 @@ const categoryData: Record<string, any> = {
         step: '03',
         title: 'Reserve and Roll In',
         description:
-          'Book the shelter online, or add a night at the campground and keep the picnic table all weekend.',
+          'Check the park page to reserve a shelter, or add a night at the campground and keep the picnic table all weekend.',
       },
     ],
     faqs: [
