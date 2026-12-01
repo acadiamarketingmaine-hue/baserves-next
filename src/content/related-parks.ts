@@ -20,6 +20,7 @@ export const PARK_STATE_HUB: Record<string, StateHubRef> = {
   'hoosier-national-forest': { code: 'IN', name: 'Indiana', href: '/states/indiana' },
   'yankee-springs-recreation-area': { code: 'MI', name: 'Michigan', href: '/states/michigan' },
   'long-lake-outdoor-center': { code: 'MI', name: 'Michigan', href: '/states/michigan' },
+  'chief-noonday-outdoor-center': { code: 'MI', name: 'Michigan', href: '/states/michigan' },
   'burlingame-state-park': { code: 'RI', name: 'Rhode Island', href: '/states/rhode-island' },
   'canal-bridge': { code: 'ME', name: 'Maine', href: '/states/maine' },
   'clear-creek-recreation-area': { code: 'AL', name: 'Alabama', href: '/states/alabama' },
