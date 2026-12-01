@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/experiences/categories' },
-  openGraph: og('/experiences/categories', { title: TITLE, description: DESCRIPTION, image: null }),
-  twitter: twitter(TITLE, DESCRIPTION, null),
+  openGraph: og('/experiences/categories', { title: TITLE, description: DESCRIPTION }),
+  twitter: twitter(TITLE, DESCRIPTION),
 }
 
 const isActivity = (slug: string) => (ACTIVITY_SLUGS as readonly string[]).includes(slug)
