@@ -1212,7 +1212,14 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
             loop
             playsInline
             {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
-            preload="auto"
+            // `metadata`, not `auto`: this hero file is 1.1 MB and on a phone
+            // connection it was competing with the CSS, fonts and hero copy
+            // that paint the LCP (PageSpeed mobile: 3.9s LCP, 1.76s of it
+            // element render delay). The poster below is local and paints
+            // immediately; the effect above calls play() as soon as the page
+            // hydrates, so the video still autoplays — just not ahead of the
+            // text the visitor is reading.
+            preload="metadata"
             poster="/videos/hero-poster.jpg"
             className="absolute inset-0 w-full h-full object-cover"
           >

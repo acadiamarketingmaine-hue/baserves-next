@@ -2,7 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap');
+/* Webfonts are linked from the document head (src/app/layout.tsx), not
+   @imported here: an @import chain cannot start until this stylesheet has been
+   downloaded and parsed, which pushed first text paint out by two round trips. */
 
 :root {
   --forest-primary: #1a472a;

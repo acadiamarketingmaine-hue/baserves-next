@@ -46,6 +46,19 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Webfonts. These were an `@import` at the top of globals.css, which
+            made every page wait for our CSS, then discover the Google CSS, then
+            fetch the font files — three serial round trips before the first
+            text could paint (home's LCP element is hero copy). A plain
+            stylesheet link starts in the first HTML response, and the two
+            preconnects open the TLS connections while the HTML is still
+            parsing. Keep them here rather than back in globals.css. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        />
         <script dangerouslySetInnerHTML={{ __html: "if(!location.hash){try{history.scrollRestoration='manual';window.scrollTo(0,0)}catch(e){}}" }} />
         {/* Google tag (gtag.js) — GA4 pageviews and the phone-call conversion.
             Ids live in fly.toml [build.args]; see src/lib/analytics.ts. */}
