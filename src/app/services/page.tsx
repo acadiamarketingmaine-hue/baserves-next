@@ -17,6 +17,7 @@ import {
   pillLight,
   pillGhostLight,
   StickyBooking,
+  RelatedPagesBand,
 } from '@/components/property/lakeside'
 
 const services = [
@@ -302,6 +303,37 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+
+        {/* Band 4c: Cross-links to the other core pages */}
+        <RelatedPagesBand
+          tone="white"
+          eyebrow="Keep exploring"
+          heading="Rates, parks, and the crew behind the contract"
+          intro="Everything else an agency partner or a visitor needs, one click from here."
+          links={[
+            {
+              href: '/pricing',
+              meta: 'Published rates',
+              title: 'Pricing & rates',
+              description: 'Cabin, motel, watercraft, range, shelter, and wedding rates exactly as each park page prints them.',
+              cta: 'See the rate board',
+            },
+            {
+              href: '/states',
+              meta: '9-state directory',
+              title: 'Parks by state',
+              description: 'Filter all nine states to compare campgrounds, state parks, national forests, and DOT rest areas.',
+              cta: 'Browse the directory',
+            },
+            {
+              href: '/careers',
+              meta: 'Jobs outdoors',
+              title: 'Careers with BA Services',
+              description: 'Seasonal and full-time campground hosts, maintenance technicians, and program coordinators, hired locally.',
+              cta: 'See open roles',
+            },
+          ]}
+        />
 
         {/* Band 5: Inspire Frictionless Action */}
         <section data-lk-closing="" className="relative isolate overflow-hidden py-16 md:py-24 bg-lake-spruce text-white">

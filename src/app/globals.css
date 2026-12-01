@@ -620,6 +620,26 @@ html.a11y-readable-font [data-a11y-scale-root] * {
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.22) !important;
 }
 
+/* The vector ! badge inside the field itself, so a missed answer is visible
+   without hunting for the text hint. Checkbox / radio rows are excluded. */
+input.field-miss:not([type='checkbox']):not([type='radio']),
+select.field-miss,
+textarea.field-miss {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23dc2626'/%3E%3Cpath d='M12 6v7.2' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.6' r='1.5' fill='%23fff'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 20px 20px;
+  padding-right: 38px !important;
+}
+
+/* Native date pickers and select arrows sit at the right edge, so the badge
+   on those controls steps in to keep both icons visible. */
+input[type='date'].field-miss,
+input[type='time'].field-miss,
+select.field-miss {
+  background-position: right 34px center;
+}
+
 
 /* iOS Safari first-tap hardening (John, Nov 29 2026): drop the 300ms
    double-tap-zoom wait so the very first tap on a link or button registers. */

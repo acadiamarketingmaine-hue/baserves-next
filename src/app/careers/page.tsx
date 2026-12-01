@@ -21,6 +21,7 @@ import {
   h2 as h2Class,
   pillLight,
   pillGhostLight,
+  RelatedPagesBand,
 } from '@/components/property/lakeside'
 
 const benefits = [
@@ -342,6 +343,37 @@ export default function CareersPage() {
             </div>
           </div>
         </section>
+
+        {/* Band 4b — Cross-links: the parks, the work, the pay */}
+        <RelatedPagesBand
+          tone="white"
+          eyebrow="Before you apply"
+          heading="See the parks, the work, and the rates"
+          intro="Know where the crews live and what the job protects before you send an application."
+          links={[
+            {
+              href: '/states',
+              meta: '9-state directory',
+              title: 'Where you would work',
+              description: 'Lakeside campgrounds, national forest loops, state parks, and DOT rest areas staffed by BA Services crews.',
+              cta: 'Browse by state',
+            },
+            {
+              href: '/services',
+              meta: 'The work itself',
+              title: 'Facility & grounds management',
+              description: 'Campground operations, groundskeeping, rest area cleaning, and preventive maintenance, day to day.',
+              cta: 'See the services',
+            },
+            {
+              href: '/pricing',
+              meta: 'Published rates',
+              title: 'Cabin & campground rates',
+              description: 'What guests pay at the parks our crews run, printed on the same park pages the crews work from.',
+              cta: 'See the rate board',
+            },
+          ]}
+        />
 
         {/* Band 5 close — Inspire Frictionless Action */}
         <ClosingCta

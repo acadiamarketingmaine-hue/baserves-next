@@ -14,6 +14,7 @@ import {
   bandWhite,
   frame,
   h2 as h2Class,
+  RelatedPagesBand,
 } from '@/components/property/lakeside'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import { BOOKING_ORIGIN } from '@/lib/booking'
@@ -402,6 +403,36 @@ export default async function StatesPage() {
             </div>
           </div>
         </section>
+
+        {/* Band 4b — Cross-links: rates, services, hiring */}
+        <RelatedPagesBand
+          eyebrow="Keep planning"
+          heading="Know the rate, the management, and the crew"
+          intro="Nine states of parks are only half the story; these are the pages that answer the rest."
+          links={[
+            {
+              href: '/pricing',
+              meta: 'Published rates',
+              title: 'Cabins, campsites & rental rates',
+              description: 'Every published rate for these parks — cabins, motel rooms, watercraft, range passes, shelters, and weddings.',
+              cta: 'See the rate board',
+            },
+            {
+              href: '/services',
+              meta: 'What we manage',
+              title: 'Facility & grounds management',
+              description: 'How BA Services staffs, maintains, and reports on federal forests, state parks, and DOT rest areas.',
+              cta: 'See the services',
+            },
+            {
+              href: '/careers',
+              meta: 'Jobs outdoors',
+              title: 'Careers with BA Services',
+              description: 'Seasonal and full-time roles at the campgrounds, parks, and rest areas in this directory.',
+              cta: 'See open roles',
+            },
+          ]}
+        />
 
         <ClosingCta
           photo={{ src: '/images/monongahela/spruce-knob-panorama.jpg', alt: 'Spruce Knob panorama in the Monongahela National Forest, West Virginia' }}

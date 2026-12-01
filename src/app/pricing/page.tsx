@@ -17,6 +17,7 @@ import {
   pillGhostLight,
   textLink,
   eyebrow as eyebrowClass,
+  RelatedPagesBand,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
 
@@ -405,6 +406,45 @@ export default function PricingPage() {
             </div>
           </div>
         </section>
+
+        {/* Band 5b — Cross-links: the pages that hold the rest of the plan */}
+        <RelatedPagesBand
+          eyebrow="Keep planning"
+          heading="Rates are the start of the plan, not the end"
+          intro={
+            <>
+              Compare the parks these rates belong to, see what BA Services operates, or find work on the
+              same crews. Group stays and agency questions go to{' '}
+              <Link href="/contact" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                our operations team
+              </Link>
+              .
+            </>
+          }
+          links={[
+            {
+              href: '/states',
+              meta: '9-state directory',
+              title: 'Parks by state',
+              description: 'Every cabin, campground, national forest, and DOT rest area, filtered by the state you are traveling to.',
+              cta: 'Browse the directory',
+            },
+            {
+              href: '/services',
+              meta: 'What we manage',
+              title: 'Facility & grounds management',
+              description: 'Campground maintenance, landscaping, rest area cleaning, and preventive repairs for public agencies.',
+              cta: 'See the services',
+            },
+            {
+              href: '/careers',
+              meta: 'Jobs outdoors',
+              title: 'Careers with BA Services',
+              description: 'Campground hosts, maintenance technicians, and coordinators working the same parks these rates belong to.',
+              cta: 'See open roles',
+            },
+          ]}
+        />
 
         {/* Band 6 — Inspire frictionless action */}
         <ClosingCta

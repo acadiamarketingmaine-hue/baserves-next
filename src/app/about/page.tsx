@@ -20,6 +20,7 @@ import {
   body as bodyClass,
   pillLight,
   pillGhostLight,
+  RelatedPagesBand,
 } from '@/components/property/lakeside'
 
 const PropertyMap = dynamic(() => import('@/components/PropertyMap'), { ssr: false })
@@ -311,6 +312,36 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        {/* Band 4c — Cross-links to the rest of the site */}
+        <RelatedPagesBand
+          eyebrow="Keep exploring"
+          heading="Where to go next"
+          intro="The parks we manage, the rates they print, and the services that keep them ready."
+          links={[
+            {
+              href: '/services',
+              meta: 'What we manage',
+              title: 'Facility & grounds management',
+              description: 'Campground operations, landscaping, rest area cleaning, and preventive maintenance across nine states.',
+              cta: 'See the services',
+            },
+            {
+              href: '/states',
+              meta: '9-state directory',
+              title: 'Parks by state',
+              description: 'Filter the campgrounds, state parks, national forests, and DOT rest areas in every state we operate.',
+              cta: 'Browse the directory',
+            },
+            {
+              href: '/pricing',
+              meta: 'Published rates',
+              title: 'Cabin & campground rates',
+              description: 'Cabin, motel, watercraft, shelter, range, and wedding rates, printed on each park page before you book.',
+              cta: 'See the rate board',
+            },
+          ]}
+        />
 
         {/* Band 5: Inspire Frictionless Action */}
         <ClosingCta
