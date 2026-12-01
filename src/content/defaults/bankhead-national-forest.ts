@@ -39,6 +39,8 @@ export const bankheadNationalForest: PropertyContent = {
     { src: '/images/clear-creek-acorn-camp.jpg', alt: 'Picnic tables at Acorn Camp, Clear Creek' },
     { src: '/images/clear-creek-fox-loop.jpg', alt: 'Fox Loop at Clear Creek' },
     { src: '/images/clear-creek-fox-entrance.jpg', alt: 'Clear Creek campground entrance' },
+    { src: '/images/bankhead-boat-ramp-summer.jpg', alt: 'Boat ramp and cove on Lewis Smith Lake' },
+    { src: '/images/bankhead-bicycle-trail-summer.jpg', alt: 'Bicycle Trail trailhead in the woods at Clear Creek' },
   ],
   paragraphs: [
     'The William B. Bankhead National Forest spans more than 180,000 acres across the Cumberland Plateau of north Alabama, primarily within Winston and Lawrence Counties near Double Springs. Known as the “Land of a Thousand Waterfalls,” the forest is celebrated for its dramatic sandstone canyons, pristine streams, limestone bluffs, and dense hardwood forests, making it one of the most scenic natural landscapes in the southeastern United States.',
@@ -277,7 +279,10 @@ export const bankheadNationalForest: PropertyContent = {
       items: [
         {
           key: 'photo',
-          photo: { src: '/images/Bankhead-Waterfall.png', alt: 'Waterfall in the Sipsey Wilderness' },
+          photo: {
+            src: '/images/DSC_0103-2048x1365.jpg',
+            alt: 'Wooden steps and a trail sign leading into the hardwood forest',
+          },
         },
         {
           key: 'wild-and-scenic',

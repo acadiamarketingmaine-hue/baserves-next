@@ -32,6 +32,8 @@ export const yankeeSpringsRecreationArea: PropertyContent = {
   gallery: [
     { src: '/images/yankee-springs/hill-cabins.jpg', alt: 'Historic Hill Cabins at Yankee Springs' },
     { src: '/images/yankee-springs/lake-cabins.jpg', alt: 'Waterfront Lake Cabins' },
+    { src: '/images/yankee-springs/lake-cabins-shore.jpg', alt: 'Picnic tables under the pines along the Lake Cabins shoreline' },
+    { src: '/images/yankee-springs/lake-cabins-picnic.jpg', alt: 'Picnic grove among the pines at the Lake Cabins' },
     { src: '/images/yankee-springs/mansion-house.jpg', alt: 'Mansion House bunkhouse' },
     { src: '/images/yankee-springs/stage-house.jpg', alt: 'Stage House bunkhouse' },
     { src: '/images/yankee-springs/road-house.jpg', alt: 'Road House bunkhouse' },
