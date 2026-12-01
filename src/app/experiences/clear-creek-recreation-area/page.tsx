@@ -28,6 +28,7 @@ import {
   ParkFaqBand,
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 export const metadata: Metadata = {
   title: { absolute: 'Clear Creek Camping on Lewis Smith Lake | Alabama' },
@@ -191,6 +192,10 @@ export default function ClearCreekPage() {
               </p>
             </div>
             <IconChipList className="mt-10" items={siteAmenities} />
+            <ActivityCategoryLinks
+              features={['Fishing', 'Swimming beach', 'Year-round boat launch', 'Group shelters', 'Picnic pavilions']}
+              className="mt-6"
+            />
 
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Day-Use Amenities</h3>
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">

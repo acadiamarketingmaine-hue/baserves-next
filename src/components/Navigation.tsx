@@ -165,6 +165,10 @@ const searchIndex: SearchItem[] = [
   { title: 'Scenic Drives', description: 'Discover beautiful scenic drives', href: '/experiences/categories/scenic-drives', category: 'Experiences', keywords: ['scenic', 'drives', 'driving', 'tour', 'views'] },
   { title: 'Conference Center Rentals', description: 'Event and meeting space rentals', href: '/experiences/categories/conference-center-rentals', category: 'Experiences', keywords: ['conference', 'center', 'meeting', 'event', 'rental', 'pavilion'] },
   { title: 'Lookout Pavilions', description: 'Scenic overlooks and covered pavilions', href: '/experiences/categories/lookout-pavillions', category: 'Experiences', keywords: ['lookout', 'pavilion', 'overlook', 'picnic', 'gathering'] },
+  { title: 'Fishing', description: 'Trout lakes, bass reservoirs, and fishing piers', href: '/experiences/categories/fishing', category: 'Experiences', keywords: ['fishing', 'fish', 'angler', 'trout', 'bass', 'pier'] },
+  { title: 'Swimming & Beaches', description: 'Sandy beaches, swim areas, and bathhouses', href: '/experiences/categories/swimming-and-beaches', category: 'Experiences', keywords: ['swimming', 'swim', 'beach', 'bathhouse', 'lake'] },
+  { title: 'Boating & Boat Launches', description: 'Boat ramps, launches, docks, and rentals', href: '/experiences/categories/boating-and-boat-launches', category: 'Experiences', keywords: ['boating', 'boat', 'launch', 'ramp', 'dock', 'canoe', 'kayak'] },
+  { title: 'Day-Use & Picnicking', description: 'Picnic shelters, pavilions, and day passes', href: '/experiences/categories/day-use-and-picnicking', category: 'Experiences', keywords: ['day use', 'picnic', 'shelter', 'pavilion', 'grill'] },
 
   // Booking
   { title: 'Book a Reservation', description: 'Book cabins, campsites, and watercraft', href: '/experiences', category: 'Booking', keywords: ['book', 'reserve', 'reservation', 'booking'] },

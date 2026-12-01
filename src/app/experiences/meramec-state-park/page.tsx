@@ -30,6 +30,7 @@ import {
   ParkFaqBand,
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 const SLUG = 'meramec-state-park'
 
@@ -244,6 +245,10 @@ export default async function MeramecStateParkPage() {
             <CardRow
               columns={3}
               items={facilities.map((f) => ({ key: f.key, title: f.title, body: f.body, photo: f.photo }))}
+            />
+            <ActivityCategoryLinks
+              features={['Fishing', 'Swimming', 'Canoe & kayak rentals', 'Overlook Pavilion', 'Picnicking']}
+              className="mt-8 md:mt-10"
             />
           </div>
         </section>

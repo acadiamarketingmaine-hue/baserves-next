@@ -29,6 +29,7 @@ import {
   mapsUrl,
   ParkFaqBand,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'hardin-ridge-recreation-area'
@@ -118,6 +119,7 @@ export default async function HardinRidgePage() {
           facts={content.stats}
         >
           <IconChipList items={content.features} className="mt-8" />
+          <ActivityCategoryLinks features={content.features} className="mt-6" />
           <SectionActions
             className="mt-8 md:mt-10"
             primary={ctas.hero}

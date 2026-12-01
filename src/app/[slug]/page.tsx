@@ -25,6 +25,7 @@ import {
   bandWhite,
   frame,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 // Content comes from src/content. Of the slugs it knows about, only
 // chief-noonday-outdoor-center reaches this template: every other one has a
@@ -141,6 +142,7 @@ export default async function LocationPage({ params }: { params: { slug: string 
           <div className={frame}>
             <SectionHeader heading="Amenities" />
             <IconChipList items={content.features} />
+            <ActivityCategoryLinks features={content.features} className="mt-6" />
             <SectionActions className="mt-10" primary={content.ctas.sidebar} />
           </div>
         </section>

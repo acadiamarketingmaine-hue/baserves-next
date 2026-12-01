@@ -27,6 +27,7 @@ import {
   ParkFaqBand,
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 export const metadata: Metadata = {
   title: { absolute: 'Corinth Camping on Lewis Smith Lake | Alabama' },
@@ -173,6 +174,10 @@ export default function CorinthPage() {
               </p>
             </div>
             <IconChipList className="mt-10" items={fullHookupAmenities} />
+            <ActivityCategoryLinks
+              features={['Fishing', 'Swimming beach', 'Boat ramp', 'Group pavilion', 'Picnic sites']}
+              className="mt-6"
+            />
 
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Good to Know</h3>
             <RuledRows

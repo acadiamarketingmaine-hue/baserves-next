@@ -19,6 +19,7 @@ import {
   frame,
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 // The company number shown on every property in this template's sidebar
 // ("Call +1 207 307-7903"), unchanged.
@@ -255,6 +256,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
           <div className={frame}>
             <SectionHeader heading="Activities & Amenities" />
             <IconChipList items={experience.features as string[]} />
+            <ActivityCategoryLinks features={experience.features as string[]} className="mt-6" />
           </div>
         </section>
 

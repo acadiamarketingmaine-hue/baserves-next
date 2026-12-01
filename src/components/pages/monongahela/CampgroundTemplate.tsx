@@ -23,6 +23,7 @@ import {
   frame,
   telHref,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import type { SiblingCampground } from './siblings'
 import { siblingsFor } from '@/data/experience-links'
 
@@ -120,6 +121,7 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
           <div className={frame}>
             <SectionHeader heading={sections.features.heading ?? 'Features & Amenities'} />
             <IconChipList items={content.features} />
+            <ActivityCategoryLinks features={content.features} className="mt-6" />
           </div>
         </section>
 

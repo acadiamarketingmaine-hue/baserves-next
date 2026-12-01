@@ -29,6 +29,7 @@ import {
   mapsUrl,
   telHref,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'monongahela-national-forest'
@@ -158,6 +159,7 @@ export default async function MonongahelaNationalForestPage() {
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.activities.heading ?? 'Activities'}</h3>
             <IconChipList items={content.features} />
+            <ActivityCategoryLinks features={content.features} className="mt-6" />
           </div>
         </section>
 
