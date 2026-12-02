@@ -231,8 +231,12 @@ export default function CategoryIndexPage() {
                 Looking for a specific park?{' '}
                 <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
                   Browse all recreation areas
-                </Link>{' '}
-                or{' '}
+                </Link>
+                , read our{' '}
+                <Link href="/guides/maine-day-use-parks-swimming-beaches-pavilions-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+                  Maine Day-Use, Beaches &amp; Pavilions Guide
+                </Link>
+                , or{' '}
                 <Link href="/pricing" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
                   compare published rates
                 </Link>

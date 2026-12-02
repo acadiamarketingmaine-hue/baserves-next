@@ -264,6 +264,7 @@ export default async function ExperiencesPage() {
                 { label: 'RV Hookup & Group Guide', url: '/guides/rv-hookup-and-group-camping-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide', kind: 'internal', style: 'link' },
+                { label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide', kind: 'internal', style: 'link' },
                 { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
               ]}
             />

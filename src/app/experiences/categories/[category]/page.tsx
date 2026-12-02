@@ -757,6 +757,9 @@ export default async function CategoryPage({ params }: { params: { category: str
             }}
             secondary={[
               { label: 'View All Experiences', url: '/experiences', kind: 'internal', style: 'link' },
+              ...(params.category === 'swimming-and-beaches' || params.category === 'day-use-and-picnicking'
+                ? [{ label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide', kind: 'internal' as const, style: 'link' as const }]
+                : []),
               ...(params.category === 'campground-rentals'
                 ? [{ label: 'Reservation FAQs', url: '/faq', kind: 'internal' as const, style: 'link' as const }]
                 : []),
