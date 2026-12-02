@@ -141,7 +141,7 @@ export default function ReviewsPage() {
         name="BA Services Reviews | Camper & Guest Feedback on Google"
         crumbName="Reviews"
         description="Read verified Google reviews from campers and visitors at BA Services campgrounds and recreation areas, or share feedback from your stay."
-        image="/images/Tipsaw-Lake-Recreation-Area-Indiana.jpg"
+        image="/images/Corinth-Camp-2048x1365.jpg"
         showReviews
         nodes={[
           ...reviewNodes(
@@ -161,7 +161,7 @@ export default function ReviewsPage() {
         <section className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-20"
-            style={{ backgroundImage: "url('/images/Tipsaw-Lake-Recreation-Area-Indiana.jpg')" }}
+            style={{ backgroundImage: "url('/images/Corinth-Camp-2048x1365.jpg')" }}
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>
