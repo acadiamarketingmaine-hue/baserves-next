@@ -325,7 +325,7 @@ export default function RvHookupsCabinRentalsBoatLaunchGuidePage() {
               eyebrowRule
               eyebrow="Before You Roll In"
               heading="Three-Step Booking & Arrival Checklist"
-              intro="Follow these three checks before confirming your dates so your rig, cabin group, or boat trailer settles in without a hitch."
+              intro={<>Follow these three checks before confirming your dates so your rig, cabin group, or boat trailer settles in without a hitch. Boat owners can start with our <Link href="/experiences/categories/boating-and-boat-launches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">boating and boat launches</Link>.</>}
             />
             <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
               {bookingArrivalSteps.map((item) => (
@@ -354,35 +354,7 @@ export default function RvHookupsCabinRentalsBoatLaunchGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Compare parks by activity:{' '}
-                <Link
-                  href="/experiences/categories/rv-camping"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  RV Camping
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories/cabin-rentals"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Cabin Rentals
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories/boating-and-boat-launches"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Boating &amp; Boat Launches
-                </Link>
-                , or{' '}
-                <Link
-                  href="/experiences/categories/campground-rentals"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Campground Rentals
-                </Link>
-                .
+                Compare parks by activity, from <Link href="/experiences/categories/rv-camping" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV camping</Link> to <Link href="/experiences/categories/cabin-rentals" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">cabin rentals</Link>.
               </p>
             </div>
           </div>

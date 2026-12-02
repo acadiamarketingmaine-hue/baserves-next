@@ -327,7 +327,7 @@ export default function RvCampingHookupsSiteSelectionGuidePage() {
               eyebrowRule
               eyebrow="Before You Book"
               heading="RV Site Selection & Booking Tips for Families and Road Trippers"
-              intro="Use these four practical checks to avoid tight turns, short cords, and sold-out 50-amp weekends."
+              intro={<>Use these four practical checks to avoid tight turns, short cords, and sold-out 50-amp weekends, then compare parks across <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">all experiences</Link>.</>}
             />
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
               {siteSelectionChecklist.map((item) => (
@@ -356,28 +356,7 @@ export default function RvCampingHookupsSiteSelectionGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Need help matching your RV length or hookup requirements to a specific park?{' '}
-                <Link
-                  href="/experiences/categories/rv-camping"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Browse RV camping parks
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  explore all experiences
-                </Link>
-                , or{' '}
-                <Link
-                  href="/contact"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  contact our team
-                </Link>
-                .
+                Need help matching your RV length or hookup requirements to a specific park? <Link href="/experiences/categories/rv-camping" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Browse RV camping parks</Link> or <Link href="/contact" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">contact our team</Link>.
               </p>
             </div>
           </div>

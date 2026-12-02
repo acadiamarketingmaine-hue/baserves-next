@@ -374,11 +374,7 @@ export default async function ExperiencesPage() {
               <Link href="/careers" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
                 career opportunities
               </Link>{' '}
-              with our team. Return to our{' '}
-              <Link href="/" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
-                homepage
-              </Link>{' '}
-              to see everything we offer.
+              with our team.
             </p>
           </div>
         </section>

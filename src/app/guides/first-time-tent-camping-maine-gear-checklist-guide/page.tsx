@@ -304,7 +304,7 @@ export default function FirstTimeTentCampingMaineGuidePage() {
               eyebrowRule
               eyebrow="Where to Camp"
               heading="Maine Recreation Areas &amp; Beginner-Friendly Campgrounds"
-              intro="Start at a well-maintained campground with level tent pads, clean bathhouses, and on-site hosts who know the local rivers and trails."
+              intro={<>Start at a well-maintained campground with level tent pads, clean bathhouses, and on-site hosts who know the local rivers and trails. <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground</Link> is our Maine example.</>}
             />
             <div className="mt-10">
               <CardRow columns={3} shape="wide" items={featuredMaineAreas} />
@@ -356,28 +356,7 @@ export default function FirstTimeTentCampingMaineGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Ready to pick your dates or compare activities?{' '}
-                <Link
-                  href="/experiences"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Explore all experiences
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  browse activity categories
-                </Link>
-                , or{' '}
-                <Link
-                  href="/states/maine"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  visit the Maine recreation hub
-                </Link>
-                .
+                Ready to pick your dates or compare activities? <Link href="/experiences/categories" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Browse activity categories</Link> or <Link href="/states/maine" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">visit the Maine recreation hub</Link>.
               </p>
             </div>
           </div>

@@ -356,7 +356,7 @@ export default function CampgroundPlanningGuidePage() {
               eyebrowRule
               eyebrow="Seasonal Timing"
               heading="When to Visit Across All 7 States"
-              intro="From early spring fishing in Alabama to crisp autumn foliage in West Virginia, Michigan, and Maine, timing your trip to the region makes every stay better."
+              intro={<>From early spring fishing in Alabama to crisp autumn foliage in West Virginia, Michigan, and Maine, timing your trip to the region makes every stay better, and our <Link href="/guides/campground-reservation-timing-peak-season-planning-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">reservation timing guide</Link> shows when to book.</>}
             />
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
               {seasonalWindows.map((item) => (
@@ -442,28 +442,7 @@ export default function CampgroundPlanningGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Ready to compare destinations?{' '}
-                <Link
-                  href="/experiences"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Explore all recreation areas
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  browse by activity
-                </Link>
-                , or{' '}
-                <Link
-                  href="/contact"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  contact our team
-                </Link>
-                .
+                Ready to compare destinations? <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Explore all recreation areas</Link> and filter by activity, or <Link href="/contact" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">contact our team</Link> with questions about dates.
               </p>
             </div>
           </div>

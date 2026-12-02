@@ -300,7 +300,7 @@ export default function MaineRecreationSeasonalAccessGuidePage() {
               eyebrowRule
               eyebrow="Where to Go"
               heading="Maine Campgrounds &amp; Day-Use Recreation Areas"
-              intro="Explore our flagship Saco River campground in Fryeburg, Maine alongside day-use beaches, boat launches, and regional campgrounds."
+              intro={<>Explore our flagship Saco River campground in Fryeburg, Maine alongside day-use beaches, boat launches, and regional campgrounds from our <Link href="/experiences/categories" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">activity categories</Link>.</>}
             />
             <div className="mt-10">
               <CardRow columns={3} shape="wide" items={featuredDestinations} />
@@ -352,35 +352,7 @@ export default function MaineRecreationSeasonalAccessGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Ready to compare sites or ask about seasonal dates?{' '}
-                <Link
-                  href="/campgrounds"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Browse all campgrounds
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  explore activity categories
-                </Link>
-                ,{' '}
-                <Link
-                  href="/pricing"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  view published rates
-                </Link>
-                , or{' '}
-                <Link
-                  href="/contact"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  contact our team
-                </Link>
-                .
+                Ready to compare sites or ask about seasonal dates? <Link href="/pricing" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">View published rates</Link> or <Link href="/contact" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">contact our team</Link>.
               </p>
             </div>
           </div>

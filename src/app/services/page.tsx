@@ -352,7 +352,7 @@ export default function ServicesPage() {
               Need Professional Facility Management?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-[1.6] text-white/90 md:mt-6 md:text-[18px]">
-              <Link href="/contact" className="underline decoration-1 underline-offset-[6px] hover:decoration-white">Contact our operations team</Link> to discuss your recreation area or agency contract. Looking to work outdoors? Explore our <Link href="/careers" className="underline decoration-1 underline-offset-[6px] hover:decoration-white">career opportunities</Link>, or <Link href="/leave-a-review" className="underline decoration-1 underline-offset-[6px] hover:decoration-white">leave a review</Link> of a recent visit.
+              <Link href="/contact" className="underline decoration-1 underline-offset-[6px] hover:decoration-white">Contact our operations team</Link> to discuss your recreation area or agency contract. Looking to work outdoors? Explore our <Link href="/careers" className="underline decoration-1 underline-offset-[6px] hover:decoration-white">career opportunities</Link>.
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:justify-center md:gap-4">
               <a href="tel:+12073077903" className={pillLight}>

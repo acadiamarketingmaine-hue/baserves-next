@@ -271,7 +271,7 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
               eyebrowRule
               eyebrow="Planning Matrix"
               heading="Maine Regional Foliage Timing &amp; Cold-Night Gear Checklist"
-              intro="Use these two reference tables to match your travel dates to peak regional color and pack properly for frosty Maine mornings."
+              intro={<>Use these two reference tables to match your travel dates to peak regional color and pack properly for frosty Maine mornings, then check the <Link href="/states/maine" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Maine parks hub</Link> for where to stay.</>}
             />
 
             <div className="mt-10 space-y-12">
@@ -385,42 +385,7 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Continue planning your Maine autumn stay:{' '}
-                <Link
-                  href="/experiences/canal-bridge"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Canal Bridge Campground in Fryeburg, Maine
-                </Link>
-                ,{' '}
-                <Link
-                  href="/states/maine"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Maine parks hub
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories/scenic-drives"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  scenic drives
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories/campground-rentals"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  campground rentals
-                </Link>
-                , or{' '}
-                <Link
-                  href="/experiences"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  all BA Services recreation areas
-                </Link>
-                .
+                Continue planning your Maine autumn stay at <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground in Fryeburg, Maine</Link>, or browse <Link href="/experiences/categories/scenic-drives" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">scenic drives</Link> across our network.
               </p>
             </div>
           </div>

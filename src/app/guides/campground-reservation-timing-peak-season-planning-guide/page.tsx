@@ -201,7 +201,7 @@ export default function CampgroundReservationTimingGuidePage() {
               eyebrowRule
               eyebrow="Choose Your Park"
               heading="Recreation Areas to Book"
-              intro="Pick the park first, then match your dates to its season."
+              intro={<>Pick the park first, such as <Link href="/experiences/burlingame-state-park" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Burlingame State Park</Link>, then match your dates to its season.</>}
             />
             <div className="mt-10">
               <CardRow columns={3} shape="wide" items={featuredParks} />
@@ -231,10 +231,7 @@ export default function CampgroundReservationTimingGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Keep planning: <Link href="/experiences/canal-bridge" className={link}>Canal Bridge Campground</Link>,{' '}
-                <Link href="/experiences/burlingame-state-park" className={link}>Burlingame State Park</Link>,{' '}
-                <Link href="/states/maine" className={link}>Maine parks hub</Link>, or{' '}
-                <Link href="/experiences" className={link}>all recreation areas</Link>.
+                Keep planning with a look at <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground</Link> or the wider <Link href="/states/maine" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Maine parks hub</Link>.
               </p>
             </div>
           </div>

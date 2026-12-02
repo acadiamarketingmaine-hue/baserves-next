@@ -342,7 +342,7 @@ export default function RvHookupAndGroupCampingGuidePage() {
               eyebrowRule
               eyebrow="Group Reservations"
               heading="Group Campsite Booking Rules &amp; Capacity Guidelines"
-              intro="Planning a scout outing, family reunion, or multi-rig club trip is straightforward when everyone knows the site limits and check-in flow."
+              intro={<>Planning a scout outing, family reunion, or multi-rig club trip is straightforward when everyone knows the site limits and check-in flow. Start by browsing our <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">recreation areas</Link>.</>}
             />
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
               {groupRules.map((rule) => (
@@ -390,28 +390,7 @@ export default function RvHookupAndGroupCampingGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Need help matching your RV or group size to a specific loop?{' '}
-                <Link
-                  href="/experiences"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Explore all recreation areas
-                </Link>
-                ,{' '}
-                <Link
-                  href="/pricing"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  compare published rates
-                </Link>
-                , or{' '}
-                <Link
-                  href="/contact"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  contact our team
-                </Link>
-                .
+                Need help matching your RV or group size to a specific loop? <Link href="/pricing" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Compare published rates</Link> or <Link href="/contact" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">contact our team</Link>.
               </p>
             </div>
           </div>

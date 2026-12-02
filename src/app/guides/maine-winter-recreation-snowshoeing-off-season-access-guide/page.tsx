@@ -327,7 +327,7 @@ export default function MaineWinterRecreationGuidePage() {
               eyebrowRule
               eyebrow="Month-by-Month Guide"
               heading="Maine Off-Season Conditions: Early Winter Through Spring Thaw"
-              intro="Conditions shift rapidly between November frost, deep February snowpack, and April mud season. Match your gear and plans to each window."
+              intro={<>Conditions shift rapidly between November frost, deep February snowpack, and April mud season. Match your gear and plans to each window, and use our <Link href="/experiences/categories" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">activity categories</Link> to find a park that fits.</>}
             />
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
               {seasonalAccessWindows.map((item) => (
@@ -356,28 +356,7 @@ export default function MaineWinterRecreationGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Planning an upcoming Maine trip or have a question about seasonal opening dates?{' '}
-                <Link
-                  href="/experiences"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Explore all experiences
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  browse activity categories
-                </Link>
-                , or{' '}
-                <Link
-                  href="/contact"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  contact our team
-                </Link>
-                .
+                Planning an upcoming Maine trip or have a question about seasonal opening dates? <Link href="/contact" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Contact our team</Link> or <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">explore all experiences</Link>.
               </p>
             </div>
           </div>

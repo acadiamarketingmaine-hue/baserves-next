@@ -326,7 +326,7 @@ export default function MaineTrailHikingWildlifeSafetyGuidePage() {
               eyebrowRule
               eyebrow="Field Readiness"
               heading="Moose, Bear &amp; Tick Awareness, Water &amp; Weather Prep"
-              intro="Practical habits every Maine hiker and camper should follow before stepping onto a forest trail or setting up camp."
+              intro={<>Practical habits every Maine hiker and camper should follow before stepping onto a forest trail or setting up camp. Browse the <Link href="/states/maine" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Maine recreation hub</Link> to pick a trailhead park.</>}
             />
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
               {fieldProtocols.map((item) => (
@@ -355,42 +355,7 @@ export default function MaineTrailHikingWildlifeSafetyGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Continue planning your Maine trip:{' '}
-                <Link
-                  href="/experiences/categories/hiking"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  hiking parks
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/canal-bridge"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Canal Bridge Campground in Fryeburg, Maine
-                </Link>
-                ,{' '}
-                <Link
-                  href="/states/maine"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Maine recreation hub
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  all BA Services recreation areas
-                </Link>
-                , or{' '}
-                <Link
-                  href="/campgrounds"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  all campgrounds
-                </Link>
-                .
+                Continue planning your Maine trip with our <Link href="/experiences/categories/hiking" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">hiking parks</Link> or <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground in Fryeburg, Maine</Link>.
               </p>
             </div>
           </div>

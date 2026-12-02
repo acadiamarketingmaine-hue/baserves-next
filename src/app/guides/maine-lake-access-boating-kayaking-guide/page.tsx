@@ -323,7 +323,7 @@ export default function MaineLakeAccessBoatingKayakingGuidePage() {
               eyebrowRule
               eyebrow="Trip Planning"
               heading="Paddling Logistics, Watercraft Rules &amp; Overnight Stays"
-              intro="Key details to check before loading your kayak, canoe, or boat for a day-use visit or weekend stay."
+              intro={<>Key details to check before loading your kayak, canoe, or boat for a day-use visit or weekend stay. If you would rather swim than paddle, see our <Link href="/experiences/categories/swimming-and-beaches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">swimming beaches</Link>.</>}
             />
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
               {planningChecklist.map((item) => (
@@ -352,49 +352,7 @@ export default function MaineLakeAccessBoatingKayakingGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Explore more water and day-use options:{' '}
-                <Link
-                  href="/experiences/categories/boating-and-boat-launches"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  boating and boat launches
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories/fishing"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  fishing piers and lakes
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories/swimming-and-beaches"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  swimming beaches
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories/day-use-and-picnicking"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  day-use and picnicking
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/burlingame-state-park"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Burlingame State Park
-                </Link>
-                , or{' '}
-                <Link
-                  href="/campgrounds"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  all BA Services campgrounds
-                </Link>
-                .
+                Explore more water and day-use options, from <Link href="/experiences/categories/boating-and-boat-launches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">boating and boat launches</Link> to <Link href="/experiences/categories/fishing" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">fishing piers and lakes</Link>.
               </p>
             </div>
           </div>

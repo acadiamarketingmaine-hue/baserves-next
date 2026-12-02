@@ -554,7 +554,7 @@ export default function LeaveReviewPage() {
               Planning Your Next Outdoor Visit?
             </h2>
             <p className="text-lake-mute max-w-2xl mx-auto leading-relaxed">
-              Explore our <Link href="/experiences" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">managed parks and campgrounds</Link>, learn about our <Link href="/services" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">facility management services</Link>, or check out <Link href="/careers" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">career opportunities</Link> with BA Services.
+              Explore our <Link href="/experiences" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">managed parks and campgrounds</Link> or learn about our <Link href="/services" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">facility management services</Link> with BA Services.
             </p>
           </div>
         </section>

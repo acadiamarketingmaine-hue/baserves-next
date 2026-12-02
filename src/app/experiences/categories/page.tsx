@@ -169,7 +169,7 @@ export default function CategoryIndexPage() {
               eyebrowRule
               eyebrow="On the Water & In the Shade"
               heading="Browse by Activity"
-              intro="The four reasons people pick a recreation area over a hotel: a fish, a beach, a boat launch, and a picnic table for the afternoon."
+              intro={<>The four reasons people pick a recreation area over a hotel: a fish, a beach, a boat launch, and a picnic table for the afternoon. Our <Link href="/guides/maine-day-use-parks-swimming-beaches-pavilions-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">day-use, beaches and pavilions guide</Link> covers what to bring.</>}
             />
             <div className="mt-10">
               <CardRow
@@ -228,23 +228,7 @@ export default function CategoryIndexPage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Looking for a specific park?{' '}
-                <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
-                  Browse all recreation areas
-                </Link>
-                , read our{' '}
-                <Link href="/guides/maine-day-use-parks-swimming-beaches-pavilions-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
-                  Maine Day-Use, Beaches &amp; Pavilions Guide
-                </Link>
-                , our{' '}
-                <Link href="/guides/maine-fall-foliage-shoulder-season-camping-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
-                  Maine Fall Foliage &amp; Shoulder-Season Camping Guide
-                </Link>
-                , or{' '}
-                <Link href="/pricing" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
-                  compare published rates
-                </Link>
-                .
+                Looking for a specific park? <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Browse all recreation areas</Link> or <Link href="/pricing" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">compare published rates</Link> before you book.
               </p>
             </div>
           </div>

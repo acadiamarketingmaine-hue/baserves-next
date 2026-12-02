@@ -303,7 +303,7 @@ export default function MaineDayUseParksSwimmingBeachesPavilionsGuidePage() {
               eyebrowRule
               eyebrow="Where to Go"
               heading="Maine &amp; Multi-State Swimming Beaches, Day-Use Parks &amp; Pavilions"
-              intro="Explore our Saco River beach in Fryeburg, Maine alongside BA Services swimming beaches, picnic groves, and reservable group pavilions."
+              intro={<>Explore our Saco River beach in Fryeburg, Maine alongside BA Services <Link href="/experiences/categories/swimming-and-beaches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">swimming beaches</Link>, picnic groves, and reservable group pavilions.</>}
             />
             <div className="mt-10">
               <CardRow columns={3} shape="wide" items={dayUseHighlights} />
@@ -355,42 +355,7 @@ export default function MaineDayUseParksSwimmingBeachesPavilionsGuidePage() {
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">
-                Continue planning your visit:{' '}
-                <Link
-                  href="/experiences/categories/day-use-and-picnicking"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  day-use and picnicking parks
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories/swimming-and-beaches"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  swimming beaches
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/canal-bridge"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  Canal Bridge Campground in Maine
-                </Link>
-                ,{' '}
-                <Link
-                  href="/experiences/categories"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  all 12 activity categories
-                </Link>
-                , or{' '}
-                <Link
-                  href="/campgrounds"
-                  className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-                >
-                  all BA Services campgrounds
-                </Link>
-                .
+                Continue planning your visit with our <Link href="/experiences/categories/day-use-and-picnicking" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">day-use and picnicking parks</Link> or <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground in Maine</Link>.
               </p>
             </div>
           </div>
