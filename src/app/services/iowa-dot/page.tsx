@@ -263,6 +263,9 @@ export default function IowaDotPage() {
               <Link href="/services" className={pillGhostLight}>
                 All Services
               </Link>
+              <Link href="/states/iowa" className={pillGhostLight}>
+                Iowa Rest Areas
+              </Link>
             </div>
           </div>
         </section>

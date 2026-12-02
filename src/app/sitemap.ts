@@ -33,6 +33,8 @@ const ROUTES: [string, string, Freq, number][] = [
   ['/states/michigan', '2026-12-01', 'monthly', 0.8],
   ['/states/missouri', '2026-12-01', 'monthly', 0.8],
   ['/states/rhode-island', '2026-12-01', 'monthly', 0.8],
+  ['/states/iowa', '2026-12-02', 'monthly', 0.8],
+  ['/states/utah', '2026-12-02', 'monthly', 0.8],
   ['/states/west-virginia', '2026-12-01', 'monthly', 0.8],
   ['/privacy', '2026-03-21', 'yearly', 0.3],
   ['/refund_returns', '2026-03-21', 'yearly', 0.3],

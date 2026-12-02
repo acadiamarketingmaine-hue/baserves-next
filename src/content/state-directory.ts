@@ -3,8 +3,8 @@
  *
  * /states renders every group here, and /states/<state> renders the groups that
  * have a `slug` (every state with campgrounds, cabins, or recreation areas).
- * Iowa and Utah are interstate rest-area operations, not camping, so they are
- * listed on /states and link to their /services pages — no state hub.
+ * Iowa and Utah are interstate rest-area operations, not camping. Their hubs
+ * render the same template and link to their /services DOT pages.
  *
  * Every name, line, photo, and link below is copied from a page that is
  * already live on this site. Nothing here is invented: if a park is not in the
@@ -146,7 +146,21 @@ export const STATE_GROUPS: StateGroupEntry[] = [
   {
     code: 'IA',
     name: 'Iowa',
+    slug: 'iowa',
     summary: 'Interstate Rest Area Operations · Iowa DOT',
+    hero: {
+      src: '/images/iowa-dot-collage-web.jpg',
+      alt: 'Lewis and Clark bronze tile mural, Iowa',
+    },
+    seo: {
+      title: 'Iowa Rest Area Management for the Iowa DOT | BA Services',
+      description:
+        'BA Services manages two Iowa DOT interstate rest areas on I-29 in Sergeant Bluff: 24/7 janitorial, grounds maintenance, and facility management.',
+    },
+    intro: [
+      'BA Services holds the Iowa Department of Transportation contract for two rest areas on Interstate 29 at Sergeant Bluff, serving northbound and southbound travelers in western Iowa.',
+      'The scope covers interior and exterior janitorial, grounds, waste management, facility monitoring, maintenance coordination, and DOT compliance reporting, with staffing around the clock.',
+    ],
     destinations: [
       {
         name: 'Iowa DOT Interstate Rest Areas',
@@ -302,7 +316,21 @@ export const STATE_GROUPS: StateGroupEntry[] = [
   {
     code: 'UT',
     name: 'Utah',
+    slug: 'utah',
     summary: 'Interstate Rest Area Operations · Utah DOT',
+    hero: {
+      src: '/images/utah-welcome-sign-1600.jpg',
+      alt: 'Welcome to Utah sign with a skier, Utah',
+    },
+    seo: {
+      title: 'Utah Rest Area Management for UDOT | BA Services',
+      description:
+        'BA Services manages 28 UDOT rest areas, view areas, and welcome centers on I-15, I-80, I-70, and scenic byways across Utah, with full facility management.',
+    },
+    intro: [
+      'BA Services manages 28 Utah Department of Transportation rest areas, view areas, and welcome centers across three regions, from the Wasatch Front and the Salt Flats to canyon country and southern Utah.',
+      'The contract covers operations and staffing, janitorial and sanitation, grounds and site maintenance, preventive and corrective maintenance, utilities and environmental systems, and performance monitoring.',
+    ],
     destinations: [
       {
         name: 'Utah DOT Interstate Rest Areas',

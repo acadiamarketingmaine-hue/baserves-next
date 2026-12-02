@@ -315,6 +315,9 @@ export default function UtahDotPage() {
               <Link href="/services" className={pillGhostLight}>
                 All Services
               </Link>
+              <Link href="/states/utah" className={pillGhostLight}>
+                Utah Rest Areas
+              </Link>
             </div>
           </div>
         </section>
