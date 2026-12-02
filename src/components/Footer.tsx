@@ -91,6 +91,8 @@ const footerLinks = {
     { name: 'Day-Use & Picnicking', href: '/experiences/categories/day-use-and-picnicking' },
     { name: 'Kayak & Watercraft', href: '/experiences/categories/kayak-and-watercraft-rentals' },
     { name: 'Campground Rentals', href: '/experiences/categories/campground-rentals' },
+    { name: 'RV Camping', href: '/experiences/categories/rv-camping' },
+    { name: 'Cabin Rentals', href: '/experiences/categories/cabin-rentals' },
     { name: 'Hiking Trails', href: '/experiences/categories/hiking' },
     { name: 'Scenic Drives', href: '/experiences/categories/scenic-drives' },
     { name: 'Conference Centers', href: '/experiences/categories/conference-center-rentals' },

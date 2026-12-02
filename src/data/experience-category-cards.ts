@@ -60,4 +60,14 @@ export const CATEGORY_CARDS: Record<string, CategoryCard> = {
     seoTitle: 'Day-Use Areas, Picnic Shelters & Pavilions | BA Services',
     regions: 'Alabama · Indiana · Michigan · Missouri · Rhode Island',
   },
+  'rv-camping': {
+    name: 'RV Camping',
+    seoTitle: 'RV Camping & Hookup Sites | BA Services',
+    regions: 'Alabama · Indiana · Rhode Island',
+  },
+  'cabin-rentals': {
+    name: 'Cabin & Lodge Rentals',
+    seoTitle: 'Cabin & Lodge Rentals | BA Services',
+    regions: 'Rhode Island · Missouri · Michigan',
+  },
 }

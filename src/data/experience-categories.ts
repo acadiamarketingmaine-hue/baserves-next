@@ -1,5 +1,5 @@
 /**
- * The ten experience categories. One list so /experiences, /experiences/categories
+ * The twelve experience categories. One list so /experiences, /experiences/categories
  * and the footer cannot drift.
  *
  * Order matches the live /experiences grid: the six original categories stay in
@@ -88,6 +88,20 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategory[] = [
     blurb: 'Reservable shelters and pavilions, beach day passes, grills, and shaded picnic areas.',
     count: 9,
     image: '/images/tipsaw-lake/twin-oaks.jpg',
+  },
+  {
+    slug: 'rv-camping',
+    name: 'RV Camping',
+    blurb: 'Full-hookup pads, 30/50-amp service, pull-through sites, and dump stations.',
+    count: 6,
+    image: '/images/corinth-campground.jpg',
+  },
+  {
+    slug: 'cabin-rentals',
+    name: 'Cabin & Lodge Rentals',
+    blurb: 'Rustic and historic CCC cabins, motel rooms, bunkhouses, and group lodges.',
+    count: 5,
+    image: '/images/meramec-state-park/cabin-2.jpg',
   },
 ]
 

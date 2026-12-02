@@ -81,6 +81,8 @@ const ROUTES: [string, string, Freq, number][] = [
   // Category pages (experiences/categories/[category])
   ['/experiences/categories', '2026-12-01', 'monthly', 0.7],
   ['/experiences/categories/fishing', '2026-12-01', 'monthly', 0.7],
+  ['/experiences/categories/rv-camping', '2026-12-02', 'monthly', 0.7],
+  ['/experiences/categories/cabin-rentals', '2026-12-02', 'monthly', 0.7],
   ['/experiences/categories/swimming-and-beaches', '2026-12-01', 'monthly', 0.7],
   ['/experiences/categories/boating-and-boat-launches', '2026-12-01', 'monthly', 0.7],
   ['/experiences/categories/day-use-and-picnicking', '2026-12-01', 'monthly', 0.7],

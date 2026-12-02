@@ -23,7 +23,7 @@ import {
 import { BOOKING_ORIGIN } from '@/lib/booking'
 import { ACTIVITY_SLUGS, EXPERIENCE_CATEGORIES } from '@/data/experience-categories'
 
-const TITLE = 'Experiences by Activity: All 10 Categories | BA Services'
+const TITLE = 'Experiences by Activity: All 12 Categories | BA Services'
 const DESCRIPTION =
   'Fishing, swimming, boating, day-use, camping, hiking, and more: browse every way to spend a day at BA Services recreation areas in seven states.'
 
@@ -123,10 +123,10 @@ export default function CategoryIndexPage() {
           eyebrow="Experiences"
           title="Experiences by Activity"
           subhead="Fishing, swimming, boating, day use and every other reason to visit"
-          subline="Ten categories covering fishing, swimming, boating, camping, hiking and more."
+          subline="Twelve categories covering fishing, swimming, boating, camping, hiking and more."
           booking={{
             title: 'Browse Experiences',
-            text: 'Ten categories, a park behind every one, and live online dates.',
+            text: 'Twelve categories, a park behind every one, and live online dates.',
             availabilityCue: 'Live online dates at every park',
             cta: { label: 'Browse Categories', url: '#activity-categories', kind: 'internal' },
             phone: '+1 207 307-7903',
