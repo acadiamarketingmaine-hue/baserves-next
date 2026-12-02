@@ -261,21 +261,38 @@ export default async function ExperiencesPage() {
               primary={{ label: 'Browse All Categories', url: '/experiences/categories', kind: 'internal' }}
               secondary={[
                 { label: '7-State Planning Guide', url: '/campground-planning-guide', kind: 'internal', style: 'link' },
-                { label: 'RV Hookup & Group Guide', url: '/guides/rv-hookup-and-group-camping-guide', kind: 'internal', style: 'link' },
-                { label: 'RV Camping & Site Selection Guide', url: '/guides/rv-camping-hookups-site-selection-guide', kind: 'internal', style: 'link' },
-                { label: 'RV Hookups, Cabins & Boat Launch Guide', url: '/guides/rv-hookups-cabin-rentals-boat-launch-access-guide', kind: 'internal', style: 'link' },
-                { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide', kind: 'internal', style: 'link' },
-                { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide', kind: 'internal', style: 'link' },
-                { label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide', kind: 'internal', style: 'link' },
-                { label: 'Maine Trail & Wildlife Safety Guide', url: '/guides/maine-trail-hiking-wildlife-safety-guide', kind: 'internal', style: 'link' },
-                { label: 'Reservation Timing & Peak Season Guide', url: '/guides/campground-reservation-timing-peak-season-planning-guide', kind: 'internal', style: 'link' },
-                { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide', kind: 'internal', style: 'link' },
-                { label: 'Family, Pet & Accessible Maine Guide', url: '/guides/family-pet-friendly-accessible-maine-camping-guide', kind: 'internal', style: 'link' },
-                { label: 'Maine Winter Recreation & Snowshoeing Guide', url: '/guides/maine-winter-recreation-snowshoeing-off-season-access-guide', kind: 'internal', style: 'link' },
-                { label: 'First-Time Tent Camping in Maine Guide', url: '/guides/first-time-tent-camping-maine-gear-checklist-guide', kind: 'internal', style: 'link' },
                 { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
               ]}
             />
+            <div className="mt-10 rounded-xl border border-lake-line bg-white p-6 md:p-8">
+              <h3 className="font-lake-serif text-[20px] text-lake-ink">Planning &amp; Recreation Guides</h3>
+              <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3 text-[15px]">
+                {[
+                  { label: '7-State Campground Planning Guide', url: '/campground-planning-guide' },
+                  { label: 'RV Hookup & Group Camping Guide', url: '/guides/rv-hookup-and-group-camping-guide' },
+                  { label: 'RV Camping & Site Selection Guide', url: '/guides/rv-camping-hookups-site-selection-guide' },
+                  { label: 'RV Hookups, Cabins & Boat Launch Guide', url: '/guides/rv-hookups-cabin-rentals-boat-launch-access-guide' },
+                  { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide' },
+                  { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide' },
+                  { label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide' },
+                  { label: 'Maine Trail & Wildlife Safety Guide', url: '/guides/maine-trail-hiking-wildlife-safety-guide' },
+                  { label: 'Reservation Timing & Peak Season Guide', url: '/guides/campground-reservation-timing-peak-season-planning-guide' },
+                  { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide' },
+                  { label: 'Family, Pet & Accessible Maine Guide', url: '/guides/family-pet-friendly-accessible-maine-camping-guide' },
+                  { label: 'Maine Winter Recreation & Snowshoeing Guide', url: '/guides/maine-winter-recreation-snowshoeing-off-season-access-guide' },
+                  { label: 'First-Time Tent Camping in Maine Guide', url: '/guides/first-time-tent-camping-maine-gear-checklist-guide' },
+                ].map((g) => (
+                  <li key={g.url}>
+                    <Link
+                      href={g.url}
+                      className="inline-flex min-h-11 items-center text-lake-spruce underline decoration-lake-line decoration-1 underline-offset-[5px] hover:decoration-lake-spruce"
+                    >
+                      {g.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
