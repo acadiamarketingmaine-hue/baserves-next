@@ -101,18 +101,27 @@ export default function ProSiteWidgets({
     }
     const el = bannerRef.current;
     if (!el) return;
+    let lastVal = '';
     const apply = () => {
       const top = el.getBoundingClientRect().top;
       const fromBottom = Math.ceil(window.innerHeight - top + 12);
-      root.style.setProperty('--ba-banner-lift', `${Math.max(0, fromBottom)}px`);
+      const nextVal = `${Math.max(0, fromBottom)}px`;
+      if (nextVal !== lastVal) {
+        lastVal = nextVal;
+        root.style.setProperty('--ba-banner-lift', nextVal);
+      }
     };
     apply();
-    const ro = new ResizeObserver(apply);
+    const rafApply = () => requestAnimationFrame(apply);
+    const ro = new ResizeObserver(rafApply);
     ro.observe(el);
-    window.addEventListener('resize', apply);
+    const mo = new MutationObserver(rafApply);
+    mo.observe(root, { attributes: true, attributeFilter: ['style'] });
+    window.addEventListener('resize', rafApply);
     return () => {
       ro.disconnect();
-      window.removeEventListener('resize', apply);
+      mo.disconnect();
+      window.removeEventListener('resize', rafApply);
       root.style.setProperty('--ba-banner-lift', '0px');
     };
   }, [showConsent, customizeConsent]);
