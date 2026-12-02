@@ -19,24 +19,26 @@ export default function ActivityCategoryLinks({
   text?: string
   className?: string
 }) {
-  const categories = activityCategoriesFor(text ? [...features, text] : features)
+  const categories = activityCategoriesFor(text ? [...features, text] : features).slice(0, 2)
   if (categories.length === 0) return null
+
+  const linkClass = 'underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink'
+  const link = (category: (typeof categories)[number]) => (
+    <Link href={`/experiences/categories/${category.slug}`} className={linkClass}>
+      {category.name}
+    </Link>
+  )
 
   return (
     <p className={`text-[15px] leading-[1.6] text-lake-mute ${className}`}>
-      More by activity:{' '}
-      {categories.map((category, i) => (
-        <span key={category.slug}>
-          {i > 0 && <span aria-hidden="true"> · </span>}
-          <Link
-            href={`/experiences/categories/${category.slug}`}
-            className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
-          >
-            {category.name}
-          </Link>
-        </span>
-      ))}
-      .
+      {categories.length === 1 ? (
+        <>The {link(categories[0])} page lists every other BA Services area with the same option.</>
+      ) : (
+        <>
+          The {link(categories[0])} and {link(categories[1])} pages list every other BA Services area with the same
+          options.
+        </>
+      )}
     </p>
   )
 }
