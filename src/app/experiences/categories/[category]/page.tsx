@@ -763,6 +763,9 @@ export default async function CategoryPage({ params }: { params: { category: str
               ...(params.category === 'hiking'
                 ? [{ label: 'Maine Trail, Hiking & Wildlife Safety Guide', url: '/guides/maine-trail-hiking-wildlife-safety-guide', kind: 'internal' as const, style: 'link' as const }]
                 : []),
+              ...(params.category === 'campground-rentals' || params.category === 'scenic-drives'
+                ? [{ label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide', kind: 'internal' as const, style: 'link' as const }]
+                : []),
               ...(params.category === 'campground-rentals'
                 ? [{ label: 'Reservation FAQs', url: '/faq', kind: 'internal' as const, style: 'link' as const }]
                 : []),

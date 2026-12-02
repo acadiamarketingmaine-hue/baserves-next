@@ -236,6 +236,10 @@ export default function CategoryIndexPage() {
                 <Link href="/guides/maine-day-use-parks-swimming-beaches-pavilions-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
                   Maine Day-Use, Beaches &amp; Pavilions Guide
                 </Link>
+                , our{' '}
+                <Link href="/guides/maine-fall-foliage-shoulder-season-camping-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+                  Maine Fall Foliage &amp; Shoulder-Season Camping Guide
+                </Link>
                 , or{' '}
                 <Link href="/pricing" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
                   compare published rates

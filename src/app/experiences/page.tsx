@@ -266,6 +266,7 @@ export default async function ExperiencesPage() {
                 { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Trail & Wildlife Safety Guide', url: '/guides/maine-trail-hiking-wildlife-safety-guide', kind: 'internal', style: 'link' },
+                { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide', kind: 'internal', style: 'link' },
                 { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
               ]}
             />

@@ -189,7 +189,10 @@ export default function CanalBridgePage() {
           <SectionActions
             className="mt-8 md:mt-10"
             primary={BOOK}
-            secondary={[{ label: 'Get directions', url: mapsUrl(COORDS.lat, COORDS.lng), kind: 'external' }]}
+            secondary={[
+              { label: 'Get directions', url: mapsUrl(COORDS.lat, COORDS.lng), kind: 'external' },
+              { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide', kind: 'internal', style: 'link' },
+            ]}
           />
           <p className="mt-4 text-sm text-lake-mute">Reserve your campsite at Canal Bridge Campground on the Saco River.</p>
         </IntroFacts>
