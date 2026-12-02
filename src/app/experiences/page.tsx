@@ -261,6 +261,7 @@ export default async function ExperiencesPage() {
               primary={{ label: 'Browse All Categories', url: '/experiences/categories', kind: 'internal' }}
               secondary={[
                 { label: '7-State Planning Guide', url: '/campground-planning-guide', kind: 'internal', style: 'link' },
+                { label: 'RV Hookup & Group Guide', url: '/guides/rv-hookup-and-group-camping-guide', kind: 'internal', style: 'link' },
                 { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
               ]}
             />
