@@ -267,6 +267,7 @@ export default async function ExperiencesPage() {
                 { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Trail & Wildlife Safety Guide', url: '/guides/maine-trail-hiking-wildlife-safety-guide', kind: 'internal', style: 'link' },
+                { label: 'Reservation Timing & Peak Season Guide', url: '/guides/campground-reservation-timing-peak-season-planning-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide', kind: 'internal', style: 'link' },
                 { label: 'Family, Pet & Accessible Maine Guide', url: '/guides/family-pet-friendly-accessible-maine-camping-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Winter Recreation & Snowshoeing Guide', url: '/guides/maine-winter-recreation-snowshoeing-off-season-access-guide', kind: 'internal', style: 'link' },
