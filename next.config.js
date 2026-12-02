@@ -186,7 +186,12 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/:hub(blog|guides)/:path*',
+        source: '/blog/:path*',
+        destination: '/experiences',
+        permanent: true,
+      },
+      {
+        source: '/guides/:path((?!rv-hookup-and-group-camping-guide$).*)',
         destination: '/experiences',
         permanent: true,
       },
