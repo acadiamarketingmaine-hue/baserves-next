@@ -228,7 +228,7 @@ export default async function TipsawLakePage() {
           availability={{ place: content.name }}
           placeName={content.name}
           siblings={[
-            ...siblingsFor('/tipsaw-lake-recreation-area'),
+            ...(siblingsFor('/tipsaw-lake-recreation-area') ?? []),
             { label: 'RV Camping & Site Selection Guide', href: '/guides/rv-camping-hookups-site-selection-guide' },
           ]}
         />

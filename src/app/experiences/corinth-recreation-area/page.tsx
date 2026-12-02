@@ -294,7 +294,7 @@ export default function CorinthPage() {
           availability={{ place: 'Corinth Recreation Area' }}
           placeName="Corinth Recreation Area"
           siblings={[
-            ...siblingsFor('/experiences/corinth-recreation-area'),
+            ...(siblingsFor('/experiences/corinth-recreation-area') ?? []),
             { label: 'RV Camping & Site Selection Guide', href: '/guides/rv-camping-hookups-site-selection-guide' },
           ]}
         />
