@@ -767,7 +767,15 @@ export default async function CategoryPage({ params }: { params: { category: str
                 ? [{ label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide', kind: 'internal' as const, style: 'link' as const }]
                 : []),
               ...(params.category === 'campground-rentals'
-                ? [{ label: 'Reservation FAQs', url: '/faq', kind: 'internal' as const, style: 'link' as const }]
+                ? [
+                    { label: 'Reservation FAQs', url: '/faq', kind: 'internal' as const, style: 'link' as const },
+                    {
+                      label: 'Family, Pet & Accessible Maine Guide',
+                      url: '/guides/family-pet-friendly-accessible-maine-camping-guide',
+                      kind: 'internal' as const,
+                      style: 'link' as const,
+                    },
+                  ]
                 : []),
             ]}
           />

@@ -26,6 +26,7 @@ const ROUTES: [string, string, Freq, number][] = [
   ['/guides/maine-day-use-parks-swimming-beaches-pavilions-guide', '2026-12-02', 'monthly', 0.8],
   ['/guides/maine-trail-hiking-wildlife-safety-guide', '2026-12-02', 'monthly', 0.8],
   ['/guides/maine-fall-foliage-shoulder-season-camping-guide', '2026-12-02', 'monthly', 0.8],
+  ['/guides/family-pet-friendly-accessible-maine-camping-guide', '2026-12-02', 'monthly', 0.8],
   ['/states', '2026-11-29', 'weekly', 0.9],
   // State hubs (/states/[state]) — one per state with camping or recreation
   ['/states/alabama', '2026-12-01', 'monthly', 0.8],
