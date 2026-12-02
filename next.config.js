@@ -194,7 +194,7 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/guides/:path((?!rv-hookup-and-group-camping-guide$|maine-recreation-seasonal-access-day-use-guide$|maine-lake-access-boating-kayaking-guide$|maine-day-use-parks-swimming-beaches-pavilions-guide$|maine-trail-hiking-wildlife-safety-guide$|maine-fall-foliage-shoulder-season-camping-guide$|family-pet-friendly-accessible-maine-camping-guide$).*)',
+        source: '/guides/:path((?!rv-hookup-and-group-camping-guide$|maine-recreation-seasonal-access-day-use-guide$|maine-lake-access-boating-kayaking-guide$|maine-day-use-parks-swimming-beaches-pavilions-guide$|maine-trail-hiking-wildlife-safety-guide$|maine-fall-foliage-shoulder-season-camping-guide$|family-pet-friendly-accessible-maine-camping-guide$|maine-winter-recreation-snowshoeing-off-season-access-guide$).*)',
         destination: '/experiences',
         permanent: true,
       },
