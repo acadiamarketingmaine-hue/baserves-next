@@ -432,7 +432,7 @@ const categoryData: Record<string, any> = {
     seoDescription:
       'Compare RV sites with water, 30/50-amp electric and sewer at BA Services campgrounds in AL, IN and RI. See hookups, dump stations and book online.',
     ctaLabel: 'Find an RV Site',
-    image: '/images/corinth-campground.jpg',
+    image: '/images/clear-creek-camping.jpg',
     extraFacts: [{ key: 'states', value: '3', label: 'States' }],
     steps: [
       {
@@ -477,7 +477,7 @@ const categoryData: Record<string, any> = {
       },
     ],
     experiences: [
-      { name: 'Corinth Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Water, sewer, 30/50-amp electric', price: '52 full-hookup + 10 tent', image: '/images/corinth-campground.jpg', href: '/experiences/corinth-recreation-area' },
+      { name: 'Corinth Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Water, sewer, 30/50-amp electric', price: '52 full-hookup + 10 tent', image: '/images/corinth-camping-loop.jpg', href: '/experiences/corinth-recreation-area' },
       { name: 'Clear Creek Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Water, 30/50-amp electric', price: '102 sites; 11 pull-through, 32 double', image: '/images/clear-creek-camping.jpg', href: '/experiences/clear-creek-recreation-area' },
       { name: 'Tipsaw Lake Recreation Area', location: 'Hoosier National Forest, IN', duration: 'Water and electric; dump station', price: '49 sites; 11-site Catbrier RV loop', image: '/images/tipsaw-lake/campsite2.jpg', href: '/tipsaw-lake-recreation-area' },
       { name: 'Hardin Ridge Recreation Area', location: 'Monroe Lake, IN', duration: 'Electric and primitive sites', price: '195 campsites', image: '/images/hardin-ridge/campsite.jpg', href: '/hardin-ridge-recreation-area' },

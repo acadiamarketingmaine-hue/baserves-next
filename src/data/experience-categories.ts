@@ -94,7 +94,7 @@ export const EXPERIENCE_CATEGORIES: ExperienceCategory[] = [
     name: 'RV Camping',
     blurb: 'Full-hookup pads, 30/50-amp service, pull-through sites, and dump stations.',
     count: 6,
-    image: '/images/corinth-campground.jpg',
+    image: '/images/clear-creek-camping.jpg',
   },
   {
     slug: 'cabin-rentals',
