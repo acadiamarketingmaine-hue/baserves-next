@@ -4,6 +4,7 @@ import AssistantChat from '@/components/AssistantChat'
 import { ReaderProvider, ReaderPill } from '@/components/reader'
 import { A11yWidget, A11Y_PREPAINT_SCRIPT } from '@/components/a11y'
 import ProSiteWidgets from '@/components/ProSiteWidgets'
+import PdfViewerModal from '@/components/PdfViewerModal'
 import Analytics from '@/components/Analytics'
 
 export const metadata: Metadata = {
@@ -84,6 +85,7 @@ export default function RootLayout({
             <div data-a11y-scale-root>{children}</div>
             <AssistantChat />
             <ReaderPill />
+            <PdfViewerModal />
             <ProSiteWidgets accentColor="#1a472a" privacyHref="/privacy" mobileBottomOffset={76} />
           </A11yWidget>
         </ReaderProvider>

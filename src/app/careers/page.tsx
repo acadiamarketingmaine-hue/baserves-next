@@ -178,7 +178,7 @@ export default function CareersPage() {
                 </a>
                 <a
                   href="/employment-application.pdf"
-                  download="BA Services - Employment Application.pdf"
+                  data-pdf-title="BA Services — Employment Application"
                   className={pillGhostLight}
                 >
                   Download PDF Application
@@ -331,7 +331,7 @@ export default function CareersPage() {
                 </p>
                 <a
                   href="/employment-application.pdf"
-                  download="BA Services - Employment Application.pdf"
+                  data-pdf-title="BA Services — Employment Application"
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-lake-spruce px-7 text-sm font-medium text-lake-paper hover:bg-lake-spruce-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
