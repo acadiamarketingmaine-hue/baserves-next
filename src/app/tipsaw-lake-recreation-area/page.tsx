@@ -227,7 +227,10 @@ export default async function TipsawLakePage() {
           secondary={ctas.footerForest}
           availability={{ place: content.name }}
           placeName={content.name}
-          siblings={siblingsFor('/tipsaw-lake-recreation-area')}
+          siblings={[
+            ...siblingsFor('/tipsaw-lake-recreation-area'),
+            { label: 'RV Camping & Site Selection Guide', href: '/guides/rv-camping-hookups-site-selection-guide' },
+          ]}
         />
         <StickyBooking name={content.name} cta={ctas.hero} phone={phone} />
       </LakesideShell>
