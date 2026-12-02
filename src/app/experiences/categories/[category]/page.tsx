@@ -608,6 +608,15 @@ export async function generateMetadata({ params }: { params: { category: string 
   }
 }
 
+// Unknown slugs are answered by Next's own 404 path (root layout + not-found.tsx in the
+// server HTML). A notFound() thrown from the page instead serves an empty
+// <html id="__next_error__"> shell until JavaScript runs.
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return Object.keys(categoryData).map((category) => ({ category }))
+}
+
 export default async function CategoryPage({ params }: { params: { category: string } }) {
   const category = categoryData[params.category]
 

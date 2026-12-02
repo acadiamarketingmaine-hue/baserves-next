@@ -40,6 +40,15 @@ const PAGES: Record<string, () => JSX.Element> = {
   'preventive-maintenance-and-repairs': PreventiveMaintenanceRepairsPage,
 }
 
+// Unknown slugs are answered by Next's own 404 path (root layout + not-found.tsx in the
+// server HTML). A notFound() thrown from the page instead serves an empty
+// <html id="__next_error__"> shell until JavaScript runs.
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return Object.keys(PAGES).map((slug) => ({ slug }))
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const meta = META[params.slug]
   if (!meta) {

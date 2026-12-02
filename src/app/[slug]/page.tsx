@@ -34,6 +34,15 @@ import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCatego
 // everything else 404s here exactly as it does today - see the comment on the
 // constant for why this route cannot simply serve whatever has defaults.
 
+// Unknown slugs are answered by Next's own 404 path (root layout + not-found.tsx in the
+// server HTML). A notFound() thrown from the page instead serves an empty
+// <html id="__next_error__"> shell until JavaScript runs.
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return SLUG_TEMPLATE_SLUGS.map((slug) => ({ slug }))
+}
+
 /** The content this template renders, or undefined if the slug is not its to serve. */
 async function templateContent(slug: string) {
   if (!SLUG_TEMPLATE_SLUGS.includes(slug)) return undefined

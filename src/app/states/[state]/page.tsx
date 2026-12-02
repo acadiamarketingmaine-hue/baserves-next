@@ -52,6 +52,8 @@ interface ExtraCampground {
 
 const PHONE = '+1 207 307-7903'
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return STATE_HUBS.map((group) => ({ state: group.slug }))
 }
