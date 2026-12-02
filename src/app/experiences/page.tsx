@@ -263,6 +263,7 @@ export default async function ExperiencesPage() {
                 { label: '7-State Planning Guide', url: '/campground-planning-guide', kind: 'internal', style: 'link' },
                 { label: 'RV Hookup & Group Guide', url: '/guides/rv-hookup-and-group-camping-guide', kind: 'internal', style: 'link' },
                 { label: 'RV Camping & Site Selection Guide', url: '/guides/rv-camping-hookups-site-selection-guide', kind: 'internal', style: 'link' },
+                { label: 'RV Hookups, Cabins & Boat Launch Guide', url: '/guides/rv-hookups-cabin-rentals-boat-launch-access-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide', kind: 'internal', style: 'link' },
                 { label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide', kind: 'internal', style: 'link' },
