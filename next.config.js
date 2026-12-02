@@ -20,6 +20,9 @@ const contentImageHosts = (process.env.CONTENT_IMAGE_HOSTS || '')
 const nextConfig = {
   output: 'standalone',
   deploymentId: process.env.NEXT_DEPLOYMENT_ID || 'dev',
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     // Pictures are served and resized by Cloudflare Images; see cloudflare-image-loader.js.
     // Source photos are at most 2048px wide; never advertise a candidate larger than that.

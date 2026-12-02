@@ -54,6 +54,8 @@ export default function RootLayout({
             stylesheet link starts in the first HTML response, and the two
             preconnects open the TLS connections while the HTML is still
             parsing. Keep them here rather than back in globals.css. */}
+        <link rel="preconnect" href="https://imagedelivery.net" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://imagedelivery.net" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
