@@ -1235,11 +1235,11 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
             page — and that intrinsic width shifts a few px once the serif
             headline's webfont finishes loading, which was a measurable
             source of home's CLS. */}
-        <div className="relative z-10 container-custom w-full px-6 pt-28 pb-24 md:pb-0">
+        <div className="relative z-10 container-custom w-full px-6 pt-20 pb-48 sm:pt-28 sm:pb-24 md:pb-0">
           <div className="max-w-3xl">
             <a
               href="tel:+12073077903"
-              className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-8 animate-fade-in motion-reduce:animate-none hover:bg-white/20 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-5 sm:mb-8 animate-fade-in motion-reduce:animate-none hover:bg-white/20 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -1254,11 +1254,11 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
             <h2 className="text-xl md:text-2xl font-semibold text-white mb-4 drop-shadow-md">
               Parks and recreation areas, ready when you are.
             </h2>
-            <p className="text-lg text-white/90 leading-relaxed mb-10 max-w-xl animate-fade-in-up motion-reduce:animate-none delay-200 drop-shadow-md">
+            <p className="text-lg text-white/90 leading-relaxed mb-6 sm:mb-10 max-w-xl animate-fade-in-up motion-reduce:animate-none delay-200 drop-shadow-md">
               Well-kept facilities and unspoiled scenery at every managed site.
             </p>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 animate-fade-in-up motion-reduce:animate-none delay-300">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-4 animate-fade-in-up motion-reduce:animate-none delay-300">
               <a
                 href="/experiences"
                 className={`${pillLight} text-lg`}

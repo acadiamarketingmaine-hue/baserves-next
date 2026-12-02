@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import AssistantChat from '@/components/AssistantChat'
 import { ReaderProvider, ReaderPill } from '@/components/reader'
-import { A11yWidget, A11Y_PREPAINT_SCRIPT } from '@/components/a11y'
+import { A11Y_PREPAINT_SCRIPT } from '@/components/a11y'
 import ProSiteWidgets from '@/components/ProSiteWidgets'
 import PdfViewerModal from '@/components/PdfViewerModal'
 import Analytics from '@/components/Analytics'
@@ -71,23 +71,11 @@ export default function RootLayout({
             src/components/a11y/prepaint.ts. */}
         <script dangerouslySetInnerHTML={{ __html: A11Y_PREPAINT_SCRIPT }} />
         <ReaderProvider>
-          {/* A11yWidget provides the shared open/close panel state, so both
-              the floating launcher (rendered by A11yWidget itself, desktop
-              only) and the header icon button (rendered inside {children},
-              via Navigation.tsx, on narrower screens) can open the same
-              dialog. It has to wrap {children} for that context to reach
-              Navigation. */}
-          <A11yWidget>
-            {/* Only the page content scales with the text-size control (CSS
-                `zoom` on this wrapper, driven by --a11y-zoom — see globals.css).
-                The launcher/panel/chat/pills below are siblings, so they never
-                scale or reflow with it. */}
             <div data-a11y-scale-root>{children}</div>
             <AssistantChat />
             <ReaderPill />
             <PdfViewerModal />
-            <ProSiteWidgets accentColor="#1a472a" privacyHref="/privacy" mobileBottomOffset={76} />
-          </A11yWidget>
+            <ProSiteWidgets accentColor="#1a472a" privacyHref="/privacy" mobileBottomOffset={12} />
         </ReaderProvider>
       </body>
     </html>

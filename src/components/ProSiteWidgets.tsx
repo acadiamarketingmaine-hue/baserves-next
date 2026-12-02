@@ -325,7 +325,7 @@ export default function ProSiteWidgets({
           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
         @media (max-width: 767px) {
-          .psw-trigger-wrap { bottom: max(${mobileBottomOffset}px, var(--ba-banner-lift, 0px)); ${position === 'left' ? 'left: 12px;' : 'right: 12px;'} }
+          .psw-trigger-wrap { bottom: max(${mobileBottomOffset}px, var(--ba-bookbar-lift, 0px), var(--ba-banner-lift, 0px)); ${position === 'left' ? 'left: 12px;' : 'right: 12px;'} }
         }
         .psw-trigger {
           width: 44px;
@@ -427,7 +427,9 @@ export default function ProSiteWidgets({
             right: 12px;
             width: auto;
             max-width: none;
-            bottom: ${mobileBottomOffset}px;
+            bottom: max(${mobileBottomOffset}px, var(--ba-bookbar-lift, 0px));
+            padding: 10px 12px;
+            font-size: 12px;
           }
         }
         .psw-btn-primary {
