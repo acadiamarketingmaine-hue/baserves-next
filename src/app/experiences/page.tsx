@@ -259,7 +259,10 @@ export default async function ExperiencesPage() {
             <SectionActions
               className="mt-10"
               primary={{ label: 'Browse All Categories', url: '/experiences/categories', kind: 'internal' }}
-              secondary={[{ label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' }]}
+              secondary={[
+                { label: '7-State Planning Guide', url: '/campground-planning-guide', kind: 'internal', style: 'link' },
+                { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
+              ]}
             />
           </div>
         </section>

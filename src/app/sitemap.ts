@@ -19,6 +19,7 @@ const ROUTES: [string, string, Freq, number][] = [
   ['/reviews', '2026-12-02', 'monthly', 0.8],
   ['/faq', '2026-11-29', 'monthly', 0.7],
   ['/experiences', '2026-04-24', 'weekly', 0.9],
+  ['/campground-planning-guide', '2026-12-02', 'monthly', 0.8],
   ['/states', '2026-11-29', 'weekly', 0.9],
   // State hubs (/states/[state]) — one per state with camping or recreation
   ['/states/alabama', '2026-12-01', 'monthly', 0.8],
