@@ -15,6 +15,8 @@ import { LakesideShell, SectionActions, Eyebrow, bandPaper, bandTint, pillLight,
 const PropertyMap = dynamic(() => import('@/components/PropertyMap'), { ssr: false })
 import ScopeAccordion from '@/components/ScopeAccordion'
 import SocialFeedSection from '@/components/SocialFeedSection'
+import CampsiteFinder from '@/components/home/CampsiteFinder'
+import ContractPortfolio from '@/components/home/ContractPortfolio'
 import type { SocialFeedPost } from '@/lib/social-feed'
 
 // All featured destinations — 3 shown at a time, auto-advancing every 6
@@ -1073,9 +1075,11 @@ interface HomeClientProps {
    *  component, so there's nothing to mismatch. */
   featuredDateKey: string
   socialPosts?: SocialFeedPost[]
+  /** utahRestAreas.length / iowaRestAreas.length, counted on the server. */
+  restAreas: { utah: number; iowa: number }
 }
 
-export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeClientProps) {
+export default function HomeClient({ featuredDateKey, socialPosts = [], restAreas }: HomeClientProps) {
   const [statsVisible, setStatsVisible] = useState(false)
   const statsRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -1330,6 +1334,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
         </div>
       </section>
 
+      {/* Plan Your Stay: state + amenity finder over the park list below */}
+      <CampsiteFinder states={statesData} locations={allLocations} />
+
       {/* Explore by State */}
       <StatesGrid />
 
@@ -1524,6 +1531,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
           </div>
         </div>
       </section>
+
+      {/* Contract portfolio: the ten contracts the accordion below folds away */}
+      <ContractPortfolio states={statesData} restAreas={restAreas} />
 
       {/* State Department of Transportation Contracts */}
       <section className={`py-16 ${bandPaper}`}>

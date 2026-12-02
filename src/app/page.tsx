@@ -4,6 +4,8 @@ import { PageSchema } from '@/components/SchemaMarkup'
 import { videoObject } from '@/lib/schema'
 import { utcDateKey } from '@/lib/featured-rotation'
 import { getSocialFeed } from '@/lib/social-feed'
+import { iowaRestAreas } from '@/data/iowa-rest-areas'
+import { utahRestAreas } from '@/data/utah-rest-areas'
 
 export const metadata: Metadata = {
   alternates: {
@@ -42,7 +44,11 @@ export default async function HomePage() {
           }),
         ]}
       />
-      <HomeClient featuredDateKey={featuredDateKey} socialPosts={socialPosts} />
+      <HomeClient
+        featuredDateKey={featuredDateKey}
+        socialPosts={socialPosts}
+        restAreas={{ utah: utahRestAreas.length, iowa: iowaRestAreas.length }}
+      />
     </>
   )
 }
