@@ -191,7 +191,7 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/guides/:path((?!rv-hookup-and-group-camping-guide$).*)',
+        source: '/guides/:path((?!rv-hookup-and-group-camping-guide$|maine-recreation-seasonal-access-day-use-guide$|maine-lake-access-boating-kayaking-guide$).*)',
         destination: '/experiences',
         permanent: true,
       },
