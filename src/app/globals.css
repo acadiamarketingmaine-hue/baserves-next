@@ -648,3 +648,10 @@ select.field-miss {
 a, button, input, select, textarea, summary, [role="button"] {
   touch-action: manipulation;
 }
+
+/* Ensure all tel: links meet 44px minimum tap target height */
+a[href^="tel:"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
