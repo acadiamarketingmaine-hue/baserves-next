@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import ContactForm from '@/components/ContactForm'
@@ -109,9 +110,13 @@ export default function ContactPage() {
         {/* Band 1: Hook */}
         <section data-lk-hero-section="" className="relative pt-32 pb-16 bg-lake-spruce overflow-hidden">
           {/* CSS background keeps the lakeside wash without a priority fill Image as LCP */}
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-20"
-            style={{ backgroundImage: "url('/images/long-lake/weddings/lake-dock-wide.jpg')" }}
+          <Image
+            src="/images/long-lake/weddings/lake-dock-wide.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-20"
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>

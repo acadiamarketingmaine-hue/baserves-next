@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import Navigation from '@/components/Navigation'
 import { ALL_REST_AREAS, CAMPGROUND_SITES, siteForFareharborItem } from '@/data/managers'
 import Footer from '@/components/Footer'
@@ -214,9 +215,13 @@ export default function LeaveReviewPage() {
       <LakesideShell>
         {/* Band 1: Hook — Clean Above-the-Fold Hero */}
         <section className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-20"
-            style={{ backgroundImage: "url('/images/Burlingame1-2048x1365.jpg')" }}
+          <Image
+            src="/images/Burlingame1-2048x1365.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-20"
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>

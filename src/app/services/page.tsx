@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import ServiceAccordion from '@/components/ServiceAccordion'
@@ -145,9 +146,13 @@ export default function ServicesPage() {
       <LakesideShell>
         {/* Band 1: Hook — Clean Above-the-Fold Hero */}
         <section data-lk-hero-section="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-20"
-            style={{ backgroundImage: "url('/images/Burlingame2-1536x1152.jpg')" }}
+          <Image
+            src="/images/Burlingame2-1536x1152.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-20"
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>

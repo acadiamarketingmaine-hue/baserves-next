@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { PageSchema } from '@/components/SchemaMarkup'
@@ -139,9 +140,13 @@ export default function SmallBusinessConnectionPage() {
       <LakesideShell>
         {/* Band 1: Hook — Clean Above-the-Fold Hero */}
         <section className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-20"
-            style={{ backgroundImage: "url('/images/long-lake/fall-foliage.jpg')" }}
+          <Image
+            src="/images/long-lake/fall-foliage.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-20"
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>
