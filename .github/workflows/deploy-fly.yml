@@ -1,0 +1,42 @@
+name: Deploy to Fly.io
+
+on:
+  push:
+    branches: [fly]
+  workflow_dispatch:
+
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Carry previous hashed static assets
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          if flyctl ssh console -q -a baserves-next -C "tar -C /app/.next -cz static" > .prev-next-static.tgz 2>/dev/null && [ -s .prev-next-static.tgz ]; then
+            echo "Packed previous .next/static ($(wc -c < .prev-next-static.tgz) bytes)"
+          else
+            tar -czf .prev-next-static.tgz --files-from /dev/null
+            echo "Created empty .prev-next-static.tgz fallback"
+          fi
+
+      - name: Deploy to Fly.io
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          ARGS=(
+            --remote-only
+            --strategy bluegreen
+            --yes
+            --build-arg "NEXT_DEPLOYMENT_ID=${GITHUB_SHA::7}"
+          )
+          flyctl deploy --depot=true "${ARGS[@]}" || flyctl deploy --depot=false "${ARGS[@]}"

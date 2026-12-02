@@ -18,7 +18,7 @@ primary_region = "ewr"   # Newark: closest Fly region to Maine
   NODE_ENV = "production"
   PORT = "3000"
   HOSTNAME = "0.0.0.0"
-  NEXT_DEPLOYMENT_ID = "a28018f"
+  NEXT_DEPLOYMENT_ID = "0cfb950"
 
 [deploy]
   # Keep the old machine serving until the new one passes its health check. The default

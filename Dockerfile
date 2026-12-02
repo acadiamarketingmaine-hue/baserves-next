@@ -5,7 +5,7 @@ FROM node:${NODE_VERSION}-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1 CI=1
 COPY package.json package-lock.json* pnpm-lock.yaml* yarn.lock* ./
-RUN if [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile; \
+RUN --mount=type=cache,target=/root/.npm if [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile; \
     elif [ -f yarn.lock ]; then corepack enable && yarn install --frozen-lockfile; \
     else npm ci --no-audit --no-fund; fi
 COPY . .
@@ -18,7 +18,7 @@ ARG NEXT_DEPLOYMENT_ID
 ENV NEXT_DEPLOYMENT_ID=$NEXT_DEPLOYMENT_ID
 # NEXT_DEPLOYMENT_ID (?dpl= skew guard) must never be the 'dev' fallback: scripts/deploy-fly.sh
 # passes the deployed commit's short sha; a plain deploy gets a unique per-build id instead.
-RUN set -eu; \
+RUN --mount=type=cache,target=/app/.next/cache set -eu; \
     DEPLOYMENT_ID="${NEXT_DEPLOYMENT_ID:-}"; \
     case "$DEPLOYMENT_ID" in ""|dev) DEPLOYMENT_ID="auto-$(date +%s)";; esac; \
     export NEXT_DEPLOYMENT_ID="$DEPLOYMENT_ID"; \
