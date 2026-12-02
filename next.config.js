@@ -198,6 +198,52 @@ const nextConfig = {
         destination: '/experiences',
         permanent: true,
       },
+      {
+        // Legacy / mistyped URLs surfaced in GSC 120d coverage audit (Dec 2 2026).
+        source: '/home',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/downloads/long-lake/weddings.pdf',
+        destination: '/long-lake-outdoor-center/weddings',
+        permanent: true,
+      },
+      {
+        source: '/experiences/categories/10450',
+        destination: '/experiences/categories',
+        permanent: true,
+      },
+      {
+        source: '/experiences/clear-creek-area',
+        destination: '/experiences/clear-creek-recreation-area',
+        permanent: true,
+      },
+      {
+        source: '/experiences/yankee-springs-recreation-area',
+        destination: '/yankee-springs-recreation-area',
+        permanent: true,
+      },
+      {
+        source: '/yankee-springs-area',
+        destination: '/yankee-springs-recreation-area',
+        permanent: true,
+      },
+      {
+        source: '/indian-celina-lakes-reteation-area',
+        destination: '/indian-celina-lakes-recreation-area',
+        permanent: true,
+      },
+      {
+        source: '/monongahela-national-forest/spruce-knob-lake',
+        destination: '/monongahela-national-forest/spruce-knob-lake-campground',
+        permanent: true,
+      },
+      {
+        source: '/tipsaw-lake-rea-1553248621532656038',
+        destination: '/tipsaw-lake-recreation-area',
+        permanent: true,
+      },
     ]
   },
 }
