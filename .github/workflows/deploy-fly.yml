@@ -11,6 +11,10 @@ on:
         options: [auto, local]
         default: auto
 
+permissions:
+  contents: read
+  actions: read
+
 concurrency:
   group: fly-deploy
   cancel-in-progress: false
@@ -22,9 +26,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Skip if this commit already deployed
+        id: dedupe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            n="$(gh run list -R "$GITHUB_REPOSITORY" --workflow deploy-fly.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq length || echo 0)"
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "This commit was already deployed by an earlier run (main and fly pushed together); skipping."
+            fi
+          fi
+
       - uses: superfly/flyctl-actions/setup-flyctl@master
+        if: steps.dedupe.outputs.skip != 'true'
 
       - name: Carry previous hashed static assets
+        if: steps.dedupe.outputs.skip != 'true'
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
         run: |
@@ -45,6 +64,7 @@ jobs:
           fi
 
       - name: Deploy to Fly.io
+        if: steps.dedupe.outputs.skip != 'true'
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
           BUILDER: ${{ inputs.builder }}
@@ -76,6 +96,7 @@ jobs:
           exit "$rc"
 
       - name: Verify live
+        if: steps.dedupe.outputs.skip != 'true'
         run: |
           for i in 1 2 3 4 5 6; do
             code="$(curl -sL -o /dev/null -w '%{http_code}' --max-time 20 "https://baserves-next.fly.dev/" || true)"
