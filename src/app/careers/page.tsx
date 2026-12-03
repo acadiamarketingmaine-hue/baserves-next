@@ -236,8 +236,8 @@ export default function CareersPage() {
               <Eyebrow label="Open Positions" rule className="mb-4 flex flex-col items-center" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>Current Opportunities</h2>
               <p className="max-w-2xl mx-auto text-[16px] leading-[1.65] text-lake-mute md:text-[17px]">
-                We&apos;re hiring seasonal and full-time staff. Learn more about our{' '}
-                <Link href="/services" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">management services</Link>.
+                We&apos;re hiring seasonal and full-time staff. Explore the places in our{' '}
+                <Link href="/experiences" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">recreation areas</Link>.
               </p>
             </div>
 
@@ -259,6 +259,9 @@ export default function CareersPage() {
             <p className="mt-10 text-center text-[16px] leading-[1.65] text-lake-mute md:text-[17px]">
               Don&apos;t see a position that fits? We&apos;re always interested in hearing from reliable outdoor professionals.
             </p>
+            <p className="mt-6 text-center text-[16px] leading-[1.65] text-lake-mute">
+              Considering a host season? Read the <Link href="/guides/campground-host-work-camper-guide" className="underline underline-offset-4">campground host guide</Link> and our <Link href="/guides/2027-seasonal-campground-host-application-checklist" className="underline underline-offset-4">2027 application checklist</Link> before you apply.
+            </p>
             <SectionActions
               className="mt-6"
               align="center"
@@ -275,6 +278,7 @@ export default function CareersPage() {
               <Eyebrow label="Hiring Process" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>How Applying Works</h2>
             </div>
+            <p className="mb-8 max-w-2xl text-lake-mute">Explore the <Link href="/states" className="underline underline-offset-4">nine states where we work</Link>, then name the property and season that fit your plans.</p>
             <div className="grid md:grid-cols-3 gap-6">
               {hiringSteps.map((item) => (
                 <div key={item.step} className="rounded-md border border-lake-line bg-lake-paper/40 p-6">
@@ -294,6 +298,7 @@ export default function CareersPage() {
               <Eyebrow label="Applicant Questions" rule className="mb-4 flex flex-col items-center" />
               <h2 className={`${h2Class} text-lake-ink`}>Careers FAQ</h2>
             </div>
+            <p className="mb-6 text-lake-mute">Learn more <Link href="/about" className="underline underline-offset-4">about BA Services</Link> and the teams behind these properties.</p>
             <div className="divide-y divide-lake-line border-t border-b border-lake-line">
               {careersFaqs.map((item) => (
                 <div key={item.question} className="py-6">

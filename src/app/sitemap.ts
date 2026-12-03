@@ -26,6 +26,7 @@ const ROUTES: [string, string, Freq, number][] = [
   ['/guides/national-forest-camping-etiquette-fire-safety', '2026-12-03', 'monthly', 0.8],
   ['/guides/national-forest-group-camping-pavilion-reservations', '2026-12-03', 'monthly', 0.8],
   ['/guides/campground-host-work-camper-guide', '2026-12-03', 'monthly', 0.8],
+  ['/guides/2027-seasonal-campground-host-application-checklist', '2026-12-04', 'monthly', 0.8],
   ['/guides/municipal-state-park-campground-management-partner-guide', '2026-12-04', 'monthly', 0.8],
   ['/guides/ada-accessible-camping-group-pavilions-multi-family-planning-guide', '2026-12-04', 'monthly', 0.8],
   ['/government-concession-rfp-partner-guide', '2026-12-03', 'monthly', 0.8],

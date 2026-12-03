@@ -351,6 +351,7 @@ export default function CampgroundHostWorkCamperGuidePage() {
           </div>
         </section>
 
+        <p className={`${frame} py-6 text-lake-mute`}>Preparing for next season? Use our <Link href="/guides/2027-seasonal-campground-host-application-checklist" className={link}>2027 campground host application checklist</Link> to gather your dates, location choices, and travel details.</p>
         <section id="apply" className="py-14 md:py-24 scroll-mt-28">
           <div className={frame}>
             <SectionHeader
