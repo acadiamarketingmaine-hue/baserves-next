@@ -35,4 +35,4 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
   sleep 3
 done
 [ -n "$RUN" ] || { echo "No Actions run found for $SHA; check: gh run list --workflow deploy-fly.yml" >&2; exit 1; }
-exec gh run watch "$RUN" --exit-status
+exec gh run watch "$RUN" --exit-status --interval 30

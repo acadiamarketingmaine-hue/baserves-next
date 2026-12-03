@@ -4,6 +4,12 @@ on:
   push:
     branches: [fly]
   workflow_dispatch:
+    inputs:
+      builder:
+        description: "auto (Depot, then this runner) or local (this runner only)"
+        type: choice
+        options: [auto, local]
+        default: auto
 
 concurrency:
   group: fly-deploy
@@ -41,25 +47,31 @@ jobs:
       - name: Deploy to Fly.io
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          BUILDER: ${{ inputs.builder }}
         run: |
           ARGS=(
-            --remote-only
             --strategy bluegreen
             --yes
             --build-arg "NEXT_DEPLOYMENT_ID=${GITHUB_SHA::7}"
           )
           LOG="$RUNNER_TEMP/deploy.log"
           set +e
-          flyctl deploy --depot=true "${ARGS[@]}" 2>&1 | tee "$LOG"
-          rc=${PIPESTATUS[0]}
-          if [ "$rc" -ne 0 ]; then
-            if grep -q "did not complete successfully" "$LOG"; then
-              echo "A Dockerfile step failed (a real build error); not retrying on another builder."
+          rc=1
+          if [ "$BUILDER" != "local" ]; then
+            # Depot first: 3-4 min when the shared builders are idle.
+            flyctl deploy --remote-only --depot=true "${ARGS[@]}" 2>&1 | tee "$LOG"
+            rc=${PIPESTATUS[0]}
+            if [ "$rc" -ne 0 ] && grep -q "did not complete successfully" "$LOG"; then
+              echo "A Dockerfile step failed (a real build error); not retrying."
               exit "$rc"
             fi
-            echo "Depot path failed (builder or network); retrying once on the app's own builder."
-            flyctl deploy --depot=false "${ARGS[@]}"
-            rc=$?
+          fi
+          if [ "$rc" -ne 0 ]; then
+            # Fly's shared remote builders time out or drop heartbeats when several apps build at once.
+            # This runner has its own CPU and Docker: build here and push the image to registry.fly.io.
+            echo "Building on this runner instead of a shared Fly builder."
+            flyctl deploy --local-only "${ARGS[@]}" 2>&1 | tee "$LOG"
+            rc=${PIPESTATUS[0]}
           fi
           exit "$rc"
 
