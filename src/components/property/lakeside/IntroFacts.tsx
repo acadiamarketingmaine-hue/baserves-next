@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Stat } from '@/content'
 import Eyebrow from './Eyebrow'
+import SectionBridge from './SectionBridge'
 import { body, eyebrow as eyebrowClass, frame, sectionPad } from './styles'
 
 export interface IntroFactsProps {
@@ -49,6 +50,7 @@ export default function IntroFacts({ id, eyebrow, eyebrowRule = false, heading, 
                 ))}
               </div>
             )}
+            {heading ? <SectionBridge heading={heading} /> : null}
             {children}
           </div>
         </div>

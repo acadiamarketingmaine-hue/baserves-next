@@ -199,6 +199,17 @@ const nextConfig = {
         permanent: true,
       },
       {
+        // Old camping index. The live campground list is the category page.
+        source: '/experiences/camping',
+        destination: '/experiences/categories/campground-rentals',
+        permanent: true,
+      },
+      {
+        source: '/experiences/camping/:path*',
+        destination: '/experiences/categories/campground-rentals',
+        permanent: true,
+      },
+      {
         // Canonical editorial & park guides hub lives at /experiences.
         source: '/:hub(blog|guides)',
         destination: '/experiences',

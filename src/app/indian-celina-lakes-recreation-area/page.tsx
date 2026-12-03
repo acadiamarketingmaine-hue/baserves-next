@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
@@ -143,6 +144,7 @@ export default async function IndianCelinaLakesPage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.recreationAmenities.heading ?? 'Recreation Amenities'}</h3>
+            <SectionBridge heading={sections.recreationAmenities.heading ?? 'Recreation Amenities'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.recreationAmenities.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -152,6 +154,7 @@ export default async function IndianCelinaLakesPage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.culturalAndNatural.heading ?? 'Cultural and Natural Features'}</h3>
+            <SectionBridge heading={sections.culturalAndNatural.heading ?? 'Cultural and Natural Features'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.culturalAndNatural.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -161,6 +164,7 @@ export default async function IndianCelinaLakesPage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.operationsAndAccess.heading ?? 'Operations and Access'}</h3>
+            <SectionBridge heading={sections.operationsAndAccess.heading ?? 'Operations and Access'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.operationsAndAccess.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>

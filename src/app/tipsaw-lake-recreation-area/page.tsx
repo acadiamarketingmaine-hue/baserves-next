@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
@@ -144,6 +145,7 @@ export default async function TipsawLakePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.dayUseAmenities.heading ?? 'Day-Use Amenities'}</h3>
+            <SectionBridge heading={sections.dayUseAmenities.heading ?? 'Day-Use Amenities'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.dayUseAmenities.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -153,6 +155,7 @@ export default async function TipsawLakePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.trailsAndRecreation.heading ?? 'Trails and Recreation'}</h3>
+            <SectionBridge heading={sections.trailsAndRecreation.heading ?? 'Trails and Recreation'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.trailsAndRecreation.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -162,6 +165,7 @@ export default async function TipsawLakePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.fishing.heading ?? 'Fishing at Tipsaw Lake'}</h3>
+            <SectionBridge heading={sections.fishing.heading ?? 'Fishing at Tipsaw Lake'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.fishing.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -172,6 +176,7 @@ export default async function TipsawLakePage() {
             {fishSpecies.length > 0 && <IconChipList items={fishSpecies} className="mt-6" />}
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.accessAndOperations.heading ?? 'Access and Operations'}</h3>
+            <SectionBridge heading={sections.accessAndOperations.heading ?? 'Access and Operations'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.accessAndOperations.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>

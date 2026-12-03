@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
@@ -158,6 +159,7 @@ export default async function MonongahelaNationalForestPage() {
             <IconChipList items={ecologyHighlights} />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.activities.heading ?? 'Activities'}</h3>
+            <SectionBridge heading={sections.activities.heading ?? 'Activities'} />
             <IconChipList items={content.features} />
             <ActivityCategoryLinks features={content.features} className="mt-6" />
           </div>
@@ -236,12 +238,15 @@ export default async function MonongahelaNationalForestPage() {
             <SectionHeader heading={sections.resources.heading ?? 'Resources & Downloads'} intro={sections.resources.intro} />
 
             <h3 className={`${h3} mt-2 mb-6 text-lake-ink`}>{sections.campgroundMaps.heading ?? 'Campground Maps'}</h3>
+            <SectionBridge heading={sections.campgroundMaps.heading ?? 'Campground Maps'} />
             <RuledRows rows={campgroundMaps.map((m) => ({ key: m.key, title: m.title, href: m.href, linkLabel: 'Download PDF' }))} />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.wildernessMaps.heading ?? 'Wilderness Maps'}</h3>
+            <SectionBridge heading={sections.wildernessMaps.heading ?? 'Wilderness Maps'} />
             <RuledRows rows={wildernessMaps.map((m) => ({ key: m.key, title: m.title, href: m.href, linkLabel: 'Download PDF' }))} />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.guides.heading ?? 'Guides & References'}</h3>
+            <SectionBridge heading={sections.guides.heading ?? 'Guides & References'} />
             <RuledRows rows={guides.map((g) => ({ key: g.key, title: g.title, href: g.href, linkLabel: 'Download PDF' }))} />
           </div>
         </section>

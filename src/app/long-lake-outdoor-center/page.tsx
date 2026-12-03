@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
@@ -186,6 +187,7 @@ export default async function LongLakePage() {
             />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.bunkhouses.heading}</h3>
+            <SectionBridge heading={sections.bunkhouses.heading} />
             <RuledRows
               as="h4"
               rows={bunkhouses.map((b) => ({
@@ -198,6 +200,7 @@ export default async function LongLakePage() {
             />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.amenities.heading}</h3>
+            <SectionBridge heading={sections.amenities.heading} />
             <IconChipList items={content.features} />
             <ActivityCategoryLinks features={content.features} text={content.paragraphs.join(' ')} className="mt-6" />
 
@@ -253,6 +256,7 @@ export default async function LongLakePage() {
               {weddingPackage && (
                 <div className="mt-8 border-y border-lake-line py-5">
                   <h3 className="font-lake-serif text-[26px] leading-tight text-lake-ink">{weddingPackage.title}</h3>
+                  <SectionBridge heading={weddingPackage.title} />
                   <p className="mt-2 text-[15px] font-medium text-lake-moss">{weddingPackage.meta}</p>
                 </div>
               )}

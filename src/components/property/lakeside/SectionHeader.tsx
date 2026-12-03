@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Eyebrow from './Eyebrow'
+import SectionBridge from './SectionBridge'
 import { body, h2 } from './styles'
 
 export interface SectionHeaderProps {
@@ -22,18 +23,22 @@ export default function SectionHeader({
   split = true,
   className = '',
 }: SectionHeaderProps) {
+  const needsBridge = intro == null || typeof intro === 'string'
   return (
-    <div
-      data-reveal="up"
-      className={`${split ? 'lg:flex lg:items-end lg:justify-between lg:gap-16' : ''} mb-8 md:mb-12 ${className}`}
-    >
-      <div>
-        {eyebrow && <Eyebrow label={eyebrow} rule={eyebrowRule} className="mb-4" />}
-        <h2 className={`${h2} text-lake-ink`}>{heading}</h2>
+    <>
+      <div
+        data-reveal="up"
+        className={`${split ? 'lg:flex lg:items-end lg:justify-between lg:gap-16' : ''} mb-8 md:mb-12 ${className}`}
+      >
+        <div>
+          {eyebrow && <Eyebrow label={eyebrow} rule={eyebrowRule} className="mb-4" />}
+          <h2 className={`${h2} text-lake-ink`}>{heading}</h2>
+        </div>
+        {intro && (
+          <p className={`${body} mt-4 ${split ? 'max-w-[440px] lg:mt-0 lg:pb-2' : 'max-w-[720px] md:mt-6'}`}>{intro}</p>
+        )}
       </div>
-      {intro && (
-        <p className={`${body} mt-4 ${split ? 'max-w-[440px] lg:mt-0 lg:pb-2' : 'max-w-[720px] md:mt-6'}`}>{intro}</p>
-      )}
-    </div>
+      {needsBridge ? <SectionBridge heading={heading} /> : null}
+    </>
   )
 }

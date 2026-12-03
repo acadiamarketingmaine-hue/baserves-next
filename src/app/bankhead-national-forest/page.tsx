@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
@@ -218,6 +219,7 @@ export default async function BankheadNationalForestPage() {
             <h3 className="mt-16 mb-6 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:mt-20 md:text-[32px]">
               {sections.birdingTrailSites.heading}
             </h3>
+            <SectionBridge heading={sections.birdingTrailSites.heading ?? 'Birding trail sites'} />
             <CardRow columns={4} items={birdingTrailSites.map((s) => ({ key: s.key, title: s.title, body: s.body }))} />
           </div>
         </section>

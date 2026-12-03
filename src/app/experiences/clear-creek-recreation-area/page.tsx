@@ -1,4 +1,5 @@
 import { PARK_FAQS } from '@/content/park-faqs'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import Navigation from '@/components/Navigation'
@@ -199,6 +200,7 @@ export default function ClearCreekPage() {
             />
 
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Day-Use Amenities</h3>
+            <SectionBridge heading="Day-Use Amenities" />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               <p className={body}>
                 The day-use area is centered around a popular swimming beach, supported by a bathhouse with showers and changing facilities. Adjacent to the beach is a reservable 50-person picnic pavilion, while a larger picnic area includes 53 family units connected by paved walkways. Two additional 50-person pavilions are located on a scenic point overlooking the lake.
@@ -209,6 +211,7 @@ export default function ClearCreekPage() {
             </div>
 
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Natural Features</h3>
+            <SectionBridge heading="Natural Features" />
             <p className={body}>
               The Bankhead National Forest is located in northwestern Alabama, and its prominent feature is the Sipsey Wilderness &mdash; known as &ldquo;The Land of a Thousand Waterfalls.&rdquo; It&apos;s an area of abundant streams, old-growth forests, limestone bluffs, and lush canyons. Lewis Smith Lake boasts more than 500 miles of shoreline marked by high rock bluffs. The water is clear and deep and provides excellent fishing for Kentucky Spotted Bass and Hybrid Striped Bass.
             </p>

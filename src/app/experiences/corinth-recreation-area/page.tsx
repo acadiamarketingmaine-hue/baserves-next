@@ -1,4 +1,5 @@
 import { PARK_FAQS } from '@/content/park-faqs'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import Navigation from '@/components/Navigation'
@@ -181,6 +182,7 @@ export default function CorinthPage() {
             />
 
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Good to Know</h3>
+            <SectionBridge heading="Good to Know" />
             <RuledRows
               rows={[
                 {
@@ -262,6 +264,7 @@ export default function CorinthPage() {
             <SectionHeader heading="Nearby Attractions" />
             <CardRow columns={3} items={attractions} />
             <h3 className="mt-16 font-lake-serif text-[26px] leading-tight text-lake-ink md:mt-20">More in Bankhead National Forest</h3>
+            <SectionBridge heading="More in Bankhead National Forest" />
             <IconChipList className="mt-6" items={otherRecreation} />
           </div>
         </section>

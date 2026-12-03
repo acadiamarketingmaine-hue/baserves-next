@@ -1,4 +1,5 @@
 import Navigation from '@/components/Navigation'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -282,6 +283,7 @@ export default function UtahDotPage() {
               {scopeOfWork.map((category) => (
                 <div key={category.title} className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[20px] text-lake-ink mb-2">{category.title}</h3>
+                  <SectionBridge heading={category.title} />
                   <p className="text-sm text-lake-mute mb-4">{category.description}</p>
                   <ul className="space-y-2">
                     {category.items.map((item) => (

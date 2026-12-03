@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
@@ -144,6 +145,7 @@ export default async function HardinRidgePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.recreationAmenities.heading ?? 'Recreation Amenities'}</h3>
+            <SectionBridge heading={sections.recreationAmenities.heading ?? 'Recreation Amenities'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.recreationAmenities.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -153,6 +155,7 @@ export default async function HardinRidgePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.additionalFeatures.heading ?? 'Additional Features'}</h3>
+            <SectionBridge heading={sections.additionalFeatures.heading ?? 'Additional Features'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.additionalFeatures.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -162,6 +165,7 @@ export default async function HardinRidgePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.hoosierCallout.heading ?? 'Hoosier National Forest'}</h3>
+            <SectionBridge heading={sections.hoosierCallout.heading ?? 'Hoosier National Forest'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.hoosierCallout.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -171,6 +175,7 @@ export default async function HardinRidgePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.accessAndOperations.heading ?? 'Access and Operations'}</h3>
+            <SectionBridge heading={sections.accessAndOperations.heading ?? 'Access and Operations'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.accessAndOperations.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>

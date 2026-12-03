@@ -1,4 +1,5 @@
 import Navigation from '@/components/Navigation'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -225,11 +226,13 @@ export default function IowaDotPage() {
               <p className="text-lg text-lake-mute leading-relaxed">
                 BA Services provides comprehensive janitorial and facility support services for 2 interstate rest areas operated by the Iowa Department of Transportation, ensuring facilities remain clean, safe, fully operational, and welcoming to the traveling public.
               </p>
+              <SectionBridge heading="Scope of Services" />
             </div>
             <div className="grid md:grid-cols-2 gap-6">
               {sowSections.map((section) => (
                 <div key={section.title} className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[20px] text-lake-ink mb-2">{section.title}</h3>
+                  <SectionBridge heading={section.title} />
                   <p className="text-sm text-lake-mute mb-4">{section.description}</p>
                   <ul className="space-y-2">
                     {section.items.map((item) => (

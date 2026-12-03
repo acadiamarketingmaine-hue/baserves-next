@@ -1,4 +1,5 @@
 import { PARK_FAQS } from '@/content/park-faqs'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -334,14 +335,17 @@ export default function BurlingamePage() {
             <div className="grid gap-10 md:grid-cols-3">
               <div>
                 <h3 className={`${h3} mb-4 text-lake-ink`}>Mammals</h3>
+                <SectionBridge heading="Mammals" />
                 <IconChipList items={mammals} />
               </div>
               <div>
                 <h3 className={`${h3} mb-4 text-lake-ink`}>Birds (80+ nesting species)</h3>
+                <SectionBridge heading="Birds (80+ nesting species)" />
                 <IconChipList items={birds} />
               </div>
               <div>
                 <h3 className={`${h3} mb-4 text-lake-ink`}>Amphibians & Reptiles</h3>
+                <SectionBridge heading="Amphibians & Reptiles" />
                 <IconChipList items={reptiles} />
               </div>
             </div>
@@ -362,6 +366,7 @@ export default function BurlingamePage() {
             <SectionHeader heading="Key Campground Policies" intro="Important policies for your visit to Burlingame State Campground." />
             <RuledRows rows={keyPolicies} />
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Additional Notes</h3>
+            <SectionBridge heading="Additional Notes" />
             <RuledRows twoUp={false} rows={additionalNotes} />
           </div>
         </section>

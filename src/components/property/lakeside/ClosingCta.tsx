@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Cta, Photo } from '@/content'
 import AvailabilityCheck from './AvailabilityCheck'
+import SectionBridge from './SectionBridge'
 import { externalProps, pillGhost, pillGhostLight, pillLight, pillPrimary, telHref } from './styles'
 
 export interface ClosingCtaProps {
@@ -68,6 +69,9 @@ export default function ClosingCta({
           {heading}
         </h2>
         {text && <p className="mx-auto mt-4 max-w-[720px] text-[16px] leading-[1.6] text-lake-mute md:mt-6 md:text-[18px] md:text-white/95">{text}</p>}
+        <div className="mx-auto max-w-[720px]">
+          <SectionBridge heading={heading} tone={photo ? 'closing' : 'ink'} />
+        </div>
         <div className="mt-8 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:justify-center md:gap-4">
           <a href={primary.url} {...externalProps(primary.url)} className={`${pillPrimary} md:hidden`}>
             {primary.label}

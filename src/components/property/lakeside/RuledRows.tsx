@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Photo } from '@/content'
 import Arrow from './Arrow'
+import SectionBridge from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass } from './styles'
 
 export interface RuledRow {
@@ -47,6 +48,7 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3' }: Rule
               {row.meta && <span className={`${eyebrowClass} shrink-0 text-lake-moss`}>{row.meta}</span>}
             </div>
             {row.body && <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute md:text-base">{row.body}</p>}
+            {Title === 'h3' && row.title && (row.body?.length ?? 0) >= 180 ? <SectionBridge heading={row.title} /> : null}
             {row.badge && <p className={`${eyebrowClass} mt-3 text-lake-ember`}>{row.badge}</p>}
             {row.href && row.linkLabel && (
               <span className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-lake-ink group-hover:underline group-hover:underline-offset-4">

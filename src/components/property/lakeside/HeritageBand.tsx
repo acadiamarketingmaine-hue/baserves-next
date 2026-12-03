@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Photo } from '@/content'
 import Eyebrow from './Eyebrow'
+import SectionBridge from './SectionBridge'
 import { frame } from './styles'
 
 export interface HeritageBandProps {
@@ -28,6 +29,9 @@ export default function HeritageBand({ id, photo, eyebrow, eyebrowRule = false, 
               {p}
             </p>
           ))}
+          <div className="[&_a]:text-white [&_p]:text-lake-paper/80">
+            <SectionBridge heading={heading} tone="light" />
+          </div>
         </div>
         {photo && (
           <div className="relative aspect-[350/260] overflow-hidden rounded-md lg:order-1 lg:col-span-6 lg:aspect-[600/520]">

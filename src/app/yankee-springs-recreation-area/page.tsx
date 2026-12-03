@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
@@ -155,6 +156,7 @@ export default async function YankeeSpringsPage() {
             />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.bunkhouses.heading ?? 'Bunkhouses'}</h3>
+            <SectionBridge heading={sections.bunkhouses.heading ?? 'Bunkhouses'} />
             <RuledRows
               as="h4"
               rows={bunkhouses.map((b) => ({

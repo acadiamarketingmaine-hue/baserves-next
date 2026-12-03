@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { Photo } from '@/content'
 import { ListenButton } from '@/components/reader'
 import BookingCard, { type BookingCardProps } from './BookingCard'
+import SectionBridge from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass, frame, pillGhostLight, pillLight, telHref } from './styles'
 
 export interface HeroProps {
@@ -95,6 +96,7 @@ export default function Hero({
               {subline}
             </p>
           )}
+          <SectionBridge heading={subhead || title} tone="light" />
           {(booking.availabilityCue || booking.cta.kind === 'booking') && (
             <p
               data-lk-hero=""

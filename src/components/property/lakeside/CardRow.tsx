@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Photo } from '@/content'
 import Arrow from './Arrow'
+import SectionBridge from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass, h3 } from './styles'
 
 export interface CardRowItem {
@@ -53,6 +54,7 @@ export default function CardRow({ items, columns = 3, shape = 'tall' }: CardRowP
             <h3 className={`${h3} ${item.meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>{item.title}</h3>
           )}
           {item.body && <p className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{item.body}</p>}
+          {item.title && (item.body?.length ?? 0) >= 180 ? <SectionBridge heading={item.title} /> : null}
           {item.href && (
             <a
               href={item.href}

@@ -1,6 +1,7 @@
 import type { Cta } from '@/content'
 import SectionHeader from './SectionHeader'
 import SectionActions from './SectionActions'
+import SectionBridge from './SectionBridge'
 import { bandTint, bandWhite, body, frame, h3 } from './styles'
 
 export interface ParkFaqItem {
@@ -50,7 +51,10 @@ export default function ParkFaqBand({
               <dt>
                 <h3 className={`${h3} text-[22px] md:text-[24px]`}>{item.question}</h3>
               </dt>
-              <dd className={`${body} mt-3`}>{item.answer}</dd>
+              <dd className={`${body} mt-3`}>
+                {item.answer}
+                {item.answer.length >= 180 ? <SectionBridge heading={item.question} /> : null}
+              </dd>
             </div>
           ))}
         </dl>

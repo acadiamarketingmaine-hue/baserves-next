@@ -7,6 +7,7 @@ import { og, twitter } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ID, ORIGIN, offer, ref, type Node } from '@/lib/schema'
 import { ClosingCta, Eyebrow, Hero, IntroFacts, LakesideShell, SectionActions, SectionHeader, StickyBooking, bandTint, bandWhite, frame, h2 as h2Class } from '@/components/property/lakeside'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import LocationCard from '@/components/pages/experiences/LocationCard'
 import { BOOKING_ORIGIN } from '@/lib/booking'
@@ -825,6 +826,7 @@ export default async function CategoryPage({ params }: { params: { category: str
                 <div key={item.q} className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[19px] leading-snug text-lake-ink mb-2">{item.q}</h3>
                   <p className="text-[15px] leading-[1.6] text-lake-mute">{item.a}</p>
+                  <SectionBridge heading={item.q} />
                 </div>
               ))}
             </div>
