@@ -233,6 +233,9 @@ export default function CampgroundReservationTimingGuidePage() {
               <p className="mt-8 text-sm text-lake-mute">
                 Keep planning with a look at <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground</Link> or the wider <Link href="/states/maine" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Maine parks hub</Link>.
               </p>
+              <p className="mt-3 text-sm text-lake-mute">
+                Recreation passes, group pavilions, and seasonal opening dates are in the <Link href="/guides/campground-reservation-planning" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">campground reservation planning guide</Link>.
+              </p>
             </div>
           </div>
         </section>
