@@ -280,6 +280,7 @@ export default async function ExperiencesPage() {
                   { label: 'Campground Reservation & Pass Planning Guide', url: '/guides/campground-reservation-planning' },
                   { label: 'National Forest Camping Etiquette & Fire Safety Guide', url: '/guides/national-forest-camping-etiquette-fire-safety' },
                   { label: 'National Forest Group Camping & Pavilion Reservations Guide', url: '/guides/national-forest-group-camping-pavilion-reservations' },
+                  { label: 'ADA-Accessible Camping & Group Pavilions Guide', url: '/guides/ada-accessible-camping-group-pavilions-multi-family-planning-guide' },
                   { label: 'Campground Host & Work Camper Guide', url: '/guides/campground-host-work-camper-guide' },
                   { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide' },
                   { label: 'Family, Pet & Accessible Maine Guide', url: '/guides/family-pet-friendly-accessible-maine-camping-guide' },
