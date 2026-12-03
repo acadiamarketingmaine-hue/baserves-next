@@ -194,7 +194,7 @@ export default function PricingPage() {
         name="BA Services Pricing & Rates"
         crumbName="Pricing"
         description="Every published BA Services rate in one place: Meramec cabins and motel, canoe and kayak rentals, Bankhead range admission, and Long Lake weddings."
-        image="/images/meramec-state-park/cabin-2.jpg"
+        image="/images/meramec-state-park/cabin-2-hero.jpg"
         mainEntity={`${ORIGIN}/pricing#rates`}
         nodes={[
           {
@@ -222,7 +222,7 @@ export default function PricingPage() {
         {/* Band 1 — Hook */}
         <section className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
-            src="/images/meramec-state-park/cabin-2.jpg"
+            src="/images/meramec-state-park/cabin-2-hero.jpg"
             alt=""
             fill
             priority

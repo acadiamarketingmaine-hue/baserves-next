@@ -40,6 +40,12 @@ export default function cloudflareImageLoader({ src, width, quality }) {
     if (path === 'images/Burlingame1-hero.jpg') {
         return `${DELIVERY}/${path}/w=3000%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     }
+    // /services and /pricing full-bleed heroes (1440 CSS px on desktop).
+    // Downscaled from 4500x3000 (Indian-Celina boat launch) and 6000x4000
+    // (Drive Cabin 2-1.JPG) originals to 3000x2000 so desktop >= 1.5x (2160px).
+    if (path === 'images/services-hero.jpg' || path === 'images/meramec-state-park/cabin-2-hero.jpg') {
+        return `${DELIVERY}/${path}/w=3000%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
+    }
     // 40px list thumbnails (w=80, 2x retina) carry no extra dpr.
     if (width === 80) return `${DELIVERY}/${path}/w=${width}%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     // Listing cards render about 400 CSS px. srcset stops at 750 (deviceSizes),

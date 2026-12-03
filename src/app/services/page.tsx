@@ -139,7 +139,7 @@ export default function ServicesPage() {
         crumbName="Services"
         description={PAGE_DESCRIPTION}
         type="CollectionPage"
-        image="/images/Burlingame2-1536x1152.jpg"
+        image="/images/services-hero.jpg"
         nodes={[faq('/services', rfpFaqs)]}
       />
 
@@ -147,7 +147,7 @@ export default function ServicesPage() {
         {/* Band 1: Hook — Clean Above-the-Fold Hero */}
         <section data-lk-hero-section="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
-            src="/images/Burlingame2-1536x1152.jpg"
+            src="/images/services-hero.jpg"
             alt=""
             fill
             priority
