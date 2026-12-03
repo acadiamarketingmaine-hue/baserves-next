@@ -185,7 +185,6 @@ export default function GovernmentConcessionRfpPartnerGuidePage() {
           title={TITLE}
           titleClassName="mt-4 font-lake-serif text-[38px] leading-[1.04] tracking-[-0.015em] [text-wrap:balance] md:text-[58px] lg:text-[68px]"
           subhead="A concession partner for Forest Service, state park, and municipal recreation RFPs."
-          subline="Transition, staffing, daily upkeep, fee collection, and compliance, from contracts BA Services already publishes."
           booking={{
             title: 'Request an agency proposal',
             text: 'Send the facility, the agency, and the scope. Leadership replies from the Bangor office.',
