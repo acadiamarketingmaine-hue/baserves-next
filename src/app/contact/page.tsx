@@ -111,7 +111,7 @@ export default function ContactPage() {
         <section data-lk-hero-section="" className="relative pt-32 pb-16 bg-lake-spruce overflow-hidden">
           {/* CSS background keeps the lakeside wash without a priority fill Image as LCP */}
           <Image
-            src="/images/long-lake/weddings/lake-dock-wide.jpg"
+            src="/images/long-lake/lake.jpg"
             alt=""
             fill
             priority
