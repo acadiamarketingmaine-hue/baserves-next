@@ -518,7 +518,7 @@ export default function Navigation({
                           {column.map((group) => (
                             <div key={group.state}>
                               <div className="flex items-center gap-2 px-3 mb-1.5">
-                                <Image src={group.icon} alt="" width={14} height={14} className="opacity-60" />
+                                <Image src={group.icon} alt={group.state} width={14} height={14} className="opacity-60" />
                                 <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">{group.state}</span>
                               </div>
                               {group.locations.map((loc) => (
@@ -529,7 +529,7 @@ export default function Navigation({
                                     className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 transition-colors group"
                                   >
                                     <div className="relative w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100">
-                                      <Image src={loc.image} alt="" fill sizes="40px" className="object-cover" />
+                                      <Image src={loc.image} alt={loc.name} fill sizes="40px" className="object-cover" />
                                     </div>
                                     <div className="min-w-0">
                                       <div className="text-sm font-semibold text-gray-900 group-hover:text-forest-DEFAULT">{loc.name}</div>

@@ -240,7 +240,7 @@ function TourHandler() {
       const makeContent = (idx: number) => `
         <div style="width:280px;overflow:hidden;border-radius:12px;margin:-14px -14px -24px;">
           <div style="position:relative;height:160px;overflow:hidden;">
-            <img src="${images[idx] || '/images/bankhead-bicycle-trail.jpg'}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <img src="${images[idx] || '/images/bankhead-bicycle-trail.jpg'}" alt="${stop?.name || 'Recreation area'}" style="width:100%;height:100%;object-fit:cover;display:block;" />
             ${images.length > 1 ? `<div style="position:absolute;bottom:6px;right:8px;background:rgba(0,0,0,0.6);color:white;font-size:10px;padding:2px 6px;border-radius:8px;">${idx + 1}/${images.length}</div>` : ''}
           </div>
           <div style="padding:10px 14px 14px;">
