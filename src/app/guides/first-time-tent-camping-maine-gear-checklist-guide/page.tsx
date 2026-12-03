@@ -40,30 +40,52 @@ export const metadata: Metadata = {
   twitter: twitter(TITLE, DESCRIPTION),
 }
 
+const L = 'underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink'
+
 const tentCampingSteps = [
   {
     step: '01',
     title: 'Choosing Wooded vs. Lakeside Tent Pads',
-    description:
-      'Wooded pads offer overhead pine shade, wind shelter, and privacy, making them ideal for midsummer afternoons and calmer sleep. Lakeside and riverbank sites bring open breezes and instant water access, so stake your rainfly tight and place a groundsheet underneath to block morning dew.',
+    description: (
+      <>
+        Wooded pads at riverfront spots like{' '}
+        <Link href="/experiences/canal-bridge" className={L}>Canal Bridge Campground</Link>{' '}
+        offer overhead pine shade, wind shelter, and privacy for calmer sleep. Lakeside and riverbank sites bring open breezes and instant water access, so stake your rainfly tight with a groundsheet underneath.
+      </>
+    ),
   },
   {
     step: '02',
     title: 'Maine Weather Layering System',
-    description:
-      'Even July and August nights in Maine river valleys and coastal parks can dip into the 40s and 50s. Dress in three simple layers: a moisture-wicking base, a warm fleece or wool mid-layer, and a windproof rain shell—plus extra dry wool socks reserved strictly for sleeping.',
+    description: (
+      <>
+        Even July and August nights in Maine river valleys and coastal parks can dip into the 40s and 50s—review our{' '}
+        <Link href="/guides/maine-recreation-seasonal-access-day-use-guide" className={L}>Maine seasonal access guide</Link>{' '}
+        before packing. Dress in three layers: a moisture-wicking base, a warm fleece mid-layer, and a windproof rain shell, plus dry wool sleep socks.
+      </>
+    ),
   },
   {
     step: '03',
     title: 'Campfire Safety & Quiet-Hours Etiquette',
-    description:
-      'Keep fires inside designated metal rings using certified local Maine firewood only (out-of-state firewood is banned by law). Douse coals completely with water until cold to the touch before bed, dim bright lanterns after dark, and respect nightly quiet hours from 10:00 PM to 7:00 AM.',
+    description: (
+      <>
+        Keep fires inside designated metal rings using certified local Maine firewood only (out-of-state firewood is banned). Douse coals cold before bed and follow our{' '}
+        <Link href="/guides/national-forest-camping-etiquette-fire-safety" className={L}>campfire safety and etiquette guide</Link>{' '}
+        alongside nightly quiet hours from 10:00 PM to 7:00 AM.
+      </>
+    ),
   },
   {
     step: '04',
     title: 'Food Storage & Wildlife-Smart Camp',
-    description:
-      'Never store food, snacks, coolers, or scented toiletries inside your tent. Lock hard-sided coolers and dry food bins inside your vehicle trunk overnight, wash dishes promptly without dumping scraps in the woods, and pack out all trash to campground receptacles.',
+    description: (
+      <>
+        Never store food, snacks, coolers, or scented toiletries inside your tent. Lock hard-sided coolers inside your vehicle trunk overnight and review our{' '}
+        <Link href="/guides/maine-trail-hiking-wildlife-safety-guide" className={L}>Maine wildlife safety guide</Link>{' '}
+        for black bear and moose best practices.
+      </>
+    ),
   },
 ]
 
@@ -146,26 +168,43 @@ const gearChecklistSections = [
   {
     category: 'Shelter & Sleep System',
     summary: 'Stay dry, level, and warm through cool Maine nights.',
-    details:
-      'Pack a 3-season tent with a full-coverage rainfly, a groundsheet/footprint tucked slightly under the tent edges so rain does not pool, extra stakes and a rubber mallet, an insulated sleeping pad (R-value 2.5+), a 30°F–40°F sleeping bag, and a compact camp pillow.',
+    details: (
+      <>
+        Pack a 3-season tent with a full-coverage rainfly, a groundsheet tucked under the tent edges, extra stakes and a rubber mallet, an insulated sleeping pad (R-value 2.5+), and a 30°F–40°F sleeping bag—especially for autumn stays covered in our{' '}
+        <Link href="/guides/maine-fall-foliage-shoulder-season-camping-guide" className={L}>Maine fall foliage camping guide</Link>.
+      </>
+    ),
   },
   {
     category: 'Maine Weather Layering & Footwear',
     summary: 'Plan for sunny river afternoons, damp morning dew, and chilly evenings.',
-    details:
-      'Bring moisture-wicking shirts, a fleece or wool sweater, a breathable waterproof rain jacket, quick-dry shorts and pants, closed-toe river or trail shoes, camp slip-ons for bathhouse trips, a warm beanie for late-evening fires, and extra dry wool socks.',
+    details: (
+      <>
+        Bring moisture-wicking shirts, a fleece or wool sweater, a waterproof rain jacket, closed-toe river or trail shoes for{' '}
+        <Link href="/guides/maine-lake-access-boating-kayaking-guide" className={L}>Saco River paddling and lake access</Link>, camp slip-ons for bathhouse trips, a warm beanie, and extra dry wool socks.
+      </>
+    ),
   },
   {
     category: 'Camp Kitchen & Safe Food Storage',
     summary: 'Simple meals with wildlife-safe overnight cleanup.',
-    details:
-      'Pack a two-burner camp stove with fuel canisters, lighter/matches, a hard-sided cooler that fits inside your vehicle trunk, refillable water jugs, a skillet and pot, utensils, biodegradable dish soap, a washbasin, paper towels, and heavy-duty trash bags.',
+    details: (
+      <>
+        Pack a two-burner camp stove with fuel canisters, lighter/matches, a hard-sided cooler that fits inside your vehicle trunk, refillable water jugs, cookware, biodegradable dish soap, and heavy-duty trash bags—and see our{' '}
+        <Link href="/guides/family-pet-friendly-accessible-maine-camping-guide" className={L}>family and pet-friendly Maine camping guide</Link>{' '}
+        for kid- and dog-ready meal prep tips.
+      </>
+    ),
   },
   {
     category: 'Lighting, Safety & Campsite Comfort',
     summary: 'Small essentials that make your first night effortless.',
-    details:
-      'Include one headlamp per person with spare batteries, a warm camp lantern, a stocked first-aid kit, insect repellent for dusk, sunscreen, folding camp chairs, a microfiber towel for river swims, and a small whisk broom to keep sand and pine needles out of your tent.',
+    details: (
+      <>
+        Include one headlamp per person with spare batteries, a warm camp lantern, a stocked first-aid kit, insect repellent, sunscreen, folding camp chairs, a microfiber towel for{' '}
+        <Link href="/experiences/categories/swimming-and-beaches" className={L}>freshwater swimming beaches</Link>, and a small whisk broom for pine needles.
+      </>
+    ),
   },
 ]
 
@@ -173,26 +212,67 @@ const guideFaqs = [
   {
     q: 'Should first-time tent campers in Maine pick a wooded site or a lakeside site?',
     a: 'Wooded sites are usually the easiest choice for first-time campers because tall pines block wind, keep tents cooler in the afternoon, and add privacy. Lakeside or riverfront pads offer open breezes and quick water access, though they feel cooler at night and need sturdy rainfly staking.',
+    rich: (
+      <>
+        Wooded sites are usually the easiest choice for first-time campers because tall pines block wind, keep tents cooler in the afternoon, and add privacy. Browse{' '}
+        <Link href="/states/maine" className={L}>Maine recreation areas</Link>{' '}
+        to compare shaded pine pads with riverfront sites.
+      </>
+    ),
   },
   {
     q: 'How cold does it get at night when tent camping in Maine during summer?',
     a: 'Inland Maine river valleys and wooded campgrounds regularly drop into the low 50s or upper 40s overnight even in July and August, and into the 30s or 40s in May, June, and September. An insulated sleeping pad and a 30°F–40°F sleeping bag keep you comfortable.',
+    rich: (
+      <>
+        Inland Maine river valleys and wooded campgrounds regularly drop into the low 50s or upper 40s overnight even in July and August, and into the 30s or 40s in shoulder months—see seasonal temperature notes in our{' '}
+        <Link href="/campground-planning-guide" className={L}>7-state campground planning guide</Link>.
+      </>
+    ),
   },
   {
     q: 'Can I bring firewood from home for my Maine tent camping trip?',
     a: 'No. Maine enforces a strict out-of-state firewood ban to prevent invasive forest pests like the emerald ash borer from spreading. Buy certified local or heat-treated firewood at the campground office or a local Maine vendor upon arrival.',
+    rich: (
+      <>
+        No. Maine enforces a strict out-of-state firewood ban to prevent invasive forest pests from spreading. Buy certified local or heat-treated firewood at the registration office at{' '}
+        <Link href="/experiences/canal-bridge" className={L}>Canal Bridge Campground</Link>{' '}
+        or a local Maine vendor upon arrival.
+      </>
+    ),
   },
   {
     q: 'Where should I store food and coolers while tent camping in Maine?',
     a: 'Store all coolers, snacks, cooking gear, and scented items (including toothpaste and lotions) locked inside your vehicle trunk overnight and whenever you leave your campsite. Never keep food inside your tent.',
+    rich: (
+      <>
+        Store all coolers, snacks, cooking gear, and scented items locked inside your vehicle trunk overnight and whenever you leave camp. Read our{' '}
+        <Link href="/guides/maine-trail-hiking-wildlife-safety-guide" className={L}>Maine wildlife safety guide</Link>{' '}
+        for full food-storage protocols.
+      </>
+    ),
   },
   {
     q: 'What are the check-in times and quiet hours at BA Services Maine campgrounds?',
     a: 'At Canal Bridge Campground in Fryeburg, Maine, check-in starts at 2:00 PM, check-out is at 12:00 PM, and quiet hours run nightly from 10:00 PM to 7:00 AM. The seasonal registration office is open daily from 7:00 AM to 9:00 PM.',
+    rich: (
+      <>
+        At{' '}
+        <Link href="/experiences/canal-bridge" className={L}>Canal Bridge Campground</Link>{' '}
+        in Fryeburg, Maine, check-in starts at 2:00 PM, check-out is at 12:00 PM, and quiet hours run nightly from 10:00 PM to 7:00 AM.
+      </>
+    ),
   },
   {
     q: 'Do I need to reserve a Maine tent site in advance?',
     a: 'Yes, reserving ahead is strongly recommended for summer weekends and holidays, especially for shaded Saco River sites at Canal Bridge Campground. You can browse availability online or call BA Services at (207) 307-7903 for site guidance.',
+    rich: (
+      <>
+        Yes, reserving ahead is strongly recommended for summer weekends and holidays—see our{' '}
+        <Link href="/guides/campground-reservation-timing-peak-season-planning-guide" className={L}>peak-season reservation timing guide</Link>{' '}
+        or <Link href="/contact" className={L}>contact our team</Link> for site guidance.
+      </>
+    ),
   },
 ]
 
@@ -272,7 +352,6 @@ export default function FirstTimeTentCampingMaineGuidePage() {
             className="mt-8"
             primary={{ label: 'Explore Experiences', url: '/experiences', kind: 'internal' }}
             secondary={[
-              { label: 'Browse Activity Categories', url: '/experiences/categories', kind: 'internal', style: 'link' },
               { label: 'View Canal Bridge (ME)', url: '/experiences/canal-bridge', kind: 'internal', style: 'link' },
             ]}
           />
@@ -313,7 +392,6 @@ export default function FirstTimeTentCampingMaineGuidePage() {
               className="mt-10"
               primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}
               secondary={[
-                { label: 'Activity Categories', url: '/experiences/categories', kind: 'internal', style: 'link' },
                 { label: 'Maine Parks Hub', url: '/states/maine', kind: 'internal', style: 'link' },
               ]}
             />
@@ -351,7 +429,7 @@ export default function FirstTimeTentCampingMaineGuidePage() {
                 {guideFaqs.map((item) => (
                   <div key={item.q} className="py-6">
                     <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
                   </div>
                 ))}
               </div>

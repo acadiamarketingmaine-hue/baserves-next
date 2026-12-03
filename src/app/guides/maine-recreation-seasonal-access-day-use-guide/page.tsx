@@ -40,30 +40,50 @@ export const metadata: Metadata = {
   twitter: twitter(TITLE, DESCRIPTION),
 }
 
+const L = 'underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink'
+
 const accessPillars = [
   {
     step: '01',
     title: 'Seasonal Opening & Closing Windows',
-    description:
-      'Maine campgrounds and Saco River recreation areas operate on a warm-weather schedule that typically runs from late spring through early autumn. Shoulder weeks in late May, June, and September deliver quieter riverbanks and easier weekend site selection before peak July and August demand.',
+    description: (
+      <>
+        Maine campgrounds and Saco River recreation areas in our{' '}
+        <Link href="/states/maine" className={L}>Maine parks hub</Link>{' '}
+        operate from late spring through early autumn. Shoulder weeks in late May, June, and September deliver quieter riverbanks and easier weekend site selection before peak July and August demand.
+      </>
+    ),
   },
   {
     step: '02',
     title: 'Day-Use Parking, Beaches & Picnic Access',
-    description:
-      'Day-use visitors can enjoy waterfront beaches, boat launches, and picnic areas during posted daytime hours. Arrive early on sunny summer weekends—parking lots are managed for safety and capacity, and overflow areas are clearly signed near the entrance gatehouse.',
+    description: (
+      <>
+        Day-use visitors enjoy waterfront beaches, boat launches, and picnic areas during posted daytime hours—see our{' '}
+        <Link href="/experiences/categories/day-use-and-picnicking" className={L}>day-use and picnicking parks</Link>. Arrive early on sunny summer weekends so overflow parking near the entrance stays smooth.
+      </>
+    ),
   },
   {
     step: '03',
     title: 'Passes, Vehicle Limits & Gatehouse Check-In',
-    description:
-      'Overnight reservations at Canal Bridge Campground include up to two vehicles per site, with check-in at 2:00 PM, check-out at 12:00 PM, and daily registration office hours from 7:00 AM to 9:00 PM. Additional vehicles and day guests use designated overflow parking.',
+    description: (
+      <>
+        Overnight reservations at{' '}
+        <Link href="/experiences/canal-bridge" className={L}>Canal Bridge Campground</Link>{' '}
+        include up to two vehicles per site, with check-in at 2:00 PM, check-out at 12:00 PM, and daily registration office hours from 7:00 AM to 9:00 PM. Additional vehicles use designated overflow lots.
+      </>
+    ),
   },
   {
     step: '04',
     title: 'Direct Online & Phone Reservation Flow',
-    description:
-      'Lock in your exact numbered site online ahead of holiday weekends, or call the campground office directly when coordinating multi-site family trips, river put-in timing, or late-afternoon arrivals.',
+    description: (
+      <>
+        Lock in your exact numbered site online ahead of holiday weekends via our{' '}
+        <Link href="/campgrounds" className={L}>campgrounds directory</Link>, or call the office directly when coordinating multi-site family trips, river put-in timing, or late-afternoon arrivals.
+      </>
+    ),
   },
 ]
 
@@ -146,26 +166,46 @@ const seasonalSchedule = [
   {
     season: 'Spring Opening (May – Mid-June)',
     summary: 'Fresh river levels, crisp mornings, and open site availability.',
-    details:
-      'Campgrounds open once spring snowmelt and road conditions stabilize. Late May and early June are ideal for anglers, paddlers, and families looking for quiet loops before summer school breaks begin.',
+    details: (
+      <>
+        Campgrounds open once spring snowmelt and road conditions stabilize. Late May and early June are ideal for paddlers planning{' '}
+        <Link href="/guides/maine-lake-access-boating-kayaking-guide" className={L}>Saco River boating and kayaking</Link>{' '}
+        and families looking for quiet loops before summer school breaks begin.
+      </>
+    ),
   },
   {
     season: 'Peak Summer (Late June – August)',
     summary: 'Full beach, river, and daily office operations—book early.',
-    details:
-      'Memorial Day, July 4th, and August weekends fill fastest along the Saco River and across all BA Services parks. Reserve online well ahead of arrival and plan mid-week stays (Sunday through Thursday) for maximum site choice.',
+    details: (
+      <>
+        Memorial Day, July 4th, and August weekends fill fastest along the Saco River and across all BA Services parks—use our{' '}
+        <Link href="/guides/campground-reservation-timing-peak-season-planning-guide" className={L}>peak-season reservation timing guide</Link>{' '}
+        and consider Sunday-through-Thursday stays for maximum site choice.
+      </>
+    ),
   },
   {
     season: 'Early Fall & Foliage (September – October)',
     summary: 'Cool campfire nights, White Mountain foliage, and lighter crowds.',
-    details:
-      'September brings warm daytime paddling and crisp nights in Western Maine. Check individual park pages for autumn closing dates and seasonal water-line shutoff schedules before departing.',
+    details: (
+      <>
+        September brings warm daytime paddling and crisp nights in Western Maine—see our{' '}
+        <Link href="/guides/maine-fall-foliage-shoulder-season-camping-guide" className={L}>Maine fall foliage camping guide</Link>{' '}
+        for autumn closing dates and water-line shutoff schedules before departing.
+      </>
+    ),
   },
   {
     season: 'Day-Use & Group Coordination',
     summary: 'Know gatehouse hours, vehicle allowances, and quiet hours.',
-    details:
-      'Standard quiet hours run 10:00 PM to 7:00 AM, fires stay in designated pits, and pets remain leashed. If your group needs multiple adjacent sites or day-use shelter guidance, call (207) 307-7903 before booking.',
+    details: (
+      <>
+        Standard quiet hours run 10:00 PM to 7:00 AM, fires stay in designated pits, and pets remain leashed. For multi-site stays or day-use pavilions, review our{' '}
+        <Link href="/guides/rv-hookup-and-group-camping-guide" className={L}>RV and group camping guide</Link>{' '}
+        or call (207) 307-7903 before booking.
+      </>
+    ),
   },
 ]
 
@@ -173,22 +213,57 @@ const guideFaqs = [
   {
     q: 'When are Maine recreation areas and Canal Bridge Campground open for the season?',
     a: 'Maine seasonal campgrounds like Canal Bridge Campground in Fryeburg operate from late spring through early autumn, with daily registration office hours from 7:00 AM to 9:00 PM during the operating season. Exact opening and closing dates depend on spring river levels and autumn weather.',
+    rich: (
+      <>
+        Maine seasonal campgrounds like{' '}
+        <Link href="/experiences/canal-bridge" className={L}>Canal Bridge Campground</Link>{' '}
+        in Fryeburg operate from late spring through early autumn, with daily registration office hours from 7:00 AM to 9:00 PM during the operating season. For off-season foot access, see our{' '}
+        <Link href="/guides/maine-winter-recreation-snowshoeing-off-season-access-guide" className={L}>Maine winter recreation guide</Link>.
+      </>
+    ),
   },
   {
     q: 'How do day-use access and parking work at BA Services recreation areas?',
     a: 'Day-use visitors can access designated beaches, picnic areas, and river or lake launches during posted daytime hours. Parking is limited to marked day-use and overflow lots to keep campground loops clear for overnight guests and emergency vehicles.',
+    rich: (
+      <>
+        Day-use visitors can access designated beaches, picnic areas, and river launches during posted daytime hours—read our{' '}
+        <Link href="/guides/maine-day-use-parks-swimming-beaches-pavilions-guide" className={L}>Maine day-use beaches and pavilions guide</Link>{' '}
+        for parking and overflow details.
+      </>
+    ),
   },
   {
     q: 'What are the check-in, check-out, and vehicle rules for overnight camping?',
     a: 'At Canal Bridge Campground in Maine, check-in begins at 2:00 PM and check-out is at 12:00 PM. Each campsite reservation includes up to two vehicles, with overflow parking available near the entrance for additional vehicles.',
+    rich: (
+      <>
+        At Canal Bridge Campground in Maine, check-in begins at 2:00 PM and check-out is at 12:00 PM. First-time visitors can pack with our{' '}
+        <Link href="/guides/first-time-tent-camping-maine-gear-checklist-guide" className={L}>first-time Maine tent camping guide</Link>.
+      </>
+    ),
   },
   {
     q: 'How far in advance should I reserve a Maine or New England campsite?',
     a: 'For peak July, August, and holiday weekends, reserve as early as possible once the seasonal calendar opens. Mid-week stays and shoulder-season dates in June and September typically offer the widest selection of waterfront and shaded sites.',
+    rich: (
+      <>
+        For peak July, August, and holiday weekends, reserve as early as possible once the seasonal calendar opens. Compare New England options including{' '}
+        <Link href="/experiences/burlingame-state-park" className={L}>Burlingame State Park</Link>{' '}
+        for mid-week and shoulder-season availability.
+      </>
+    ),
   },
   {
     q: 'Can I explore BA Services campgrounds outside Maine using the same booking network?',
     a: 'Yes. BA Services manages campgrounds, beaches, boat launches, and day-use recreation areas across Maine, Rhode Island, Alabama, Indiana, Michigan, Missouri, and West Virginia. Browse all locations from our campgrounds directory or activity category hubs.',
+    rich: (
+      <>
+        Yes. BA Services manages campgrounds, beaches, boat launches, and day-use recreation areas across seven states—browse all locations in our{' '}
+        <Link href="/experiences" className={L}>recreation areas directory</Link>{' '}
+        or <Link href="/states" className={L}>parks by state</Link>.
+      </>
+    ),
   },
 ]
 
@@ -269,7 +344,6 @@ export default function MaineRecreationSeasonalAccessGuidePage() {
             primary={{ label: 'Browse All Activity Categories', url: '/experiences/categories', kind: 'internal' }}
             secondary={[
               { label: 'View Canal Bridge (ME)', url: '/experiences/canal-bridge', kind: 'internal', style: 'link' },
-              { label: 'All Campgrounds', url: '/campgrounds', kind: 'internal', style: 'link' },
             ]}
           />
         </IntroFacts>
@@ -310,7 +384,6 @@ export default function MaineRecreationSeasonalAccessGuidePage() {
               primary={{ label: 'Explore All Activity Categories', url: '/experiences/categories', kind: 'internal' }}
               secondary={[
                 { label: '7-State Planning Guide', url: '/campground-planning-guide', kind: 'internal', style: 'link' },
-                { label: 'RV Hookup & Group Guide', url: '/guides/rv-hookup-and-group-camping-guide', kind: 'internal', style: 'link' },
               ]}
             />
           </div>
@@ -347,7 +420,7 @@ export default function MaineRecreationSeasonalAccessGuidePage() {
                 {guideFaqs.map((item) => (
                   <div key={item.q} className="py-6">
                     <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
                   </div>
                 ))}
               </div>

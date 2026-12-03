@@ -113,49 +113,85 @@ const whereCards: CardRowItem[] = [
   {
     key: 'tipsaw',
     title: 'Tipsaw Lake Recreation Area',
-    body: 'A Missouri lake-area property where restroom buildings, picnic shelters, and high summer traffic make cleaning cadence a daily operational question — exactly the kind of site this service was built for.',
+    body: (
+      <>
+        At{' '}
+        <Link href="/tipsaw-lake-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Tipsaw Lake Recreation Area
+        </Link>{' '}
+        in Hoosier National Forest, restroom buildings, picnic shelters, and high summer beach traffic make cleaning cadence a daily operational priority.
+      </>
+    ),
     photo: awePhoto,
-    href: '/tipsaw-lake-recreation-area',
-    linkLabel: 'See the property',
   },
   {
     key: 'burlingame',
     title: 'Burlingame State Park',
-    body: 'A large Missouri state park with campgrounds, day-use areas, and visitor facilities spread across a broad footprint — the scale at which route planning and supply logistics start to matter.',
+    body: (
+      <>
+        Across{' '}
+        <Link href="/experiences/burlingame-state-park" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Burlingame State Park in Rhode Island
+        </Link>
+        , campgrounds, day-use areas, and bathhouses span a broad footprint where route planning and supply logistics keep every restroom stocked.
+      </>
+    ),
     photo: { src: '/images/Burlingame1-2048x1365.jpg', alt: 'Burlingame State Park grounds managed by BA Services' },
-    href: '/experiences/burlingame-state-park',
-    linkLabel: 'See the park',
   },
   {
     key: 'meramec',
     title: 'Meramec State Park',
-    body: 'A busy Missouri state park with river recreation, campgrounds, and heavy seasonal visitation — facilities here live or die on how well the cleaning schedule tracks the crowds.',
-    href: '/experiences/meramec-state-park',
-    linkLabel: 'See the park',
+    body: (
+      <>
+        At{' '}
+        <Link href="/experiences/meramec-state-park" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Meramec State Park in Missouri
+        </Link>
+        , river recreation, campgrounds, and heavy seasonal visitation demand a cleaning schedule that tracks weekend crowds closely.
+      </>
+    ),
   },
   {
     key: 'corinth',
     title: 'Corinth Recreation Area',
-    body: 'A developed recreation area on Lewis Smith Lake in Alabama with bathhouses, picnic sites, and a reservable pavilion — visitor facilities kept presentable for a full season of lake users.',
+    body: (
+      <>
+        A developed recreation area on Lewis Smith Lake in Alabama —{' '}
+        <Link href="/experiences/corinth-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Corinth Recreation Area
+        </Link>{' '}
+        features bathhouses, picnic sites, and a reservable pavilion kept spotless for lake visitors all season.
+      </>
+    ),
     photo: { src: '/images/corinth-boat-ramp.jpg', alt: 'Boat ramp at Corinth Recreation Area on Lewis Smith Lake' },
-    href: '/experiences/corinth-recreation-area',
-    linkLabel: 'See the area',
   },
   {
     key: 'iowa-dot',
     title: 'Iowa DOT Rest Areas',
-    body: 'Two interstate rest areas on I-29 in Sergeant Bluff managed under contract for the Iowa DOT — 24/7 facilities where cleaning, grounds, and supply restocking run around the clock.',
+    body: (
+      <>
+        Under our{' '}
+        <Link href="/services/iowa-dot" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Iowa DOT rest area contract
+        </Link>
+        , crews run 24/7 cleaning, grounds care, and supply restocking at two I-29 interstate rest areas in Sergeant Bluff.
+      </>
+    ),
     photo: { src: '/images/iowa-dot-collage-web.jpg', alt: 'Iowa DOT rest area facilities managed by BA Services' },
-    href: '/services/iowa-dot',
-    linkLabel: 'See the DOT contract',
   },
   {
     key: 'utah-dot',
     title: 'Utah DOT Rest Area Network',
-    body: 'A statewide network of rest areas across Utah managed for UDOT — the multi-site version of this work, where standardized cleaning protocols matter as much as elbow grease.',
+    body: (
+      <>
+        Through the{' '}
+        <Link href="/services/utah-dot" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Utah DOT statewide rest area contract
+        </Link>
+        , standardized multi-site cleaning protocols keep 28 highway rest areas ready for travelers year-round.
+      </>
+    ),
     photo: { src: '/images/utah-welcome-sign.jpg', alt: 'Utah DOT rest area welcome sign along a Utah highway' },
-    href: '/services/utah-dot',
-    linkLabel: 'See the DOT contract',
   },
 ]
 

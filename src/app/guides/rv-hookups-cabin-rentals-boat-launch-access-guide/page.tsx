@@ -40,30 +40,51 @@ export const metadata: Metadata = {
   twitter: twitter(TITLE, DESCRIPTION),
 }
 
+const L = 'underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink'
+
 const siteTypeOptions = [
   {
     step: '01',
     title: '30/50-Amp Full-Hookup RV Sites',
-    description:
-      'Ideal for multi-day stays, families, and larger Class A or fifth-wheel rigs. Full-hookup pads pair 30-amp or 50-amp electric pedestals with direct water and sewer connections at the site—eliminating mid-trip dump runs. Bring a surge protector, brass water pressure regulator, and a 50A-to-30A dogbone adapter.',
+    description: (
+      <>
+        Ideal for multi-day stays, families, and larger Class A or fifth-wheel rigs—compare full-hookup loops across our{' '}
+        <Link href="/experiences/categories/rv-camping" className={L}>RV camping parks</Link>. Full-hookup pads pair 30-amp or 50-amp electric pedestals with direct water and sewer connections at the site, eliminating mid-trip dump runs.
+      </>
+    ),
   },
   {
     step: '02',
     title: 'Electric-Only Loops & Dump Stations',
-    description:
-      'Many national forest and state park loops provide electric-only or electric-and-water pads with a central potable water fill and sanitary dump station near the entrance. These wooded loops often offer wider spacing and lake proximity while keeping A/C and appliances running.',
+    description: (
+      <>
+        Many national forest and state park loops, including{' '}
+        <Link href="/tipsaw-lake-recreation-area" className={L}>Tipsaw Lake Recreation Area</Link>, provide electric-only or electric-and-water pads with a central potable water fill and sanitary dump station near the entrance for wider wooded spacing.
+      </>
+    ),
   },
   {
     step: '03',
     title: 'Cabin Rentals & Lodge Stays',
-    description:
-      'Skip towing and tent setup with rustic and modern park cabins at Meramec State Park, Washington State Park, Burlingame State Park, Yankee Springs, and Long Lake Outdoor Center. Cabins keep families dry in shoulder seasons while placing you steps from trails and water.',
+    description: (
+      <>
+        Skip towing and tent setup with rustic and modern{' '}
+        <Link href="/experiences/categories/cabin-rentals" className={L}>park cabin rentals</Link>{' '}
+        at Meramec State Park, Washington State Park, Burlingame State Park, Yankee Springs, and{' '}
+        <Link href="/long-lake-outdoor-center" className={L}>Long Lake Outdoor Center</Link>. Cabins keep families dry in shoulder seasons steps from trails and water.
+      </>
+    ),
   },
   {
     step: '04',
     title: 'Boat Launches & Day-Use Access',
-    description:
-      'Parks on Lewis Smith Lake, Monroe Lake, Watchaug Pond, and the Meramec River feature paved boat ramps, trailer parking, swimming beaches, and picnic pavilions. Campers can launch at dawn and tie up or trailer back without leaving the recreation area.',
+    description: (
+      <>
+        Parks across our{' '}
+        <Link href="/experiences/categories/boating-and-boat-launches" className={L}>boating and boat launch network</Link>{' '}
+        on Lewis Smith Lake, Monroe Lake, Watchaug Pond, and the Meramec River feature paved boat ramps, trailer parking, swimming beaches, and picnic pavilions.
+      </>
+    ),
   },
 ]
 
@@ -71,20 +92,34 @@ const bookingArrivalSteps = [
   {
     step: 'Step 01',
     title: 'Measure Rig Length & Match Hookups',
-    description:
-      'Measure bumper-to-bumper length including your hitch, bike rack, or towed vehicle before reserving. Confirm whether your pad is 30A or 50A, pull-through or back-in, and whether water and sewer are at the pedestal or at the central entrance station.',
+    description: (
+      <>
+        Measure bumper-to-bumper length including your hitch, bike rack, or towed vehicle, then filter pads in our{' '}
+        <Link href="/experiences/rv-and-group-finder" className={L}>RV and group site finder</Link>. Confirm whether your pad is 30A or 50A, pull-through or back-in, and whether water and sewer sit at the pedestal or entrance station.
+      </>
+    ),
   },
   {
     step: 'Step 02',
     title: 'Verify Cabin Details & Boat Ramp Passes',
-    description:
-      'For cabins, check bed layouts, kitchenettes, linen requirements, and pet rules on the park page. For trailered boats or kayaks, confirm launch ramp clearance, trailer parking areas, and whether a daily vehicle or boat-launch fee is included with your camping stay.',
+    description: (
+      <>
+        For cabins, check bed layouts, kitchenettes, linen requirements, and pet rules on each park page. For trailered boats or kayaks, check ramp clearance, trailer lots, and{' '}
+        <Link href="/experiences/categories/day-use-and-picnicking" className={L}>day-use pass rules</Link>{' '}
+        before towing.
+      </>
+    ),
   },
   {
     step: 'Step 03',
     title: 'Arrive in Daylight & Respect Quiet Hours',
-    description:
-      'Check in with the on-site camp host before dusk so backing, leveling, and hookups go smoothly. Follow posted quiet hours (typically 10:00 PM to 6:00 AM or 7:00 AM) for generators and music, and plan departure dump-station stops before the 10:00 AM checkout rush.',
+    description: (
+      <>
+        Check in with the on-site camp host before dusk so backing, leveling, and hookups go smoothly. Review our{' '}
+        <Link href="/guides/national-forest-camping-etiquette-fire-safety" className={L}>camping etiquette guide</Link>{' '}
+        for quiet hours (typically 10:00 PM to 6:00 AM or 7:00 AM) and beat the 10:00 AM dump-station rush on departure day.
+      </>
+    ),
   },
 ]
 
@@ -167,26 +202,66 @@ const guideFaqs = [
   {
     q: 'How do I check if my RV length fits a BA Services campground pad?',
     a: 'Measure your total bumper-to-bumper length—including trailer tongue, rear bike racks, and tow vehicle if parking on the same pad—and compare it against the maximum rig length listed on each site during online booking. Pull-through pads simplify overnight stops, while back-in pads often provide deeper wooded privacy.',
+    rich: (
+      <>
+        Measure your total bumper-to-bumper length—including trailer tongue, rear bike racks, and tow vehicle—and compare it against the site limits in our{' '}
+        <Link href="/guides/rv-camping-hookups-site-selection-guide" className={L}>RV site selection guide</Link>. Pull-through pads simplify overnight stops, while back-in pads provide deeper wooded privacy.
+      </>
+    ),
   },
   {
     q: 'What is the difference between full-hookup RV sites and electric-only loops?',
     a: 'Full-hookup sites include 30-amp or 50-amp electric, potable water, and sewer right at your pad. Electric-only loops supply a power pedestal at the campsite while providing a central potable water fill spigot and sanitary dump station near the campground entrance.',
+    rich: (
+      <>
+        Full-hookup sites—like the 52 pads at{' '}
+        <Link href="/experiences/corinth-recreation-area" className={L}>Corinth Recreation Area</Link>—include 30-amp or 50-amp electric, water, and sewer right at your pad. Electric-only loops supply a power pedestal with a central water fill and sanitary dump station near the entrance.
+      </>
+    ),
   },
   {
     q: 'What are the generator and quiet hours at BA Services campgrounds?',
     a: 'Quiet hours are typically enforced from 10:00 PM to 6:00 AM or 7:00 AM, though individual state and national forest parks may post specific local windows. Generators are not permitted during quiet hours; during daytime hours, use a quiet inverter generator pointed away from neighboring sites.',
+    rich: (
+      <>
+        Quiet hours are typically enforced from 10:00 PM to 6:00 AM or 7:00 AM, though individual state and national forest parks may post specific local windows—browse{' '}
+        <Link href="/states" className={L}>parks by state</Link>{' '}
+        to check your park&rsquo;s rules before running an inverter generator during daytime hours.
+      </>
+    ),
   },
   {
     q: 'What should I pack for a BA Services park cabin rental?',
     a: 'Cabin amenities vary by park—some modern cabins include beds, heating/cooling, and kitchenettes while rustic cabins are closer to glamping shelters. Check your park’s listing before arrival and plan to pack pillows, bedding or sleeping bags, towels, cookware, and flashlights unless linens are explicitly listed.',
+    rich: (
+      <>
+        Cabin amenities vary between modern lodges at{' '}
+        <Link href="/experiences/meramec-state-park" className={L}>Meramec State Park</Link>{' '}
+        and rustic shelters at{' '}
+        <Link href="/experiences/burlingame-state-park" className={L}>Burlingame State Park</Link>. Check your park&rsquo;s listing before arrival and pack bedding, towels, cookware, and flashlights unless linens are listed.
+      </>
+    ),
   },
   {
     q: 'Do overnight campers need a separate boat ramp or day-use pass?',
     a: 'At most BA Services recreation areas, overnight campground and cabin reservations include access to the park’s swimming beach and day-use areas, though select national forest boat ramps or state park day-use gates may charge a separate vehicle or launch fee. Check your specific park page before towing a boat.',
+    rich: (
+      <>
+        At most BA Services recreation areas, overnight campground and cabin reservations include access to the park&rsquo;s swimming beach and day-use areas, though select ramps charge a separate launch fee—compare published fees on our{' '}
+        <Link href="/pricing" className={L}>rates and pricing page</Link>{' '}
+        before towing a boat.
+      </>
+    ),
   },
   {
     q: 'How do I reserve RV sites, cabins, or pavilions across BA Services parks?',
     a: 'Start on our Experiences or Campground Rentals page, pick your destination park, and follow the direct online booking link to view real-time site availability, hookup types, cabin capacities, and nightly rates.',
+    rich: (
+      <>
+        Start on our{' '}
+        <Link href="/experiences/categories/campground-rentals" className={L}>campground rentals hub</Link>, pick your destination park, and follow the direct online booking link to view real-time site availability, hookup types, cabin capacities, and nightly rates.
+      </>
+    ),
   },
 ]
 
@@ -267,8 +342,6 @@ export default function RvHookupsCabinRentalsBoatLaunchGuidePage() {
             primary={{ label: 'Browse Campground Rentals', url: '/experiences/categories/campground-rentals', kind: 'internal' }}
             secondary={[
               { label: 'RV Camping Parks', url: '/experiences/categories/rv-camping', kind: 'internal', style: 'link' },
-              { label: 'Cabin Rentals', url: '/experiences/categories/cabin-rentals', kind: 'internal', style: 'link' },
-              { label: 'Boating & Boat Launches', url: '/experiences/categories/boating-and-boat-launches', kind: 'internal', style: 'link' },
             ]}
           />
         </IntroFacts>
@@ -310,8 +383,6 @@ export default function RvHookupsCabinRentalsBoatLaunchGuidePage() {
               className="mt-10"
               primary={{ label: 'Explore All Recreation Areas', url: '/experiences', kind: 'internal' }}
               secondary={[
-                { label: 'Campground Rentals', url: '/experiences/categories/campground-rentals', kind: 'internal', style: 'link' },
-                { label: 'Day-Use & Picnicking', url: '/experiences/categories/day-use-and-picnicking', kind: 'internal', style: 'link' },
                 { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
               ]}
             />
@@ -349,7 +420,7 @@ export default function RvHookupsCabinRentalsBoatLaunchGuidePage() {
                 {guideFaqs.map((item) => (
                   <div key={item.q} className="py-6">
                     <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
                   </div>
                 ))}
               </div>

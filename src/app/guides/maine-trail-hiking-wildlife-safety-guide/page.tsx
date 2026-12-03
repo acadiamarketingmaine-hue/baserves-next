@@ -142,30 +142,51 @@ const trailHighlights = [
   },
 ]
 
+const L = 'underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink'
+
 const fieldProtocols = [
   {
     topic: 'Moose & Black Bear Encounter Protocols',
     summary: 'Distance, calm movement, and clean campsites prevent nearly every wildlife conflict.',
-    details:
-      'Moose are most active at dawn, dusk, and during the autumn rut—stay at least 150 feet away, never step between a cow and her calf, and back away slowly if ears pin back. For black bears, hike in small groups, speak up near loud streams, keep dogs leashed, and store all coolers, cookware, and scented toiletries inside locked vehicles overnight.',
+    details: (
+      <>
+        Moose are most active at dawn, dusk, and during the autumn rut—stay at least 150 feet away, never step between a cow and her calf, and back away slowly if ears pin back. For black bears, hike in small groups, keep dogs leashed, and follow our{' '}
+        <Link href="/guides/national-forest-camping-etiquette-fire-safety" className={L}>camping etiquette and food-storage rules</Link>{' '}
+        by locking coolers inside vehicles overnight.
+      </>
+    ),
   },
   {
     topic: 'Deer Tick & Blackfly Protection in Maine',
     summary: 'Simple prevention keeps spring through late-fall hikes comfortable and safe.',
-    details:
-      'Wear light-colored long pants tucked into socks on brushy trails, use EPA-registered repellent (DEET, picaridin, or permethrin-treated gear), and stay centered on the cleared tread. Perform a thorough tick check at the trailhead and again after showering, paying close attention to knees, waistlines, hairline, and pets.',
+    details: (
+      <>
+        Wear light-colored long pants tucked into socks on brushy trails, use EPA-registered repellent, and stay centered on cleared treads when hiking near{' '}
+        <Link href="/experiences/canal-bridge" className={L}>Canal Bridge Campground</Link>{' '}
+        and western Maine corridors. Perform a thorough tick check at the trailhead and again after showering, including pets.
+      </>
+    ),
   },
   {
     topic: 'Hydration, Electrolytes & Stream Water Safety',
     summary: 'Never drink untreated pond, river, or spring water—even in remote Maine woods.',
-    details:
-      'Pack at least 0.5 liters of water per hour of moderate hiking and carry electrolytes on humid July and August days. If you refill from a backcountry brook or lake, always treat water with a 0.1-micron hollow-fiber filter, chemical treatment tablets, or a full one-minute rolling boil.',
+    details: (
+      <>
+        Pack at least 0.5 liters of water per hour of moderate hiking and carry electrolytes on humid July and August days—especially when combining trails with{' '}
+        <Link href="/guides/maine-lake-access-boating-kayaking-guide" className={L}>Saco River paddling and lake access</Link>. Always treat backcountry brook water with a 0.1-micron filter or a one-minute rolling boil.
+      </>
+    ),
   },
   {
     topic: 'Rapid Maine Weather, Footwear & Daylight',
     summary: 'Coastal fog, afternoon thunderstorms, and cool evenings arrive faster than expected.',
-    details:
-      'Layer with moisture-wicking synthetics or merino wool rather than cotton, bring a lightweight waterproof shell, and pack a headlamp with spare batteries even on short afternoon loops. Share your route and expected return time with someone at camp or home before losing cell service.',
+    details: (
+      <>
+        Layer with moisture-wicking synthetics or merino wool rather than cotton, pack a waterproof shell and headlamp, and review our{' '}
+        <Link href="/guides/first-time-tent-camping-maine-gear-checklist-guide" className={L}>Maine layering and gear checklist</Link>{' '}
+        before stepping onto afternoon loops. Share your route and return time before losing cell service.
+      </>
+    ),
   },
 ]
 
@@ -173,22 +194,54 @@ const guideFaqs = [
   {
     q: 'What should I do if I see a moose on a Maine hiking trail?',
     a: 'Stop immediately, give the moose at least 150 feet of space, and keep a sturdy tree or boulder between you if possible. Never approach for a photo, never get between a cow and her calf, and back away slowly if the animal lays its ears back or raises its hackles.',
+    rich: (
+      <>
+        Stop immediately, give the moose at least 150 feet of space, and keep a sturdy tree or boulder between you if possible. Never approach for a photo—especially during peak autumn travel covered in our{' '}
+        <Link href="/guides/maine-fall-foliage-shoulder-season-camping-guide" className={L}>Maine fall foliage camping guide</Link>—and back away slowly if ears pin back.
+      </>
+    ),
   },
   {
     q: 'When is mud season in Maine, and why do trails close?',
     a: 'Maine mud season typically runs from mid-April through late May as snowmelt saturates soil at higher elevations. Hikers are asked to avoid muddy high-elevation trails during thaw periods and choose low-elevation gravel paths, coastal walks, or riverfront parks instead so root systems and treads do not erode.',
+    rich: (
+      <>
+        Maine mud season typically runs from mid-April through late May as snowmelt saturates high-elevation trails—see thaw conditions in our{' '}
+        <Link href="/guides/maine-winter-recreation-snowshoeing-off-season-access-guide" className={L}>Maine winter and off-season access guide</Link>. Choose low-elevation gravel paths or riverfront parks until treads dry out.
+      </>
+    ),
   },
   {
     q: 'How should I store food at a Maine campground to avoid black bears?',
     a: 'Never leave coolers, trash bags, pet food, or scented toiletries unattended on picnic tables or inside tents. Store all food and scented items inside a locked hard-sided vehicle or designated bear-resistant container, and dispose of trash in park receptacles before dark.',
+    rich: (
+      <>
+        Never leave coolers, trash bags, pet food, or scented toiletries unattended on picnic tables or inside tents—review family camp safety in our{' '}
+        <Link href="/guides/family-pet-friendly-accessible-maine-camping-guide" className={L}>family and pet-friendly Maine camping guide</Link>. Store all food inside a locked vehicle overnight.
+      </>
+    ),
   },
   {
     q: 'How can I prevent tick bites while hiking in Maine?',
     a: 'Stay in the center of cleared trails, wear light-colored long pants and closed-toe shoes, apply EPA-registered repellent or wear permethrin-treated clothing, and do a full-body tick check (including gear and dogs) immediately after leaving the trail.',
+    rich: (
+      <>
+        Stay in the center of cleared trails across our{' '}
+        <Link href="/experiences/categories/hiking" className={L}>hiking parks</Link>, wear light-colored long pants and EPA-registered repellent, and do a full-body tick check (including gear and dogs) immediately after leaving the trail.
+      </>
+    ),
   },
   {
     q: 'Which BA Services parks offer camping near Maine trails and outdoor recreation?',
     a: 'Canal Bridge Campground in Fryeburg, Maine puts you on the Saco River near Western Maine trails and White Mountain foothills with 36 wooded campsites and 5 tent sites. You can also browse our Hiking category to compare trail-ready BA Services parks across seven states.',
+    rich: (
+      <>
+        <Link href="/experiences/canal-bridge" className={L}>Canal Bridge Campground</Link>{' '}
+        in Fryeburg, Maine puts you on the Saco River near Western Maine trails and White Mountain foothills with 36 wooded campsites, or browse{' '}
+        <Link href="/experiences" className={L}>all BA Services recreation areas</Link>{' '}
+        across seven states.
+      </>
+    ),
   },
 ]
 
@@ -272,7 +325,6 @@ export default function MaineTrailHikingWildlifeSafetyGuidePage() {
             primary={{ label: 'Browse Hiking Parks', url: '/experiences/categories/hiking', kind: 'internal' }}
             secondary={[
               { label: 'View Canal Bridge (ME)', url: '/experiences/canal-bridge', kind: 'internal', style: 'link' },
-              { label: 'Explore All Experiences', url: '/experiences', kind: 'internal', style: 'link' },
             ]}
           />
         </IntroFacts>
@@ -312,7 +364,6 @@ export default function MaineTrailHikingWildlifeSafetyGuidePage() {
               className="mt-10"
               primary={{ label: 'Explore All Recreation Areas', url: '/experiences', kind: 'internal' }}
               secondary={[
-                { label: 'Maine Parks Hub', url: '/states/maine', kind: 'internal', style: 'link' },
                 { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide', kind: 'internal', style: 'link' },
               ]}
             />
@@ -350,7 +401,7 @@ export default function MaineTrailHikingWildlifeSafetyGuidePage() {
                 {guideFaqs.map((item) => (
                   <div key={item.q} className="py-6">
                     <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
                   </div>
                 ))}
               </div>

@@ -201,7 +201,7 @@ export default function CampgroundReservationTimingGuidePage() {
               eyebrowRule
               eyebrow="Choose Your Park"
               heading="Recreation Areas to Book"
-              intro={<>Pick the park first, such as <Link href="/experiences/burlingame-state-park" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Burlingame State Park</Link>, then match your dates to its season.</>}
+              intro={<>Pick the park first, such as <Link href="/experiences/burlingame-state-park" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Burlingame State Park</Link>, then match your dates to its season or review our <Link href="/guides/rv-hookup-and-group-camping-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV and group camping guide</Link> for larger rigs.</>}
             />
             <div className="mt-10">
               <CardRow columns={3} shape="wide" items={featuredParks} />
@@ -211,7 +211,6 @@ export default function CampgroundReservationTimingGuidePage() {
               primary={{ label: 'Explore All Recreation Areas', url: '/experiences', kind: 'internal' }}
               secondary={[
                 { label: 'Fall Foliage and Shoulder Season', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide', kind: 'internal', style: 'link' },
-                { label: 'RV and Group Camping', url: '/guides/rv-hookup-and-group-camping-guide', kind: 'internal', style: 'link' },
               ]}
             />
           </div>

@@ -40,30 +40,51 @@ export const metadata: Metadata = {
   twitter: twitter(TITLE, DESCRIPTION),
 }
 
+const L = 'underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink'
+
 const rvPlanningPillars = [
   {
     step: '01',
     title: '30-Amp vs. 50-Amp Electric Hookups',
-    description:
-      'A 30-amp pedestal supplies 120V (3,600W)—ideal for travel trailers, Class C rigs, and single air-conditioning units. Larger fifth wheels and Class A coaches running dual A/C units, microwaves, and electric water heaters should book 50-amp (240V / 12,000W) sites and pack a quality surge protector plus a 50A-to-30A dogbone adapter.',
+    description: (
+      <>
+        A 30-amp pedestal supplies 120V (3,600W)—ideal for travel trailers, Class C rigs, and single air-conditioning units. Larger fifth wheels and Class A coaches running dual A/C units, microwaves, and electric water heaters should book 50-amp (240V / 12,000W) pads across our{' '}
+        <Link href="/experiences/categories/rv-camping" className={L}>RV camping parks</Link>{' '}
+        and pack a surge protector plus a 50A-to-30A dogbone adapter.
+      </>
+    ),
   },
   {
     step: '02',
     title: 'Water, Sewer & Dump Station Planning',
-    description:
-      'Many public-land loops offer electric-only or electric-and-water pads with a central potable water fill and sanitary dump station near the entrance. Carry a brass water pressure regulator, a 25-foot drinking-water hose, and a clean sewer kit so arrival fill-ups and departure dumps move smoothly.',
+    description: (
+      <>
+        Many public-land loops—like{' '}
+        <Link href="/tipsaw-lake-recreation-area" className={L}>Tipsaw Lake Recreation Area</Link>{' '}
+        —offer electric-only or electric-and-water pads with a central potable water fill and sanitary dump station near the entrance. Carry a brass water pressure regulator, a 25-foot drinking-water hose, and a clean sewer kit so arrival fill-ups and departure dumps move smoothly.
+      </>
+    ),
   },
   {
     step: '03',
     title: 'Pull-Through vs. Back-In Pad Lengths',
-    description:
-      'Always measure total rig length bumper-to-bumper—including the trailer tongue, rear bike rack, or towed vehicle—and confirm slide-out and awning clearance before booking. Pull-through sites speed up overnight road-trip stops, while back-in pads often offer deeper wooded privacy and waterfront views.',
+    description: (
+      <>
+        Always measure total rig length bumper-to-bumper—including the trailer tongue, rear bike rack, or towed vehicle—and confirm slide-out and awning clearance in our{' '}
+        <Link href="/experiences/rv-and-group-finder" className={L}>RV and group site finder</Link>{' '}
+        before booking. Pull-through sites speed up overnight stops, while back-in pads offer deeper wooded privacy and waterfront views.
+      </>
+    ),
   },
   {
     step: '04',
     title: 'Generator Hours & Quiet-Time Etiquette',
-    description:
-      'On non-electric loops, follow posted campground quiet hours (typically 10:00 PM to 6:00 AM or 7:00 AM). Use a quiet inverter generator positioned away from neighboring picnic tables, never run exhaust toward adjacent tents, and charge house batteries during permitted daytime windows.',
+    description: (
+      <>
+        On non-electric loops, follow posted campground quiet hours (typically 10:00 PM to 6:00 AM or 7:00 AM) and review our{' '}
+        <Link href="/guides/national-forest-camping-etiquette-fire-safety" className={L}>national forest camping etiquette guide</Link>. Use a quiet inverter generator positioned away from neighboring picnic tables, never run exhaust toward adjacent tents, and charge house batteries during permitted daytime windows.
+      </>
+    ),
   },
 ]
 
@@ -146,26 +167,45 @@ const siteSelectionChecklist = [
   {
     title: 'Measure Total Length, Width & Overhead Clearance',
     summary: 'Confirm pad length before you reserve—not at the entrance gate.',
-    details:
-      'Add your hitch, bumper-mounted racks, and tow vehicle if parking on the same pad. Check site descriptions for maximum trailer length, tree-canopy clearance, and whether slide-outs open toward the utility pedestal or picnic table.',
+    details: (
+      <>
+        Add your hitch, bumper-mounted racks, and tow vehicle if parking on the same pad. Check site descriptions at full-hookup destinations like{' '}
+        <Link href="/experiences/corinth-recreation-area" className={L}>Corinth Recreation Area</Link>{' '}
+        for maximum trailer length, tree-canopy clearance, and whether slide-outs open toward the utility pedestal or picnic table.
+      </>
+    ),
   },
   {
     title: 'Verify Utility Pedestal Side & Cord Reach',
     summary: 'Public-land pedestals are not always right next to your bay.',
-    details:
-      'Pack a 25-foot heavy-duty 30A or 50A extension cord, a surge protector, and a 25-foot drinking-water hose. Shared water spigots on forest loops are often spaced between sites, so filling your fresh tank at the entrance spigot saves trips.',
+    details: (
+      <>
+        Pack a 25-foot heavy-duty 30A or 50A extension cord, a surge protector, and a 25-foot drinking-water hose. Shared water spigots on forest loops at{' '}
+        <Link href="/hoosier-national-forest" className={L}>Hoosier National Forest</Link>{' '}
+        are spaced between sites, so filling your fresh tank at the entrance spigot saves trips.
+      </>
+    ),
   },
   {
     title: 'Book Early for Peak Weekends & Big-Rig Pads',
     summary: '50-amp and pull-through pads are the first to fill.',
-    details:
-      'Reserve holiday weekends, summer lake stays, and fall foliage trips as early as your dates are set. Midweek arrivals (Sunday through Thursday) open up far more pull-through and waterfront pad choices for road trippers.',
+    details: (
+      <>
+        Reserve holiday weekends, summer lake stays, and fall foliage trips early using our{' '}
+        <Link href="/guides/campground-reservation-timing-peak-season-planning-guide" className={L}>reservation timing guide</Link>. Midweek arrivals (Sunday through Thursday) open up far more pull-through and waterfront pad choices for road trippers.
+      </>
+    ),
   },
   {
     title: 'Plan Your Arrival, Leveling & Departure Dump',
     summary: 'Arrive in daylight and check in with the camp host.',
-    details:
-      'Carry leveling blocks and wheel chocks for gently sloped forest pads. On departure morning, beat the 10:00 AM dump-station rush by emptying tanks slightly earlier or right after breakfast, and double-check all bays, awnings, and stabilizers before rolling out.',
+    details: (
+      <>
+        Carry leveling blocks and wheel chocks for gently sloped forest pads, and review our{' '}
+        <Link href="/campground-planning-guide" className={L}>7-state campground planning guide</Link>{' '}
+        for check-in tips. On departure morning, beat the 10:00 AM dump-station rush by emptying tanks right after breakfast before rolling out.
+      </>
+    ),
   },
 ]
 
@@ -173,26 +213,65 @@ const guideFaqs = [
   {
     q: 'What is the difference between 30-amp and 50-amp RV hookups?',
     a: 'A 30-amp hookup delivers 120 volts (up to 3,600 watts), which powers one air conditioner and standard appliances in most travel trailers and smaller motorhomes. A 50-amp hookup delivers two 120-volt legs (up to 12,000 watts), allowing larger fifth wheels and Class A coaches to run dual air conditioners, microwaves, and electric water heaters simultaneously.',
+    rich: (
+      <>
+        A 30-amp hookup delivers 120 volts (up to 3,600 watts), which powers one air conditioner and standard appliances in most travel trailers and smaller motorhomes. A 50-amp hookup delivers two 120-volt legs (up to 12,000 watts) for dual A/C rigs—compare hookup tiers across our{' '}
+        <Link href="/guides/rv-hookup-and-group-camping-guide" className={L}>RV hookup and group camping guide</Link>.
+      </>
+    ),
   },
   {
     q: 'Can I plug a 50-amp RV into a 30-amp campground pedestal?',
     a: 'Yes, using a proper 50-amp-to-30-amp dogbone adapter and a surge protector. Keep in mind your rig is limited to 30 amps total, so run one air conditioner at a time and avoid running high-draw appliances like a microwave and electric water heater simultaneously.',
+    rich: (
+      <>
+        Yes, using a proper 50-amp-to-30-amp dogbone adapter and a surge protector. Keep in mind your rig is limited to 30 amps total at electric loops like{' '}
+        <Link href="/experiences/clear-creek-recreation-area" className={L}>Clear Creek Recreation Area</Link>, so run one air conditioner at a time and avoid stacking high-draw appliances simultaneously.
+      </>
+    ),
   },
   {
     q: 'Should I choose a pull-through or a back-in RV site?',
     a: 'Choose a pull-through site if you are towing a long trailer, arriving late, or making a quick overnight road-trip stop and want to avoid backing in. Choose a back-in site for longer multi-day stays when you want deeper wooded privacy, quieter loop placement, or a waterfront view.',
+    rich: (
+      <>
+        Choose a pull-through site if you are towing a long trailer, arriving late, or making a quick overnight stop. Choose a back-in site at wooded parks like{' '}
+        <Link href="/experiences/burlingame-state-park" className={L}>Burlingame State Park</Link>{' '}
+        when you want deeper shade, quieter loop placement, or a waterfront view.
+      </>
+    ),
   },
   {
     q: 'Do BA Services managed campgrounds have water fill and dump stations?',
     a: 'Yes. Most RV-capable parks and national forest campgrounds managed by BA Services provide either on-site water and sewer hookups or a central potable water fill spigot and sanitary dump station near the campground entrance. Check each property page for exact loop amenities.',
+    rich: (
+      <>
+        Yes. Most RV-capable parks and national forest campgrounds managed by BA Services provide either on-site water and sewer hookups or a central potable water fill spigot and sanitary dump station near the entrance. Browse{' '}
+        <Link href="/states" className={L}>parks by state</Link>{' '}
+        to check each property&rsquo;s exact loop amenities.
+      </>
+    ),
   },
   {
     q: 'What are the generator hours at managed campgrounds?',
     a: 'Generators are permitted only outside posted quiet hours—typically silent from 10:00 PM to 6:00 AM or 7:00 AM, though specific state and national forest parks may post tighter windows. Always check posted loop signage at check-in and use a quiet inverter generator pointed away from neighboring campsites.',
+    rich: (
+      <>
+        Generators are permitted only outside posted quiet hours—typically silent from 10:00 PM to 6:00 AM or 7:00 AM, though parks like{' '}
+        <Link href="/experiences/meramec-state-park" className={L}>Meramec State Park</Link>{' '}
+        post specific loop windows. Always check entrance signage at check-in and aim inverter exhaust away from neighboring pads.
+      </>
+    ),
   },
   {
     q: 'How far in advance should families and road trippers book RV sites?',
     a: 'Because 50-amp and pull-through pads are the highest-demand sites at public-land campgrounds, book summer weekends, holiday stays, and fall foliage trips as early as possible. If your schedule is flexible, Sunday-through-Thursday stays offer the widest selection of long and waterfront pads.',
+    rich: (
+      <>
+        Because 50-amp and pull-through pads are the highest-demand sites at public-land campgrounds, book summer weekends, holiday stays, and fall foliage trips early and compare published nightly rates on our{' '}
+        <Link href="/pricing" className={L}>rates and pricing page</Link>. Sunday-through-Thursday stays offer the widest selection of long pads.
+      </>
+    ),
   },
 ]
 
@@ -273,7 +352,6 @@ export default function RvCampingHookupsSiteSelectionGuidePage() {
             primary={{ label: 'Browse RV Camping Parks', url: '/experiences/categories/rv-camping', kind: 'internal' }}
             secondary={[
               { label: 'RV Hookup & Group Guide', url: '/guides/rv-hookup-and-group-camping-guide', kind: 'internal', style: 'link' },
-              { label: '7-State Planning Guide', url: '/campground-planning-guide', kind: 'internal', style: 'link' },
             ]}
           />
         </IntroFacts>
@@ -313,7 +391,6 @@ export default function RvCampingHookupsSiteSelectionGuidePage() {
               className="mt-10"
               primary={{ label: 'Browse All RV Parks', url: '/experiences/categories/rv-camping', kind: 'internal' }}
               secondary={[
-                { label: 'Explore All Experiences', url: '/experiences', kind: 'internal', style: 'link' },
                 { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
               ]}
             />
@@ -351,7 +428,7 @@ export default function RvCampingHookupsSiteSelectionGuidePage() {
                 {guideFaqs.map((item) => (
                   <div key={item.q} className="py-6">
                     <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
                   </div>
                 ))}
               </div>

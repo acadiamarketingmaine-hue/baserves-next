@@ -354,7 +354,7 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
               eyebrowRule
               eyebrow="Where to Camp This Fall"
               heading="BA Services Recreation Areas for Autumn Stays"
-              intro="Start at Canal Bridge Campground in Fryeburg, Maine or explore scenic drives and wooded campgrounds across our seven-state network."
+              intro={<>Start at <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground</Link> in Fryeburg, Maine or filter autumn-ready parks across our <Link href="/experiences/categories" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">experience categories</Link>.</>}
             />
             <div className="mt-10">
               <CardRow columns={3} shape="wide" items={featuredParks} />
@@ -363,7 +363,6 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
               className="mt-10"
               primary={{ label: 'Explore All Recreation Areas', url: '/experiences', kind: 'internal' }}
               secondary={[
-                { label: 'All Experience Categories', url: '/experiences/categories', kind: 'internal', style: 'link' },
                 { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide', kind: 'internal', style: 'link' },
               ]}
             />

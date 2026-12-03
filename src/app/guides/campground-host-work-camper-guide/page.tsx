@@ -55,7 +55,9 @@ const dutyCards = [
     title: 'Mornings are facility readiness',
     body: (
       <>
-        Hosts inspect campsites, cabins, bathhouses, and boat ramps every morning so arrivals are clean and stocked. Daily upkeep sits with that host role, while maintenance technicians take repairs and infrastructure. You are the person who notices a bathhouse problem before a guest does.
+        Hosts inspect campsites, cabins, bathhouses, and boat ramps every morning so arrivals are clean and stocked. Daily upkeep sits with that host role, while our{' '}
+        <Link href="/services/campground-park-maintenance" className={link}>campground maintenance crews</Link>{' '}
+        take repairs and infrastructure. You are the person who notices a bathhouse problem before a guest does.
       </>
     ),
   },
@@ -95,7 +97,9 @@ const siteCards = [
     title: 'What we do not publish about the site',
     body: (
       <>
-        BA Services does not publish a volunteer hours-for-site exchange, a required RV, or a hookup package that comes with the job. The application asks how you will get to work and which location you are applying to. Host-site utilities differ by property. Confirm the arrangement for that property with the operations team before you count on a particular pad.
+        BA Services does not publish a volunteer hours-for-site exchange, a required RV, or a hookup package that comes with the job. The application asks how you will get to work and which location you are applying to. Host-site utilities differ by property—{' '}
+        <Link href="/contact" className={link}>confirm the arrangement with our operations team</Link>{' '}
+        before you count on a particular pad.
       </>
     ),
   },
@@ -106,7 +110,8 @@ const applySteps = [
     title: 'Submit the application',
     body: (
       <>
-        Complete the form on the careers page, or download the PDF and email it to OfficeManager@BAServes.com. You can also fax it to 207-307-7902. Choose Campground Host and pick a location from the list, which includes Bankhead, Hoosier, and Monongahela forest areas plus Meramec, Washington, Burlingame, and Yankee Springs.
+        Complete the form on the{' '}
+        <Link href={APPLY} className={link}>careers page</Link>, or download the PDF and email it to OfficeManager@BAServes.com. You can also fax it to 207-307-7902. Choose Campground Host and pick a location from the list, including Bankhead, Hoosier, Monongahela, Meramec, Washington, Burlingame, and Yankee Springs.
       </>
     ),
   },
@@ -133,26 +138,65 @@ const guideFaqs = [
   {
     q: 'Is a work camper the same as a BA Services campground host?',
     a: 'People who travel with an RV often use "work camper" for seasonal host work. BA Services hires that work as Campground Host, a seasonal paid role with on-site training. The site does not describe a volunteer stay or an hours-for-site trade. Ask the operations team how the host site is set up at the property you want.',
+    rich: (
+      <>
+        People who travel with an RV often use &ldquo;work camper&rdquo; for seasonal host work. BA Services hires that work as Campground Host, a seasonal paid role with on-site training listed on our{' '}
+        <Link href="/careers" className={link}>careers page</Link>. Ask the operations team how the host site is set up at the property you want.
+      </>
+    ),
   },
   {
     q: 'Which states hire campground hosts?',
     a: 'BA Services operates campgrounds, national forests, state parks, and DOT rest areas in Alabama, Indiana, Iowa, Maine, Michigan, Missouri, Rhode Island, Utah, and West Virginia. Campground hosts, maintenance crews, and area managers are stationed at every managed property. The host posting itself is seasonal and listed for multiple locations.',
+    rich: (
+      <>
+        BA Services operates campgrounds, national forests, state parks, and DOT rest areas across nine states—browse our{' '}
+        <Link href="/states" className={link}>states directory</Link>{' '}
+        to see every managed property where campground hosts, maintenance crews, and area managers are stationed.
+      </>
+    ),
   },
   {
     q: 'What does a campground host do in a day?',
     a: 'Hosts are the person at the gatehouse, inspect campsites, cabins, bathhouses, and boat ramps each morning, and handle guest services and daily upkeep. On national forest contracts that also includes a visible presence on the loops, maps and guidance for visitors, and campground rules. Maintenance technicians handle repairs.',
+    rich: (
+      <>
+        Hosts staff the gatehouse, inspect campsites, cabins, bathhouses, and boat ramps each morning, and handle guest services and daily upkeep alongside our{' '}
+        <Link href="/services" className={link}>park operations and maintenance services</Link>. On national forest contracts that also includes walking the loops and sharing maps with visitors.
+      </>
+    ),
   },
   {
     q: 'When does the host season start and end?',
     a: 'Dates follow each property. Hardin Ridge, Indian-Celina Lakes, and Tipsaw Lake in Hoosier National Forest run from early April through late October, with Hardin Ridge closing mid- to late October. Seneca Shadows runs early April through late October. Spruce Knob Lake and Stuart Recreation Area run mid-April through late October. Confirm the year you are applying for with the operations team.',
+    rich: (
+      <>
+        Dates follow each property.{' '}
+        <Link href="/hoosier-national-forest" className={link}>Hoosier National Forest</Link>{' '}
+        campgrounds and Seneca Shadows run early April through late October, while Spruce Knob Lake and Stuart Recreation Area run mid-April through late October. Confirm the year you are applying for with the operations team.
+      </>
+    ),
   },
   {
     q: 'Do I have to bring my own RV?',
     a: 'The Campground Host posting does not require an RV. Some properties have a developed host site: Spruce Knob Lake’s host site includes solar-powered electricity, water, and a sewage holding tank, and Seneca Shadows has an RV dump station next to the host site. Hardin Ridge’s campground includes nine host sites. The application asks how you will get to work. Confirm the site arrangement for the location you select.',
+    rich: (
+      <>
+        The Campground Host posting does not require an RV. Some properties have a developed host site—such as{' '}
+        <Link href="/monongahela-national-forest/seneca-shadows-campground" className={link}>Seneca Shadows Campground</Link>, which has an RV dump station next to the host site, and Hardin Ridge, which includes nine host sites. Confirm the arrangement for the location you select.
+      </>
+    ),
   },
   {
     q: 'How do I apply?',
     a: 'Apply on the BA Services careers page or email the PDF application to OfficeManager@BAServes.com. The fax number is 207-307-7902. The form asks which location you want, the position, full-time or part-time, how you will get to work, and when you can start. Questions go to the Bangor office at (207) 307-7903.',
+    rich: (
+      <>
+        Apply on the{' '}
+        <Link href={APPLY} className={link}>BA Services careers page</Link>{' '}
+        or email the PDF application to OfficeManager@BAServes.com (fax 207-307-7902). Questions go to the Bangor office at (207) 307-7903.
+      </>
+    ),
   },
 ]
 
@@ -340,7 +384,7 @@ export default function CampgroundHostWorkCamperGuidePage() {
                 {guideFaqs.map((item) => (
                   <div key={item.q} className="py-6">
                     <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
                   </div>
                 ))}
               </div>

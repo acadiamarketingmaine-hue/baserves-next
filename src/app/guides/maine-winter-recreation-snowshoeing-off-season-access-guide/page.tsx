@@ -40,30 +40,50 @@ export const metadata: Metadata = {
   twitter: twitter(TITLE, DESCRIPTION),
 }
 
+const L = 'underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink'
+
 const winterPlanningPillars = [
   {
     step: '01',
     title: 'Seasonal Gate & Off-Season Access Rules',
-    description:
-      'Vehicle gates at seasonal Maine campgrounds close after fall operating dates to protect unpaved loop roads during freeze-thaw cycles. Where public foot access is permitted, park legally outside closed gates without blocking emergency turnarounds and practice strict carry-in, carry-out.',
+    description: (
+      <>
+        Vehicle gates at seasonal Maine campgrounds close after fall operating dates to protect unpaved loop roads during freeze-thaw cycles—see operating windows in our{' '}
+        <Link href="/guides/maine-recreation-seasonal-access-day-use-guide" className={L}>Maine seasonal access guide</Link>. Park legally outside closed gates without blocking emergency turnarounds and practice carry-in, carry-out.
+      </>
+    ),
   },
   {
     step: '02',
     title: 'Snowshoeing & Cross-Country Trails',
-    description:
-      'Quiet pine corridors and river-valley flats around Fryeburg and western Maine offer rewarding winter snowshoeing and Nordic skiing. Stay off groomed ski tracks when walking or snowshoeing, yield to downhill skiers, and keep dogs leashed and clear of wildlife corridors.',
+    description: (
+      <>
+        Quiet pine corridors and river-valley flats around{' '}
+        <Link href="/experiences/canal-bridge" className={L}>Canal Bridge Campground</Link>{' '}
+        in western Maine offer rewarding winter snowshoeing and Nordic skiing. Stay off groomed ski tracks when snowshoeing, yield to downhill skiers, and keep dogs leashed.
+      </>
+    ),
   },
   {
     step: '03',
     title: 'Winter Safety & Cold-Weather Gear',
-    description:
-      'Short northern daylight and sub-freezing wind chills demand layered synthetic or wool clothing, waterproof boots, microspikes or snowshoes, a headlamp with spare batteries, and a thermos of warm water. Never step onto river ice where moving current weakens the freeze.',
+    description: (
+      <>
+        Short northern daylight and sub-freezing wind chills demand layered synthetic or wool clothing, microspikes or snowshoes, a headlamp, and warm water—pair this with our{' '}
+        <Link href="/guides/maine-trail-hiking-wildlife-safety-guide" className={L}>Maine trail and wildlife safety guide</Link>{' '}
+        and never step onto moving river ice.
+      </>
+    ),
   },
   {
     step: '04',
     title: 'Planning Spring & Summer Reservations',
-    description:
-      'Winter is the smartest window to map out Memorial Day, July, and foliage stays at Canal Bridge Campground and BA Services recreation areas across nine states. Review site layouts, hookup options, and group availability before peak-season calendars fill.',
+    description: (
+      <>
+        Winter is the smartest window to map out Memorial Day, July, and foliage stays across{' '}
+        <Link href="/experiences" className={L}>BA Services recreation areas</Link>. Review site layouts, hookup options, and group availability before peak-season calendars fill.
+      </>
+    ),
   },
 ]
 
@@ -146,26 +166,44 @@ const seasonalAccessWindows = [
   {
     window: 'Early Winter (November – December)',
     summary: 'Firm frozen ground, early flurries, and crisp low-angle light.',
-    details:
-      'Seasonal campground water lines and bathhouses are winterized and closed. Carry traction cleats for icy mornings, wear blaze orange during Maine hunting seasons when walking wooded corridors, and plan to finish hikes well before 4:00 PM sunset.',
+    details: (
+      <>
+        Seasonal campground water lines and bathhouses are winterized and closed—see autumn closing patterns in our{' '}
+        <Link href="/guides/maine-fall-foliage-shoulder-season-camping-guide" className={L}>Maine fall shoulder-season guide</Link>. Carry traction cleats for icy mornings, wear blaze orange during Maine hunting seasons, and finish hikes before 4:00 PM sunset.
+      </>
+    ),
   },
   {
     window: 'Deep Winter (January – February)',
     summary: 'Peak snowpack for snowshoeing, Nordic skiing, and quiet pine woods.',
-    details:
-      'Pack snowshoes for unbroken powder and insulated gaiters to keep boots dry. Expect unplowed interior park roads, zero on-site trash service, and limited cell coverage in valley corridors—always share your route and return time before heading out.',
+    details: (
+      <>
+        Pack snowshoes for unbroken powder and insulated gaiters to keep boots dry while exploring{' '}
+        <Link href="/states/maine" className={L}>Maine recreation corridors</Link>. Expect unplowed interior park roads, zero on-site trash service, and limited cell coverage—always share your route before heading out.
+      </>
+    ),
   },
   {
     window: 'Mud Season & Spring Thaw (March – April)',
     summary: 'Soft trailbeds, rising snowmelt rivers, and pre-season crew prep.',
-    details:
-      'Avoid driving on soft unpaved roads or hiking saturated trails that rut easily during thaw. Our grounds crews begin clearing winter storm debris, inspecting bathhouses, and preparing campsites for spring opening.',
+    details: (
+      <>
+        Avoid driving on soft unpaved roads or hiking saturated trails that rut easily during thaw. Our{' '}
+        <Link href="/services/campground-park-maintenance" className={L}>campground and park maintenance crews</Link>{' '}
+        clear winter storm debris, inspect bathhouses, and prepare campsites for spring opening.
+      </>
+    ),
   },
   {
     window: 'Early Booking Window (Winter for Spring & Summer)',
     summary: 'Lock in preferred waterfront and shaded sites before Memorial Day.',
-    details:
-      'Use winter planning time to reserve Saco River campsites at Canal Bridge Campground or multi-family stays across our managed parks. Early booking gives you the widest choice of site numbers, weekend dates, and group loops.',
+    details: (
+      <>
+        Use winter planning time to lock in peak dates with our{' '}
+        <Link href="/guides/campground-reservation-timing-peak-season-planning-guide" className={L}>reservation timing guide</Link>{' '}
+        for Saco River campsites or multi-family stays across our managed parks.
+      </>
+    ),
   },
 ]
 
@@ -173,26 +211,67 @@ const guideFaqs = [
   {
     q: 'Are BA Services campgrounds in Maine open for overnight camping in winter?',
     a: 'No. Seasonal Maine campgrounds such as Canal Bridge Campground in Fryeburg close for overnight vehicle camping during winter while water systems, bathhouses, and registration offices are winterized. Overnight reservations reopen in spring—check the park page or call (207) 307-7903 for current season dates.',
+    rich: (
+      <>
+        No. Seasonal Maine campgrounds such as{' '}
+        <Link href="/experiences/canal-bridge" className={L}>Canal Bridge Campground</Link>{' '}
+        in Fryeburg close for overnight vehicle camping during winter while water systems and bathhouses are winterized. Overnight reservations reopen in spring—check the park page or{' '}
+        <Link href="/contact" className={L}>contact our team</Link> for current season dates.
+      </>
+    ),
   },
   {
     q: 'Can visitors walk in for snowshoeing or cross-country skiing during the off-season?',
     a: 'Where public lands permit off-season foot access, visitors may walk or snowshoe responsibly during daylight hours. Always park legally outside closed gates without blocking access roads, respect posted closure signs, and carry out all trash since winter services are suspended.',
+    rich: (
+      <>
+        Where public lands permit off-season foot access, visitors may walk or snowshoe responsibly during daylight hours—explore trail destinations in our{' '}
+        <Link href="/experiences/categories/hiking" className={L}>hiking parks directory</Link>. Always park legally outside closed gates and carry out all trash.
+      </>
+    ),
   },
   {
     q: 'Are restrooms, water spigots, or trash cans available at closed seasonal parks in winter?',
     a: 'No. Restrooms, bathhouses, potable water lines, and trash collection are shut down during the off-season to prevent freeze damage. Plan every winter outing as fully self-supported and pack out everything you bring in.',
+    rich: (
+      <>
+        No. Restrooms, bathhouses, potable water lines, and trash collection are shut down during the off-season to prevent freeze damage—see our{' '}
+        <Link href="/guides/maine-day-use-parks-swimming-beaches-pavilions-guide" className={L}>Maine day-use parks guide</Link>{' '}
+        for in-season facility hours.
+      </>
+    ),
   },
   {
     q: 'What gear should I bring for snowshoeing and winter trails in western Maine?',
     a: 'Bring moisture-wicking base layers, an insulating fleece or down mid-layer, a windproof shell, insulated waterproof boots, snowshoes or microspikes depending on snowpack, a headlamp, a trail map, and extra food and warm water.',
+    rich: (
+      <>
+        Bring moisture-wicking base layers, an insulating fleece or down mid-layer, a windproof shell, insulated waterproof boots, snowshoes or microspikes, a headlamp, and warm water—or see our{' '}
+        <Link href="/guides/first-time-tent-camping-maine-gear-checklist-guide" className={L}>Maine gear checklist guide</Link>{' '}
+        when prepping for warm-weather trips.
+      </>
+    ),
   },
   {
     q: 'Is it safe to walk on frozen rivers like the Saco River in winter?',
     a: 'Moving water under river ice creates unpredictable thin spots even during extended cold snaps. Stay off river ice along the Saco River and stick to established upland trails, snowshoe corridors, and shoreline viewpoints.',
+    rich: (
+      <>
+        Moving water under river ice creates unpredictable thin spots even during extended cold snaps. Stay off Saco River ice in winter and save river outings for our{' '}
+        <Link href="/guides/maine-lake-access-boating-kayaking-guide" className={L}>Maine boating and kayaking season</Link>.
+      </>
+    ),
   },
   {
     q: 'When should I book spring and summer Maine campsites?',
     a: 'Booking during winter or early spring gives you the best selection of riverside and shaded campsites for Memorial Day, July, August, and fall foliage weekends. Browse /experiences or call (207) 307-7903 for help planning your stay.',
+    rich: (
+      <>
+        Booking during winter or early spring gives you the best selection of riverside and shaded campsites for holiday and foliage weekends—compare options in our{' '}
+        <Link href="/campground-planning-guide" className={L}>7-state campground planning guide</Link>{' '}
+        or call (207) 307-7903.
+      </>
+    ),
   },
 ]
 
@@ -272,7 +351,6 @@ export default function MaineWinterRecreationGuidePage() {
             className="mt-8"
             primary={{ label: 'Explore Experiences', url: '/experiences', kind: 'internal' }}
             secondary={[
-              { label: 'Browse Activity Categories', url: '/experiences/categories', kind: 'internal', style: 'link' },
               { label: 'View Canal Bridge (ME)', url: '/experiences/canal-bridge', kind: 'internal', style: 'link' },
             ]}
           />
@@ -314,7 +392,6 @@ export default function MaineWinterRecreationGuidePage() {
               primary={{ label: 'Browse All Categories', url: '/experiences/categories', kind: 'internal' }}
               secondary={[
                 { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide', kind: 'internal', style: 'link' },
-                { label: 'Maine Trail & Wildlife Safety Guide', url: '/guides/maine-trail-hiking-wildlife-safety-guide', kind: 'internal', style: 'link' },
               ]}
             />
           </div>
@@ -351,7 +428,7 @@ export default function MaineWinterRecreationGuidePage() {
                 {guideFaqs.map((item) => (
                   <div key={item.q} className="py-6">
                     <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
                   </div>
                 ))}
               </div>

@@ -83,57 +83,93 @@ const steps = [
 const sites = [
   {
     key: 'burlingame',
-    title: 'Burlingame State Park, Illinois',
-    body: 'A full-service state park campground on the Kankakee River with bathhouses, shelters, and heavy RV traffic — the kind of asset mix where a single ignored repair can close a loop during the busiest weekend of the year.',
-    meta: 'Illinois',
+    title: 'Burlingame State Park, Rhode Island',
+    body: (
+      <>
+        A full-service state park campground on Watchaug Pond — see{' '}
+        <Link href="/experiences/burlingame-state-park" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Burlingame State Park operations and amenities
+        </Link>{' '}
+        where bathhouses, shelters, and heavy RV traffic require daily upkeep so a single repair never closes a loop on a peak weekend.
+      </>
+    ),
+    meta: 'Rhode Island',
     photo: { src: '/images/Burlingame1-2048x1365.jpg', alt: 'Burlingame State Park campground' },
-    href: '/experiences/burlingame-state-park',
-    linkLabel: 'About this park',
   },
   {
     key: 'big-bend',
     title: 'Big Bend Campground, West Virginia',
-    body: 'A U.S. Forest Service recreation site on the Monongahela where crews handle everything from site pads and privies to trails, roads, lakefront amenities, and the backcountry interfaces where forest meets facility.',
+    body: (
+      <>
+        A U.S. Forest Service recreation site on the Monongahela — explore{' '}
+        <Link href="/monongahela-national-forest/big-bend-campground" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Big Bend Campground in West Virginia
+        </Link>{' '}
+        where crews handle site pads, privies, trails, roads, and riverfront facilities across the forest boundary.
+      </>
+    ),
     meta: 'West Virginia',
     photo: { src: '/images/monongahela/spruce-knob-panorama.jpg', alt: 'Monongahela National Forest scenery near Big Bend Campground' },
-    href: '/monongahela-national-forest/big-bend-campground',
-    linkLabel: 'About this campground',
   },
   {
     key: 'corinth',
     title: 'Corinth Recreation Area, Alabama',
-    body: 'A full-hookup RV campground on Lewis Smith Lake in the Bankhead National Forest — fifty-two hookup sites, bathhouses, a dump station, and an electronic gate — maintained under a federal concession where the inspection bar is set by the agency, not by us.',
+    body: (
+      <>
+        Fifty-two full-hookup RV sites, bathhouses, a dump station, and an electronic gate at{' '}
+        <Link href="/experiences/corinth-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Corinth Recreation Area on Lewis Smith Lake
+        </Link>
+        , maintained under a federal Forest Service concession.
+      </>
+    ),
     meta: 'Alabama',
     photo: { src: '/images/Corinth-Camp-2048x1365.jpg', alt: 'Camping loop at Corinth Recreation Area' },
-    href: '/experiences/corinth-recreation-area',
-    linkLabel: 'About this recreation area',
   },
   {
     key: 'tipsaw',
-    title: 'Tipsaw Lake Recreation Area, Utah',
-    body: 'A Utah recreation site with campgrounds, a beach, shelters, and restroom buildings where arid-season water management, fire prevention, and fast spring openings all land on the same small crew.',
-    meta: 'Utah',
+    title: 'Tipsaw Lake Recreation Area, Indiana',
+    body: (
+      <>
+        Campgrounds, a swimming beach, shelters, and restroom buildings at{' '}
+        <Link href="/tipsaw-lake-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Tipsaw Lake Recreation Area in Hoosier National Forest
+        </Link>
+        , where spring openings, utility startups, and beach upkeep run on a tight seasonal cadence.
+      </>
+    ),
+    meta: 'Indiana',
     photo: { src: '/images/tipsaw-lake/entrance.jpg', alt: 'Entrance to Tipsaw Lake Recreation Area' },
-    href: '/tipsaw-lake-recreation-area',
-    linkLabel: 'About this recreation area',
   },
   {
     key: 'hardin',
-    title: 'Hardin Ridge Recreation Area, West Virginia',
-    body: 'An Allegheny Forest site of campgrounds, cabins, a bathhouse, and a beach — a maintenance portfolio that spans buildings, utilities, steep terrain, and lakefront grounds across a wide footprint.',
-    meta: 'West Virginia',
+    title: 'Hardin Ridge Recreation Area, Indiana',
+    body: (
+      <>
+        Campgrounds, cabins, a bathhouse, and a Monroe Lake swim beach at{' '}
+        <Link href="/hardin-ridge-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Hardin Ridge Recreation Area
+        </Link>
+        — a wide-footprint maintenance portfolio spanning buildings, utilities, and lakefront grounds.
+      </>
+    ),
+    meta: 'Indiana',
     photo: { src: '/images/hardin-ridge/bathhouse.jpg', alt: 'Bathhouse at Hardin Ridge Recreation Area' },
-    href: '/hardin-ridge-recreation-area',
-    linkLabel: 'About this recreation area',
   },
   {
     key: 'canal-bridge',
-    title: 'Canal Bridge Recreation Area, West Virginia',
-    body: 'A Monongahela camp and day-use area where crews keep campsites, restroom buildings, beach facilities, boat access, and the approach roads ready for a season that runs hard from May through October.',
-    meta: 'West Virginia',
+    title: 'Canal Bridge Campground, Maine',
+    body: (
+      <>
+        A Saco River campground and day-use beach at{' '}
+        <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          Canal Bridge Campground in Fryeburg, Maine
+        </Link>
+        , where crews keep wooded campsites, bathhouses, and river put-in access ready from May through October.
+      </>
+    ),
+    meta: 'Maine',
     photo: { src: '/images/canal-bridge/entrance.jpg', alt: 'Canal Bridge Recreation Area entrance' },
-    href: '/experiences/canal-bridge',
-    linkLabel: 'About this recreation area',
   },
 ]
 

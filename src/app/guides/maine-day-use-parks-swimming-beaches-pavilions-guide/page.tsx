@@ -271,7 +271,6 @@ export default function MaineDayUseParksSwimmingBeachesPavilionsGuidePage() {
             className="mt-8"
             primary={{ label: 'Explore Day-Use & Picnicking', url: '/experiences/categories/day-use-and-picnicking', kind: 'internal' }}
             secondary={[
-              { label: 'Explore Swimming Beaches', url: '/experiences/categories/swimming-and-beaches', kind: 'internal', style: 'link' },
               { label: 'View Canal Bridge (ME)', url: '/experiences/canal-bridge', kind: 'internal', style: 'link' },
             ]}
           />
@@ -303,7 +302,7 @@ export default function MaineDayUseParksSwimmingBeachesPavilionsGuidePage() {
               eyebrowRule
               eyebrow="Where to Go"
               heading="Maine &amp; Multi-State Swimming Beaches, Day-Use Parks &amp; Pavilions"
-              intro={<>Explore our Saco River beach in Fryeburg, Maine alongside BA Services <Link href="/experiences/categories/swimming-and-beaches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">swimming beaches</Link>, picnic groves, and reservable group pavilions.</>}
+              intro={<>Explore our Saco River beach in the <Link href="/states/maine" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Maine parks hub</Link> alongside BA Services <Link href="/experiences/categories/swimming-and-beaches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">swimming beaches</Link>, picnic groves, and reservable group pavilions.</>}
             />
             <div className="mt-10">
               <CardRow columns={3} shape="wide" items={dayUseHighlights} />
@@ -312,7 +311,6 @@ export default function MaineDayUseParksSwimmingBeachesPavilionsGuidePage() {
               className="mt-10"
               primary={{ label: 'Browse All Activity Categories', url: '/experiences/categories', kind: 'internal' }}
               secondary={[
-                { label: 'Maine Parks Hub', url: '/states/maine', kind: 'internal', style: 'link' },
                 { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide', kind: 'internal', style: 'link' },
               ]}
             />

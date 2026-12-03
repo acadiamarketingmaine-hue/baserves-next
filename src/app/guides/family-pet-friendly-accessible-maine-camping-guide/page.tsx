@@ -272,7 +272,6 @@ export default function FamilyPetAccessibleMaineCampingGuidePage() {
             className="mt-8"
             primary={{ label: 'Explore Campgrounds', url: '/campgrounds', kind: 'internal' }}
             secondary={[
-              { label: 'View Canal Bridge (ME)', url: '/experiences/canal-bridge', kind: 'internal', style: 'link' },
               { label: 'Contact Our Team', url: '/contact', kind: 'internal', style: 'link' },
             ]}
           />
@@ -304,7 +303,7 @@ export default function FamilyPetAccessibleMaineCampingGuidePage() {
               eyebrowRule
               eyebrow="Where Families Stay"
               heading="BA Services Maine &amp; Regional Family Campgrounds"
-              intro={<>See real photography from <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground</Link> on the Saco River and our managed recreation areas across New England and beyond.</>}
+              intro={<>See real photography from <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground</Link> on the Saco River, or plan rig hookups with our <Link href="/guides/rv-hookup-and-group-camping-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV hookup and group guide</Link>.</>}
             />
             <div className="mt-10">
               <CardRow columns={3} shape="wide" items={featuredParks} />
@@ -314,7 +313,6 @@ export default function FamilyPetAccessibleMaineCampingGuidePage() {
               primary={{ label: 'Browse All Experiences', url: '/experiences', kind: 'internal' }}
               secondary={[
                 { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide', kind: 'internal', style: 'link' },
-                { label: 'RV Hookup & Group Guide', url: '/guides/rv-hookup-and-group-camping-guide', kind: 'internal', style: 'link' },
               ]}
             />
           </div>

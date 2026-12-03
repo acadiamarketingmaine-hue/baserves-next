@@ -43,55 +43,91 @@ const activityHighlights = [
     key: 'fishing',
     title: 'Fishing & Shore Access',
     meta: '9 recreation areas',
-    body: 'Bass, crappie, trout, and catfish on Lewis Smith Lake, Monroe Lake, Watchaug Pond, and the Meramec River.',
+    body: (
+      <>
+        Bass, crappie, trout, and catfish across our{' '}
+        <Link href="/experiences/categories/fishing" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          fishing parks and shoreline areas
+        </Link>{' '}
+        on Lewis Smith Lake, Monroe Lake, Watchaug Pond, and the Meramec River.
+      </>
+    ),
     photo: { src: '/images/corinth-boat-ramp.jpg', alt: 'Boat ramp and shoreline fishing access at Corinth Recreation Area on Lewis Smith Lake' },
-    href: '/experiences/categories/fishing',
-    linkLabel: 'Explore Fishing',
   },
   {
     key: 'swimming',
     title: 'Swimming & Sandy Beaches',
     meta: 'Lakeside beaches',
-    body: 'Designated swim beaches with bathhouses and shaded picnic groves at Clear Creek, Corinth, Tipsaw Lake, and Hardin Ridge.',
+    body: (
+      <>
+        Designated{' '}
+        <Link href="/experiences/categories/swimming-and-beaches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          swimming beaches with bathhouses
+        </Link>{' '}
+        and shaded picnic groves at Clear Creek, Corinth, Tipsaw Lake, and Hardin Ridge.
+      </>
+    ),
     photo: { src: '/images/clear-creek-swimming.jpg', alt: 'Swimming beach on Lewis Smith Lake at Clear Creek Recreation Area' },
-    href: '/experiences/categories/swimming-and-beaches',
-    linkLabel: 'Explore Swimming',
   },
   {
     key: 'boating',
     title: 'Boating & Boat Launches',
     meta: 'Paved ramps & parking',
-    body: 'Multi-lane concrete ramps with trailer parking and direct lake access for pontoon boats, fishing rigs, and kayaks.',
+    body: (
+      <>
+        Multi-lane concrete ramps at our{' '}
+        <Link href="/experiences/categories/boating-and-boat-launches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          boating and boat launch parks
+        </Link>{' '}
+        with trailer parking for pontoon boats, fishing rigs, and kayaks.
+      </>
+    ),
     photo: { src: '/images/tipsaw-lake/beach-swimming.jpg', alt: 'Tipsaw Lake waterfront and recreation area in Hoosier National Forest' },
-    href: '/experiences/categories/boating-and-boat-launches',
-    linkLabel: 'Explore Boating',
   },
   {
     key: 'day-use',
     title: 'Day-Use & Picnicking',
     meta: 'Shelters & day passes',
-    body: 'Spend the afternoon by the water with shaded tables, grills, and reservable group pavilions without booking an overnight site.',
+    body: (
+      <>
+        Spend the afternoon by the water at{' '}
+        <Link href="/experiences/categories/day-use-and-picnicking" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          day-use beaches and picnic pavilions
+        </Link>{' '}
+        with shaded tables, grills, and reservable group shelters.
+      </>
+    ),
     photo: { src: '/images/canal-bridge/beach-1.jpg', alt: 'Riverside beach and day-use area at Canal Bridge Campground on the Saco River' },
-    href: '/experiences/categories/day-use-and-picnicking',
-    linkLabel: 'Explore Day-Use',
   },
   {
     key: 'rv-camping',
     title: 'RV & Tent Camping',
     meta: 'Full-hookup to wooded tent loops',
-    body: 'Choose 30/50-amp full-hookup RV pads, shaded electric sites, or quiet riverside tent loops across seven states.',
+    body: (
+      <>
+        Choose 30/50-amp full-hookup pads, electric loops, or riverside tent pads across our{' '}
+        <Link href="/experiences/categories/rv-camping" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          RV and tent campgrounds
+        </Link>{' '}
+        in seven states.
+      </>
+    ),
     photo: { src: '/images/Corinth-Camp-2048x1365.jpg', alt: 'Wooded RV and tent campsites at Corinth Recreation Area in Alabama' },
-    href: '/experiences/categories/rv-camping',
-    linkLabel: 'Explore RV Camping',
   },
   {
     key: 'cabins',
     title: 'Cabins & Historic Lodges',
     meta: 'Four-season & CCC-era stays',
-    body: 'Stay in CCC-built stone and timber cabins, lakeside bunkhouses, or group lodges at Long Lake, Meramec, Washington, and Burlingame.',
+    body: (
+      <>
+        Book CCC-built stone cabins, lakeside bunkhouses, or lodges through{' '}
+        <Link href="/experiences/categories/cabin-rentals" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          cabin and lodge rentals
+        </Link>{' '}
+        at Long Lake, Meramec, Washington, and Burlingame.
+      </>
+    ),
     photo: { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'Historic cabin tucked among trees at Meramec State Park in Missouri' },
-    href: '/experiences/categories/cabin-rentals',
-    linkLabel: 'Explore Cabins',
   },
 ]
 
@@ -306,7 +342,6 @@ export default function CampgroundPlanningGuidePage() {
             className="mt-8"
             primary={{ label: 'Explore Recreation Areas', url: '/experiences', kind: 'internal' }}
             secondary={[
-              { label: 'Browse All 12 Categories', url: '/experiences/categories', kind: 'internal', style: 'link' },
               { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
             ]}
           />

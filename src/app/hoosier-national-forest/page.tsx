@@ -153,8 +153,8 @@ export default async function HoosierNationalForestPage() {
             />
             <SectionActions
               className="mt-12"
-              primary={ctas.footerHardinRidge}
-              secondary={[{ ...ctas.footerIndianCelina }, { ...ctas.footerTipsaw }]}
+              primary={ctas.sidebar}
+              secondary={[{ label: 'Indiana Parks Hub', url: '/states/indiana', kind: 'internal', style: 'link' }]}
             />
           </div>
         </section>

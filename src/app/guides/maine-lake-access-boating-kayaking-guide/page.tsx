@@ -84,61 +84,91 @@ const waterAccessHighlights = [
     key: 'boating',
     title: 'Boating & Boat Launches',
     meta: '10 BA Services parks with boat access',
-    body: 'Compare double-lane paved ramps, accessible docks, electric-motor lakes, and river put-ins across our managed recreation areas.',
+    body: (
+      <>
+        Compare double-lane paved ramps, accessible docks, electric-motor lakes, and river put-ins across our{' '}
+        <Link href="/experiences/categories/boating-and-boat-launches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          boating and boat launch parks
+        </Link>
+        .
+      </>
+    ),
     photo: {
       src: '/images/clear-creek-boat-ramp.jpg',
       alt: 'Paved boat ramp and shoreline launch at a BA Services managed recreation area',
     },
-    href: '/experiences/categories/boating-and-boat-launches',
-    linkLabel: 'Browse Boat Launches',
   },
   {
     key: 'kayaking',
     title: 'Kayak & Watercraft Access',
     meta: 'Calm ponds, river stretches & rentals',
-    body: 'Find protected coves, gentle river floats, and New England pond paddling—including Watchaug Pond at Burlingame State Park.',
+    body: (
+      <>
+        Find protected coves, gentle river floats, and pond paddling in our{' '}
+        <Link href="/experiences/categories/kayak-and-watercraft-rentals" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          kayak and watercraft recreation areas
+        </Link>
+        , including Watchaug Pond at Burlingame State Park.
+      </>
+    ),
     photo: {
       src: '/images/burlingame-kayaks.png',
       alt: 'Kayaks lined up along the freshwater shoreline for pond paddling',
     },
-    href: '/experiences/categories/kayak-and-watercraft-rentals',
-    linkLabel: 'Browse Kayak & Watercraft',
   },
   {
     key: 'fishing',
     title: 'Fishing & Shoreline Piers',
     meta: '9 parks with lake & river fishing',
-    body: 'Cast from barrier-free piers, shaded riverbanks, and stocked freshwater reservoirs with convenient overnight camping nearby.',
+    body: (
+      <>
+        Cast from barrier-free piers, shaded riverbanks, and stocked reservoirs across BA Services{' '}
+        <Link href="/experiences/categories/fishing" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          fishing parks and shorelines
+        </Link>{' '}
+        with overnight camping nearby.
+      </>
+    ),
     photo: {
       src: '/images/indian-celina/fishing-pier.jpg',
       alt: 'Accessible wooden fishing pier extending over calm freshwater lake',
     },
-    href: '/experiences/categories/fishing',
-    linkLabel: 'Browse Fishing Spots',
   },
   {
     key: 'swimming',
     title: 'Swimming & Freshwater Beaches',
     meta: '10 parks with beaches & swim areas',
-    body: 'Pair a morning paddle with an afternoon swim at maintained sandy beaches, roped swim coves, and clean bathhouses.',
+    body: (
+      <>
+        Pair a morning paddle with an afternoon swim at our{' '}
+        <Link href="/experiences/categories/swimming-and-beaches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          maintained freshwater swimming beaches
+        </Link>{' '}
+        with roped swim coves and clean bathhouses.
+      </>
+    ),
     photo: {
       src: '/images/tipsaw-lake/beach-swimming.jpg',
       alt: 'Sandy freshwater swimming beach and clear shoreline water',
     },
-    href: '/experiences/categories/swimming-and-beaches',
-    linkLabel: 'Browse Swimming Beaches',
   },
   {
     key: 'day-use',
     title: 'Day-Use Parks & Picnicking',
     meta: '9 parks with shelters & day passes',
-    body: 'Plan a single-day lake or river trip with lakeside picnic tables, covered pavilions, grills, and clearly signed day-use parking.',
+    body: (
+      <>
+        Plan a single-day lake or river trip through our{' '}
+        <Link href="/experiences/categories/day-use-and-picnicking" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
+          day-use parks and picnic pavilions
+        </Link>{' '}
+        with lakeside tables, grills, and signed trailer parking.
+      </>
+    ),
     photo: {
       src: '/images/tipsaw-lake/twin-oaks.jpg',
       alt: 'Shaded lakeside picnic area and day-use recreation grounds',
     },
-    href: '/experiences/categories/day-use-and-picnicking',
-    linkLabel: 'Browse Day-Use Parks',
   },
 ]
 
@@ -269,7 +299,6 @@ export default function MaineLakeAccessBoatingKayakingGuidePage() {
             primary={{ label: 'Explore Boat Launches', url: '/experiences/categories/boating-and-boat-launches', kind: 'internal' }}
             secondary={[
               { label: 'View Canal Bridge (ME)', url: '/experiences/canal-bridge', kind: 'internal', style: 'link' },
-              { label: 'All Activity Categories', url: '/experiences/categories', kind: 'internal', style: 'link' },
             ]}
           />
         </IntroFacts>
@@ -300,7 +329,7 @@ export default function MaineLakeAccessBoatingKayakingGuidePage() {
               eyebrowRule
               eyebrow="Where to Launch"
               heading="BA Services Lake, River &amp; Day-Use Access Highlights"
-              intro="Explore our flagship Saco River campground in Fryeburg, Maine alongside boating, kayaking, fishing, swimming, and day-use hubs across the BA Services network."
+              intro={<>Explore our flagship Saco River campground in the <Link href="/states/maine" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Maine parks hub</Link> alongside boating, kayaking, fishing, swimming, and day-use areas across the BA Services network.</>}
             />
             <div className="mt-10">
               <CardRow columns={3} shape="wide" items={waterAccessHighlights} />
@@ -309,7 +338,6 @@ export default function MaineLakeAccessBoatingKayakingGuidePage() {
               className="mt-10"
               primary={{ label: 'Browse All Activity Categories', url: '/experiences/categories', kind: 'internal' }}
               secondary={[
-                { label: 'Maine Parks Hub', url: '/states/maine', kind: 'internal', style: 'link' },
                 { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide', kind: 'internal', style: 'link' },
               ]}
             />

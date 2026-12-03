@@ -158,7 +158,6 @@ export default function CategoryIndexPage() {
             primary={{ label: 'See All Recreation Areas', url: '/experiences', kind: 'internal' }}
             secondary={[
               { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
-              { label: 'Rates & Pricing', url: '/pricing', kind: 'internal', style: 'link' },
             ]}
           />
         </IntroFacts>
