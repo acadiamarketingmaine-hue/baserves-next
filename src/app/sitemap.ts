@@ -39,6 +39,7 @@ const ROUTES: [string, string, Freq, number][] = [
   ['/guides/maine-fall-foliage-shoulder-season-camping-guide', '2026-12-02', 'monthly', 0.8],
   ['/guides/family-pet-friendly-accessible-maine-camping-guide', '2026-12-02', 'monthly', 0.8],
   ['/guides/maine-winter-recreation-snowshoeing-off-season-access-guide', '2026-12-02', 'monthly', 0.8],
+  ['/guides/maine-shoulder-season-winter-cabin-recreation-guide', '2026-12-04', 'monthly', 0.8],
   ['/guides/first-time-tent-camping-maine-gear-checklist-guide', '2026-12-02', 'monthly', 0.8],
   ['/states', '2026-11-29', 'weekly', 0.9],
   // State hubs (/states/[state]) — one per state with camping or recreation

@@ -285,6 +285,7 @@ export default async function ExperiencesPage() {
                   { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide' },
                   { label: 'Family, Pet & Accessible Maine Guide', url: '/guides/family-pet-friendly-accessible-maine-camping-guide' },
                   { label: 'Maine Winter Recreation & Snowshoeing Guide', url: '/guides/maine-winter-recreation-snowshoeing-off-season-access-guide' },
+                  { label: 'Maine Shoulder-Season & Winter Cabin Guide', url: '/guides/maine-shoulder-season-winter-cabin-recreation-guide' },
                   { label: 'First-Time Tent Camping in Maine Guide', url: '/guides/first-time-tent-camping-maine-gear-checklist-guide' },
                 ].map((g) => (
                   <li key={g.url}>
