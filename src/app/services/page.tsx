@@ -217,7 +217,8 @@ export default function ServicesPage() {
                 How BA Services Keeps Public Sites Ready Every Day
               </h2>
               <p className="text-lg text-lake-mute leading-relaxed">
-                Public recreation areas and highway rest stops face heavy seasonal demand. Our three-part operating model pairs local crews with disciplined preventive care.
+                Public recreation areas and highway rest stops face heavy seasonal demand. Our three-part operating model pairs local crews with disciplined preventive care—see the evaluation breakdown in our{' '}
+                <Link href="/guides/municipal-state-park-campground-management-partner-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">municipal and state park campground management guide</Link>.
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-6">

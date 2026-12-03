@@ -45,7 +45,12 @@ const portfolio = [
   },
   {
     title: 'State park and municipal concessions',
-    body: 'State and local agreements already on the site include Meramec State Park and Washington State Park with the Missouri Department of Natural Resources, Burlingame State Campground with the Rhode Island Department of Environmental Management, Long Lake and Chief Noonday Outdoor Centers with the Michigan Department of Natural Resources, and Canal Bridge Campground with the Town of Fryeburg, Maine.',
+    body: (
+      <>
+        State and local agreements already on the site include Meramec State Park and Washington State Park with the Missouri Department of Natural Resources, Burlingame State Campground with the Rhode Island Department of Environmental Management, Long Lake and Chief Noonday Outdoor Centers with the Michigan Department of Natural Resources, and Canal Bridge Campground with the Town of Fryeburg, Maine. Agency leaders comparing third-party operations can read our{' '}
+        <Link href="/guides/municipal-state-park-campground-management-partner-guide" className={link}>municipal and state park campground management partner guide</Link>.
+      </>
+    ),
   },
   {
     title: 'Highway rest area contracts',
