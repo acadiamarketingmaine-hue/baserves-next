@@ -173,7 +173,10 @@ function humanizeStatKey(key: string): string {
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return Object.keys(experiences).map((slug) => ({ slug }))
+  // canal-bridge, corinth, meramec, clear-creek, and burlingame each have
+  // their own page folder. Prerendering them here too made this dynamic route
+  // win the URL and replace those pages. Only celina renders from this file.
+  return [{ slug: 'celina-lakes-recreation-area' }]
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
