@@ -94,6 +94,22 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // National Forest contract pages: hyphenated slugs moved to the URLs given to the Forest Service.
+      {
+        source: '/ozark-st-francis-national-forest',
+        destination: '/ozark-st.francis-national-forest',
+        permanent: true,
+      },
+      {
+        source: '/ozark-st-francis-national-forest/:path*',
+        destination: '/ozark-st.francis-national-forest/:path*',
+        permanent: true,
+      },
+      {
+        source: '/rogue-river-siskiyou-national-forest',
+        destination: '/rogueriver-siskiyou-national-forest',
+        permanent: true,
+      },
       {
         // Canonical host is the apex; 308 www -> apex (also set at the Vercel domain layer).
         source: '/:path*',

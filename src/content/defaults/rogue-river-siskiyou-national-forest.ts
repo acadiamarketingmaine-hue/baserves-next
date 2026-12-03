@@ -2,7 +2,7 @@ import type { PropertyContent } from '../types'
 
 /**
  * Rogue River-Siskiyou National Forest hub, Oregon and California.
- * Page: /rogue-river-siskiyou-national-forest.
+ * Page: /rogueriver-siskiyou-national-forest.
  *
  * Forest overview from the Forest Service only (FACTS.md, section B4). BA has
  * not given a start date or a site list for this contract, so the page states

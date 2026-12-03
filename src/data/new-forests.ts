@@ -25,7 +25,7 @@
 export const NEW_FORESTS_PUBLIC: boolean = false
 export const ROGUE_RIVER_PUBLIC: boolean = false
 
-const ROGUE_RIVER_PATH = '/rogue-river-siskiyou-national-forest'
+const ROGUE_RIVER_PATH = '/rogueriver-siskiyou-national-forest'
 
 /** Is this gated page switched on? `override` is for tests. */
 function isOpen(path: string, override?: boolean): boolean {
@@ -35,9 +35,9 @@ function isOpen(path: string, override?: boolean): boolean {
 /** Every URL path the gate controls. */
 export const NEW_FOREST_PATHS: readonly string[] = [
   '/allegheny-national-forest',
-  '/ozark-st-francis-national-forest',
-  '/ozark-st-francis-national-forest/white-rock-mountain',
-  '/rogue-river-siskiyou-national-forest',
+  '/ozark-st.francis-national-forest',
+  '/ozark-st.francis-national-forest/white-rock-mountain',
+  '/rogueriver-siskiyou-national-forest',
 ]
 
 /** True when `path` is one of the gated pages. */
@@ -83,20 +83,20 @@ const NEW_FOREST_STATES: readonly NewForestState[] = [
     state: 'Arkansas',
     icon: '/images/states/arkansas.png',
     name: 'Ozark-St. Francis National Forests',
-    href: '/ozark-st-francis-national-forest',
+    href: '/ozark-st.francis-national-forest',
     image: '/images/ozark-st-francis/blanchard-springs.jpg',
     blurb: 'White Rock Mountain',
     tagline: 'Mountaintops of the Ozarks',
     description: 'More than 1.2 million acres across Arkansas, with a stone lodge, cabins and campsites on White Rock Mountain',
     children: [
-      { name: 'White Rock Mountain', href: '/ozark-st-francis-national-forest/white-rock-mountain', image: '/images/ozark-st-francis/white-rock-overlook-sunset.jpg' },
+      { name: 'White Rock Mountain', href: '/ozark-st.francis-national-forest/white-rock-mountain', image: '/images/ozark-st-francis/white-rock-overlook-sunset.jpg' },
     ],
   },
   {
     state: 'Oregon',
     icon: '/images/states/oregon.png',
     name: 'Rogue River-Siskiyou National Forest',
-    href: '/rogue-river-siskiyou-national-forest',
+    href: '/rogueriver-siskiyou-national-forest',
     image: '/images/rogue-river-siskiyou/fourmile-lake.jpg',
     blurb: 'Oregon and California',
     tagline: 'Southwestern Oregon and California',

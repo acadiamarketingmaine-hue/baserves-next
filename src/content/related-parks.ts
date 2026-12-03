@@ -82,21 +82,21 @@ export const RELATED_PARKS: Record<string, RelatedParkRef[]> = {
   'clear-creek-recreation-area': [
     { slug: 'corinth-recreation-area', href: '/experiences/corinth-recreation-area' },
     { slug: 'bankhead-national-forest', href: '/bankhead-national-forest' },
-    { slug: 'white-rock-mountain', href: '/ozark-st-francis-national-forest/white-rock-mountain' },
+    { slug: 'white-rock-mountain', href: '/ozark-st.francis-national-forest/white-rock-mountain' },
   ],
   'corinth-recreation-area': [
     { slug: 'clear-creek-recreation-area', href: '/experiences/clear-creek-recreation-area' },
     { slug: 'bankhead-national-forest', href: '/bankhead-national-forest' },
-    { slug: 'white-rock-mountain', href: '/ozark-st-francis-national-forest/white-rock-mountain' },
+    { slug: 'white-rock-mountain', href: '/ozark-st.francis-national-forest/white-rock-mountain' },
   ],
   'meramec-state-park': [
     { slug: 'washington-state-park', href: '/washington-state-park' },
-    { slug: 'white-rock-mountain', href: '/ozark-st-francis-national-forest/white-rock-mountain' },
+    { slug: 'white-rock-mountain', href: '/ozark-st.francis-national-forest/white-rock-mountain' },
     { slug: 'hardin-ridge-recreation-area', href: '/hardin-ridge-recreation-area' },
   ],
   'washington-state-park': [
     { slug: 'meramec-state-park', href: '/experiences/meramec-state-park' },
-    { slug: 'white-rock-mountain', href: '/ozark-st-francis-national-forest/white-rock-mountain' },
+    { slug: 'white-rock-mountain', href: '/ozark-st.francis-national-forest/white-rock-mountain' },
     { slug: 'tipsaw-lake-recreation-area', href: '/tipsaw-lake-recreation-area' },
   ],
   'white-rock-mountain': [

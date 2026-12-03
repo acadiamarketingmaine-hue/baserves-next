@@ -2,7 +2,7 @@ import type { PropertyContent } from '../types'
 
 /**
  * Ozark-St. Francis National Forests hub, Arkansas.
- * Page: /ozark-st-francis-national-forest.
+ * Page: /ozark-st.francis-national-forest.
  *
  * Facts come only from FACTS.md (section B3 and the White Rock sources). BA
  * Services takes over the concession on January 1, 2027 (Andrew Dalton,
@@ -50,7 +50,7 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
   ctas: {
     hero: {
       label: 'See White Rock Mountain',
-      url: '/ozark-st-francis-national-forest/white-rock-mountain',
+      url: '/ozark-st.francis-national-forest/white-rock-mountain',
       kind: 'internal',
     },
     book: {

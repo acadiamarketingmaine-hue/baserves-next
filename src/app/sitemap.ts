@@ -65,9 +65,9 @@ const ROUTES: [string, string, Freq, number][] = [
 
   // New National Forests (listed once NEW_FORESTS_PUBLIC is true)
   ['/allegheny-national-forest', '2026-11-26', 'weekly', 0.8],
-  ['/ozark-st-francis-national-forest', '2026-11-26', 'weekly', 0.8],
-  ['/ozark-st-francis-national-forest/white-rock-mountain', '2026-11-26', 'weekly', 0.8],
-  ['/rogue-river-siskiyou-national-forest', '2026-11-26', 'weekly', 0.8],
+  ['/ozark-st.francis-national-forest', '2026-11-26', 'weekly', 0.8],
+  ['/ozark-st.francis-national-forest/white-rock-mountain', '2026-11-26', 'weekly', 0.8],
+  ['/rogueriver-siskiyou-national-forest', '2026-11-26', 'weekly', 0.8],
 
   // Monongahela campground sub-pages
   ['/monongahela-national-forest/big-bend-campground', '2026-04-24', 'monthly', 0.7],

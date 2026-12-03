@@ -2,8 +2,8 @@ import type { PropertyContent } from '../types'
 
 /**
  * White Rock Mountain Recreation Area, Ozark National Forest, Arkansas.
- * Page: /ozark-st-francis-national-forest/white-rock-mountain
- * (src/app/ozark-st-francis-national-forest/white-rock-mountain/page.tsx).
+ * Page: /ozark-st.francis-national-forest/white-rock-mountain
+ * (src/app/ozark-st.francis-national-forest/white-rock-mountain/page.tsx).
  *
  * Every fact here comes from /Users/johnphair/Downloads/ba-forest-capture-2026-11-26/FACTS.md
  * or from the Recreation.gov listing for facility 255177. Where the sources
@@ -61,7 +61,7 @@ export const whiteRockMountain: PropertyContent = {
   ctas: {
     parentForest: {
       label: 'Ozark-St. Francis National Forests',
-      url: '/ozark-st-francis-national-forest',
+      url: '/ozark-st.francis-national-forest',
       kind: 'internal',
     },
     hero: {
@@ -81,7 +81,7 @@ export const whiteRockMountain: PropertyContent = {
     },
     footerBack: {
       label: 'Back to Ozark-St. Francis National Forests',
-      url: '/ozark-st-francis-national-forest',
+      url: '/ozark-st.francis-national-forest',
       kind: 'internal',
     },
   },
