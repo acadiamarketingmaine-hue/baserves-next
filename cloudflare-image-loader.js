@@ -28,11 +28,11 @@ export default function cloudflareImageLoader({ src, width, quality }) {
     const path = src.split('?')[0].replace(/^\//, '')
     // 40px list thumbnails (w=80, 2x retina) carry no extra dpr.
     if (width === 80) return `${DELIVERY}/${path}/w=${width}%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
-    // Listing cards render about 400 CSS px. srcset stops at 828 (deviceSizes),
-    // which is the slot a 2x screen selects, but that slot's URL is the 2048px
-    // original. An 828px file in an 828w slot made the measured naturalWidth
-    // collapse to the sizes length. Icons stay on the width Next asked for.
-    // fit=scale-down still will not enlarge a master under 800px.
+    // Listing cards render about 400 CSS px. srcset stops at 750 (deviceSizes),
+    // which is the slot a retina screen selects, but that slot's URL is the
+    // 2048px original. An 828px file in a matching slot made the measured
+    // naturalWidth collapse to the sizes length. Icons stay on the width Next
+    // asked for. fit=scale-down still will not enlarge a master under 800px.
     if (width >= 640) {
         return `${DELIVERY}/${path}/w=2048%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     }
