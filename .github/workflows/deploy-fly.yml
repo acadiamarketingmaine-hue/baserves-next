@@ -80,8 +80,13 @@ jobs:
           if [ "$BUILDER" != "depot" ]; then
             # Build on this runner: its own CPU and Docker, so a burst of pushes across apps cannot starve it.
             # (Fly's shared Depot/remote builders queued 6 simultaneous Next builds for 30+ min on Dec 3.)
-            timeout 1800 flyctl deploy --local-only "${ARGS[@]}" 2>&1 | tee "$LOG"
-            rc=${PIPESTATUS[0]}
+            for attempt in 1 2; do
+              timeout 1800 flyctl deploy --local-only "${ARGS[@]}" 2>&1 | tee "$LOG"
+              rc=${PIPESTATUS[0]}
+              # next/font fetches Google Fonts at build time and now and then gets an unusable answer; one retry fixes it.
+              if [ "$rc" -ne 0 ] && grep -q "An error occurred in .next/font" "$LOG"; then echo "next/font fetch failed; retrying once."; continue; fi
+              break
+            done
             if [ "$rc" -ne 0 ] && grep -q "did not complete successfully" "$LOG" && ! grep -qE "exit code: 137|signal: killed|out of memory" "$LOG"; then
               echo "A Dockerfile step failed (a real build error); not retrying."
               exit "$rc"
