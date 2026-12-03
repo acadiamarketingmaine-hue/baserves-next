@@ -771,15 +771,14 @@ function PartnershipCounter({ target, suffix, isActive }: { target: number; suff
 function BookingWidgets() {
   useEffect(() => {
     // widget.js hardcodes 640px property thumbnails (escape widget.js:757)
-    // while the cards render ~596 CSS px wide, so they are half-resolution
-    // on 2x/3x screens. Escape's own page uses the same resizer at w=1200
-    // (widget.js:954), so bumping the widget's imgs to that width here is
-    // safe. Only images the widget injects into these two containers are
+    // while the cards render ~596 CSS px wide, so they are soft on a 2x
+    // screen. Escape's resizer accepts w=2048 (next.config deviceSizes).
+    // Only images the widget injects into these two containers are
     // touched; the rewrite is idempotent (it no longer matches after).
     const bumpRetina = (root: HTMLElement) => {
       root.querySelectorAll('img').forEach((img) => {
         if (/escape\.baserves\.com\/_next\/image/.test(img.src) && /[?&]w=640(&|$)/.test(img.src)) {
-          img.src = img.src.replace(/([?&]w=)640/, '$11200')
+          img.src = img.src.replace(/([?&]w=)640/, '$12048')
         }
       })
     }
