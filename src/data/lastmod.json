@@ -46,7 +46,8 @@
     "/states": "2026-12-01",
     "/tipsaw-lake-recreation-area": "2026-12-01",
     "/washington-state-park": "2026-12-01",
-    "/yankee-springs-recreation-area": "2026-12-01"
+    "/yankee-springs-recreation-area": "2026-12-01",
+    "/guides/campground-host-work-camper-guide": "2026-12-03"
   },
   "files": {
     "src/data/fareharbor.ts": "2026-11-26",
