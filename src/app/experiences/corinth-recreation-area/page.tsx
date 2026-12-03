@@ -217,7 +217,10 @@ export default function CorinthPage() {
             <SectionHeader heading="Camping Loops" intro={<>52 full-hookup campsites across two loops, plus 10 tent-only sites. Sites can accommodate RVs of any size, and our <Link href="/guides/rv-camping-hookups-site-selection-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV hookup and site selection guide</Link> shows how to match a pad to your rig.</>} />
             <CardRow columns={2} shape="wide" items={campingLoops} />
             <p className={`${body} mt-10`}>
-              10 dedicated tent campsites are also available for those who prefer a more traditional camping experience. These sites offer a quieter, more natural setting while still providing access to all of the campground&apos;s facilities.
+              10 dedicated tent campsites are also available for those who prefer a more traditional camping experience. These sites offer a quieter, more natural setting while still providing access to all of the campground&apos;s facilities. The same kind of stay is listed in the{' '}
+              <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">recreation directory</Link>
+              {' '}and on the{' '}
+              <Link href="/states/alabama" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Alabama state hub</Link>.
             </p>
           </div>
         </section>
@@ -245,7 +248,10 @@ export default function CorinthPage() {
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
             <p className={body}>
-              With its combination of modern infrastructure, lakeside access, and diverse recreational offerings, Corinth Recreation Area serves as a premier destination within Bankhead National Forest. Its well-maintained facilities and convenient location make it an ideal base for both overnight stays and day-use activities. Corinth opens on the second Friday of March and closes October 31st.
+              With its combination of modern infrastructure, lakeside access, and diverse recreational offerings, Corinth Recreation Area serves as a premier destination within Bankhead National Forest. Its well-maintained facilities and convenient location make it an ideal base for both overnight stays and day-use activities. Corinth opens on the second Friday of March and closes October 31st. More of the forest is on the{' '}
+              <Link href="/bankhead-national-forest" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Bankhead page</Link>
+              {' '}and in the{' '}
+              <Link href="/experiences/categories" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">activity categories</Link>.
             </p>
           </div>
         </section>
