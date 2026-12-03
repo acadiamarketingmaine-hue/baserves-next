@@ -38,7 +38,7 @@ export default async function HomePage() {
             description:
               'Hero video: from the rockbound coast of Maine to the salt flats of Utah, BA Services managed sites offer well-kept facilities, unspoiled scenery, and seamless experiences for every visitor.',
             thumbnailUrl: '/videos/hero-poster.jpg',
-            uploadDate: '2026-03-18',
+            uploadDate: '2026-03-18T00:00:00-04:00',
             duration: 'PT21S',
             contentUrl: '/videos/hero-2880.mp4',
           }),
