@@ -1,4 +1,5 @@
 import { PARK_FAQS } from '@/content/park-faqs'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { FAREHARBOR } from '@/data/fareharbor'
 import Navigation from '@/components/Navigation'
@@ -204,7 +205,7 @@ export default function CanalBridgePage() {
               eyebrow="The Saco River"
               eyebrowRule
               heading="River & Beach Access"
-              intro="The Saco River is one of Maine's most beloved waterways, known for its gentle currents, sandy beaches, and crystal-clear water. Canal Bridge's river frontage gives you unmatched access to paddle, swim, and fish throughout your stay."
+              intro={<>The Saco River is one of Maine's most beloved waterways, known for its gentle currents, sandy beaches, and crystal-clear water. Canal Bridge's river frontage gives you unmatched access to paddle, swim, and fish throughout your stay. Read our <Link href="/guides/maine-lake-access-boating-kayaking-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">lake access and kayaking guide</Link> before you launch.</>}
             />
             <p className={`${body} mb-10`}>
               Canal Bridge&apos;s Saco River frontage offers sandy beaches, gentle currents, and some of the best paddling and fishing in western Maine.
@@ -245,7 +246,7 @@ export default function CanalBridgePage() {
         {/* Our Campsites: a real photo per numbered site. */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Our Campsites" intro="36 numbered sites (including 30a) spread across the campground along the Saco River." />
+            <SectionHeader heading="Our Campsites" intro={<>36 numbered sites (including 30a) spread across the campground along the Saco River. New to camping? Our <Link href="/guides/first-time-tent-camping-maine-gear-checklist-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">first-time tent camping checklist</Link> covers what to pack.</>} />
             <RuledRows rows={campsiteImages} />
           </div>
         </section>
@@ -261,7 +262,7 @@ export default function CanalBridgePage() {
         {/* Resources & Downloads */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Resources & Downloads" intro="Download the campground map to plan your visit." />
+            <SectionHeader heading="Resources & Downloads" intro={<>Download the campground map to plan your visit, and check the <Link href="/guides/maine-recreation-seasonal-access-day-use-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">seasonal access guide</Link> for opening dates and gate hours.</>} />
             <RuledRows rows={[{ key: 'map', title: 'Campground Map', href: '/downloads/canal-bridge/campground-map.pdf', linkLabel: 'Download PDF' }]} />
           </div>
         </section>

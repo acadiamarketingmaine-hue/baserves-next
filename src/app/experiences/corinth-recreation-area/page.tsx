@@ -1,4 +1,5 @@
 import { PARK_FAQS } from '@/content/park-faqs'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
@@ -211,7 +212,7 @@ export default function CorinthPage() {
         {/* Camping Loops */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Camping Loops" intro="52 full-hookup campsites across two loops, plus 10 tent-only sites. Sites can accommodate RVs of any size." />
+            <SectionHeader heading="Camping Loops" intro={<>52 full-hookup campsites across two loops, plus 10 tent-only sites. Sites can accommodate RVs of any size, and our <Link href="/guides/rv-camping-hookups-site-selection-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV hookup and site selection guide</Link> shows how to match a pad to your rig.</>} />
             <CardRow columns={2} shape="wide" items={campingLoops} />
             <p className={`${body} mt-10`}>
               10 dedicated tent campsites are also available for those who prefer a more traditional camping experience. These sites offer a quieter, more natural setting while still providing access to all of the campground&apos;s facilities.
@@ -222,7 +223,7 @@ export default function CorinthPage() {
         {/* Day-Use Area & Activities */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
-            <SectionHeader heading="Day-Use Area & Activities" intro="Swimming, boating, picnicking, and hiking — all on the shores of Lewis Smith Lake." />
+            <SectionHeader heading="Day-Use Area & Activities" intro={<>Swimming, <Link href="/experiences/categories/boating-and-boat-launches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">boating</Link>, picnicking, and hiking — all on the shores of Lewis Smith Lake.</>} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               <p className={body}>
                 The day-use area centers around a popular swimming beach, supported by a bathhouse with showers and changing facilities. Nearby, 29 family picnic sites are connected by paved access paths, offering convenient and comfortable day-use opportunities.
@@ -276,7 +277,7 @@ export default function CorinthPage() {
         {/* Resources & Downloads */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
-            <SectionHeader heading="Resources & Downloads" intro="Download maps and guides for your visit to the Bankhead National Forest." />
+            <SectionHeader heading="Resources & Downloads" intro={<>Download maps and guides for your visit to the <Link href="/bankhead-national-forest" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Bankhead National Forest</Link>.</>} />
             <RuledRows rows={downloads.map((d) => ({ ...d, linkLabel: 'Download PDF' }))} />
           </div>
         </section>

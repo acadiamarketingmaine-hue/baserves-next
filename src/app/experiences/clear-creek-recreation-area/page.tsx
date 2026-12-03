@@ -1,4 +1,5 @@
 import { PARK_FAQS } from '@/content/park-faqs'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
@@ -217,7 +218,7 @@ export default function ClearCreekPage() {
         {/* Camping Loops */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Camping Loops" intro="102 campsites across four loops, featuring single and double units with electric and water hookups." />
+            <SectionHeader heading="Camping Loops" intro={<>102 campsites across four loops, featuring single and double units with electric and water hookups. Our <Link href="/campground-planning-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">campground planning guide</Link> explains how to choose a loop and when to book.</>} />
             <CardRow columns={2} shape="wide" items={campingLoops} />
           </div>
         </section>
@@ -239,7 +240,7 @@ export default function ClearCreekPage() {
         {/* Day-Use Area */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Day-Use Area" intro="Full-day access to the swimming beach, boat ramps, shelters, and picnic areas on Lewis Smith Lake." />
+            <SectionHeader heading="Day-Use Area" intro={<>Full-day access to the swimming beach, boat ramps, shelters, and picnic areas on Lewis Smith Lake. Compare it with other <Link href="/experiences/categories/swimming-and-beaches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">BA Services swimming beaches</Link>.</>} />
             <CardRow columns={3} items={dayUseFeatures} />
           </div>
         </section>
@@ -284,7 +285,7 @@ export default function ClearCreekPage() {
         {/* Seasonal Day Use Pass */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
-            <SectionHeader heading="Seasonal Day Use Pass" intro="A Seasonal Day Use Pass is available for Clear Creek and Corinth Recreation Areas. The pass is valid from the date of purchase through December 31st of the year purchased and covers one vehicle with up to 5 people." />
+            <SectionHeader heading="Seasonal Day Use Pass" intro={<>A Seasonal Day Use Pass is available for Clear Creek and <Link href="/experiences/corinth-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Corinth Recreation Area</Link>. The pass is valid from the date of purchase through December 31st of the year purchased and covers one vehicle with up to 5 people.</>} />
             <IconChipList
               items={[
                 'Valid for day-use activities only at Clear Creek & Corinth',
@@ -298,7 +299,7 @@ export default function ClearCreekPage() {
         {/* Resources & Downloads */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Resources & Downloads" intro="Download maps and guides for your visit to Bankhead National Forest." />
+            <SectionHeader heading="Resources & Downloads" intro={<>Download maps and guides for your visit to <Link href="/bankhead-national-forest" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Bankhead National Forest</Link>.</>} />
             <RuledRows rows={downloads.map((d) => ({ ...d, linkLabel: 'Download PDF' }))} />
           </div>
         </section>

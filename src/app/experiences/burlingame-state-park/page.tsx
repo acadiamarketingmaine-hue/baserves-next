@@ -1,4 +1,5 @@
 import { PARK_FAQS } from '@/content/park-faqs'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Navigation from '@/components/Navigation'
@@ -283,7 +284,7 @@ export default function BurlingamePage() {
           <div className={frame}>
             <SectionHeader
               heading="Camping Areas"
-              intro="Six distinct areas across the 3,100-acre park, with sites for tents (A), small trailers (B), large trailers & motorhomes (C/M)."
+              intro={<>Six distinct areas across the 3,100-acre park, with sites for tents (A), small trailers (B), large trailers & motorhomes (C/M). Our <Link href="/guides/rv-camping-hookups-site-selection-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV site selection guide</Link> helps you pick the right one.</>}
             />
             <CardRow columns={3} items={campAreas} />
 
@@ -329,7 +330,7 @@ export default function BurlingamePage() {
         {/* Wildlife */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
-            <SectionHeader heading="Wildlife at Burlingame" intro="With 80+ nesting bird species and diverse mammals, reptiles, and amphibians, Burlingame is a wildlife haven." />
+            <SectionHeader heading="Wildlife at Burlingame" intro={<>With 80+ nesting bird species and diverse mammals, reptiles, and amphibians, Burlingame is a wildlife haven for visitors who enjoy <Link href="/experiences/categories/hiking" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">hiking</Link>.</>} />
             <div className="grid gap-10 md:grid-cols-3">
               <div>
                 <h3 className={`${h3} mb-4 text-lake-ink`}>Mammals</h3>
