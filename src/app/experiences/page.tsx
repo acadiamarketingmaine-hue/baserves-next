@@ -227,7 +227,8 @@ export default async function ExperiencesPage() {
 
       <LakesideShell>
         <Hero
-          photo={{ src: '/images/Burlingame1-2048x1365.jpg', alt: 'Watchaug Pond, one of the twelve recreation areas BA Services manages' }}
+          photo={{ src: '/images/Burlingame1-hero.jpg', alt: 'Watchaug Pond, one of the twelve recreation areas BA Services manages' }}
+          sizes="100vw"
           eyebrow="Our Locations"
           title="Explore Our Recreation Areas"
           subhead="Campgrounds, national forests, and state parks in seven states."

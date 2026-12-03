@@ -34,6 +34,12 @@ export default function cloudflareImageLoader({ src, width, quality }) {
     if (path === 'images/corinth-boat-ramp-hero.jpg') {
         return `${DELIVERY}/${path}/w=2880%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     }
+    // /experiences hero. Downscaled 2:1 from the 6000x4000 Drive original
+    // (Burlingame1.jpg) to 3000x2000 so the 1449 CSS slot gets >=2900 real
+    // pixels with no w=undefined and no dpr=1.
+    if (path === 'images/Burlingame1-hero.jpg') {
+        return `${DELIVERY}/${path}/w=3000%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
+    }
     // 40px list thumbnails (w=80, 2x retina) carry no extra dpr.
     if (width === 80) return `${DELIVERY}/${path}/w=${width}%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     // Listing cards render about 400 CSS px. srcset stops at 750 (deviceSizes),
