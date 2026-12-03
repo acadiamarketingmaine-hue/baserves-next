@@ -1,5 +1,5 @@
 import NewForestPage, { newForestMetadata } from '@/components/pages/new-forests/NewForestPage'
-import { rogueRiverSiskiyouNationalForest as content } from '@/content/defaults/rogueriver-siskiyou-national-forest'
+import { rogueRiverSiskiyouNationalForest as content } from '@/content/defaults/rogue-river-siskiyou-national-forest'
 
 const PATH = '/rogueriver-siskiyou-national-forest'
 
