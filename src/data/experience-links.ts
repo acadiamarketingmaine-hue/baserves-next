@@ -89,6 +89,11 @@ export const SIBLING_LINKS: Record<string, SiblingLink[]> = {
   ],
   '/experiences/celina-lakes-recreation-area': [TIPSAW, CELINA, HOOSIER],
   '/experiences': [CAT_CAMPING, CAT_HIKING, CAT_WATER],
+  '/experiences/rv-and-group-finder': [
+    CAT_CAMPING,
+    { label: 'RV Camping', href: '/experiences/categories/rv-camping' },
+    { label: 'Parks by State', href: '/states' },
+  ],
 }
 
 /** Three sibling links for a page, or undefined when the page has no list. */

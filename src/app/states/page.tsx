@@ -147,7 +147,18 @@ export default async function StatesPage() {
               eyebrowRule
               eyebrow="State Directory"
               heading="Find Your Park by State"
-              intro="Choose a state to see its campgrounds, cabins, national forests, or DOT rest area operations."
+              intro={
+                <>
+                  Choose a state to see its campgrounds, cabins, national forests, or DOT rest area operations. Comparing rig sizes or group camps? Use our{' '}
+                  <Link
+                    href="/experiences/rv-and-group-finder"
+                    className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink"
+                  >
+                    RV and group site compatibility finder
+                  </Link>
+                  .
+                </>
+              }
             />
             <div className="mt-10">
               <StatesDirectoryClient groups={groups} />

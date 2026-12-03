@@ -776,6 +776,9 @@ export default async function CategoryPage({ params }: { params: { category: str
               ...(params.category === 'campground-rentals' || params.category === 'scenic-drives'
                 ? [{ label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide', kind: 'internal' as const, style: 'link' as const }]
                 : []),
+              ...(params.category === 'rv-camping' || params.category === 'campground-rentals'
+                ? [{ label: 'RV & Group Site Compatibility Finder', url: '/experiences/rv-and-group-finder', kind: 'internal' as const, style: 'link' as const }]
+                : []),
               ...(params.category === 'rv-camping' || params.category === 'cabin-rentals' || params.category === 'boating-and-boat-launches' || params.category === 'campground-rentals'
                 ? [{ label: 'RV Hookups, Cabins & Boat Launch Guide', url: '/guides/rv-hookups-cabin-rentals-boat-launch-access-guide', kind: 'internal' as const, style: 'link' as const }]
                 : []),

@@ -334,6 +334,18 @@ export default async function StateHubPage({ params }: { params: { state: string
                 </Link>
                 .
               </p>
+              {group.code !== 'IA' && group.code !== 'UT' && (
+                <p className="mt-4 text-[16px] leading-[1.7] text-lake-mute md:text-[17px]">
+                  Comparing tent, RV hookup, or group site setups across states? Use the{' '}
+                  <Link
+                    href="/experiences/rv-and-group-finder"
+                    className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink"
+                  >
+                    interactive RV and group site compatibility finder
+                  </Link>
+                  .
+                </p>
+              )}
             </div>
           </div>
         </section>

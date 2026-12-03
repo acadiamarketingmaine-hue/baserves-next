@@ -258,8 +258,9 @@ export default async function ExperiencesPage() {
             />
             <SectionActions
               className="mt-10"
-              primary={{ label: 'Browse All Categories', url: '/experiences/categories', kind: 'internal' }}
+              primary={{ label: 'RV & Group Site Finder', url: '/experiences/rv-and-group-finder', kind: 'internal' }}
               secondary={[
+                { label: 'Browse All Categories', url: '/experiences/categories', kind: 'internal', style: 'link' },
                 { label: '7-State Planning Guide', url: '/campground-planning-guide', kind: 'internal', style: 'link' },
                 { label: 'Parks by State', url: '/states', kind: 'internal', style: 'link' },
               ]}

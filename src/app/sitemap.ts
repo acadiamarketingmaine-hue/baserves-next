@@ -19,6 +19,7 @@ const ROUTES: [string, string, Freq, number][] = [
   ['/reviews', '2026-12-02', 'monthly', 0.8],
   ['/faq', '2026-11-29', 'monthly', 0.7],
   ['/experiences', '2026-04-24', 'weekly', 0.9],
+  ['/experiences/rv-and-group-finder', '2026-12-03', 'weekly', 0.9],
   ['/campground-planning-guide', '2026-12-02', 'monthly', 0.8],
   ['/guides/campground-reservation-timing-peak-season-planning-guide', '2026-12-02', 'monthly', 0.8],
   ['/guides/rv-hookup-and-group-camping-guide', '2026-12-02', 'monthly', 0.8],
