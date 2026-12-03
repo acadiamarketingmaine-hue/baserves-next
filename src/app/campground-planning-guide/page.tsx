@@ -415,7 +415,7 @@ export default function CampgroundPlanningGuidePage() {
               eyebrowRule
               eyebrow="Before You Arrive"
               heading="Reservation & Check-In Tips"
-              intro="A few practical checks before departure save time at the gatehouse and keep your first evening relaxed."
+              intro={<>A few practical checks before departure save time at the gatehouse and keep your first evening relaxed. Review our <Link href="/guides/national-forest-camping-etiquette-fire-safety" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">national forest camping etiquette and fire safety guide</Link> for burn-ban checks, bear-safe food storage, and quiet-hour rules.</>}
             />
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
               {checkInTips.map((tip) => (

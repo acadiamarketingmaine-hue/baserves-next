@@ -330,6 +330,10 @@ export default function CampgroundReservationPlanningGuidePage() {
                 <Link href="/experiences" className={link}>recreation directory</Link>{' '}
                 is the full list of parks.
               </p>
+              <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">
+                For burn-ban checks, bear-safe food storage, and quiet hours before you arrive, read our{' '}
+                <Link href="/guides/national-forest-camping-etiquette-fire-safety" className={link}>national forest camping etiquette and fire safety guide</Link>.
+              </p>
             </div>
           </div>
         </section>
