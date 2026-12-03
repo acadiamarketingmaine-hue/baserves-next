@@ -242,6 +242,7 @@ export default function AboutPage() {
                     sites, working amenities, and clear local guidance. Contracting officers reviewing
                     a concession handover can start with the{' '}
                     <Link href="/government-concession-rfp-partner-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">government concession RFP partner guide</Link>.
+                    {' '}See the <Link href="/guides/federal-recreation-concession-mobilization-transition-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">mobilization guide</Link> for the transition work behind season opening.
                   </p>
                   <p className={bodyClass}>
                     Whether you are booking a lakeside cabin, launching a kayak, or stopping at a

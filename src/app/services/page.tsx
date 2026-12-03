@@ -202,6 +202,7 @@ export default function ServicesPage() {
               <p className="text-lg md:text-xl text-lake-mute leading-relaxed">
                 From U.S. Forest Service concessions to state DOT rest area contracts, we manage a diverse portfolio of public properties across America. Explore our active contracts below. Procurement teams comparing a handover can read the{' '}
                 <Link href="/government-concession-rfp-partner-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">government concession RFP partner guide</Link>.
+                {' '}For a season-one handoff, see the <Link href="/guides/federal-recreation-concession-mobilization-transition-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">concession mobilization and transition guide</Link>.
               </p>
             </div>
             <ServiceAccordion />

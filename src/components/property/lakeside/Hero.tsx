@@ -25,6 +25,8 @@ export interface HeroProps {
   booking: BookingCardProps
   /** Shows the inline "Listen to this page" pill under the subline. Default on. */
   listen?: boolean
+  /** Suppress the generic recreation-directory bridge on non-recreation pages. */
+  showBridge?: boolean
   /**
    * Overrides the photo's sizes. The default 130vw is kept for every other
    * hero. 100vw is required when the photo must keep a srcset: 130vw asks
@@ -49,6 +51,7 @@ export default function Hero({
   titleClassName,
   subhead,
   subline,
+  showBridge = true,
   booking,
   listen = true,
   sizes = '130vw',
@@ -103,7 +106,7 @@ export default function Hero({
               {subline}
             </p>
           )}
-          <SectionBridge heading={subhead || title} tone="light" />
+          {showBridge && <SectionBridge heading={subhead || title} tone="light" />}
           {(booking.availabilityCue || booking.cta.kind === 'booking') && (
             <p
               data-lk-hero=""
