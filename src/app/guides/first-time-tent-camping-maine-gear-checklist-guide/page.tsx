@@ -137,7 +137,7 @@ const featuredMaineAreas = [
       src: '/images/Corinth-Camp-2048x1365.jpg',
       alt: 'Level shaded campsite loop managed by BA Services',
     },
-    href: '/campgrounds',
+    href: '/experiences/categories/campground-rentals',
     linkLabel: 'Browse Campgrounds',
   },
 ]
@@ -378,7 +378,7 @@ export default function FirstTimeTentCampingMaineGuidePage() {
           siblings={[
             { label: 'Canal Bridge (ME)', href: '/experiences/canal-bridge' },
             { label: 'Maine Parks Hub', href: '/states/maine' },
-            { label: 'All Campgrounds', href: '/campgrounds' },
+            { label: 'All Campgrounds', href: '/experiences/categories/campground-rentals' },
           ]}
         />
         <StickyBooking
