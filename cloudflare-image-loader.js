@@ -19,8 +19,13 @@ export default function cloudflareImageLoader({ src, width, quality }) {
     // Build-time imports (/_next/static/...) are not in public/, so they are not uploaded.
     if (src.startsWith('/_next/')) return src
 
+    // A fill image whose `sizes` exceeds every configured device size can make
+    // Next call the custom loader without a width. Keep the generated Cloudflare
+    // URL valid and request the largest source rendition available.
+    const pixelWidth = Number.isFinite(width) ? width : 2048
+
     // `next dev` reads straight from public/.
-    if (process.env.NODE_ENV === 'development') return `${src}?w=${width}`
+    if (process.env.NODE_ENV === 'development') return `${src}?w=${pixelWidth}`
 
     // Flexible variant: Cloudflare never enlarges (fit=scale-down). The
     // variant string is the cache key. format=auto lets the edge serve
@@ -47,14 +52,14 @@ export default function cloudflareImageLoader({ src, width, quality }) {
         return `${DELIVERY}/${path}/w=3000%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     }
     // 40px list thumbnails (w=80, 2x retina) carry no extra dpr.
-    if (width === 80) return `${DELIVERY}/${path}/w=${width}%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
+    if (pixelWidth === 80) return `${DELIVERY}/${path}/w=${pixelWidth}%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     // Listing cards render about 400 CSS px. srcset stops at 750 (deviceSizes),
     // which is the slot a retina screen selects, but that slot's URL is the
     // 2048px original. An 828px file in a matching slot made the measured
     // naturalWidth collapse to the sizes length. Icons stay on the width Next
     // asked for. fit=scale-down still will not enlarge a master under 800px.
-    if (width >= 640) {
+    if (pixelWidth >= 640) {
         return `${DELIVERY}/${path}/w=2048%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     }
-    return `${DELIVERY}/${path}/w=${width}%2Cq=${quality || 75}%2Cfit=scale-down%2Cdpr=1%2Cformat=auto`
+    return `${DELIVERY}/${path}/w=${pixelWidth}%2Cq=${quality || 75}%2Cfit=scale-down%2Cdpr=1%2Cformat=auto`
 }
