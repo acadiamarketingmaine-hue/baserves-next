@@ -40,7 +40,7 @@ export default async function HomePage() {
             thumbnailUrl: '/videos/hero-poster.jpg',
             uploadDate: '2026-03-18',
             duration: 'PT21S',
-            contentUrl: '/videos/hero.mp4',
+            contentUrl: '/videos/hero-2880.mp4',
           }),
         ]}
       />

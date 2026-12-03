@@ -1215,17 +1215,21 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             loop
             playsInline
             {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
-            // `metadata`, not `auto`: this hero file is 1.1 MB and on a phone
+            // `metadata`, not `auto`: the phone file is 1.1 MB and on a phone
             // connection it was competing with the CSS, fonts and hero copy
             // that paint the LCP (PageSpeed mobile: 3.9s LCP, 1.76s of it
             // element render delay). The poster below is local and paints
             // immediately; the effect above calls play() as soon as the page
             // hydrates, so the video still autoplays — just not ahead of the
             // text the visitor is reading.
+            // Desktop source is 2880 wide on purpose. A 1280 frame stretched
+            // across 1440 CSS px at 2x (2880 device px) reads soft. Phone
+            // stays on the 720 file.
             preload="metadata"
             poster="/videos/hero-poster.jpg"
             className="absolute inset-0 w-full h-full object-cover"
           >
+            <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
             <source src="/videos/hero-720.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
