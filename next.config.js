@@ -212,12 +212,7 @@ const nextConfig = {
       },
       {
         // Canonical editorial & park guides hub lives at /experiences.
-        source: '/:hub(blog|guides)',
-        destination: '/experiences',
-        permanent: true,
-      },
-      {
-        source: '/blog/:path*',
+        source: '/guides',
         destination: '/experiences',
         permanent: true,
       },
