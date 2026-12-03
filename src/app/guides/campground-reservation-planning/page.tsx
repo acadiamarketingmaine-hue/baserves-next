@@ -332,7 +332,8 @@ export default function CampgroundReservationPlanningGuidePage() {
               </p>
               <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">
                 For burn-ban checks, bear-safe food storage, and quiet hours before you arrive, read our{' '}
-                <Link href="/guides/national-forest-camping-etiquette-fire-safety" className={link}>national forest camping etiquette and fire safety guide</Link>.
+                <Link href="/guides/national-forest-camping-etiquette-fire-safety" className={link}>national forest camping etiquette and fire safety guide</Link>, or plan reunions and shelter bookings with our{' '}
+                <Link href="/guides/national-forest-group-camping-pavilion-reservations" className={link}>group camping and pavilion reservations guide</Link>.
               </p>
             </div>
           </div>
