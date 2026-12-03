@@ -12,7 +12,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -22,11 +22,20 @@ jobs:
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
         run: |
-          if flyctl ssh console -q -a baserves-next -C "tar -C /app/.next -cz static" > .prev-next-static.tgz 2>/dev/null && [ -s .prev-next-static.tgz ]; then
-            echo "Packed previous .next/static ($(wc -c < .prev-next-static.tgz) bytes)"
+          # Always leave a valid archive behind: the Dockerfile COPYs and untars it.
+          tar -czf .prev-next-static.tgz --files-from /dev/null
+          B64="$RUNNER_TEMP/prev-static.b64"
+          CAND="$RUNNER_TEMP/prev-static.tgz"
+          if timeout 120 flyctl ssh console -q -a baserves-next -C "sh -c 'echo ===B64BEGIN===; tar -C /app/.next -cz static | base64 -w0; echo; echo ===B64END==='" > "$B64" 2>/dev/null; then
+            awk '/^===B64BEGIN===/{f=1;next} /^===B64END===/{f=0} f' "$B64" | tr -d '\r\n' | base64 -d > "$CAND" 2>/dev/null || true
+            if [ -s "$CAND" ] && gzip -t "$CAND" 2>/dev/null && tar -tzf "$CAND" >/dev/null 2>&1; then
+              cp "$CAND" .prev-next-static.tgz
+              echo "Packed previous .next/static ($(wc -c < .prev-next-static.tgz) bytes)"
+            else
+              echo "Previous static archive was not a valid tar.gz; shipping an empty one"
+            fi
           else
-            tar -czf .prev-next-static.tgz --files-from /dev/null
-            echo "Created empty .prev-next-static.tgz fallback"
+            echo "Could not read previous static assets; shipping an empty archive"
           fi
 
       - name: Deploy to Fly.io
@@ -39,4 +48,27 @@ jobs:
             --yes
             --build-arg "NEXT_DEPLOYMENT_ID=${GITHUB_SHA::7}"
           )
-          flyctl deploy --depot=true "${ARGS[@]}" || flyctl deploy --depot=false "${ARGS[@]}"
+          LOG="$RUNNER_TEMP/deploy.log"
+          set +e
+          flyctl deploy --depot=true "${ARGS[@]}" 2>&1 | tee "$LOG"
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            if grep -q "did not complete successfully" "$LOG"; then
+              echo "A Dockerfile step failed (a real build error); not retrying on another builder."
+              exit "$rc"
+            fi
+            echo "Depot path failed (builder or network); retrying once on the app's own builder."
+            flyctl deploy --depot=false "${ARGS[@]}"
+            rc=$?
+          fi
+          exit "$rc"
+
+      - name: Verify live
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code="$(curl -sL -o /dev/null -w '%{http_code}' --max-time 20 "https://baserves-next.fly.dev/" || true)"
+            echo "attempt $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          exit 1
