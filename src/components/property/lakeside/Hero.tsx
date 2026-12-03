@@ -25,6 +25,12 @@ export interface HeroProps {
   booking: BookingCardProps
   /** Shows the inline "Listen to this page" pill under the subline. Default on. */
   listen?: boolean
+  /**
+   * Overrides the photo's sizes. The default 130vw is kept for every other
+   * hero. 100vw is required when the photo must keep a srcset: 130vw asks
+   * Next for candidates at least 832px wide, and deviceSizes stops at 750.
+   */
+  sizes?: string
 }
 
 /**
@@ -45,6 +51,7 @@ export default function Hero({
   subline,
   booking,
   listen = true,
+  sizes = '130vw',
 }: HeroProps) {
   return (
     <section
@@ -52,7 +59,7 @@ export default function Hero({
       className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-lake-spruce pt-24 md:min-h-[880px] md:pt-32"
     >
       <div data-lk-hero-img="" className="absolute inset-0 -z-10">
-        <Image src={photo.src} alt={photo.alt} fill priority sizes="130vw" className="object-cover" />
+        <Image src={photo.src} alt={photo.alt} fill priority sizes={sizes} className="object-cover" />
       </div>
       {/* Shade: dark at the bottom where the words sit, light at the top. */}
       <div

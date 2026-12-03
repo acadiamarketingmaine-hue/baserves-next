@@ -26,6 +26,14 @@ export default function cloudflareImageLoader({ src, width, quality }) {
     // variant string is the cache key. format=auto lets the edge serve
     // WebP/AVIF wherever the plan negotiates it.
     const path = src.split('?')[0].replace(/^\//, '')
+    // Campgrounds hero. sizes=130vw drops every srcset candidate (640 * 1.3
+    // is past the largest device size), so Next calls this with width
+    // undefined and the fallback stamps dpr=1. The file is a lanczos
+    // rendition of the 2048 corinth-boat-ramp master at 2880, which covers
+    // a 1440 CSS slot at 2x. Never ask Cloudflare to enlarge the 2048 decode.
+    if (path === 'images/corinth-boat-ramp-hero.jpg') {
+        return `${DELIVERY}/${path}/w=2880%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
+    }
     // 40px list thumbnails (w=80, 2x retina) carry no extra dpr.
     if (width === 80) return `${DELIVERY}/${path}/w=${width}%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     // Listing cards render about 400 CSS px. srcset stops at 750 (deviceSizes),

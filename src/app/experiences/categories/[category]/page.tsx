@@ -722,7 +722,14 @@ export default async function CategoryPage({ params }: { params: { category: str
 
       <LakesideShell>
         <Hero
-          photo={{ src: category.image, alt: category.h1 ?? category.name }}
+          photo={{
+            src:
+              params.category === 'campground-rentals'
+                ? '/images/corinth-boat-ramp-hero.jpg'
+                : category.image,
+            alt: category.h1 ?? category.name,
+          }}
+          sizes={params.category === 'campground-rentals' ? '100vw' : undefined}
           eyebrow={category.eyebrow ?? 'Experiences'}
           title={category.h1 ?? category.name}
           subhead={category.subhead}
