@@ -41,6 +41,8 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3' }: Rule
   return (
     <ul className={`grid border-t border-lake-line ${twoUp ? 'md:grid-cols-2 md:gap-x-12' : ''}`}>
       {rows.map((row) => {
+        const bridge =
+          Title === 'h3' && row.title && (row.body?.length ?? 0) >= 180 ? <SectionBridge heading={row.title} /> : null
         const text = (
           <>
             <div className="flex items-baseline justify-between gap-4">
@@ -48,7 +50,6 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3' }: Rule
               {row.meta && <span className={`${eyebrowClass} shrink-0 text-lake-moss`}>{row.meta}</span>}
             </div>
             {row.body && <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute md:text-base">{row.body}</p>}
-            {Title === 'h3' && row.title && (row.body?.length ?? 0) >= 180 ? <SectionBridge heading={row.title} /> : null}
             {row.badge && <p className={`${eyebrowClass} mt-3 text-lake-ember`}>{row.badge}</p>}
             {row.href && row.linkLabel && (
               <span className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-lake-ink group-hover:underline group-hover:underline-offset-4">
@@ -81,15 +82,21 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3' }: Rule
         return (
           <li key={row.key} className="border-b border-lake-line">
             {row.href ? (
-              <a
-                href={row.href}
-                {...externalProps(row.href)}
-                className="lk-card group block py-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-              >
-                {inner}
-              </a>
+              <div className="py-6">
+                <a
+                  href={row.href}
+                  {...externalProps(row.href)}
+                  className="lk-card group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  {inner}
+                </a>
+                {bridge}
+              </div>
             ) : (
-              <div className="py-6">{inner}</div>
+              <div className="py-6">
+                {inner}
+                {bridge}
+              </div>
             )}
           </li>
         )
