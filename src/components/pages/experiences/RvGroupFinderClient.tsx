@@ -116,7 +116,7 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
           <legend className="mb-3 block text-xs font-semibold uppercase tracking-[0.14em] text-lake-moss">
             1. Camping Setup
           </legend>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
             <button
               type="button"
               aria-pressed={setup === 'all'}
@@ -158,7 +158,7 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <SetupIcon id={opt.id} active={active} />
-                    <span className="truncate">{opt.label}</span>
+                    <span className="leading-tight">{opt.label}</span>
                   </span>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
