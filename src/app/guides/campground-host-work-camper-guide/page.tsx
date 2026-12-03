@@ -370,6 +370,7 @@ export default function CampgroundHostWorkCamperGuidePage() {
           name="BA Services"
           cta={{ label: 'Apply on the Careers Page', url: APPLY, kind: 'internal' }}
           phone="+1 207 307-7903"
+          mobileBar={false}
         />
       </LakesideShell>
 
