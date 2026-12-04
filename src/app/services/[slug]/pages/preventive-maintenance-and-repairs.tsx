@@ -57,12 +57,15 @@ const FAQS: { question: string; answer: string }[] = [
   },
 ]
 
+const proseLink = 'font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink'
+
 const steps = [
   {
     key: 'inventory',
     title: 'Asset inventory & inspection schedule',
-    body:
-      'Everything starts with a complete inventory of what you actually own and where it sits. We walk every building, pump house, playground, dock, and utility on the property and record each asset — make, model, install date where known, last service date, and current condition. That inventory becomes the backbone of an inspection calendar built around how the site is really used: a swim beach bathhouse gets checked more often than a remote vault toilet, and a high-traffic playground gets walked twice a week in July and monthly in November. The schedule is delivered to your office before the first visit, so you know exactly what gets looked at, how often, and who signs off on the report.',
+    body: <>
+      Everything starts with a complete inventory of what you actually own and where it sits. We walk every building, pump house, playground, dock, and utility on the property and record each asset — make, model, install date where known, last service date, and current condition. That inventory becomes the backbone of an inspection calendar built around how the site is really used: a swim beach bathhouse gets checked more often than a remote vault toilet, and a high-traffic playground gets walked twice a week in July and monthly in November. At a site like <Link href="/experiences/burlingame-state-park" className={proseLink}>Burlingame State Park</Link>, the schedule is delivered to your office before the first visit, so you know exactly what gets looked at, how often, and who signs off on the report.
+    </>,
     points: [
       'Site-wide asset inventory with photos and condition notes',
       'Inspection cadence set per asset and per season',
@@ -73,8 +76,9 @@ const steps = [
   {
     key: 'plan',
     title: 'Prioritized plan',
-    body:
-      'Not everything found on inspection needs to be fixed in the same week, and not everything that could be fixed should be. We sort findings into tiers: safety items that close a playground or building until resolved, urgent items that will fail within days, scheduled repairs that can wait for the next visit, and capital items that belong in next year\u2019s budget conversation. The plan is shared with the facility director before work begins, so there are no surprises when a quote for a new water heater or playground surfacing project arrives. This is also where we flag deferred-maintenance risk — the softening concrete pad, the corroding dock cleat, the panel that trips under load — before it turns into an emergency call on a holiday weekend. For agencies that run multi-year capital plans, the tiering matters as much as the repair itself: a component that is still serviceable but approaching end of life gets flagged early enough to be scheduled, not discovered.',
+    body: <>
+      Not everything found on inspection needs to be fixed in the same week, and not everything that could be fixed should be. We sort findings into tiers: safety items that close a playground or building until resolved, urgent items that will fail within days, scheduled repairs that can wait for the next visit, and capital items that belong in next year&apos;s budget conversation. The plan is shared with the facility director before work begins, so there are no surprises when a quote for a new water heater or playground surfacing project arrives. This is also where we flag deferred-maintenance risk — the softening concrete pad, the corroding dock cleat, the panel that trips under load — before it turns into an emergency call on a holiday weekend. For agencies that run multi-year capital plans, the tiering matters as much as the repair itself: a component that is still serviceable but approaching end of life gets flagged early enough to be scheduled, not discovered. Our <Link href="/guides/park-and-rest-area-operations-maintenance-sla-guide" className={proseLink}>park and rest area operations guide</Link> shows how to define the inspection and repair responsibilities in an agency agreement.
+    </>,
     points: [
       'Safety, urgent, scheduled, and capital tiers',
       'Cost and lead-time estimates on every open item',
@@ -85,8 +89,9 @@ const steps = [
   {
     key: 'execution',
     title: 'Crew execution',
-    body:
-      'Repairs are done by licensed, insured technicians who work the site on a recurring route, supplemented by on-call response for urgent failures. Common work — faucet cartridges, lighting ballasts, playground hardware, door closers, dock boards — is handled in-house with parts staged on the truck. Specialty work like panel upgrades, boiler service, or backflow testing goes to licensed subcontractors we coordinate and schedule. For urgent issues, we hold a response window measured in hours for sites we manage regularly and document the work with before-and-after photos so the agency has proof the problem is actually closed, not just reported. Because the same crew does the inspections and the repairs, there is no hand-off gap where a finding gets reinterpreted or dropped between contractors.',
+    body: <>
+      Repairs are done by licensed, insured technicians who work the site on a recurring route, supplemented by on-call response for urgent failures. Common work — faucet cartridges, lighting ballasts, playground hardware, door closers, dock boards — is handled in-house with parts staged on the truck. Specialty work like panel upgrades, boiler service, or backflow testing goes to licensed subcontractors we coordinate and schedule. For urgent issues, we hold a response window measured in hours for sites we manage regularly and document the work with before-and-after photos so the agency has proof the problem is actually closed, not just reported. Because the same crew does the inspections and the repairs, there is no hand-off gap where a finding gets reinterpreted or dropped between contractors. See how that recurring crew work fits into <Link href="/services/campground-park-maintenance" className={proseLink}>campground and park maintenance</Link>.
+    </>,
     points: [
       'Licensed and insured in-house maintenance crew',
       'Parts staging for high-frequency repairs',
@@ -336,7 +341,7 @@ export default function PreventiveMaintenanceRepairsPage() {
                   A parent sets a child down on a swing without checking the S-hook, counting the mulch depth, or testing the slide for sharp edges — because the site they are standing on has already been checked. That confidence is earned one inspection at a time: surfacing measured and topped up before it compacts, hardware torqued before it loosens, equipment edges dressed before they become a laceration, and a work order filed for every fix so the record shows the playground was cared for, not just used.
                 </p>
                 <p className={body}>
-                  That same discipline runs through every asset BA Services maintains — the bathhouse water heater that gets combustion-tested before the season opens, the dock cleat that gets replaced before it lets go under a loaded boat, the panel that gets evaluated before it trips on a holiday weekend. Preventive maintenance is invisible when it works, which is exactly the point: visitors get a site that simply functions, season after season, and the agency gets a paper trail proving it.
+                  That same discipline runs through every asset BA Services maintains — the bathhouse water heater that gets combustion-tested before the season opens, the dock cleat that gets replaced before it lets go under a loaded boat, the panel that gets evaluated before it trips on a holiday weekend. At <Link href="/experiences/corinth-recreation-area" className={proseLink}>Corinth Recreation Area</Link>, bathhouses and launch infrastructure both sit on that inspection calendar. Preventive maintenance is invisible when it works, which is exactly the point: visitors get a site that simply functions, season after season, and the agency gets a paper trail proving it.
                 </p>
                 <p className={body}>
                   For the agency or municipality that owns the site, the program is also a budgeting tool. Every inspection produces a work order, every work order produces a cost and a condition note, and over a season those records aggregate into an asset-condition history that shows which buildings are aging gracefully and which are living on borrowed time. Capital requests stop being guesses and start being documented recommendations — the kind that survive budget review because they come with photos, dates, and a clear explanation of what happens if the work is deferred another year.
@@ -409,7 +414,7 @@ export default function PreventiveMaintenanceRepairsPage() {
                   The facilities that survive opening weekend without incident are the ones that treated the two weeks before it as a work package, not a hope. Lines are pressurized slowly and walked for leaks. Pumps are run under load before a crowd depends on them. Panels are checked for the heat and corrosion that a winter of damp air leaves behind. Playground surfacing is measured because a season of freeze-thaw has almost certainly moved it. Docks and boat ramps are inspected for the ice damage and debris that accumulated while nobody was launching. None of this is exotic work — it is walking the site with a checklist while there is still time to fix what you find.
                 </p>
                 <p className={body}>
-                  The same pattern repeats in reverse at closing. A comfort station that is simply locked and left is a comfort station that greets the spring crew with a burst line, a failed water heater, and a panel that has been sitting in damp darkness for six months. Winterization is not a courtesy to the building — it is the cheapest insurance the site will ever buy. Lines blown out or drained to local frost depth, equipment winterized and covered or stored, fire and life-safety devices verified before the building goes dark. Every hour spent on shutdown is an hour not spent on emergency repairs in April.
+                  The same pattern repeats in reverse at closing. A comfort station that is simply locked and left is a comfort station that greets the spring crew with a burst line, a failed water heater, and a panel that has been sitting in damp darkness for six months. Winterization is not a courtesy to the building — it is the cheapest insurance the site will ever buy. Lines blown out or drained to local frost depth, equipment winterized and covered or stored, fire and life-safety devices verified before the building goes dark. That seasonal work is also part of <Link href="/services/campground-park-maintenance" className={proseLink}>campground and park maintenance</Link>. Every hour spent on shutdown is an hour not spent on emergency repairs in April.
                 </p>
                 <p className={body}>
                   This is the core argument for preventive maintenance in one paragraph: the failures are predictable, the calendar is known, and the only variable is whether anyone checked. A scheduled inspection converts an unknown future emergency into a known, priced, scheduled repair. That is what our crews do at the sites we manage — and what we can do for yours.
@@ -512,7 +517,7 @@ export default function PreventiveMaintenanceRepairsPage() {
               </div>
               <div className="space-y-6">
                 <p className={body}>
-                  The first month is inventory and baseline. Our crew walks every building, playground, dock, and utility on the property with a camera and a checklist, building the asset register that everything else hangs on. Each asset gets photographed, condition-noted, and entered into the work-order system. By the end of the month you have a complete picture of what you own, what condition it is in, and which items need attention before the season peaks. That baseline report is the document most agencies did not know they needed until they saw it.
+                  The first month is inventory and baseline. Our crew walks every building, playground, dock, and utility on the property with a camera and a checklist, building the asset register that everything else hangs on. Each asset gets photographed, condition-noted, and entered into the work-order system. By the end of the month you have a complete picture of what you own, what condition it is in, and which items need attention before the season peaks. For agencies defining those responsibilities in a new agreement, the <Link href="/guides/park-and-rest-area-operations-maintenance-sla-guide" className={proseLink}>operations and maintenance SLA guide</Link> covers the inspection and reporting cadence. That baseline report is the document most agencies did not know they needed until they saw it.
                 </p>
                 <p className={body}>
                   The second month is the first inspection cycle and the prioritized plan. Every system on the calendar gets its first documented pass — panels opened and checked, lines pressure-tested, playground surfacing measured, docks walked, life-safety devices verified. Findings are sorted into the tiers described above and returned to your office as a priced plan: what gets fixed now, what waits for the next visit, and what belongs in next year\u2019s capital budget. Nothing proceeds without your sign-off on priority and spend.
