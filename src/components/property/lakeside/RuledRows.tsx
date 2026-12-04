@@ -31,18 +31,20 @@ export interface RuledRowsProps {
   twoUp?: boolean
   /** Heading level for row titles. */
   as?: 'h3' | 'h4'
+  /** Suppress the generic recreation-directory bridge on standalone pages. */
+  showBridge?: boolean
 }
 
 /** Hairline-ruled rows: serif title, value on the right, one line of detail.
  * A row with an `image` gets a small rounded photo at its start — the accent
  * that makes each row read as its own thing, not just another line in a
  * list. */
-export default function RuledRows({ rows, twoUp = true, as: Title = 'h3' }: RuledRowsProps) {
+export default function RuledRows({ rows, twoUp = true, as: Title = 'h3', showBridge = true }: RuledRowsProps) {
   return (
     <ul className={`grid border-t border-lake-line ${twoUp ? 'md:grid-cols-2 md:gap-x-12' : ''}`}>
       {rows.map((row) => {
         const bridge =
-          Title === 'h3' && row.title && (row.body?.length ?? 0) >= 180 ? <SectionBridge heading={row.title} /> : null
+          showBridge && Title === 'h3' && row.title && (row.body?.length ?? 0) >= 180 ? <SectionBridge heading={row.title} /> : null
         const text = (
           <>
             <div className="flex items-baseline justify-between gap-4">

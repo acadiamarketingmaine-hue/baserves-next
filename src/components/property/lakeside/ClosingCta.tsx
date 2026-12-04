@@ -30,6 +30,8 @@ export interface ClosingCtaProps {
   siblings?: { label: string; href: string }[]
   /** Plain place name for the picker legend (defaults to `heading`). */
   placeName?: string
+  /** Suppress the generic recreation-directory bridge on standalone pages. */
+  showBridge?: boolean
 }
 
 /**
@@ -46,6 +48,7 @@ export default function ClosingCta({
   availability,
   siblings,
   placeName,
+  showBridge = true,
 }: ClosingCtaProps) {
   return (
     <section
@@ -69,9 +72,11 @@ export default function ClosingCta({
           {heading}
         </h2>
         {text && <p className="mx-auto mt-4 max-w-[720px] text-[16px] leading-[1.6] text-lake-mute md:mt-6 md:text-[18px] md:text-white/95">{text}</p>}
-        <div className="mx-auto max-w-[720px]">
-          <SectionBridge heading={heading} tone={photo ? 'closing' : 'ink'} />
-        </div>
+        {showBridge && (
+          <div className="mx-auto max-w-[720px]">
+            <SectionBridge heading={heading} tone={photo ? 'closing' : 'ink'} />
+          </div>
+        )}
         <div className="mt-8 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:justify-center md:gap-4">
           <a href={primary.url} {...externalProps(primary.url)} className={`${pillPrimary} md:hidden`}>
             {primary.label}

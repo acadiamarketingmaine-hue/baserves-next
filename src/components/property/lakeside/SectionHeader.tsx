@@ -12,6 +12,8 @@ export interface SectionHeaderProps {
   /** Put the intro beside the heading (desktop) instead of under it. */
   split?: boolean
   className?: string
+  /** Suppress the generic recreation-directory bridge on standalone pages. */
+  showBridge?: boolean
 }
 
 /** Serif section heading with an optional label and one-paragraph intro. */
@@ -22,6 +24,7 @@ export default function SectionHeader({
   intro,
   split = true,
   className = '',
+  showBridge = true,
 }: SectionHeaderProps) {
   const needsBridge = intro == null || typeof intro === 'string'
   return (
@@ -38,7 +41,7 @@ export default function SectionHeader({
           <p className={`${body} mt-4 ${split ? 'max-w-[440px] lg:mt-0 lg:pb-2' : 'max-w-[720px] md:mt-6'}`}>{intro}</p>
         )}
       </div>
-      {needsBridge ? <SectionBridge heading={heading} /> : null}
+      {showBridge && needsBridge ? <SectionBridge heading={heading} /> : null}
     </>
   )
 }

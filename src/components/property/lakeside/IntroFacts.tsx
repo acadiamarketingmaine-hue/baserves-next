@@ -19,13 +19,15 @@ export interface IntroFactsProps {
   facts: Stat[]
   /** Anything else for the right column (e.g. an amenities list). */
   children?: ReactNode
+  /** Suppress the generic recreation-directory bridge on standalone pages. */
+  showBridge?: boolean
 }
 
 /** Purely numeric values ("16", "4") count up; anything with words stays as written. */
 const isCountable = (value: string) => /^\d+$/.test(value)
 
 /** Label + lead, then a hairline-ruled row of facts. */
-export default function IntroFacts({ id, eyebrow, eyebrowRule = false, heading, lead, paragraphs = [], facts, children }: IntroFactsProps) {
+export default function IntroFacts({ id, eyebrow, eyebrowRule = false, heading, lead, paragraphs = [], facts, children, showBridge = true }: IntroFactsProps) {
   return (
     <section id={id} className={sectionPad}>
       <div className={frame}>
@@ -50,7 +52,7 @@ export default function IntroFacts({ id, eyebrow, eyebrowRule = false, heading, 
                 ))}
               </div>
             )}
-            {heading ? <SectionBridge heading={heading} /> : null}
+            {showBridge && heading ? <SectionBridge heading={heading} /> : null}
             {children}
           </div>
         </div>

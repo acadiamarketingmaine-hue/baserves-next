@@ -23,6 +23,8 @@ export interface CardRowProps {
   columns?: 2 | 3 | 4
   /** Photo shape. Tall suits 3-4 columns, wide suits 2. */
   shape?: 'tall' | 'wide'
+  /** Suppress the generic recreation-directory bridge on standalone pages. */
+  showBridge?: boolean
 }
 
 const cols = {
@@ -37,7 +39,7 @@ const sizes = {
 }
 
 /** A row of photo cards: photo, serif title, one sentence, "Learn more". */
-export default function CardRow({ items, columns = 3, shape = 'tall' }: CardRowProps) {
+export default function CardRow({ items, columns = 3, shape = 'tall', showBridge = true }: CardRowProps) {
   return (
     <ul className={`grid gap-x-6 gap-y-12 ${cols[columns]}`}>
       {items.map((item) => (
@@ -55,7 +57,7 @@ export default function CardRow({ items, columns = 3, shape = 'tall' }: CardRowP
             <h3 className={`${h3} ${item.meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>{item.title}</h3>
           )}
           {item.body && <p className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{item.body}</p>}
-          {item.title && typeof item.body === 'string' && item.body.length >= 180 ? <SectionBridge heading={item.title} /> : null}
+          {showBridge && item.title && typeof item.body === 'string' && item.body.length >= 180 ? <SectionBridge heading={item.title} /> : null}
           {item.href && (
             <a
               href={item.href}

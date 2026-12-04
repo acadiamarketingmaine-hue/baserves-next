@@ -247,7 +247,7 @@ export const alleghenyNationalForest: PropertyContent = {
     closingCta: {
       heading: 'Plan your trip',
       intro:
-        'Find a campsite or a cabin on Recreation.gov, or look through the campgrounds above.',
+        'Find a campsite or a cabin on Recreation.gov, or explore the campgrounds on this page.',
     },
   },
 }
