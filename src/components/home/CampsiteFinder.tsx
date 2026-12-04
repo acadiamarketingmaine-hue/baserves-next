@@ -67,7 +67,11 @@ export default function CampsiteFinder({
             Find the Right <span className="italic">Campsite</span>
           </h2>
           <p className="subheadline max-w-2xl mx-auto">
-            Choose a state and what matters to you. Places that list all of it appear below.
+            Choose a state and what matters to you. Places that list all of it appear below. You can also{' '}
+            <Link href="/experiences" className="underline decoration-lake-line underline-offset-4 hover:decoration-lake-ink">
+              browse all recreation areas
+            </Link>
+            .
           </p>
         </div>
 
