@@ -241,6 +241,26 @@ export default async function ExperiencesPage() {
           }}
         />
 
+        <section className="pb-10 md:pb-14">
+          <div className={frame}>
+            <p className="mx-auto max-w-3xl text-center text-base text-lake-mute md:text-lg">
+              Start with our most-booked destinations:{' '}
+              <Link href="/long-lake-outdoor-center" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                Long Lake Outdoor Center
+              </Link>{' '}
+              in Michigan and{' '}
+              <Link href="/chief-noonday-outdoor-center" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                Chief Noonday Outdoor Center
+              </Link>{' '}
+              in Yankee Springs. Questions before you book?{' '}
+              <Link href="/contact" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                Contact our team
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
         {/* Categories */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>

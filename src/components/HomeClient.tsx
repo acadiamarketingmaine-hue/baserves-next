@@ -1352,7 +1352,19 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               Discover Our <span className="italic">Recreation Areas</span>
             </h2>
             <p className="subheadline max-w-2xl mx-auto">
-              Each location offers unique experiences, from lakeside camping to mountain adventures. Visitors are encouraged to <Link href="/leave-a-review" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">leave a review</Link> after their stay.
+              Each location offers unique experiences, from lakeside camping to mountain adventures. Plan a stay at{' '}
+              <Link href="/long-lake-outdoor-center" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
+                Long Lake Outdoor Center
+              </Link>{' '}
+              or{' '}
+              <Link href="/chief-noonday-outdoor-center" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
+                Chief Noonday Outdoor Center
+              </Link>
+              , browse the full{' '}
+              <Link href="/experiences" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
+                experiences directory
+              </Link>
+              , and <Link href="/leave-a-review" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">leave a review</Link> after your visit.
             </p>
           </div>
 

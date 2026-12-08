@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
@@ -16,6 +17,7 @@ import {
   SectionHeader,
   StickyBooking,
   bandWhite,
+  body,
   frame,
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
@@ -262,6 +264,33 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
         <IntroFacts eyebrowRule heading="About This Experience" lead={lead} paragraphs={paragraphs} facts={facts}>
           <SectionActions className="mt-8 md:mt-10" primary={bookCta} />
         </IntroFacts>
+
+
+        {params.slug === 'celina-lakes-recreation-area' && (
+          <section className="pb-10 md:pb-14">
+            <div className={frame}>
+              <p className={`${body} mx-auto max-w-3xl text-center`}>
+                For the full property guide, maps, and season details, see the dedicated{' '}
+                <Link href="/indian-celina-lakes-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  Indian-Celina Lakes Recreation Area
+                </Link>{' '}
+                page. Nearby Hoosier National Forest stays include{' '}
+                <Link href="/tipsaw-lake-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  Tipsaw Lake
+                </Link>{' '}
+                and{' '}
+                <Link href="/hardin-ridge-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  Hardin Ridge
+                </Link>
+                , or explore the wider{' '}
+                <Link href="/hoosier-national-forest" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  Hoosier National Forest
+                </Link>{' '}
+                hub.
+              </p>
+            </div>
+          </section>
+        )}
 
         {/* Activities & Amenities */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>

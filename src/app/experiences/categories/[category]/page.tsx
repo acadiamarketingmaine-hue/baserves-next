@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 import { og, twitter } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ID, ORIGIN, offer, ref, type Node } from '@/lib/schema'
-import { ClosingCta, Eyebrow, Hero, IntroFacts, LakesideShell, SectionActions, SectionHeader, StickyBooking, bandTint, bandWhite, frame, h2 as h2Class } from '@/components/property/lakeside'
+import { ClosingCta, Eyebrow, Hero, IntroFacts, LakesideShell, SectionActions, SectionHeader, StickyBooking, bandTint, bandWhite, body, frame, h2 as h2Class } from '@/components/property/lakeside'
 import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import LocationCard from '@/components/pages/experiences/LocationCard'
@@ -803,6 +803,29 @@ export default async function CategoryPage({ params }: { params: { category: str
             ]}
           />
         </IntroFacts>
+
+
+        {params.category === 'lookout-pavillions' && (
+          <section className="pb-10 md:pb-14">
+            <div className={frame}>
+              <p className={`${body} mx-auto max-w-3xl text-center`}>
+                Wedding and group planners often pair a pavilion rental with lodging at{' '}
+                <Link href="/long-lake-outdoor-center" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  Long Lake Outdoor Center
+                </Link>{' '}
+                or explore{' '}
+                <Link href="/experiences/categories/conference-center-rentals" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  conference center rentals
+                </Link>{' '}
+                for larger gatherings. Browse{' '}
+                <Link href="/experiences/categories/campground-rentals" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  campground rentals
+                </Link>{' '}
+                when your group needs on-site campsites too.
+              </p>
+            </div>
+          </section>
+        )}
 
         {/* Available Experiences: a photo-led grid with real Explore + Book actions. */}
         <section id="available-experiences" className={`py-14 md:py-24 lg:py-[120px] ${bandWhite} scroll-mt-28`}>
