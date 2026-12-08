@@ -119,6 +119,17 @@ const nextConfig = {
         permanent: true,
       },
       {
+        // Ads/GSC booking entry on the marketing site; checkout lives on escape.baserves.com.
+        source: '/book',
+        destination: 'https://escape.baserves.com/',
+        permanent: true,
+      },
+      {
+        source: '/book/:path*',
+        destination: 'https://escape.baserves.com/:path*',
+        permanent: true,
+      },
+      {
         // FareHarbor post-stay emails still point at the old survey path.
         // Query params (item, booking, start-at) pass through; leave-a-review
         // maps `item` to the park they stayed at.
