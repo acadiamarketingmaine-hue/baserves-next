@@ -1,10 +1,10 @@
-import NewForestPage, { newForestMetadata } from '@/components/pages/new-forests/NewForestPage'
+import type { Metadata } from 'next'
+import AlleghenyHubPage, { HUB_PATH } from '@/components/pages/new-forests/AlleghenyHubPage'
+import { newForestMetadata } from '@/components/pages/new-forests/NewForestPage'
 import { alleghenyNationalForest as content } from '@/content/defaults/allegheny-national-forest'
 
-const PATH = '/allegheny-national-forest'
-
-export const metadata = newForestMetadata(content, PATH)
+export const metadata: Metadata = newForestMetadata(content, HUB_PATH)
 
 export default function AlleghenyNationalForestPage() {
-  return <NewForestPage content={content} path={PATH} />
+  return <AlleghenyHubPage />
 }

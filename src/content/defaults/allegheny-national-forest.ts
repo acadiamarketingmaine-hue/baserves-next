@@ -19,6 +19,8 @@ export const alleghenyNationalForest: PropertyContent = {
   name: 'Allegheny National Forest',
   tagline: 'National Forest',
   locationLine: 'Northwestern Pennsylvania',
+  /** The Allegheny property's own number, shown instead of the BA Services office line. */
+  phone: '814-512-2934',
   summary:
     'Established in 1923, the Allegheny National Forest covers more than half a million acres in the northwest corner of Pennsylvania. BA Services takes over the concession on January 1, 2027.',
   seo: {

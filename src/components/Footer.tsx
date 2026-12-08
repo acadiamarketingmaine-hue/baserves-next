@@ -114,7 +114,16 @@ const footerLinks = {
   ],
 }
 
-export default function Footer() {
+export default function Footer({
+  phoneHref = 'tel:+12073077903',
+  phoneDisplay = '+1 207 307-7903',
+  email = 'andrew@baserves.com',
+}: {
+  /** A property page shows its own number and address here instead of the BA Services office's. */
+  phoneHref?: string
+  phoneDisplay?: string
+  email?: string
+} = {}) {
   return (
     <footer className="bg-forest-dark text-white">
       {/* Main Footer */}
@@ -143,10 +152,10 @@ export default function Footer() {
               <p className="font-semibold text-white">BA Services, Inc.</p>
               <p>1257 Hammond Street</p>
               <p>Bangor, ME 04401</p>
-              <a href="mailto:andrew@baserves.com" className="inline-flex items-center text-green-400 hover:text-green-300 transition-colors min-h-[44px] lg:min-h-0">andrew@baserves.com</a>
-              <a href="tel:+12073077903" className="flex items-center gap-2 text-white/70 hover:text-white transition-colors mt-1 min-h-[44px] lg:min-h-0">
+              <a href={`mailto:${email}`} className="inline-flex items-center text-green-400 hover:text-green-300 transition-colors min-h-[44px] lg:min-h-0">{email}</a>
+              <a href={phoneHref} className="flex items-center gap-2 text-white/70 hover:text-white transition-colors mt-1 min-h-[44px] lg:min-h-0">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                +1 207 307-7903
+                {phoneDisplay}
               </a>
             </div>
           </div>

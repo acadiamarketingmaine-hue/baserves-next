@@ -79,6 +79,7 @@ const ROUTES: [string, string, Freq, number][] = [
 
   // New National Forests (listed once NEW_FORESTS_PUBLIC is true)
   ['/allegheny-national-forest', '2026-11-26', 'weekly', 0.8],
+  ['/allegheny-national-forest/day-use-pass', '2026-12-09', 'weekly', 0.8],
   ['/ozark-st.francis-national-forest', '2026-11-26', 'weekly', 0.8],
   ['/ozark-st.francis-national-forest/white-rock-mountain', '2026-11-26', 'weekly', 0.8],
   ['/rogueriver-siskiyou-national-forest', '2026-11-26', 'weekly', 0.8],

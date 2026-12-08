@@ -1,0 +1,74 @@
+import { isListed } from '@/data/new-forests'
+
+/**
+ * BA Services as a collection of property brands: each property is its own
+ * site with its own wordmark, header and contact details, and sits under the
+ * BA Services parent. This is the parent's side of that: the tagline, the
+ * utility links and the sister properties, grouped as baserves.com groups
+ * them. Every entry is a real page on baserves.com.
+ */
+export const COLLECTION_NAME = 'BA Services'
+export const COLLECTION_TAGLINE = 'Professional property management for outdoor recreation facilities across America.'
+export const COLLECTION_LOGO = { src: '/images/logo.png', alt: 'BA Services', width: 1080, height: 695 }
+
+export interface SisterProperty {
+  name: string
+  href: string
+}
+
+export interface SisterGroup {
+  title: string
+  properties: SisterProperty[]
+}
+
+const GROUPS: SisterGroup[] = [
+  {
+    title: 'National Forests',
+    properties: [
+      { name: 'Allegheny National Forest', href: '/allegheny-national-forest' },
+      { name: 'Bankhead National Forest', href: '/bankhead-national-forest' },
+      { name: 'Hoosier National Forest', href: '/hoosier-national-forest' },
+      { name: 'Monongahela National Forest', href: '/monongahela-national-forest' },
+    ],
+  },
+  {
+    title: 'State Parks',
+    properties: [
+      { name: 'Burlingame State Park', href: '/experiences/burlingame-state-park' },
+      { name: 'Meramec State Park', href: '/experiences/meramec-state-park' },
+      { name: 'Washington State Park', href: '/washington-state-park' },
+    ],
+  },
+  {
+    title: 'Outdoor Centers and Campgrounds',
+    properties: [
+      { name: 'Canal Bridge Campground', href: '/experiences/canal-bridge' },
+      { name: 'Chief Noonday Outdoor Center', href: '/chief-noonday-outdoor-center' },
+      { name: 'Long Lake Outdoor Center', href: '/long-lake-outdoor-center' },
+      { name: 'Yankee Springs Recreation Area', href: '/yankee-springs-recreation-area' },
+    ],
+  },
+]
+
+/**
+ * The sister properties, grouped. A property still in preview (the gate in
+ * src/data/new-forests.ts) is listed only on its own page, never on the
+ * others: pass its path as `current`.
+ */
+export function sisterGroups(current?: string): SisterGroup[] {
+  return GROUPS.map((g) => ({
+    title: g.title,
+    properties: g.properties.filter((p) => p.href === current || isListed(p.href)),
+  })).filter((g) => g.properties.length > 0)
+}
+
+/** The row of utility links under the header. */
+export const UTILITY_LINKS: SisterProperty[] = [
+  { name: 'Home', href: '/' },
+  { name: 'About Us', href: '/about' },
+  { name: 'Careers', href: '/careers' },
+  { name: 'Refund Policy', href: '/refund_returns' },
+  { name: 'SMS Terms', href: '/sms-terms' },
+  { name: 'Privacy Policy', href: '/privacy' },
+  { name: 'Contact Us', href: '/contact' },
+]

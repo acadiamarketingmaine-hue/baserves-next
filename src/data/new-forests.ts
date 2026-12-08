@@ -35,6 +35,7 @@ function isOpen(path: string, override?: boolean): boolean {
 /** Every URL path the gate controls. */
 export const NEW_FOREST_PATHS: readonly string[] = [
   '/allegheny-national-forest',
+  '/allegheny-national-forest/day-use-pass',
   '/ozark-st.francis-national-forest',
   '/ozark-st.francis-national-forest/white-rock-mountain',
   '/rogueriver-siskiyou-national-forest',
