@@ -270,3 +270,17 @@ export function PhotoMosaic({ photos }: { photos: Photo[] }) {
     </section>
   )
 }
+
+/**
+ * The site-wide cookie banner's buttons and link are 36px and 15px tall. On the
+ * Allegheny pages (and only there, because this style is only in their markup)
+ * they are raised to 44px tap targets.
+ */
+export function WidgetTapTargets() {
+  return (
+    <style>{`
+      .psw-cookie .psw-ui { min-height: 44px; }
+      .psw-cookie a { display: inline-flex; align-items: center; min-height: 44px; }
+    `}</style>
+  )
+}

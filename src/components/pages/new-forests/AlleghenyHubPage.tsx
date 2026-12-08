@@ -8,7 +8,7 @@ import { alleghenyNationalForest as content } from '@/content/defaults/allegheny
 import { alleghenyDayUsePass as pass, PASS_PATH } from '@/content/defaults/allegheny-day-use-pass'
 import { LakesideShell, SectionActions, frame, h3 } from '@/components/property/lakeside'
 import { ALLEGHENY_BRAND, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
-import { AnglePanel, CardOnPhoto, CenterHero, CenterIntro, FullImage, RowSection, SubNav, TileGrid, type Row, type Tile } from './model-layout'
+import { WidgetTapTargets, AnglePanel, CardOnPhoto, CenterHero, CenterIntro, FullImage, RowSection, SubNav, TileGrid, type Row, type Tile } from './model-layout'
 
 export const HUB_PATH = '/allegheny-national-forest'
 
@@ -82,6 +82,7 @@ export default function AlleghenyHubPage() {
         nodes={[recreationArea({ url: HUB_PATH, name: content.name, description: content.seo.description, image: content.hero.src })]}
       />
 
+      <WidgetTapTargets />
       <LakesideShell>
         <CenterHero photo={content.hero} title={content.name} cta={passCta} />
 

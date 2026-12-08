@@ -7,7 +7,7 @@ import { PageSchema } from '@/components/SchemaMarkup'
 import { alleghenyDayUsePass as pass, PASS_PATH } from '@/content/defaults/allegheny-day-use-pass'
 import { LakesideShell, externalProps, pillPrimary } from '@/components/property/lakeside'
 import { ALLEGHENY_BRAND, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
-import { CenterHero, CenterIntro, PhotoMosaic } from './model-layout'
+import { WidgetTapTargets, CenterHero, CenterIntro, PhotoMosaic } from './model-layout'
 
 const HUB = '/allegheny-national-forest'
 
@@ -30,6 +30,7 @@ export default function AlleghenyPassPage() {
         image={pass.hero.src}
       />
 
+      <WidgetTapTargets />
       <LakesideShell>
         <CenterHero photo={pass.hero} title={pass.name} compact />
 
