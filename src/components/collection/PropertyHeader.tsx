@@ -32,14 +32,14 @@ export default function PropertyHeader({ brand, links, cta }: { brand: PropertyB
   const [open, setOpen] = useState(false)
   return (
     <header className="absolute inset-x-0 top-0 z-40 bg-gradient-to-b from-black/70 to-transparent" data-collection-header="">
-      <div className="flex min-h-[72px] items-stretch justify-between gap-3 pl-3 md:min-h-[88px] md:pl-8">
+      <div className="flex min-h-[64px] items-stretch justify-between gap-3 pl-3 md:min-h-[88px] md:pl-8">
         <Link
           href={brand.href}
           aria-label={`${brand.name} home`}
-          className="my-2 flex shrink-0 items-center self-center rounded-sm px-2 py-1"
+          className="my-2 flex shrink-0 items-center self-center rounded-sm px-1.5 py-1 md:px-2"
           style={brand.logoTile ? { backgroundColor: brand.logoTile } : undefined}
         >
-          <Image src={brand.logo.src} alt={brand.logo.alt} width={brand.logo.width} height={brand.logo.height} unoptimized priority className="h-[52px] w-auto md:h-[68px]" />
+          <Image src={brand.logo.src} alt={brand.logo.alt} width={brand.logo.width} height={brand.logo.height} unoptimized priority className="h-[44px] w-auto md:h-[68px]" />
         </Link>
 
         <nav aria-label={`${brand.name} sections`} className="ml-auto hidden items-center lg:flex">

@@ -62,12 +62,15 @@ export function CenterIntro({
   paragraphs = [],
   cta,
   children,
+  centerText = false,
 }: {
   id?: string
   heading: string
   paragraphs?: string[]
   cta?: Cta
   children?: ReactNode
+  /** Centre the paragraphs too (a short single line under the heading). */
+  centerText?: boolean
 }) {
   return (
     <section id={id} className="scroll-mt-24 py-14 md:py-20">
@@ -76,7 +79,7 @@ export function CenterIntro({
           <h2 className={`${h2c} text-center [text-wrap:balance]`}>{heading}</h2>
           <div className="mt-8 space-y-5 md:mt-10">
             {paragraphs.map((p) => (
-              <p key={p} className={copy}>
+              <p key={p} className={`${copy} ${centerText ? 'text-center' : ''}`}>
                 {p}
               </p>
             ))}
