@@ -26,6 +26,12 @@ primary_region = "ewr"   # Newark: closest Fly region to Maine
   # Do not remove, and do not deploy with --strategy rolling/immediate.
   strategy = "bluegreen"
 
+[deploy]
+  # Keep the old machine serving until the new one passes its health check. The default
+  # "rolling" restarts the only machine, so every release returned 502 to live visitors.
+  # Do not remove, and do not deploy with --strategy rolling/immediate.
+  strategy = "bluegreen"
+
 [http_service]
   internal_port = 3000
   force_https = true
