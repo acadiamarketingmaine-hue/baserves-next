@@ -3,8 +3,8 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Leave a Review for a BA Services Park' },
-  description: 'Share feedback about a BA Services rest area in Utah or Iowa, or a campground and park we manage. Your note helps the crew keep facilities ready.',
+  title: { absolute: 'Leave a Review | BA Services Parks and Rest Areas' },
+  description: 'Tell us about your visit to a BA Services campground, state park, or Utah or Iowa rest area. Your feedback goes to the site manager and crew.',
   alternates: {
     canonical: '/leave-a-review',
   },

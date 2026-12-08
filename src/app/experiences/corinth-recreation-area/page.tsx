@@ -1,11 +1,16 @@
+import { PARK_FAQS } from '@/content/park-faqs'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -21,11 +26,14 @@ import {
   frame,
   h3,
   mapsUrl,
+  ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Corinth Recreation Area | Bankhead National Forest | BA Services' },
-  description: 'Discover Corinth Recreation Area on Lewis Smith Lake in Bankhead National Forest. 52 full-hookup campsites, 10 tent sites, swimming beach, pavilion, and Bobwhite Trail.',
+  title: { absolute: 'Corinth Camping on Lewis Smith Lake | Alabama' },
+  description: 'Camp at Corinth Recreation Area on Lewis Smith Lake in Bankhead National Forest, Alabama: 52 full-hookup sites, swimming beach, and boat ramp.',
   alternates: { canonical: '/experiences/corinth-recreation-area' },
   openGraph: og('/experiences/corinth-recreation-area'),
 }
@@ -109,6 +117,20 @@ export default function CorinthPage() {
         description="Discover Corinth Recreation Area on Lewis Smith Lake in Bankhead National Forest. 52 full-hookup campsites, 10 tent sites, swimming beach, pavilion, and Bobwhite Trail."
         image="/images/corinth-boat-ramp.jpg"
         crumbs={[{ name: 'Experiences', url: '/experiences' }]}
+        mainEntity={`${ORIGIN}/experiences/corinth-recreation-area#place`}
+        spatialCoverage={`${ORIGIN}/experiences/corinth-recreation-area#place`}
+        nodes={[
+          recreationArea({
+            url: '/experiences/corinth-recreation-area',
+            name: 'Corinth Recreation Area',
+            description: 'Discover Corinth Recreation Area on Lewis Smith Lake in Bankhead National Forest. 52 full-hookup campsites, 10 tent sites, swimming beach, pavilion, and Bobwhite Trail.',
+            image: '/images/corinth-boat-ramp.jpg',
+            geo: COORDS,
+            stateAbbr: 'AL',
+            campground: true,
+          }),
+          faq('/experiences/corinth-recreation-area', PARK_FAQS['corinth-recreation-area']),
+        ]}
       />
 
       <LakesideShell>
@@ -154,8 +176,13 @@ export default function CorinthPage() {
               </p>
             </div>
             <IconChipList className="mt-10" items={fullHookupAmenities} />
+            <ActivityCategoryLinks
+              features={['Fishing', 'Swimming beach', 'Boat ramp', 'Group pavilion', 'Picnic sites']}
+              className="mt-6"
+            />
 
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Good to Know</h3>
+            <SectionBridge heading="Good to Know" />
             <RuledRows
               rows={[
                 {
@@ -187,10 +214,13 @@ export default function CorinthPage() {
         {/* Camping Loops */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Camping Loops" intro="52 full-hookup campsites across two loops, plus 10 tent-only sites. Sites can accommodate RVs of any size." />
+            <SectionHeader heading="Camping Loops" intro={<>52 full-hookup campsites across two loops, plus 10 tent-only sites. Sites can accommodate RVs of any size, and our <Link href="/guides/rv-camping-hookups-site-selection-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV hookup and site selection guide</Link> shows how to match a pad to your rig.</>} />
             <CardRow columns={2} shape="wide" items={campingLoops} />
             <p className={`${body} mt-10`}>
-              10 dedicated tent campsites are also available for those who prefer a more traditional camping experience. These sites offer a quieter, more natural setting while still providing access to all of the campground&apos;s facilities.
+              10 dedicated tent campsites are also available for those who prefer a more traditional camping experience. These sites offer a quieter, more natural setting while still providing access to all of the campground&apos;s facilities. The same kind of stay is listed in the{' '}
+              <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">recreation directory</Link>
+              {' '}and on the{' '}
+              <Link href="/states/alabama" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Alabama state hub</Link>.
             </p>
           </div>
         </section>
@@ -198,7 +228,7 @@ export default function CorinthPage() {
         {/* Day-Use Area & Activities */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
-            <SectionHeader heading="Day-Use Area & Activities" intro="Swimming, boating, picnicking, and hiking — all on the shores of Lewis Smith Lake." />
+            <SectionHeader heading="Day-Use Area & Activities" intro={<>Swimming, <Link href="/experiences/categories/boating-and-boat-launches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">boating</Link>, picnicking, and hiking — all on the shores of Lewis Smith Lake.</>} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               <p className={body}>
                 The day-use area centers around a popular swimming beach, supported by a bathhouse with showers and changing facilities. Nearby, 29 family picnic sites are connected by paved access paths, offering convenient and comfortable day-use opportunities.
@@ -218,7 +248,10 @@ export default function CorinthPage() {
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
             <p className={body}>
-              With its combination of modern infrastructure, lakeside access, and diverse recreational offerings, Corinth Recreation Area serves as a premier destination within Bankhead National Forest. Its well-maintained facilities and convenient location make it an ideal base for both overnight stays and day-use activities. Corinth opens on the second Friday of March and closes October 31st.
+              With its combination of modern infrastructure, lakeside access, and diverse recreational offerings, Corinth Recreation Area serves as a premier destination within Bankhead National Forest. Its well-maintained facilities and convenient location make it an ideal base for both overnight stays and day-use activities. Corinth opens on the second Friday of March and closes October 31st. More of the forest is on the{' '}
+              <Link href="/bankhead-national-forest" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Bankhead page</Link>
+              {' '}and in the{' '}
+              <Link href="/experiences/categories" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">activity categories</Link>.
             </p>
           </div>
         </section>
@@ -237,6 +270,7 @@ export default function CorinthPage() {
             <SectionHeader heading="Nearby Attractions" />
             <CardRow columns={3} items={attractions} />
             <h3 className="mt-16 font-lake-serif text-[26px] leading-tight text-lake-ink md:mt-20">More in Bankhead National Forest</h3>
+            <SectionBridge heading="More in Bankhead National Forest" />
             <IconChipList className="mt-6" items={otherRecreation} />
           </div>
         </section>
@@ -252,10 +286,14 @@ export default function CorinthPage() {
         {/* Resources & Downloads */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
-            <SectionHeader heading="Resources & Downloads" intro="Download maps and guides for your visit to the Bankhead National Forest." />
+            <SectionHeader heading="Resources & Downloads" intro={<>Download maps and guides for your visit to the <Link href="/bankhead-national-forest" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Bankhead National Forest</Link>.</>} />
             <RuledRows rows={downloads.map((d) => ({ ...d, linkLabel: 'Download PDF' }))} />
           </div>
         </section>
+
+        <ParkFaqBand items={PARK_FAQS['corinth-recreation-area']} cta={BOOK} />
+
+        <RelatedParksBand currentSlug="corinth-recreation-area" />
 
         <ClosingCta
           photo={{ src: '/images/corinth-boat-ramp.jpg', alt: 'Corinth Recreation Area on Lewis Smith Lake' }}
@@ -263,6 +301,12 @@ export default function CorinthPage() {
           text="Experience the beauty of Lewis Smith Lake at this modern campground in the Bankhead National Forest."
           primary={BOOK}
           secondary={{ label: 'See Clear Creek Nearby', url: '/experiences/clear-creek-recreation-area', kind: 'internal' }}
+          availability={{ place: 'Corinth Recreation Area' }}
+          placeName="Corinth Recreation Area"
+          siblings={[
+            ...(siblingsFor('/experiences/corinth-recreation-area') ?? []),
+            { label: 'RV Camping & Site Selection Guide', href: '/guides/rv-camping-hookups-site-selection-guide' },
+          ]}
         />
         <StickyBooking name="Corinth Recreation Area" cta={BOOK} />
       </LakesideShell>

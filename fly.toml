@@ -6,11 +6,25 @@ primary_region = "ewr"   # Newark: closest Fly region to Maine
   dockerfile = "Dockerfile"
   [build.args]
     NEXT_PUBLIC_TURNSTILE_SITE_KEY = "0x4AAAAAAGTrobVabEsZUQlM"
+    # Conversion tracking (public ids, not secrets — see src/lib/analytics.ts).
+    # Filled in when the GA4 stream / Google Ads conversion actions exist; an
+    # empty value ships the site with the events queued in window.dataLayer.
+    NEXT_PUBLIC_GA4_ID = ""
+    NEXT_PUBLIC_GOOGLE_ADS_ID = ""
+    NEXT_PUBLIC_GOOGLE_ADS_PHONE_LABEL = ""
+    NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL = ""
 
 [env]
   NODE_ENV = "production"
   PORT = "3000"
   HOSTNAME = "0.0.0.0"
+  NEXT_DEPLOYMENT_ID = "0cfb950"
+
+[deploy]
+  # Keep the old machine serving until the new one passes its health check. The default
+  # "rolling" restarts the only machine, so every release returned 502 to live visitors.
+  # Do not remove, and do not deploy with --strategy rolling/immediate.
+  strategy = "bluegreen"
 
 [deploy]
   # Keep the old machine serving until the new one passes its health check. The default

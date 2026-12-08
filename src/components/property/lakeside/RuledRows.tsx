@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Photo } from '@/content'
 import Arrow from './Arrow'
+import SectionBridge from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass } from './styles'
 
 export interface RuledRow {
@@ -30,16 +31,20 @@ export interface RuledRowsProps {
   twoUp?: boolean
   /** Heading level for row titles. */
   as?: 'h3' | 'h4'
+  /** Suppress the generic recreation-directory bridge on standalone pages. */
+  showBridge?: boolean
 }
 
 /** Hairline-ruled rows: serif title, value on the right, one line of detail.
  * A row with an `image` gets a small rounded photo at its start — the accent
  * that makes each row read as its own thing, not just another line in a
  * list. */
-export default function RuledRows({ rows, twoUp = true, as: Title = 'h3' }: RuledRowsProps) {
+export default function RuledRows({ rows, twoUp = true, as: Title = 'h3', showBridge = true }: RuledRowsProps) {
   return (
     <ul className={`grid border-t border-lake-line ${twoUp ? 'md:grid-cols-2 md:gap-x-12' : ''}`}>
       {rows.map((row) => {
+        const bridge =
+          showBridge && Title === 'h3' && row.title && (row.body?.length ?? 0) >= 180 ? <SectionBridge heading={row.title} /> : null
         const text = (
           <>
             <div className="flex items-baseline justify-between gap-4">
@@ -66,7 +71,7 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3' }: Rule
                 src={row.image.src}
                 alt={row.image.alt}
                 fill
-                loading="lazy"
+                loading="eager"
                 sizes="(min-width: 1024px) 120px, (min-width: 768px) 104px, 72px"
                 className="object-cover"
               />
@@ -79,15 +84,21 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3' }: Rule
         return (
           <li key={row.key} className="border-b border-lake-line">
             {row.href ? (
-              <a
-                href={row.href}
-                {...externalProps(row.href)}
-                className="lk-card group block py-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-              >
-                {inner}
-              </a>
+              <div className="py-6">
+                <a
+                  href={row.href}
+                  {...externalProps(row.href)}
+                  className="lk-card group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  {inner}
+                </a>
+                {bridge}
+              </div>
             ) : (
-              <div className="py-6">{inner}</div>
+              <div className="py-6">
+                {inner}
+                {bridge}
+              </div>
             )}
           </li>
         )

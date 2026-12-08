@@ -22,6 +22,7 @@ export default function Mosaic({ photos, caption, className = '' }: MosaicProps)
             src={large.src}
             alt={large.alt}
             fill
+            loading="eager"
             sizes="(min-width: 1440px) 780px, (min-width: 1024px) 60vw, 100vw"
             className="object-cover"
           />
@@ -32,6 +33,7 @@ export default function Mosaic({ photos, caption, className = '' }: MosaicProps)
               src={photo.src}
               alt={photo.alt}
               fill
+              loading="eager"
               sizes="(min-width: 1440px) 444px, (min-width: 1024px) 34vw, 50vw"
               className="object-cover"
             />

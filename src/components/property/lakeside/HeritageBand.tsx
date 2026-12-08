@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { Photo } from '@/content'
 import Eyebrow from './Eyebrow'
+import SectionBridge from './SectionBridge'
 import { frame } from './styles'
 
 export interface HeritageBandProps {
@@ -18,7 +19,7 @@ export default function HeritageBand({ id, photo, eyebrow, eyebrowRule = false, 
   return (
     <section id={id} className="bg-lake-spruce py-14 text-lake-paper md:py-24 lg:py-[120px]">
       <div className={`${frame} grid items-center gap-8 lg:grid-cols-12 lg:gap-12`}>
-        <div data-reveal="up" className="lg:order-2lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8">
+        <div data-reveal="up" className="lg:order-2 lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8">
           {eyebrow && <Eyebrow label={eyebrow} tone="ember-light" rule={eyebrowRule} />}
           <h2 className="mt-4 font-lake-serif text-[36px] leading-[1.08] tracking-[-0.01em] [text-wrap:balance] md:text-[52px] lg:text-[60px]">
             {heading}
@@ -28,6 +29,9 @@ export default function HeritageBand({ id, photo, eyebrow, eyebrowRule = false, 
               {p}
             </p>
           ))}
+          <div className="[&_a]:text-white [&_p]:text-lake-paper/80">
+            <SectionBridge heading={heading} tone="light" />
+          </div>
         </div>
         {photo && (
           <div className="relative aspect-[350/260] overflow-hidden rounded-md lg:order-1 lg:col-span-6 lg:aspect-[600/520]">
@@ -37,6 +41,7 @@ export default function HeritageBand({ id, photo, eyebrow, eyebrowRule = false, 
                 src={photo.src}
                 alt={photo.alt}
                 fill
+                loading="eager"
                 sizes="(min-width: 1440px) 600px, (min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
               />

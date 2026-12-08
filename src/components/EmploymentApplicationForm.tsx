@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import TurnstileWidget from '@/components/TurnstileWidget'
 import { RECREATION_SITES } from '@/data/managers'
 
@@ -117,9 +117,52 @@ export default function EmploymentApplicationForm() {
   const [turnstileReset, setTurnstileReset] = useState(0)
   const formOpenedAt = useRef<number>(Date.now())
 
+  // Pre-fill position when an applicant clicks "Apply Now" on a specific role above.
+  useEffect(() => {
+    const syncPositionFromUrl = () => {
+      const params = new URLSearchParams(window.location.search)
+      const pos = params.get('position')
+      if (pos) setPositionApplyingFor(pos)
+    }
+    syncPositionFromUrl()
+    window.addEventListener('popstate', syncPositionFromUrl)
+    window.addEventListener('hashchange', syncPositionFromUrl)
+    return () => {
+      window.removeEventListener('popstate', syncPositionFromUrl)
+      window.removeEventListener('hashchange', syncPositionFromUrl)
+    }
+  }, [])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+
+    // noValidate + scroll to the first missed field: a 45-question application
+    // must never "do nothing" on submit, and native bubbles are unreliable here.
+    const form = e.currentTarget as HTMLFormElement
+    form.querySelectorAll('.field-miss').forEach((el) => {
+      el.classList.remove('field-miss')
+      el.removeAttribute('aria-invalid')
+    })
+    if (!form.checkValidity()) {
+      const invalidFields = Array.from(form.querySelectorAll(':invalid')) as HTMLElement[]
+      invalidFields.forEach((el) => {
+        el.classList.add('field-miss')
+        el.setAttribute('aria-invalid', 'true')
+      })
+      const first = invalidFields[0] ?? null
+      const count = invalidFields.length
+      setError(
+        count === 1
+          ? '1 required field still needs an answer. We\u2019ve highlighted it for you.'
+          : `${count} required fields still need an answer. We\u2019ve highlighted them and scrolled to the first one.`,
+      )
+      if (first) {
+        first.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        first.focus({ preventScroll: true })
+      }
+      return
+    }
     setSubmitting(true)
 
     try {
@@ -173,12 +216,21 @@ export default function EmploymentApplicationForm() {
     )
   }
 
-  const inputClass = 'w-full px-3 py-2 border border-lake-line rounded-lg focus:ring-2 focus:ring-lake-spruce focus:border-lake-spruce text-sm'
+  const inputClass = 'w-full px-3 py-2.5 border border-lake-line rounded-lg focus:ring-2 focus:ring-lake-spruce focus:border-lake-spruce text-base md:text-sm'
   const labelClass = 'block text-sm font-medium text-lake-ink mb-1'
   const sectionClass = 'border-t-2 border-lake-line pt-6 mt-8'
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      onInput={(e) => {
+        const el = e.target as HTMLElement
+        el.classList.remove('field-miss')
+        el.removeAttribute('aria-invalid')
+      }}
+      className="space-y-8"
+    >
       {/* Honeypot: hidden from people and from screen readers; bots fill it. */}
       <div aria-hidden="true" className="absolute left-[-9999px] top-auto w-px h-px overflow-hidden">
         <label htmlFor="app-website">Website</label>
@@ -536,8 +588,16 @@ export default function EmploymentApplicationForm() {
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
-          {error}
+        <div role="alert" className="flex items-start gap-3 bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 text-sm">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-600 text-white"
+          >
+            <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M7.25 3.5a.75.75 0 0 1 1.5 0v5a.75.75 0 0 1-1.5 0v-5ZM8 12.25a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />
+            </svg>
+          </span>
+          <span>{error}</span>
         </div>
       )}
 

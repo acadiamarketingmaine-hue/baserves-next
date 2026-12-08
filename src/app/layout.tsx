@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 import './globals.css'
 import AssistantChat from '@/components/AssistantChat'
 import { ReaderProvider, ReaderPill } from '@/components/reader'
-import { A11yWidget, A11Y_PREPAINT_SCRIPT } from '@/components/a11y'
+import { A11Y_PREPAINT_SCRIPT } from '@/components/a11y'
 import ProSiteWidgets from '@/components/ProSiteWidgets'
+import PdfViewerModal from '@/components/PdfViewerModal'
+import Analytics from '@/components/Analytics'
 
 export const metadata: Metadata = {
   title: {
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'BA Services | Recreation Area Management & DOT Rest Areas',
     description: 'Professional campground, national forest, state park, and DOT rest area management across 9 states.',
-    images: ['https://baserves.com/images/logo.png'],
+    images: ['https://baserves.com/opengraph-image'],
   },
 }
 
@@ -45,7 +47,25 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Webfonts. These were an `@import` at the top of globals.css, which
+            made every page wait for our CSS, then discover the Google CSS, then
+            fetch the font files — three serial round trips before the first
+            text could paint (home's LCP element is hero copy). A plain
+            stylesheet link starts in the first HTML response, and the two
+            preconnects open the TLS connections while the HTML is still
+            parsing. Keep them here rather than back in globals.css. */}
+        <link rel="preconnect" href="https://imagedelivery.net" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://imagedelivery.net" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        />
         <script dangerouslySetInnerHTML={{ __html: "if(!location.hash){try{history.scrollRestoration='manual';window.scrollTo(0,0)}catch(e){}}" }} />
+        {/* Google tag (gtag.js) — GA4 pageviews and the phone-call conversion.
+            Ids live in fly.toml [build.args]; see src/lib/analytics.ts. */}
+        <Analytics />
       </head>
       <body className="bg-white text-gray-900 antialiased">
         {/* Applies persisted a11y settings (text size, motion, contrast, ...) to
@@ -53,22 +73,11 @@ export default function RootLayout({
             src/components/a11y/prepaint.ts. */}
         <script dangerouslySetInnerHTML={{ __html: A11Y_PREPAINT_SCRIPT }} />
         <ReaderProvider>
-          {/* A11yWidget provides the shared open/close panel state, so both
-              the floating launcher (rendered by A11yWidget itself, desktop
-              only) and the header icon button (rendered inside {children},
-              via Navigation.tsx, on narrower screens) can open the same
-              dialog. It has to wrap {children} for that context to reach
-              Navigation. */}
-          <A11yWidget>
-            {/* Only the page content scales with the text-size control (CSS
-                `zoom` on this wrapper, driven by --a11y-zoom — see globals.css).
-                The launcher/panel/chat/pills below are siblings, so they never
-                scale or reflow with it. */}
             <div data-a11y-scale-root>{children}</div>
             <AssistantChat />
             <ReaderPill />
-            <ProSiteWidgets accentColor="#1a472a" privacyHref="/privacy" mobileBottomOffset={76} />
-          </A11yWidget>
+            <PdfViewerModal />
+            <ProSiteWidgets accentColor="#1a472a" privacyHref="/privacy" mobileBottomOffset={12} />
         </ReaderProvider>
       </body>
     </html>

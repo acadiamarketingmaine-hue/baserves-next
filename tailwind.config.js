@@ -34,9 +34,10 @@ module.exports = {
           spruce: '#1F3A2E',
           'spruce-dark': '#162B22',
           moss: '#5E6B55',
-          // The design's ember (#B8683A) is 3.7:1 on paper; darkened to 4.9:1
-          // because it is used for small caps labels.
-          ember: '#9E5528',
+          // The design's ember (#B8683A) is 3.7:1 on paper; darkened to 4.7:1
+          // on the tint band (5.3:1 on paper, 5.9:1 on white) because it is
+          // used for small caps labels on all three bands.
+          ember: '#985124',
           // Ember for labels on the spruce band (6.6:1).
           'ember-light': '#D8B98F',
           line: '#D8D1C2',

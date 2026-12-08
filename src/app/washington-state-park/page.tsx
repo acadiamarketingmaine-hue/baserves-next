@@ -3,16 +3,21 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
+import {ORIGIN, recreationArea, faq } from '@/lib/schema'
+import { PARK_FAQS } from '@/content/park-faqs'
 import { getPropertyContent } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   OfficialDisclosure,
   RuledRows,
   SectionActions,
@@ -22,7 +27,10 @@ import {
   bandWhite,
   frame,
   mapsUrl,
+  ParkFaqBand,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'washington-state-park'
 
@@ -57,6 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // so no call buttons are added here — the kit only wires a phone button off
 // a real value already on the page.
 export default async function WashingtonStateParkPage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const lodgingItems = content.sections.lodging.items ?? []
   const cabinExterior = lodgingItems.find((i) => i.key === 'photo-exterior')!.photo!
@@ -76,16 +85,33 @@ export default async function WashingtonStateParkPage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/washington-state-park"
         name={content.seo.title}
         crumbName={content.name}
         description={content.seo.description}
         image={content.hero.src}
+        mainEntity={`${ORIGIN}/washington-state-park#place`}
+        spatialCoverage={`${ORIGIN}/washington-state-park#place`}
+        nodes={[
+          recreationArea({
+            url: '/washington-state-park',
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            geo: COORDS,
+            stateAbbr: 'MO',
+            campground: true,
+            amenities: content.features,
+          }),
+        faq('/washington-state-park', PARK_FAQS['washington-state-park']),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}
@@ -109,6 +135,7 @@ export default async function WashingtonStateParkPage() {
             primary={content.ctas.hero}
             secondary={[{ label: 'Get directions', url: mapsUrl(COORDS.lat, COORDS.lng), kind: 'external' }]}
           />
+          <ActivityCategoryLinks features={content.features} className="mt-6" />
         </IntroFacts>
 
         {/* Ancient Petroglyphs: the park's one real "story" moment, so it
@@ -198,12 +225,19 @@ export default async function WashingtonStateParkPage() {
           </section>
         )}
 
+        <ParkFaqBand items={PARK_FAQS['washington-state-park']} cta={content.ctas.footer} />
+
+        <RelatedParksBand currentSlug={SLUG} />
+
         <ClosingCta
           photo={content.hero}
           heading={content.sections.closingCta.heading ?? content.name}
           text={content.sections.closingCta.intro}
           primary={content.ctas.footer}
           secondary={content.ctas.footerExperiences}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/washington-state-park')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Statement of Work'}

@@ -5,7 +5,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { ReaderButton } from '@/components/reader'
-import { A11yHeaderButton } from '@/components/a11y'
 import { listedNewForests, withNewForestStates } from '@/data/new-forests'
 
 const topNavLinks = [
@@ -18,6 +17,7 @@ const topNavLinks = [
 
 const secondaryNavLinks = [
   { name: 'Book', href: '/experiences' },
+  { name: 'Pricing', href: '/pricing' },
   { name: 'My Reservations', href: 'https://escape.baserves.com/customer/login', external: true },
   { name: 'Campgrounds', href: '/experiences/categories/campground-rentals' },
   { name: 'Watercraft', href: '/experiences/categories/kayak-and-watercraft-rentals' },
@@ -125,6 +125,7 @@ const searchIndex: SearchItem[] = [
   { title: 'Contact', description: 'Get in touch with our team', href: '/contact', category: 'Pages', keywords: ['contact', 'email', 'phone', 'message', 'help', 'support'] },
   { title: 'Careers', description: 'Job openings and employment application', href: '/careers', category: 'Pages', keywords: ['careers', 'jobs', 'hiring', 'employment', 'apply', 'work', 'application'] },
   { title: 'Rewards', description: 'BA Services rewards program — coming soon', href: '/rewards', category: 'Pages', keywords: ['rewards', 'loyalty', 'points', 'perks', 'program'] },
+  { title: 'Pricing & Rates', description: 'Published cabin, motel, watercraft, shelter, range, and wedding rates', href: '/pricing', category: 'Pages', keywords: ['pricing', 'price', 'rates', 'cost', 'how much', 'cabin rates', 'rental rates', 'wedding cost', 'refund'] },
   { title: 'Leave a Review', description: 'Share feedback about your visit', href: '/leave-a-review', category: 'Pages', keywords: ['review', 'feedback', 'rating', 'experience'] },
   { title: 'Privacy Policy', description: 'Our privacy and data practices', href: '/privacy', category: 'Pages', keywords: ['privacy', 'policy', 'data'] },
 
@@ -136,6 +137,7 @@ const searchIndex: SearchItem[] = [
   { title: 'Preventive Maintenance & Repairs', description: 'Equipment and infrastructure repair services', href: '/services/preventive-maintenance-and-repairs', category: 'Services', keywords: ['maintenance', 'repairs', 'preventive', 'equipment', 'infrastructure', 'plumbing', 'electrical'] },
 
   // Locations
+  { title: 'Parks by State', description: 'Campgrounds, parks, and rest areas in nine states', href: '/states', category: 'Locations', keywords: ['states', 'state', 'alabama', 'indiana', 'iowa', 'maine', 'michigan', 'missouri', 'rhode island', 'utah', 'west virginia', 'near me'] },
   { title: 'All Locations', description: 'Explore all our recreation areas', href: '/experiences', category: 'Locations', keywords: ['locations', 'all', 'explore', 'recreation areas'] },
   { title: 'Hoosier National Forest', description: 'Southern Indiana — 200,000 acres with 3 recreation areas, trails, and camping', href: '/hoosier-national-forest', category: 'Locations', keywords: ['hoosier', 'indiana', 'national forest', 'southern indiana', 'hiking', 'camping'] },
   { title: 'Tipsaw Lake Recreation Area', description: 'Hoosier National Forest, Indiana — boating, fishing, swimming, camping', href: '/tipsaw-lake-recreation-area', category: 'Locations', keywords: ['tipsaw', 'lake', 'indiana', 'hoosier', 'boating', 'fishing', 'swimming', 'camping'] },
@@ -162,6 +164,10 @@ const searchIndex: SearchItem[] = [
   { title: 'Scenic Drives', description: 'Discover beautiful scenic drives', href: '/experiences/categories/scenic-drives', category: 'Experiences', keywords: ['scenic', 'drives', 'driving', 'tour', 'views'] },
   { title: 'Conference Center Rentals', description: 'Event and meeting space rentals', href: '/experiences/categories/conference-center-rentals', category: 'Experiences', keywords: ['conference', 'center', 'meeting', 'event', 'rental', 'pavilion'] },
   { title: 'Lookout Pavilions', description: 'Scenic overlooks and covered pavilions', href: '/experiences/categories/lookout-pavillions', category: 'Experiences', keywords: ['lookout', 'pavilion', 'overlook', 'picnic', 'gathering'] },
+  { title: 'Fishing', description: 'Trout lakes, bass reservoirs, and fishing piers', href: '/experiences/categories/fishing', category: 'Experiences', keywords: ['fishing', 'fish', 'angler', 'trout', 'bass', 'pier'] },
+  { title: 'Swimming & Beaches', description: 'Sandy beaches, swim areas, and bathhouses', href: '/experiences/categories/swimming-and-beaches', category: 'Experiences', keywords: ['swimming', 'swim', 'beach', 'bathhouse', 'lake'] },
+  { title: 'Boating & Boat Launches', description: 'Boat ramps, launches, docks, and rentals', href: '/experiences/categories/boating-and-boat-launches', category: 'Experiences', keywords: ['boating', 'boat', 'launch', 'ramp', 'dock', 'canoe', 'kayak'] },
+  { title: 'Day-Use & Picnicking', description: 'Picnic shelters, pavilions, and day passes', href: '/experiences/categories/day-use-and-picnicking', category: 'Experiences', keywords: ['day use', 'picnic', 'shelter', 'pavilion', 'grill'] },
 
   // Booking
   { title: 'Book a Reservation', description: 'Book cabins, campsites, and watercraft', href: '/experiences', category: 'Booking', keywords: ['book', 'reserve', 'reservation', 'booking'] },
@@ -424,9 +430,6 @@ export default function Navigation({
             <div className="hidden lg:flex items-center gap-2">
               {/* Listen to this page (Reader) */}
               <ReaderButton />
-              {/* Accessibility & reading options — only below `2xl`, where
-                  the floating launcher hides itself (see A11yWidget.tsx). */}
-              <A11yHeaderButton />
 
               {/* Search Button */}
               <button
@@ -453,7 +456,6 @@ export default function Navigation({
             {/* Mobile: Listen + Search + Menu */}
             <div className="flex lg:hidden items-center gap-1">
               <ReaderButton compact />
-              <A11yHeaderButton compact />
               <button
                 onClick={() => setSearchOpen(true)}
                 className="p-3 text-gray-700"
@@ -516,7 +518,7 @@ export default function Navigation({
                           {column.map((group) => (
                             <div key={group.state}>
                               <div className="flex items-center gap-2 px-3 mb-1.5">
-                                <Image src={group.icon} alt="" width={14} height={14} className="opacity-60" />
+                                <Image src={group.icon} alt={group.state} width={14} height={14} className="opacity-60" />
                                 <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">{group.state}</span>
                               </div>
                               {group.locations.map((loc) => (
@@ -527,7 +529,7 @@ export default function Navigation({
                                     className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 transition-colors group"
                                   >
                                     <div className="relative w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100">
-                                      <Image src={loc.image} alt="" fill sizes="40px" className="object-cover" />
+                                      <Image src={loc.image} alt={loc.name} fill sizes="40px" className="object-cover" />
                                     </div>
                                     <div className="min-w-0">
                                       <div className="text-sm font-semibold text-gray-900 group-hover:text-forest-DEFAULT">{loc.name}</div>

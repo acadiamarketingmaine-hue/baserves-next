@@ -1,18 +1,24 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
+import {ORIGIN, recreationArea, faq } from '@/lib/schema'
+import { PARK_FAQS } from '@/content/park-faqs'
 import { getPropertyContent, getSiteSettings } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   SectionActions,
   SectionHeader,
   StickyBooking,
@@ -22,7 +28,10 @@ import {
   frame,
   h3,
   mapsUrl,
+  ParkFaqBand,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'indian-celina-lakes-recreation-area'
 
@@ -49,6 +58,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // src/content/defaults/indian-celina-lakes-recreation-area.ts. Layout is the
 // Lakeside template.
 export default async function IndianCelinaLakesPage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const { sections, ctas } = content
@@ -61,16 +71,34 @@ export default async function IndianCelinaLakesPage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/indian-celina-lakes-recreation-area"
         name={content.seo.title}
         crumbName={content.name}
         description={content.seo.description}
         image={content.hero.src}
+        mainEntity={`${ORIGIN}/indian-celina-lakes-recreation-area#place`}
+        spatialCoverage={`${ORIGIN}/indian-celina-lakes-recreation-area#place`}
+        nodes={[
+          recreationArea({
+            url: '/indian-celina-lakes-recreation-area',
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            telephone: phone,
+            geo: COORDS,
+            stateAbbr: 'IN',
+            campground: true,
+            amenities: content.features,
+          }),
+        faq('/indian-celina-lakes-recreation-area', PARK_FAQS['indian-celina-lakes-recreation-area']),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}
@@ -92,6 +120,7 @@ export default async function IndianCelinaLakesPage() {
           facts={content.stats}
         >
           <IconChipList items={content.features} className="mt-8" />
+          <ActivityCategoryLinks features={content.features} className="mt-6" />
           <SectionActions
             className="mt-8 md:mt-10"
             primary={ctas.hero}
@@ -115,6 +144,7 @@ export default async function IndianCelinaLakesPage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.recreationAmenities.heading ?? 'Recreation Amenities'}</h3>
+            <SectionBridge heading={sections.recreationAmenities.heading ?? 'Recreation Amenities'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.recreationAmenities.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -124,6 +154,7 @@ export default async function IndianCelinaLakesPage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.culturalAndNatural.heading ?? 'Cultural and Natural Features'}</h3>
+            <SectionBridge heading={sections.culturalAndNatural.heading ?? 'Cultural and Natural Features'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.culturalAndNatural.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -133,6 +164,7 @@ export default async function IndianCelinaLakesPage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.operationsAndAccess.heading ?? 'Operations and Access'}</h3>
+            <SectionBridge heading={sections.operationsAndAccess.heading ?? 'Operations and Access'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.operationsAndAccess.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -159,6 +191,11 @@ export default async function IndianCelinaLakesPage() {
           <div className={frame}>
             <SectionHeader heading={sections.activities.heading ?? 'Activities'} intro={sections.activities.intro} />
             <CardRow columns={3} items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
+            <SectionActions
+              className="mt-10"
+              primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}
+              secondary={[{ label: 'View Camping & Park Pricing', url: '/pricing', kind: 'internal' }]}
+            />
           </div>
         </section>
 
@@ -170,13 +207,20 @@ export default async function IndianCelinaLakesPage() {
           </div>
         </section>
 
+        <ParkFaqBand items={PARK_FAQS['indian-celina-lakes-recreation-area']} cta={ctas.hero} />
+
+        <RelatedParksBand currentSlug={SLUG} />
+
         <ClosingCta
-          photo={{ src: '/images/indian-celina/lake-view.jpg', alt: 'Scenic lake view from the fishing pier at Indian-Celina Lakes' }}
+          photo={{ src: '/images/indian-celina/fishing-pier.jpg', alt: 'Accessible fishing pier overlooking Celina Lake at Indian-Celina Lakes' }}
           heading={sections.closingCta.heading ?? content.name}
           text={sections.closingCta.intro}
           primary={ctas.footer}
           phone={phone}
           secondary={ctas.footerForest}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/indian-celina-lakes-recreation-area')}
         />
         <StickyBooking name={content.name} cta={ctas.hero} phone={phone} />
       </LakesideShell>

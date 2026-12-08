@@ -20,8 +20,16 @@ const contentImageHosts = (process.env.CONTENT_IMAGE_HOSTS || '')
 const nextConfig = {
   output: 'standalone',
   deploymentId: process.env.NEXT_DEPLOYMENT_ID || 'dev',
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     // Pictures are served and resized by Cloudflare Images; see cloudflare-image-loader.js.
+    // Source photos are at most 2048px wide. srcset stops at 750 so a retina
+    // screen selects that slot; the loader serves the 2048px original for it.
+    deviceSizes: [640, 750],
+    // 80 = 2x the 40px list thumbnails, so retina picks w=80 instead of w=96.
+    imageSizes: [16, 32, 48, 64, 80, 96, 128, 256, 384],
     loader: 'custom',
     loaderFile: './cloudflare-image-loader.js',
     remotePatterns: [
@@ -58,10 +66,51 @@ const nextConfig = {
         has: [{ type: 'host', value: '(.*)\\.(vercel\\.app|fly\\.dev)' }],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
+      {
+        // Park maps, forest facts and activity guides are downloads, not landing
+        // pages: they stay served inline and stay linked from their park pages,
+        // but they carry no <title>/description, so they are kept out of the
+        // index and out of sitemap.xml (see src/app/sitemap.ts).
+        source: '/downloads/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Content-Disposition', value: 'inline' },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+        ],
+      },
+      {
+        // Home hero video and poster: without this they revalidate on every visit.
+        // Names are not hashed, so keep the fresh window to a day.
+        source: '/videos/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/employment-application.pdf',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Content-Disposition', value: 'inline' },
+        ],
+      },
     ]
   },
   async redirects() {
     return [
+      // National Forest contract pages: hyphenated slugs moved to the URLs given to the Forest Service.
+      {
+        source: '/ozark-st-francis-national-forest',
+        destination: '/ozark-st.francis-national-forest',
+        permanent: true,
+      },
+      {
+        source: '/ozark-st-francis-national-forest/:path*',
+        destination: '/ozark-st.francis-national-forest/:path*',
+        permanent: true,
+      },
+      {
+        source: '/rogue-river-siskiyou-national-forest',
+        destination: '/rogueriver-siskiyou-national-forest',
+        permanent: true,
+      },
       {
         // Canonical host is the apex; 308 www -> apex (also set at the Vercel domain layer).
         source: '/:path*',
@@ -97,6 +146,125 @@ const nextConfig = {
         // The two wedding-page drafts Elle reviewed; /noindex1 became the live page.
         source: '/:draft(noindex1|noindex2)',
         destination: '/long-lake-outdoor-center/weddings',
+        permanent: true,
+      },
+      {
+        // High-intent plural/short category aliases guests and searchers type directly.
+        source: '/:alias(campgrounds|campground|camping|cabins)',
+        destination: '/experiences/categories/campground-rentals',
+        permanent: true,
+      },
+      {
+        source: '/parks',
+        destination: '/experiences',
+        permanent: true,
+      },
+      {
+        source: '/locations',
+        destination: '/experiences',
+        statusCode: 301,
+      },
+      {
+        source: '/partners',
+        destination: '/services',
+        statusCode: 301,
+      },
+      {
+        source: '/partners/:path*',
+        destination: '/services',
+        statusCode: 301,
+      },
+      {
+        source: '/:alias(kayaks|watercraft)',
+        destination: '/experiences/categories/kayak-and-watercraft-rentals',
+        permanent: true,
+      },
+      {
+        source: '/:alias(hiking|trails)',
+        destination: '/experiences/categories/hiking',
+        permanent: true,
+      },
+      {
+        source: '/scenic-drives',
+        destination: '/experiences/categories/scenic-drives',
+        permanent: true,
+      },
+      {
+        source: '/pavilions',
+        destination: '/experiences/categories/lookout-pavillions',
+        permanent: true,
+      },
+      {
+        source: '/experiences/categories/day-use',
+        destination: '/experiences',
+        permanent: true,
+      },
+      {
+        // Old camping index. The live campground list is the category page.
+        source: '/experiences/camping',
+        destination: '/experiences/categories/campground-rentals',
+        permanent: true,
+      },
+      {
+        source: '/experiences/camping/:path*',
+        destination: '/experiences/categories/campground-rentals',
+        permanent: true,
+      },
+      {
+        // Canonical editorial & park guides hub lives at /experiences.
+        source: '/guides',
+        destination: '/experiences',
+        permanent: true,
+      },
+      {
+        source: '/guides/:path((?!rv-hookup-and-group-camping-guide$|rv-camping-hookups-site-selection-guide$|rv-hookups-cabin-rentals-boat-launch-access-guide$|maine-recreation-seasonal-access-day-use-guide$|maine-lake-access-boating-kayaking-guide$|maine-day-use-parks-swimming-beaches-pavilions-guide$|maine-trail-hiking-wildlife-safety-guide$|maine-fall-foliage-shoulder-season-camping-guide$|family-pet-friendly-accessible-maine-camping-guide$|maine-winter-recreation-snowshoeing-off-season-access-guide$|maine-shoulder-season-winter-cabin-recreation-guide$|first-time-tent-camping-maine-gear-checklist-guide$|campground-reservation-timing-peak-season-planning-guide$|campground-reservation-planning$|national-forest-camping-etiquette-fire-safety$|national-forest-group-camping-pavilion-reservations$|campground-host-work-camper-guide$|2027-seasonal-campground-host-application-checklist$|municipal-state-park-campground-management-partner-guide$|ada-accessible-camping-group-pavilions-multi-family-planning-guide$|federal-recreation-concession-mobilization-transition-guide$|park-and-rest-area-operations-maintenance-sla-guide$).*)',
+        destination: '/experiences',
+        permanent: true,
+      },
+      {
+        // Legacy / mistyped URLs surfaced in GSC 120d coverage audit (Dec 2 2026).
+        source: '/home',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/downloads/long-lake/weddings.pdf',
+        destination: '/long-lake-outdoor-center/weddings',
+        permanent: true,
+      },
+      {
+        source: '/experiences/categories/10450',
+        destination: '/experiences/categories',
+        permanent: true,
+      },
+      {
+        source: '/experiences/clear-creek-area',
+        destination: '/experiences/clear-creek-recreation-area',
+        permanent: true,
+      },
+      {
+        source: '/experiences/yankee-springs-recreation-area',
+        destination: '/yankee-springs-recreation-area',
+        permanent: true,
+      },
+      {
+        source: '/yankee-springs-area',
+        destination: '/yankee-springs-recreation-area',
+        permanent: true,
+      },
+      {
+        source: '/indian-celina-lakes-reteation-area',
+        destination: '/indian-celina-lakes-recreation-area',
+        permanent: true,
+      },
+      {
+        source: '/monongahela-national-forest/spruce-knob-lake',
+        destination: '/monongahela-national-forest/spruce-knob-lake-campground',
+        permanent: true,
+      },
+      {
+        source: '/tipsaw-lake-rea-1553248621532656038',
+        destination: '/tipsaw-lake-recreation-area',
         permanent: true,
       },
     ]

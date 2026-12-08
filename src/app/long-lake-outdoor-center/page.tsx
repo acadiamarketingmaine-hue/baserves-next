@@ -1,20 +1,27 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
+import { ORIGIN, faq, recreationArea } from '@/lib/schema'
 import { getPropertyContent, getSiteSettings } from '@/content'
+import { PARK_FAQS } from '@/content/park-faqs'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   HeritageBand,
   Hero,
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   Mosaic,
+  ParkFaqBand,
   RuledRows,
   OfficialDisclosure,
   SectionActions,
@@ -30,6 +37,8 @@ import {
   mapsUrl,
   telHref,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'long-lake-outdoor-center'
 
@@ -75,6 +84,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // Every word and photo below comes from src/content/defaults/long-lake-outdoor-center.ts
 // (merged with any published edits). The layout is the Lakeside template.
 export default async function LongLakePage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const phone = content.phone ?? settings.phone
@@ -100,16 +110,39 @@ export default async function LongLakePage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/long-lake-outdoor-center"
         name={content.seo.title}
         crumbName={content.name}
         description={content.seo.description}
         image={content.hero.src}
+        mainEntity={`${ORIGIN}/long-lake-outdoor-center#place`}
+        spatialCoverage={`${ORIGIN}/long-lake-outdoor-center#place`}
+        nodes={[
+          recreationArea({
+            url: '/long-lake-outdoor-center',
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            telephone: phone,
+            geo: COORDS,
+            stateAbbr: 'MI',
+            campground: true,
+            amenities: content.features,
+            offers: [
+              { name: 'Wedding Weekend, 2027', price: '3800', url: '/long-lake-outdoor-center/weddings' },
+              { name: 'Wedding Weekend, 2028', price: '4300', url: '/long-lake-outdoor-center/weddings' },
+              { name: 'One-Evening Rental, 2027', price: '1500', url: '/long-lake-outdoor-center/weddings' },
+            ],
+          }),
+          faq('/long-lake-outdoor-center', PARK_FAQS['long-lake-outdoor-center']),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}
@@ -154,6 +187,7 @@ export default async function LongLakePage() {
             />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.bunkhouses.heading}</h3>
+            <SectionBridge heading={sections.bunkhouses.heading} />
             <RuledRows
               as="h4"
               rows={bunkhouses.map((b) => ({
@@ -166,7 +200,9 @@ export default async function LongLakePage() {
             />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.amenities.heading}</h3>
+            <SectionBridge heading={sections.amenities.heading} />
             <IconChipList items={content.features} />
+            <ActivityCategoryLinks features={content.features} text={content.paragraphs.join(' ')} className="mt-6" />
 
             <SectionActions className="mt-10" primary={ctas.sidebar} />
           </div>
@@ -220,6 +256,7 @@ export default async function LongLakePage() {
               {weddingPackage && (
                 <div className="mt-8 border-y border-lake-line py-5">
                   <h3 className="font-lake-serif text-[26px] leading-tight text-lake-ink">{weddingPackage.title}</h3>
+                  <SectionBridge heading={weddingPackage.title} />
                   <p className="mt-2 text-[15px] font-medium text-lake-moss">{weddingPackage.meta}</p>
                 </div>
               )}
@@ -270,6 +307,16 @@ export default async function LongLakePage() {
           </div>
         </section>
 
+        <ParkFaqBand
+          eyebrow="Group stays & weddings"
+          heading="Planning your stay at Long Lake"
+          items={PARK_FAQS['long-lake-outdoor-center']}
+          tone="tint"
+          cta={ctas.hero}
+        />
+
+        <RelatedParksBand currentSlug={SLUG} />
+
         <ClosingCta
           photo={closingPhoto}
           heading={sections.closingCta.heading ?? content.name}
@@ -277,6 +324,9 @@ export default async function LongLakePage() {
           primary={ctas.footerPrimary}
           phone={phone}
           secondary={ctas.footerSecondary}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/long-lake-outdoor-center')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Concession management'}

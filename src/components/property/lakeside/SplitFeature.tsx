@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import type { Photo } from '@/content'
 import Eyebrow from './Eyebrow'
+import SectionBridge from './SectionBridge'
 import { body, h2 } from './styles'
 
 export interface SplitFeatureProps {
@@ -34,6 +35,7 @@ export default function SplitFeature({
             src={photo.src}
             alt={photo.alt}
             fill
+            loading="eager"
             sizes="(min-width: 1440px) 612px, (min-width: 1024px) 45vw, 100vw"
             className="object-cover"
           />
@@ -47,6 +49,7 @@ export default function SplitFeature({
             {p}
           </p>
         ))}
+        <SectionBridge heading={heading} />
         {children}
       </div>
     </div>

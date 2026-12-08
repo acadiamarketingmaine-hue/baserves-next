@@ -25,9 +25,9 @@ export const longLakeOutdoorCenter: PropertyContent = {
   summary:
     'Historic CCC-built outdoor center in Yankee Springs Recreation Area. 16 cabins, 4 bunkhouses, 120-seat lodge with stone fireplaces, commercial kitchen, and private lake access. Weddings, retreats, and group camps in season.',
   seo: {
-    title: 'Long Lake Outdoor Center | Yankee Springs, Michigan | BA Services',
+    title: 'Long Lake Outdoor Center: Cabins, Lodge & Lake | BA Services',
     description:
-      'CCC-built Long Lake Outdoor Center in Yankee Springs: 16 cabins, 4 bunkhouses, a 120-seat lodge, and a private lake.',
+      'Historic 1939 CCC camp in Yankee Springs, MI: 16 cabins, 4 bunkhouses, 120-seat lodge, commercial kitchen and private lake for retreats and weddings.',
   },
   hero: {
     src: '/images/long-lake/fall-aerial.jpg',
@@ -44,8 +44,12 @@ export const longLakeOutdoorCenter: PropertyContent = {
     { src: '/images/long-lake/interior.jpg', alt: 'Pine-paneled cabin interior with kitchen hutch' },
     { src: '/images/long-lake/grounds.jpg', alt: 'Grounds and pathways at Long Lake' },
     { src: '/images/long-lake/weddings/fire-pit.jpg', alt: 'Fire ring and benches outside a cabin at Long Lake' },
-    { src: '/images/long-lake/biking.jpg', alt: 'Cyclist racing past green woods' },
-    { src: '/images/long-lake/winter.jpg', alt: 'Runners racing on a snowy wooded trail' },
+    { src: '/images/long-lake/lodge-porch.jpg', alt: 'The lodge porch and picnic tables at Long Lake Outdoor Center' },
+    { src: '/images/long-lake/road-house.jpg', alt: 'Road House bunkhouse and the fire ring at Long Lake' },
+    { src: '/images/long-lake/stage-house.jpg', alt: 'The Stage House bunkhouse at Long Lake Outdoor Center' },
+    { src: '/images/long-lake/stone-chimney.jpg', alt: 'Fieldstone chimney on a cabin at Long Lake Outdoor Center' },
+    { src: '/images/long-lake/cabin-12.jpg', alt: 'Lake-side cabin 12 under the spring trees at Long Lake' },
+    { src: '/images/long-lake/lake-through-trees.jpg', alt: 'Long Lake seen through the spring woods' },
   ],
   paragraphs: [
     'Long Lake Outdoor Center (LLOC) is a historic group retreat facility located within Yankee Springs Recreation Area in Barry County, Michigan. Situated along the eastern shore of Long Lake, a 146-acre lake, the center offers a scenic and well-preserved setting.',

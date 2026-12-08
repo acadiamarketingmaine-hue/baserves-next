@@ -24,8 +24,8 @@ export const bigBendCampground: PropertyContent = {
   locationLine: '',
   summary: 'Big Bend Campground is nestled in a sweeping bend of the South Branch Potomac River within the Monongahela National Forest. The campground offers a mix of tent ',
   seo: {
-    title: 'Big Bend Campground | Monongahela National Forest | BA Services',
-    description: 'Big Bend Campground is nestled in a sweeping bend of the South Branch Potomac River within the Monongahela National Forest. The campground offers a mix of tent ',
+    title: 'Big Bend Campground | Potomac River Camping, WV',
+    description: 'Camp at Big Bend Campground on the South Branch Potomac River in Monongahela National Forest, West Virginia: 46 riverside sites for tents and RVs.',
   },
   hero: {
     src: '/images/monongahela/entrance-sign.jpg',

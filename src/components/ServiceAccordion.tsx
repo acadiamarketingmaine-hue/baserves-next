@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import Link from 'next/link'
 
+type ScopeLink = { text: string; href: string }
+
 interface ContractGroup {
   id: string
   label: string
@@ -13,7 +15,7 @@ interface ContractGroup {
     href: string
     location: string
     stats: string
-    scope: { title: string; items: string[] }[]
+    scope: { title: string; items: (string | ScopeLink)[] }[]
   }[]
 }
 
@@ -44,7 +46,7 @@ const contractGroups: ContractGroup[] = [
         scope: [
           { title: 'Staffing & Operations', items: ['Trained attendants during all operating hours', 'Continuously staffed with no service gaps', 'Professionally uniformed personnel'] },
           { title: 'Interior & Exterior Janitorial', items: ['Continuous restroom cleaning and deep cleaning schedules', 'ADA restroom maintenance and floor scrubbing', 'Daily litter removal, sidewalk washing, landscaping'] },
-          { title: 'Safety & Monitoring', items: ['Facility monitoring for vandalism and safety hazards', 'Daily logs, incident reports, and immediate response', 'Coordination with Iowa DOT on all maintenance'] },
+          { title: 'Safety & Monitoring', items: ['Facility monitoring for vandalism and safety hazards', 'Daily logs, incident reports, and immediate response', { text: 'Coordination with Iowa DOT on all maintenance', href: '/services/iowa-dot' }] },
         ],
       },
     ],
@@ -82,7 +84,7 @@ const contractGroups: ContractGroup[] = [
         stats: '921,000+ Acres — 6 Campgrounds',
         scope: [
           { title: 'Campground Operations', items: ['Full campground and recreation area operations', 'Visitor services and customer experience', 'Revenue management and administrative oversight'] },
-          { title: 'Maintenance & Stewardship', items: ['Facility maintenance and grounds management', 'Safety, security, and compliance programs', 'Environmental stewardship and resource protection'] },
+          { title: 'Maintenance & Stewardship', items: [{ text: 'Facility maintenance and grounds management', href: '/services/campground-park-maintenance' }, 'Safety, security, and compliance programs', 'Environmental stewardship and resource protection'] },
         ],
       },
     ],
@@ -138,7 +140,7 @@ const contractGroups: ContractGroup[] = [
         stats: '36 Campsites — Saco River',
         scope: [
           { title: 'Campground Operations', items: ['Full-service management under Town of Fryeburg agreement', 'Registration office, guest check-in, and reservations', 'Capital improvements and facility upgrades'] },
-          { title: 'Maintenance & Security', items: ['Bathhouse cleaning, grounds maintenance, beach upkeep', 'Nightly security patrols and quiet hours enforcement', 'Financial reporting and administrative compliance'] },
+          { title: 'Maintenance & Security', items: [{ text: 'Bathhouse cleaning, grounds maintenance, beach upkeep', href: '/experiences/canal-bridge' }, 'Nightly security patrols and quiet hours enforcement', 'Financial reporting and administrative compliance'] },
         ],
       },
       {
@@ -224,12 +226,16 @@ export default function ServiceAccordion({
                         <div key={cat.title}>
                           <h3 className={`font-semibold text-sm mb-2 ${lake ? 'text-lake-ink' : 'text-gray-900'}`}>{cat.title}</h3>
                           <ul className="space-y-1.5">
-                            {cat.items.map((item) => (
-                              <li key={item} className={`flex items-start text-xs ${lake ? 'text-lake-mute' : 'text-gray-600'}`}>
+                            {cat.items.map((item, itemIndex) => (
+                              <li key={`${cat.title}-${itemIndex}`} className={`flex items-start text-xs ${lake ? 'text-lake-mute' : 'text-gray-600'}`}>
                                 <svg className={`w-3.5 h-3.5 mr-1.5 mt-0.5 flex-shrink-0 ${lake ? 'text-lake-spruce' : 'text-green-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>
-                                {item}
+                                {typeof item === 'string' ? item : (
+                                  <Link href={item.href} className="underline underline-offset-2 hover:decoration-current">
+                                    {item.text}
+                                  </Link>
+                                )}
                               </li>
                             ))}
                           </ul>

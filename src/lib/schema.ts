@@ -109,7 +109,7 @@ export const stateNodes = () => SITE.states.map(([n, a]) => state(n, a));
 /** The one business node. No rating: the site prints no review score. */
 export function business(): Node {
   return {
-    '@type': 'HomeAndConstructionBusiness',
+    '@type': ['Organization', 'LocalBusiness'],
     '@id': ID.business,
     name: SITE.name,
     legalName: SITE.legalName,
@@ -290,6 +290,46 @@ export function offer(o: { name: string; price: string | number; currency?: stri
     ...(o.description ? { description: o.description } : {}),
     ...(o.itemId ? { itemOffered: ref(o.itemId) } : {}),
     availability: 'https://schema.org/InStock',
+  };
+}
+
+export function recreationArea(r: {
+  url: string;
+  name: string;
+  description?: string;
+  image?: string;
+  telephone?: string;
+  geo?: { lat: number; lng: number };
+  stateAbbr?: string;
+  campground?: boolean;
+  amenities?: string[];
+  containedInName?: string;
+  /** Rates printed on the page. Never invent a price. */
+  offers?: { name: string; price: string; url?: string }[];
+}): Node {
+  const url = abs(r.url);
+  return {
+    '@type': r.campground ? ['TouristAttraction', 'Place', 'Campground'] : ['TouristAttraction', 'Place'],
+    '@id': `${url}#place`,
+    name: r.name,
+    url,
+    ...(r.description ? { description: r.description } : {}),
+    ...(r.image ? { image: imageObject(r.image) } : {}),
+    ...(r.telephone ? { telephone: r.telephone } : {}),
+    ...(r.geo ? { geo: { '@type': 'GeoCoordinates', latitude: r.geo.lat, longitude: r.geo.lng } } : {}),
+    ...(r.stateAbbr ? { containedInPlace: ref(stateId(r.stateAbbr)) } : r.containedInName ? { containedInPlace: { '@type': 'Place', name: r.containedInName } } : {}),
+    publicAccess: true,
+    ...(r.offers?.length ? { offers: r.offers.map((o) => offer({ ...o, url: o.url ?? r.url })) } : {}),
+
+    ...(r.amenities?.length
+      ? {
+          amenityFeature: r.amenities.map((name) => ({
+            '@type': 'LocationFeatureSpecification',
+            name,
+            value: true,
+          })),
+        }
+      : {}),
   };
 }
 

@@ -21,9 +21,9 @@ export const yankeeSpringsRecreationArea: PropertyContent = {
   summary:
     'Explore Yankee Springs Recreation Area in Barry County, Michigan. 5,200+ acres, 200+ campsites, 30+ miles of trails, historic CCC cabins, and year-round outdoor recreation.',
   seo: {
-    title: 'Yankee Springs Recreation Area | Michigan',
+    title: 'Yankee Springs Camping and Trails | Michigan',
     description:
-      'Yankee Springs Recreation Area in Barry County, Michigan: 5,200+ acres, 200+ campsites, 30+ miles of trails, and CCC cabins.',
+      'Camp at Yankee Springs Recreation Area in Barry County, Michigan: 5,200+ acres, 200+ campsites, 30+ miles of trails, and historic CCC cabins.',
   },
   hero: {
     src: '/images/yankee-springs/hill-cabins.jpg',
@@ -32,10 +32,13 @@ export const yankeeSpringsRecreationArea: PropertyContent = {
   gallery: [
     { src: '/images/yankee-springs/hill-cabins.jpg', alt: 'Historic Hill Cabins at Yankee Springs' },
     { src: '/images/yankee-springs/lake-cabins.jpg', alt: 'Waterfront Lake Cabins' },
+    { src: '/images/yankee-springs/lake-cabins-shore.jpg', alt: 'Picnic tables under the pines along the Lake Cabins shoreline' },
+    { src: '/images/yankee-springs/lake-cabins-picnic.jpg', alt: 'Picnic grove among the pines at the Lake Cabins' },
     { src: '/images/yankee-springs/mansion-house.jpg', alt: 'Mansion House bunkhouse' },
     { src: '/images/yankee-springs/stage-house.jpg', alt: 'Stage House bunkhouse' },
     { src: '/images/yankee-springs/road-house.jpg', alt: 'Road House bunkhouse' },
     { src: '/images/yankee-springs/infirmary.jpg', alt: 'Infirmary bunkhouse' },
+    { src: '/images/yankee-springs/infirmary-bunkroom.jpg', alt: 'Bunk beds inside the Infirmary at Yankee Springs' },
   ],
   paragraphs: [
     "Yankee Springs Recreation Area encompasses more than 5,200 acres in Barry County, Michigan, offering one of the state's most diverse and historically rich outdoor destinations. Shaped by glacial activity thousands of years ago, the landscape features rolling hills, kettle lakes, bogs, and dense hardwood forests.",

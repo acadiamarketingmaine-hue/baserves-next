@@ -3,11 +3,14 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import {ORIGIN, recreationArea, faq } from '@/lib/schema'
+import { PARK_FAQS } from '@/content/park-faqs'
 import { getPropertyContent } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   HeritageBand,
@@ -24,7 +27,10 @@ import {
   bandWhite,
   frame,
   mapsUrl,
+  ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 const SLUG = 'meramec-state-park'
 
@@ -86,6 +92,30 @@ export default async function MeramecStateParkPage() {
         description={content.seo.description}
         image={content.hero.src}
         crumbs={[{ name: 'Experiences', url: '/experiences' }]}
+        mainEntity={`${ORIGIN}/experiences/meramec-state-park#place`}
+        spatialCoverage={`${ORIGIN}/experiences/meramec-state-park#place`}
+        nodes={[
+          recreationArea({
+            url: '/experiences/meramec-state-park',
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            geo: COORDS,
+            stateAbbr: 'MO',
+            campground: true,
+            amenities: content.features,
+            offers: [
+              { name: '1-Bedroom Cabin (per night)', price: '140' },
+              { name: '2-Bedroom Cabin (per night)', price: '170' },
+              { name: 'Large Cabin (per night)', price: '345' },
+              { name: 'Canoe Rental (weekday)', price: '54' },
+              { name: 'Kayak Rental (weekday)', price: '42' },
+              { name: 'Hickory Ridge Motel Standard Room (per night)', price: '90' },
+              { name: 'Hickory Ridge Motel Loft Room (per night)', price: '130' },
+            ],
+          }),
+        faq('/experiences/meramec-state-park', PARK_FAQS['meramec-state-park']),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 
@@ -216,6 +246,10 @@ export default async function MeramecStateParkPage() {
               columns={3}
               items={facilities.map((f) => ({ key: f.key, title: f.title, body: f.body, photo: f.photo }))}
             />
+            <ActivityCategoryLinks
+              features={['Fishing', 'Swimming', 'Canoe & kayak rentals', 'Overlook Pavilion', 'Picnicking']}
+              className="mt-8 md:mt-10"
+            />
           </div>
         </section>
 
@@ -242,12 +276,19 @@ export default async function MeramecStateParkPage() {
           </div>
         </section>
 
+        <ParkFaqBand items={PARK_FAQS['meramec-state-park']} cta={content.ctas.footer} />
+
+        <RelatedParksBand currentSlug={SLUG} />
+
         <ClosingCta
           photo={content.hero}
           heading={content.sections.closingCta.heading ?? content.name}
           text={content.sections.closingCta.intro}
           primary={content.ctas.footer}
           secondary={content.ctas.footerExperiences}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/experiences/meramec-state-park')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Statement of Work'}

@@ -1,4 +1,5 @@
 import Navigation from '@/components/Navigation'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -137,6 +138,7 @@ export default function IowaDotPage() {
               <p className="text-xl text-white/90 leading-relaxed">
                 BA Services partners with the Iowa Department of Transportation to maintain safe, clean, and welcoming rest areas along the I-29 corridor in western Iowa.
               </p>
+              <SectionBridge heading="Iowa rest area management" tone="light" />
               <div className="mt-8">
                 <a href="tel:+12073077903" className={pillLight}>
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
@@ -225,11 +227,13 @@ export default function IowaDotPage() {
               <p className="text-lg text-lake-mute leading-relaxed">
                 BA Services provides comprehensive janitorial and facility support services for 2 interstate rest areas operated by the Iowa Department of Transportation, ensuring facilities remain clean, safe, fully operational, and welcoming to the traveling public.
               </p>
+              <SectionBridge heading="Scope of Services" />
             </div>
             <div className="grid md:grid-cols-2 gap-6">
               {sowSections.map((section) => (
                 <div key={section.title} className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[20px] text-lake-ink mb-2">{section.title}</h3>
+                  <SectionBridge heading={section.title} />
                   <p className="text-sm text-lake-mute mb-4">{section.description}</p>
                   <ul className="space-y-2">
                     {section.items.map((item) => (
@@ -262,6 +266,9 @@ export default function IowaDotPage() {
               </a>
               <Link href="/services" className={pillGhostLight}>
                 All Services
+              </Link>
+              <Link href="/states/iowa" className={pillGhostLight}>
+                Iowa Rest Areas
               </Link>
             </div>
           </div>

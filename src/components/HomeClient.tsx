@@ -10,11 +10,13 @@ import { KayakIcon, CampIcon, CarIcon, HikeIcon, BuildingIcon } from '@/componen
 import { rotateFeatured } from '@/lib/featured-rotation'
 import { ListenButton } from '@/components/reader'
 import { useReducedMotion } from '@/components/a11y'
-import { LakesideShell, SectionActions, Eyebrow, bandPaper, bandTint, pillLight, pillGhostLight, pillPrimary } from '@/components/property/lakeside'
+import { LakesideShell, SectionActions, Eyebrow, bandPaper, bandTint, pillLight, pillGhostLight, pillPrimary, StickyBooking } from '@/components/property/lakeside'
 
 const PropertyMap = dynamic(() => import('@/components/PropertyMap'), { ssr: false })
 import ScopeAccordion from '@/components/ScopeAccordion'
 import SocialFeedSection from '@/components/SocialFeedSection'
+import CampsiteFinder from '@/components/home/CampsiteFinder'
+import ContractPortfolio from '@/components/home/ContractPortfolio'
 import type { SocialFeedPost } from '@/lib/social-feed'
 
 // All featured destinations — 3 shown at a time, auto-advancing every 6
@@ -768,6 +770,27 @@ function PartnershipCounter({ target, suffix, isActive }: { target: number; suff
 
 function BookingWidgets() {
   useEffect(() => {
+    // widget.js hardcodes 640px property thumbnails (escape widget.js:757)
+    // while the cards render ~596 CSS px wide, so they are soft on a 2x
+    // screen. Escape's resizer accepts w=2048 (next.config deviceSizes).
+    // Only images the widget injects into these two containers are
+    // touched; the rewrite is idempotent (it no longer matches after).
+    const bumpRetina = (root: HTMLElement) => {
+      root.querySelectorAll('img').forEach((img) => {
+        if (/escape\.baserves\.com\/_next\/image/.test(img.src) && /[?&]w=640(&|$)/.test(img.src)) {
+          img.src = img.src.replace(/([?&]w=)640/, '$12048')
+        }
+      })
+    }
+    const containers = ['chief-noonday-widget', 'long-lake-widget']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el)
+    const obs = new MutationObserver(() => containers.forEach(bumpRetina))
+    containers.forEach((c) => {
+      obs.observe(c, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] })
+      bumpRetina(c)
+    })
+
     const loadAndInitWidgets = () => {
       // Check if script already loaded and BAServesWidget is available
       if (typeof (window as any).BAServesWidget !== 'undefined') {
@@ -799,6 +822,7 @@ function BookingWidgets() {
     }
 
     loadAndInitWidgets()
+    return () => obs.disconnect()
   }, [])
 
   return (
@@ -866,6 +890,7 @@ function StatesGrid() {
                     src={state.icon}
                     alt={state.name}
                     fill
+                    loading="eager"
                     sizes="(min-width: 768px) 112px, 96px"
                     className="object-contain opacity-70 group-hover:opacity-100 transition-opacity"
                   />
@@ -1049,9 +1074,11 @@ interface HomeClientProps {
    *  component, so there's nothing to mismatch. */
   featuredDateKey: string
   socialPosts?: SocialFeedPost[]
+  /** utahRestAreas.length / iowaRestAreas.length, counted on the server. */
+  restAreas: { utah: number; iowa: number }
 }
 
-export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeClientProps) {
+export default function HomeClient({ featuredDateKey, socialPosts = [], restAreas }: HomeClientProps) {
   const [statsVisible, setStatsVisible] = useState(false)
   const statsRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -1155,6 +1182,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
   useLayoutEffect(() => {
     const video = heroVideoRef.current
     if (!video) return
+    // iOS Safari inline playback: mark the element muted by default at the property
+    // level too, so a cold-load tap unlocks playback instead of opening fullscreen.
+    video.defaultMuted = true
     if (reducedMotion) {
       video.pause()
       // Pausing alone leaves whatever frame it stopped on; load() resets the
@@ -1172,7 +1202,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
       <LakesideShell>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-lake-ink">
+      <section data-lk-hero-section="" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-lake-ink">
         {/* Background Video */}
         <div className="absolute inset-0">
           <video
@@ -1184,10 +1214,22 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
             muted
             loop
             playsInline
-            preload="auto"
+            {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
+            // `metadata`, not `auto`: the phone file is 1.1 MB and on a phone
+            // connection it was competing with the CSS, fonts and hero copy
+            // that paint the LCP (PageSpeed mobile: 3.9s LCP, 1.76s of it
+            // element render delay). The poster below is local and paints
+            // immediately; the effect above calls play() as soon as the page
+            // hydrates, so the video still autoplays — just not ahead of the
+            // text the visitor is reading.
+            // Desktop source is 2880 wide on purpose. A 1280 frame stretched
+            // across 1440 CSS px at 2x (2880 device px) reads soft. Phone
+            // stays on the 720 file.
+            preload="metadata"
             poster="/videos/hero-poster.jpg"
             className="absolute inset-0 w-full h-full object-cover"
           >
+            <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
             <source src="/videos/hero-720.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
@@ -1200,11 +1242,11 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
             page — and that intrinsic width shifts a few px once the serif
             headline's webfont finishes loading, which was a measurable
             source of home's CLS. */}
-        <div className="relative z-10 container-custom w-full px-6 pt-28 pb-24 md:pb-0">
+        <div className="relative z-10 container-custom w-full px-6 pt-20 pb-48 sm:pt-28 sm:pb-24 md:pb-0">
           <div className="max-w-3xl">
             <a
               href="tel:+12073077903"
-              className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-8 animate-fade-in motion-reduce:animate-none hover:bg-white/20 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-5 sm:mb-8 animate-fade-in motion-reduce:animate-none hover:bg-white/20 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -1219,11 +1261,11 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
             <h2 className="text-xl md:text-2xl font-semibold text-white mb-4 drop-shadow-md">
               Parks and recreation areas, ready when you are.
             </h2>
-            <p className="text-lg text-white/90 leading-relaxed mb-10 max-w-xl animate-fade-in-up motion-reduce:animate-none delay-200 drop-shadow-md">
+            <p className="text-lg text-white/90 leading-relaxed mb-6 sm:mb-10 max-w-xl animate-fade-in-up motion-reduce:animate-none delay-200 drop-shadow-md">
               Well-kept facilities and unspoiled scenery at every managed site.
             </p>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 animate-fade-in-up motion-reduce:animate-none delay-300">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-4 animate-fade-in-up motion-reduce:animate-none delay-300">
               <a
                 href="/experiences"
                 className={`${pillLight} text-lg`}
@@ -1295,6 +1337,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
         </div>
       </section>
 
+      {/* Plan Your Stay: state + amenity finder over the park list below */}
+      <CampsiteFinder states={statesData} locations={allLocations} />
+
       {/* Explore by State */}
       <StatesGrid />
 
@@ -1307,7 +1352,19 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
               Discover Our <span className="italic">Recreation Areas</span>
             </h2>
             <p className="subheadline max-w-2xl mx-auto">
-              Each location offers unique experiences, from lakeside camping to mountain adventures. Visitors are encouraged to <Link href="/leave-a-review" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">leave a review</Link> after their stay.
+              Each location offers unique experiences, from lakeside camping to mountain adventures. Plan a stay at{' '}
+              <Link href="/long-lake-outdoor-center" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
+                Long Lake Outdoor Center
+              </Link>{' '}
+              or{' '}
+              <Link href="/chief-noonday-outdoor-center" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
+                Chief Noonday Outdoor Center
+              </Link>
+              , browse the full{' '}
+              <Link href="/experiences" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
+                experiences directory
+              </Link>
+              , and <Link href="/leave-a-review" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">leave a review</Link> after your visit.
             </p>
           </div>
 
@@ -1361,6 +1418,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
                         src={location.image}
                         alt={location.name}
                         fill
+                        loading="eager"
                         sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-110"
                       />
@@ -1404,21 +1462,21 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
             </div>
           </div>
 
-          {/* Page dots — each button is a 44x44 hit area (overlapping via negative
-              margin, since 12 dots at full width won't fit at 390px without it);
-              the visible dot inside stays small so the row's look is unchanged. */}
+          {/* Page dots — 44px-tall, 18px-wide hit areas that sit side by side (12 dots
+              won't fit at 390px any wider). Never overlap them: the next button paints
+              on top and takes the click meant for this dot. */}
           <div className="flex justify-center mt-8">
             {Array.from({ length: totalDots }).map((_, i) => (
               <button
                 key={i}
                 onClick={() => goTo(i * cardsPerView)}
-                className="group/dot relative -mx-[13px] flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                className="group/dot flex h-11 w-[18px] items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
                 aria-label={`Show slide ${i + 1} of ${totalDots}`}
                 aria-current={i === activeDot ? 'true' : undefined}
               >
                 <span
                   aria-hidden="true"
-                  className={`block h-2.5 rounded-full transition-all duration-300 ${
+                  className={`block h-2.5 shrink-0 rounded-full transition-all duration-300 ${
                     i === activeDot ? 'bg-lake-spruce w-6' : 'bg-lake-line w-2.5 group-hover/dot:bg-lake-moss'
                   }`}
                 />
@@ -1488,6 +1546,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
           </div>
         </div>
       </section>
+
+      {/* Contract portfolio: the ten contracts the accordion below folds away */}
+      <ContractPortfolio states={statesData} restAreas={restAreas} />
 
       {/* State Department of Transportation Contracts */}
       <section className={`py-16 ${bandPaper}`}>
@@ -1596,13 +1657,14 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
       <SocialFeedSection posts={socialPosts} />
 
       {/* CTA Section */}
-      <section className="relative py-32 overflow-hidden">
+      <section data-lk-closing="" className="relative py-32 overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/long-lake/fall-foliage.jpg"
-            alt="Adventure awaits"
+            src="/images/long-lake/fall-aerial.jpg"
+            alt="Autumn canopy above Long Lake"
             fill
             sizes="100vw"
+            loading="eager"
             className="object-cover"
           />
           <div className="absolute inset-0 bg-black/60" />
@@ -1632,6 +1694,15 @@ export default function HomeClient({ featuredDateKey, socialPosts = [] }: HomeCl
           </div>
         </div>
       </section>
+        {/* Sticky booking CTA (funnel velocity): appears once the hero scrolls
+            away, steps aside at the closing band. Property pages already ship
+            it; the three funnel pages get the same bar. */}
+        <StickyBooking
+          name="BA Services"
+          mobileBar={false}
+          cta={{ label: 'Book Your Adventure', url: '/experiences', kind: 'booking' }}
+          phone="+1 207 307-7903"
+        />
       </LakesideShell>
 
       <Footer />

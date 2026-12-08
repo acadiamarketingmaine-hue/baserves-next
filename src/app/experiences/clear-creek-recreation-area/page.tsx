@@ -1,11 +1,16 @@
+import { PARK_FAQS } from '@/content/park-faqs'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -22,11 +27,14 @@ import {
   frame,
   h3,
   mapsUrl,
+  ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Clear Creek Recreation Area | Bankhead National Forest | BA Services' },
-  description: 'Clear Creek Recreation Area on Lewis Smith Lake in Bankhead National Forest: 102 campsites, a swimming beach, and a boat ramp.',
+  title: { absolute: 'Clear Creek Camping on Lewis Smith Lake | Alabama' },
+  description: 'Camp at Clear Creek Recreation Area on Lewis Smith Lake in Bankhead National Forest, Alabama: 102 campsites, a swimming beach, and a boat ramp.',
   alternates: { canonical: '/experiences/clear-creek-recreation-area' },
   openGraph: og('/experiences/clear-creek-recreation-area'),
 }
@@ -123,6 +131,21 @@ export default function ClearCreekPage() {
         description="Explore Clear Creek Recreation Area on Lewis Smith Lake in Bankhead National Forest. 102 campsites across 4 loops, swimming beach, boat ramps, hiking trails, and group camping."
         image="/images/clear-creek-swimming.jpg"
         crumbs={[{ name: 'Experiences', url: '/experiences' }]}
+        mainEntity={`${ORIGIN}/experiences/clear-creek-recreation-area#place`}
+        spatialCoverage={`${ORIGIN}/experiences/clear-creek-recreation-area#place`}
+        nodes={[
+          recreationArea({
+            url: '/experiences/clear-creek-recreation-area',
+            name: 'Clear Creek Recreation Area',
+            description: 'Explore Clear Creek Recreation Area on Lewis Smith Lake in Bankhead National Forest. 102 campsites across 4 loops, swimming beach, boat ramps, hiking trails, and group camping.',
+            image: '/images/clear-creek-swimming.jpg',
+            geo: COORDS,
+            stateAbbr: 'AL',
+            campground: true,
+            amenities: siteAmenities,
+          }),
+          faq('/experiences/clear-creek-recreation-area', PARK_FAQS['clear-creek-recreation-area']),
+        ]}
       />
 
       <LakesideShell>
@@ -171,8 +194,13 @@ export default function ClearCreekPage() {
               </p>
             </div>
             <IconChipList className="mt-10" items={siteAmenities} />
+            <ActivityCategoryLinks
+              features={['Fishing', 'Swimming beach', 'Year-round boat launch', 'Group shelters', 'Picnic pavilions']}
+              className="mt-6"
+            />
 
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Day-Use Amenities</h3>
+            <SectionBridge heading="Day-Use Amenities" />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               <p className={body}>
                 The day-use area is centered around a popular swimming beach, supported by a bathhouse with showers and changing facilities. Adjacent to the beach is a reservable 50-person picnic pavilion, while a larger picnic area includes 53 family units connected by paved walkways. Two additional 50-person pavilions are located on a scenic point overlooking the lake.
@@ -183,6 +211,7 @@ export default function ClearCreekPage() {
             </div>
 
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Natural Features</h3>
+            <SectionBridge heading="Natural Features" />
             <p className={body}>
               The Bankhead National Forest is located in northwestern Alabama, and its prominent feature is the Sipsey Wilderness &mdash; known as &ldquo;The Land of a Thousand Waterfalls.&rdquo; It&apos;s an area of abundant streams, old-growth forests, limestone bluffs, and lush canyons. Lewis Smith Lake boasts more than 500 miles of shoreline marked by high rock bluffs. The water is clear and deep and provides excellent fishing for Kentucky Spotted Bass and Hybrid Striped Bass.
             </p>
@@ -192,7 +221,7 @@ export default function ClearCreekPage() {
         {/* Camping Loops */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Camping Loops" intro="102 campsites across four loops, featuring single and double units with electric and water hookups." />
+            <SectionHeader heading="Camping Loops" intro={<>102 campsites across four loops, featuring single and double units with electric and water hookups. Our <Link href="/campground-planning-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">campground planning guide</Link> explains how to choose a loop and when to book.</>} />
             <CardRow columns={2} shape="wide" items={campingLoops} />
           </div>
         </section>
@@ -214,7 +243,7 @@ export default function ClearCreekPage() {
         {/* Day-Use Area */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Day-Use Area" intro="Full-day access to the swimming beach, boat ramps, shelters, and picnic areas on Lewis Smith Lake." />
+            <SectionHeader heading="Day-Use Area" intro={<>Full-day access to the swimming beach, boat ramps, shelters, and picnic areas on Lewis Smith Lake. Compare it with other <Link href="/experiences/categories/swimming-and-beaches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">BA Services swimming beaches</Link>.</>} />
             <CardRow columns={3} items={dayUseFeatures} />
           </div>
         </section>
@@ -259,7 +288,7 @@ export default function ClearCreekPage() {
         {/* Seasonal Day Use Pass */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
-            <SectionHeader heading="Seasonal Day Use Pass" intro="A Seasonal Day Use Pass is available for Clear Creek and Corinth Recreation Areas. The pass is valid from the date of purchase through December 31st of the year purchased and covers one vehicle with up to 5 people." />
+            <SectionHeader heading="Seasonal Day Use Pass" intro={<>A Seasonal Day Use Pass is available for Clear Creek and <Link href="/experiences/corinth-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Corinth Recreation Area</Link>. The pass is valid from the date of purchase through December 31st of the year purchased and covers one vehicle with up to 5 people.</>} />
             <IconChipList
               items={[
                 'Valid for day-use activities only at Clear Creek & Corinth',
@@ -273,7 +302,7 @@ export default function ClearCreekPage() {
         {/* Resources & Downloads */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Resources & Downloads" intro="Download maps and guides for your visit to Bankhead National Forest." />
+            <SectionHeader heading="Resources & Downloads" intro={<>Download maps and guides for your visit to <Link href="/bankhead-national-forest" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Bankhead National Forest</Link>.</>} />
             <RuledRows rows={downloads.map((d) => ({ ...d, linkLabel: 'Download PDF' }))} />
           </div>
         </section>
@@ -286,12 +315,19 @@ export default function ClearCreekPage() {
           </div>
         </section>
 
+        <ParkFaqBand items={PARK_FAQS['clear-creek-recreation-area']} cta={BOOK} />
+
+        <RelatedParksBand currentSlug="clear-creek-recreation-area" />
+
         <ClosingCta
           photo={{ src: '/images/clear-creek-swimming.jpg', alt: 'Swimming beach on Lewis Smith Lake at Clear Creek Recreation Area' }}
           heading="Plan Your Visit to Clear Creek"
           text="Reserve your campsite and experience the beauty of Lewis Smith Lake in Bankhead National Forest."
           primary={BOOK}
           secondary={{ label: 'View All Experiences', url: '/experiences', kind: 'internal' }}
+          availability={{ place: 'Clear Creek Recreation Area' }}
+          placeName="Clear Creek Recreation Area"
+          siblings={siblingsFor('/experiences/clear-creek-recreation-area')}
         />
         <StickyBooking name="Clear Creek Recreation Area" cta={BOOK} />
       </LakesideShell>

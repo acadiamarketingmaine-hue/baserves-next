@@ -1,12 +1,14 @@
 import Image from 'next/image'
+import type { ReactNode } from 'react'
 import type { Photo } from '@/content'
 import Arrow from './Arrow'
+import SectionBridge from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass, h3 } from './styles'
 
 export interface CardRowItem {
   key: string
   title?: string
-  body?: string
+  body?: ReactNode
   /** Small caps line above the title, e.g. "Sleeps 8". */
   meta?: string
   photo?: Photo
@@ -21,6 +23,8 @@ export interface CardRowProps {
   columns?: 2 | 3 | 4
   /** Photo shape. Tall suits 3-4 columns, wide suits 2. */
   shape?: 'tall' | 'wide'
+  /** Suppress the generic recreation-directory bridge on standalone pages. */
+  showBridge?: boolean
 }
 
 const cols = {
@@ -35,7 +39,7 @@ const sizes = {
 }
 
 /** A row of photo cards: photo, serif title, one sentence, "Learn more". */
-export default function CardRow({ items, columns = 3, shape = 'tall' }: CardRowProps) {
+export default function CardRow({ items, columns = 3, shape = 'tall', showBridge = true }: CardRowProps) {
   return (
     <ul className={`grid gap-x-6 gap-y-12 ${cols[columns]}`}>
       {items.map((item) => (
@@ -45,7 +49,7 @@ export default function CardRow({ items, columns = 3, shape = 'tall' }: CardRowP
               data-reveal="wipe"
               className={`lk-zoom relative overflow-hidden rounded-md ${shape === 'tall' ? 'aspect-[350/240] md:aspect-[4/5]' : 'aspect-[3/2]'}`}
             >
-              <Image src={item.photo.src} alt={item.photo.alt} fill sizes={sizes[columns]} className="object-cover" />
+              <Image src={item.photo.src} alt={item.photo.alt} fill loading="eager" sizes={sizes[columns]} className="object-cover" />
             </div>
           )}
           {item.meta && <p className={`${eyebrowClass} mt-6 text-lake-moss`}>{item.meta}</p>}
@@ -53,6 +57,7 @@ export default function CardRow({ items, columns = 3, shape = 'tall' }: CardRowP
             <h3 className={`${h3} ${item.meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>{item.title}</h3>
           )}
           {item.body && <p className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{item.body}</p>}
+          {showBridge && item.title && typeof item.body === 'string' && item.body.length >= 180 ? <SectionBridge heading={item.title} /> : null}
           {item.href && (
             <a
               href={item.href}

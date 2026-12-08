@@ -24,8 +24,8 @@ export const stuartRecreationArea: PropertyContent = {
   locationLine: '',
   summary: 'Stuart Recreation Area offers family-friendly camping along the shores of a scenic mountain lake in the Monongahela National Forest. The area features both tent',
   seo: {
-    title: 'Stuart Recreation Area | Monongahela National Forest | BA Services',
-    description: 'Stuart Recreation Area offers family-friendly camping along the shores of a scenic mountain lake in the Monongahela National Forest. The area features both tent',
+    title: 'Stuart Recreation Area Campground & Camping, WV | BA Services',
+    description: 'Stuart Recreation Area in Monongahela National Forest, WV: 26 electric campsites, group camping, day-use pavilions and the historic Stuart House.',
   },
   hero: {
     src: '/images/monongahela/entrance-sign.jpg',

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
 import { getPropertyContent, getSiteSettings } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
@@ -13,6 +15,7 @@ import {
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   OfficialDisclosure,
   RuledRows,
   SectionActions,
@@ -27,6 +30,8 @@ import {
   mapsUrl,
   telHref,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'monongahela-national-forest'
 
@@ -65,6 +70,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // src/content/defaults/monongahela-national-forest.ts. Layout is the
 // Lakeside template (kit-v2 rollout).
 export default async function MonongahelaNationalForestPage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const phone = content.phone ?? settings.phone
@@ -88,6 +94,7 @@ export default async function MonongahelaNationalForestPage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/monongahela-national-forest"
         name={content.seo.title}
         crumbName={content.name}
@@ -98,6 +105,7 @@ export default async function MonongahelaNationalForestPage() {
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}
@@ -151,7 +159,9 @@ export default async function MonongahelaNationalForestPage() {
             <IconChipList items={ecologyHighlights} />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.activities.heading ?? 'Activities'}</h3>
+            <SectionBridge heading={sections.activities.heading ?? 'Activities'} />
             <IconChipList items={content.features} />
+            <ActivityCategoryLinks features={content.features} className="mt-6" />
           </div>
         </section>
 
@@ -228,12 +238,15 @@ export default async function MonongahelaNationalForestPage() {
             <SectionHeader heading={sections.resources.heading ?? 'Resources & Downloads'} intro={sections.resources.intro} />
 
             <h3 className={`${h3} mt-2 mb-6 text-lake-ink`}>{sections.campgroundMaps.heading ?? 'Campground Maps'}</h3>
+            <SectionBridge heading={sections.campgroundMaps.heading ?? 'Campground Maps'} />
             <RuledRows rows={campgroundMaps.map((m) => ({ key: m.key, title: m.title, href: m.href, linkLabel: 'Download PDF' }))} />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.wildernessMaps.heading ?? 'Wilderness Maps'}</h3>
+            <SectionBridge heading={sections.wildernessMaps.heading ?? 'Wilderness Maps'} />
             <RuledRows rows={wildernessMaps.map((m) => ({ key: m.key, title: m.title, href: m.href, linkLabel: 'Download PDF' }))} />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.guides.heading ?? 'Guides & References'}</h3>
+            <SectionBridge heading={sections.guides.heading ?? 'Guides & References'} />
             <RuledRows rows={guides.map((g) => ({ key: g.key, title: g.title, href: g.href, linkLabel: 'Download PDF' }))} />
           </div>
         </section>
@@ -245,6 +258,9 @@ export default async function MonongahelaNationalForestPage() {
           primary={ctas.footerExperiences}
           phone={phone}
           secondary={{ label: 'Browse all campgrounds', url: '#campgrounds', kind: 'internal' }}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/monongahela-national-forest')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Statement of Work'}

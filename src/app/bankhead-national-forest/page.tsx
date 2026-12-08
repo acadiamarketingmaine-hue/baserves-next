@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
+import { ORIGIN, recreationArea } from '@/lib/schema'
 import { getPropertyContent, getSiteSettings } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
@@ -14,6 +17,7 @@ import {
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   RuledRows,
   OfficialDisclosure,
   SectionActions,
@@ -27,6 +31,8 @@ import {
   frame,
   mapsUrl,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'bankhead-national-forest'
 
@@ -62,6 +68,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // template; the paragraphs that carry an inline <strong> keep that markup
 // here and read their three text runs from the content layer by key.
 export default async function BankheadNationalForestPage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const { sections, ctas } = content
@@ -97,16 +104,32 @@ export default async function BankheadNationalForestPage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/bankhead-national-forest"
         name={content.seo.title}
         crumbName={content.name}
         description={content.seo.description}
         image={content.hero.src}
+        mainEntity={`${ORIGIN}/bankhead-national-forest#place`}
+        spatialCoverage={`${ORIGIN}/bankhead-national-forest#place`}
+        nodes={[
+          recreationArea({
+            url: '/bankhead-national-forest',
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            geo: COORDS,
+            stateAbbr: 'AL',
+            amenities: content.features,
+            offers: [{ name: 'Hurricane Creek Shooting Range Admission (per person)', price: '3' }],
+          }),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}
@@ -128,6 +151,7 @@ export default async function BankheadNationalForestPage() {
           facts={content.stats}
         >
           <IconChipList items={content.features} className="mt-8" />
+          <ActivityCategoryLinks features={content.features} className="mt-6" />
           <SectionActions
             className="mt-8 md:mt-10"
             primary={ctas.reserveClearCreek}
@@ -195,6 +219,7 @@ export default async function BankheadNationalForestPage() {
             <h3 className="mt-16 mb-6 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:mt-20 md:text-[32px]">
               {sections.birdingTrailSites.heading}
             </h3>
+            <SectionBridge heading={sections.birdingTrailSites.heading ?? 'Birding trail sites'} />
             <CardRow columns={4} items={birdingTrailSites.map((s) => ({ key: s.key, title: s.title, body: s.body }))} />
           </div>
         </section>
@@ -281,12 +306,18 @@ export default async function BankheadNationalForestPage() {
         </section>
 
         <ClosingCta
-          photo={sipseyPhoto}
+          photo={{
+            src: '/images/bankhead-corinth-swimming.jpg',
+            alt: 'Swimming beach on Lewis Smith Lake at Corinth Recreation Area',
+          }}
           heading={sections.closingCta.heading ?? content.name}
           text={`${sections.closingCta.intro} ${sections.closingCta.paragraphs?.[0] ?? ''}`.trim()}
           primary={ctas.reserveClearCreek}
           phone={rangerPhone}
           secondary={ctas.footerExperiences}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/bankhead-national-forest')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Statement of Work'}

@@ -1,13 +1,17 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import {ORIGIN, recreationArea, faq } from '@/lib/schema'
+import { PARK_FAQS } from '@/content/park-faqs'
 import { getPropertyContent, getSiteSettings } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -23,7 +27,10 @@ import {
   frame,
   h3,
   mapsUrl,
+  ParkFaqBand,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'yankee-springs-recreation-area'
 
@@ -71,6 +78,22 @@ export default async function YankeeSpringsPage() {
         crumbName={content.name}
         description={content.seo.description}
         image={content.hero.src}
+        mainEntity={`${ORIGIN}/yankee-springs-recreation-area#place`}
+        spatialCoverage={`${ORIGIN}/yankee-springs-recreation-area#place`}
+        nodes={[
+          recreationArea({
+            url: '/yankee-springs-recreation-area',
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            telephone: phone,
+            geo: COORDS,
+            stateAbbr: 'MI',
+            campground: true,
+            amenities: content.features,
+          }),
+        faq('/yankee-springs-recreation-area', PARK_FAQS['yankee-springs-recreation-area']),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 
@@ -97,6 +120,7 @@ export default async function YankeeSpringsPage() {
           facts={content.stats}
         >
           <IconChipList items={content.features} className="mt-8" />
+          <ActivityCategoryLinks features={content.features} className="mt-6" />
           <SectionActions
             className="mt-8 md:mt-10"
             primary={ctas.heroChiefNoonday}
@@ -132,6 +156,7 @@ export default async function YankeeSpringsPage() {
             />
 
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.bunkhouses.heading ?? 'Bunkhouses'}</h3>
+            <SectionBridge heading={sections.bunkhouses.heading ?? 'Bunkhouses'} />
             <RuledRows
               as="h4"
               rows={bunkhouses.map((b) => ({
@@ -165,6 +190,11 @@ export default async function YankeeSpringsPage() {
           <div className={frame}>
             <SectionHeader heading={sections.activities.heading ?? 'Activities'} intro={sections.activities.intro} />
             <CardRow columns={3} items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
+            <SectionActions
+              className="mt-10"
+              primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}
+              secondary={[{ label: 'View Camping & Park Pricing', url: '/pricing', kind: 'internal' }]}
+            />
           </div>
         </section>
 
@@ -176,6 +206,10 @@ export default async function YankeeSpringsPage() {
           </div>
         </section>
 
+        <ParkFaqBand items={PARK_FAQS['yankee-springs-recreation-area']} cta={ctas.heroChiefNoonday} />
+
+        <RelatedParksBand currentSlug={SLUG} />
+
         <ClosingCta
           photo={{ src: '/images/yankee-springs/mansion-house.jpg', alt: 'Mansion House bunkhouse at Yankee Springs' }}
           heading={sections.closingCta.heading ?? content.name}
@@ -183,6 +217,9 @@ export default async function YankeeSpringsPage() {
           primary={ctas.footerChiefNoonday}
           phone={phone}
           secondary={ctas.footerLongLake}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor('/yankee-springs-recreation-area')}
         />
         <StickyBooking name={content.name} cta={ctas.heroChiefNoonday} phone={phone} />
       </LakesideShell>

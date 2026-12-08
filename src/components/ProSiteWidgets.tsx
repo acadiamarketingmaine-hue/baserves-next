@@ -45,11 +45,12 @@ export default function ProSiteWidgets({
   enableCookieConsent = true,
 }: ProSiteWidgetsProps) {
   const pathname = usePathname();
+  const prevPathRef = useRef<string | null>(null);
   const [mounted, setMounted] = useState(false);
 
-  // Global Top-of-Page Guarantee: forces scrollY = 0 on cold load, refresh, AND every Next.js <Link> route change
-  // (unless a #hash anchor is targeted or the user already started scrolling). Defeats CSS scroll-behavior: smooth,
-  // Mobile Safari scroll restoration, Suspense layout shifts, and Lenis stale offsets.
+  // Route-change Top-of-Page Guarantee: <head> already pins cold load at t=0ms before paint.
+  // NEVER fire delayed setTimeout/rAF scrollTo(0,0) on initial hydration — on iPhone Safari over
+  // mobile latency, hydration arrives 1-3s after paint and yanks/freezes the user's first touch/scroll!
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
@@ -57,46 +58,25 @@ export default function ProSiteWidgets({
         window.history.scrollRestoration = 'manual';
       }
     } catch {}
+    if (prevPathRef.current === null) {
+      prevPathRef.current = pathname;
+      return;
+    }
+    if (prevPathRef.current === pathname) return;
+    prevPathRef.current = pathname;
     if (window.location.hash) return;
 
-    let userInteracted = false;
-    const markUser = () => { userInteracted = true; };
-    window.addEventListener('wheel', markUser, { passive: true, once: true });
-    window.addEventListener('touchstart', markUser, { passive: true, once: true });
-    window.addEventListener('keydown', markUser, { passive: true, once: true });
-
-    const snapTop = () => {
-      if (userInteracted || window.location.hash) return;
-      const html = document.documentElement;
-      const prevBehavior = html.style.scrollBehavior;
-      html.style.scrollBehavior = 'auto';
-      try {
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-      } catch {
-        window.scrollTo(0, 0);
-      }
-      html.scrollTop = 0;
-      if (document.body) document.body.scrollTop = 0;
-      const w = window as unknown as { __lenis?: { scrollTo?: (t: number, o?: { immediate?: boolean }) => void } };
-      if (w.__lenis && typeof w.__lenis.scrollTo === 'function') {
-        w.__lenis.scrollTo(0, { immediate: true });
-      }
-      html.style.scrollBehavior = prevBehavior;
-    };
-
-    snapTop();
-    const raf1 = requestAnimationFrame(snapTop);
-    const t1 = setTimeout(snapTop, 60);
-    const t2 = setTimeout(snapTop, 180);
-
-    return () => {
-      cancelAnimationFrame(raf1);
-      clearTimeout(t1);
-      clearTimeout(t2);
-      window.removeEventListener('wheel', markUser);
-      window.removeEventListener('touchstart', markUser);
-      window.removeEventListener('keydown', markUser);
-    };
+    const html = document.documentElement;
+    const prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+    html.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+    html.style.scrollBehavior = prevBehavior;
   }, [pathname]);
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<A11yPrefs>(DEFAULT_A11Y);
@@ -121,18 +101,27 @@ export default function ProSiteWidgets({
     }
     const el = bannerRef.current;
     if (!el) return;
+    let lastVal = '';
     const apply = () => {
       const top = el.getBoundingClientRect().top;
       const fromBottom = Math.ceil(window.innerHeight - top + 12);
-      root.style.setProperty('--ba-banner-lift', `${Math.max(0, fromBottom)}px`);
+      const nextVal = `${Math.max(0, fromBottom)}px`;
+      if (nextVal !== lastVal) {
+        lastVal = nextVal;
+        root.style.setProperty('--ba-banner-lift', nextVal);
+      }
     };
     apply();
-    const ro = new ResizeObserver(apply);
+    const rafApply = () => requestAnimationFrame(apply);
+    const ro = new ResizeObserver(rafApply);
     ro.observe(el);
-    window.addEventListener('resize', apply);
+    const mo = new MutationObserver(rafApply);
+    mo.observe(root, { attributes: true, attributeFilter: ['style'] });
+    window.addEventListener('resize', rafApply);
     return () => {
       ro.disconnect();
-      window.removeEventListener('resize', apply);
+      mo.disconnect();
+      window.removeEventListener('resize', rafApply);
       root.style.setProperty('--ba-banner-lift', '0px');
     };
   }, [showConsent, customizeConsent]);
@@ -174,11 +163,13 @@ export default function ProSiteWidgets({
       document.querySelectorAll('video').forEach((v) => {
         try { v.pause(); } catch {}
       });
-    } else {
+    } else if (root.dataset.proWasPaused === '1') {
+      delete root.dataset.proWasPaused;
       document.querySelectorAll('video[autoplay]').forEach((v) => {
         try { (v as HTMLVideoElement).play().catch(() => {}); } catch {}
       });
     }
+    if (prefs.pauseMotion) root.dataset.proWasPaused = '1';
   }, [prefs, mounted]);
 
   // Reading guide pointer tracker
@@ -343,7 +334,7 @@ export default function ProSiteWidgets({
           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
         @media (max-width: 767px) {
-          .psw-trigger-wrap { bottom: max(${mobileBottomOffset}px, var(--ba-banner-lift, 0px)); ${position === 'left' ? 'left: 12px;' : 'right: 12px;'} }
+          .psw-trigger-wrap { bottom: max(${mobileBottomOffset}px, var(--ba-bookbar-lift, 0px), var(--ba-banner-lift, 0px)); ${position === 'left' ? 'left: 12px;' : 'right: 12px;'} }
         }
         .psw-trigger {
           width: 44px;
@@ -362,7 +353,7 @@ export default function ProSiteWidgets({
           position: relative;
           padding: 0;
         }
-        .psw-trigger:hover { transform: translateY(-1px); background: var(--psw-accent, #111827); }
+        @media (hover: hover) and (pointer: fine) { .psw-trigger:hover { transform: translateY(-1px); background: var(--psw-accent, #111827); } }
         .psw-trigger:focus-visible { outline: 2px solid var(--psw-accent, #2563eb); outline-offset: 3px; }
         .psw-badge {
           position: absolute;
@@ -445,7 +436,9 @@ export default function ProSiteWidgets({
             right: 12px;
             width: auto;
             max-width: none;
-            bottom: ${mobileBottomOffset}px;
+            bottom: max(${mobileBottomOffset}px, var(--ba-bookbar-lift, 0px));
+            padding: 10px 12px;
+            font-size: 12px;
           }
         }
         .psw-btn-primary {

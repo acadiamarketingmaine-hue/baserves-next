@@ -240,7 +240,7 @@ function TourHandler() {
       const makeContent = (idx: number) => `
         <div style="width:280px;overflow:hidden;border-radius:12px;margin:-14px -14px -24px;">
           <div style="position:relative;height:160px;overflow:hidden;">
-            <img src="${images[idx] || '/images/bankhead-bicycle-trail.jpg'}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <img src="${images[idx] || '/images/bankhead-bicycle-trail.jpg'}" alt="${stop?.name || 'Recreation area'}" style="width:100%;height:100%;object-fit:cover;display:block;" />
             ${images.length > 1 ? `<div style="position:absolute;bottom:6px;right:8px;background:rgba(0,0,0,0.6);color:white;font-size:10px;padding:2px 6px;border-radius:8px;">${idx + 1}/${images.length}</div>` : ''}
           </div>
           <div style="padding:10px 14px 14px;">
@@ -342,7 +342,16 @@ export default function PropertyMap() {
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          // CARTO basemaps.cartocdn.com rasters now serve an "API KEY REQUIRED"
+          // watermark tile to keyless callers (verified Nov 28 2026: every
+          // voyager tile, any host/subdomain/UA, is the same 2049-byte
+          // placeholder). OSM standard tiles need no key and are what this
+          // site shipped before the retina swap.
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          // Retina without a tile key: Leaflet swaps each tile for four z+1
+          // tiles shown at half CSS size, so 2x screens get 1:1 device pixels
+          // (plain 256px tiles at 256px rendered width were the blurry flag).
+          detectRetina={true}
         />
         {properties.map((property) => (
           <HoverMarker key={property.slug} property={property} />

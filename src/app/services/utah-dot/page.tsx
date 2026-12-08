@@ -1,4 +1,5 @@
 import Navigation from '@/components/Navigation'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -22,8 +23,8 @@ import {
 const RestAreaMap = dynamic(() => import('@/components/RestAreaMap'), { ssr: false })
 
 export const metadata = {
-  title: 'Utah DOT Rest Area Management',
-  description: 'BA Services manages 28 rest areas across Utah for UDOT — statewide coverage on I-15, I-80, I-70, and scenic byways with full facility management services.',
+  title: 'Utah DOT Rest Areas: 28 Sites Statewide',
+  description: 'BA Services manages 28 Utah rest areas, view areas, and welcome centers for UDOT on I-15, I-80, I-70, and scenic byways, with full facility management.',
   alternates: { canonical: '/services/utah-dot' },
   openGraph: og('/services/utah-dot'),
 }
@@ -174,6 +175,7 @@ export default function UtahDotPage() {
               <p className="text-xl text-white/90 leading-relaxed">
                 BA Services partners with the Utah Department of Transportation to maintain 28 rest area facilities across three regions, from the Bonneville Salt Flats in the west to Bear Lake in the north and from the dinosaurs in the east to Bryce Canyon National Park in southern Utah.
               </p>
+              <SectionBridge heading="Utah rest area management" tone="light" />
               <div className="mt-8">
                 <a href="tel:+12073077903" className={pillLight}>
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
@@ -282,6 +284,7 @@ export default function UtahDotPage() {
               {scopeOfWork.map((category) => (
                 <div key={category.title} className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[20px] text-lake-ink mb-2">{category.title}</h3>
+                  <SectionBridge heading={category.title} />
                   <p className="text-sm text-lake-mute mb-4">{category.description}</p>
                   <ul className="space-y-2">
                     {category.items.map((item) => (
@@ -314,6 +317,9 @@ export default function UtahDotPage() {
               </a>
               <Link href="/services" className={pillGhostLight}>
                 All Services
+              </Link>
+              <Link href="/states/utah" className={pillGhostLight}>
+                Utah Rest Areas
               </Link>
             </div>
           </div>

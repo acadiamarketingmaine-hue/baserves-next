@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { ORIGIN, recreationArea } from '@/lib/schema'
 import {
   ClosingCta,
   Gallery,
@@ -15,8 +17,11 @@ import {
   SectionHeader,
   StickyBooking,
   bandWhite,
+  body,
   frame,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 // The company number shown on every property in this template's sidebar
 // ("Call +1 207 307-7903"), unchanged.
@@ -91,6 +96,8 @@ The campground provides a variety of camping options from basic tent sites to fu
     tagline: 'Twin Lakes in Hoosier National Forest',
     description: 'Peaceful lakeside camping in southern Indiana',
     metaDescription: 'Indian-Celina Lakes in Hoosier National Forest: twin lakes, 59 campsites, shore fishing, and hiking in southern Indiana.',
+    seoTitle: 'Indian-Celina Lakes Recreation Area & Camping | BA Services',
+    seoDescription: 'Indian-Celina Lakes Recreation Area in Hoosier National Forest, Indiana: twin lakes, 59 campsites, shore fishing, hiking and boating. Reserve on Recreation.gov.',
     longDescription: `Indian-Celina Lakes Recreation Area offers a tranquil escape in the heart of Hoosier National Forest. These twin lakes provide excellent fishing opportunities for bass, bluegill, and catfish, while the surrounding forest offers scenic hiking trails.
 
 The campground features well-maintained sites with access to both lakes. Whether you prefer to spend your days fishing from the shore, paddling the calm waters, or exploring the forest trails, Indian-Celina Lakes provides a peaceful retreat from everyday life.`,
@@ -162,6 +169,18 @@ function humanizeStatKey(key: string): string {
     .join(' ')
 }
 
+// Unknown slugs are answered by Next's own 404 path (root layout + not-found.tsx in the
+// server HTML). A notFound() thrown from the page instead serves an empty
+// <html id="__next_error__"> shell until JavaScript runs.
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  // canal-bridge, corinth, meramec, clear-creek, and burlingame each have
+  // their own page folder. Prerendering them here too made this dynamic route
+  // win the URL and replace those pages. Only celina renders from this file.
+  return [{ slug: 'celina-lakes-recreation-area' }]
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const experience = experiences[params.slug]
   if (!experience) {
@@ -171,9 +190,11 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       openGraph: og(`/experiences/${params.slug}`),
     }
   }
+  const seoTitle = 'seoTitle' in experience ? experience.seoTitle : undefined
+  const seoDescription = 'seoDescription' in experience ? experience.seoDescription : undefined
   return {
-    title: { absolute: `${experience.name} | BA Services` },
-    description: ('metaDescription' in experience ? experience.metaDescription : experience.description),
+    title: { absolute: seoTitle ?? `${experience.name} | BA Services` },
+    description: seoDescription ?? ('metaDescription' in experience ? experience.metaDescription : experience.description),
     alternates: { canonical: `/experiences/${params.slug}` },
     openGraph: og(`/experiences/${params.slug}`),
   }
@@ -211,6 +232,19 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
         description={experience.longDescription?.split('\n\n')[0] || experience.description}
         image={experience.image}
         crumbs={[{ name: 'Experiences', url: '/experiences' }]}
+        mainEntity={`${ORIGIN}/experiences/${params.slug}#place`}
+        spatialCoverage={`${ORIGIN}/experiences/${params.slug}#place`}
+        nodes={[
+          recreationArea({
+            url: `/experiences/${params.slug}`,
+            name: experience.name,
+            description: experience.longDescription?.split('\n\n')[0] || experience.description,
+            image: experience.image,
+            telephone: COMPANY_PHONE,
+            campground: true,
+            amenities: experience.features as string[],
+          }),
+        ]}
       />
 
       <LakesideShell>
@@ -231,11 +265,39 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
           <SectionActions className="mt-8 md:mt-10" primary={bookCta} />
         </IntroFacts>
 
+
+        {params.slug === 'celina-lakes-recreation-area' && (
+          <section className="pb-10 md:pb-14">
+            <div className={frame}>
+              <p className={`${body} mx-auto max-w-3xl text-center`}>
+                For the full property guide, maps, and season details, see the dedicated{' '}
+                <Link href="/indian-celina-lakes-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  Indian-Celina Lakes Recreation Area
+                </Link>{' '}
+                page. Nearby Hoosier National Forest stays include{' '}
+                <Link href="/tipsaw-lake-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  Tipsaw Lake
+                </Link>{' '}
+                and{' '}
+                <Link href="/hardin-ridge-recreation-area" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  Hardin Ridge
+                </Link>
+                , or explore the wider{' '}
+                <Link href="/hoosier-national-forest" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                  Hoosier National Forest
+                </Link>{' '}
+                hub.
+              </p>
+            </div>
+          </section>
+        )}
+
         {/* Activities & Amenities */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
             <SectionHeader heading="Activities & Amenities" />
             <IconChipList items={experience.features as string[]} />
+            <ActivityCategoryLinks features={experience.features as string[]} className="mt-6" />
           </div>
         </section>
 
@@ -254,6 +316,9 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
           text={`Book your stay and experience everything ${experience.name} has to offer.`}
           primary={bookCta}
           phone={COMPANY_PHONE}
+          availability={{ place: experience.name }}
+          placeName={experience.name}
+          siblings={siblingsFor(`/experiences/${params.slug}`)}
         />
         <StickyBooking name={experience.name} cta={bookCta} phone={COMPANY_PHONE} />
       </LakesideShell>

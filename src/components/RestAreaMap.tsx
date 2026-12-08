@@ -72,7 +72,16 @@ export default function RestAreaMap({ restAreas, center, zoom, showRegionColors 
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          // CARTO basemaps.cartocdn.com rasters now serve an "API KEY REQUIRED"
+          // watermark tile to keyless callers (verified Nov 28 2026: every
+          // voyager tile, any host/subdomain/UA, is the same 2049-byte
+          // placeholder). OSM standard tiles need no key and are what this
+          // site shipped before the retina swap.
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          // Retina without a tile key: Leaflet swaps each tile for four z+1
+          // tiles shown at half CSS size, so 2x screens get 1:1 device pixels
+          // (plain 256px tiles at 256px rendered width were the blurry flag).
+          detectRetina={true}
         />
         <ScrollZoomHandler />
         <FitBounds restAreas={restAreas} />

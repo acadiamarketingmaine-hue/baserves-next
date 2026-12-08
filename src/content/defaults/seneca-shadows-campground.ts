@@ -24,8 +24,8 @@ export const senecaShadowsCampground: PropertyContent = {
   locationLine: '',
   summary: 'Seneca Shadows Campground sits in the shadow of the iconic Seneca Rocks — one of the most famous rock climbing destinations in the eastern United States. Locate',
   seo: {
-    title: 'Seneca Shadows Campground | West Virginia',
-    description: 'Seneca Shadows Campground sits in the shadow of the iconic Seneca Rocks — one of the most famous rock climbing destinations in the eastern United States. Locate',
+    title: 'Seneca Shadows Campground | Seneca Rocks, WV',
+    description: 'Camp beneath Seneca Rocks, a top climbing destination in West Virginia: 52 sites at Seneca Shadows Campground in Monongahela National Forest.',
   },
   hero: {
     src: '/images/monongahela/entrance-sign.jpg',

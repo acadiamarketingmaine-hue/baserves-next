@@ -1,18 +1,24 @@
 import type { Metadata } from 'next'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
+import {ORIGIN, recreationArea, faq } from '@/lib/schema'
+import { PARK_FAQS } from '@/content/park-faqs'
 import { getPropertyContent, getSiteSettings } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   SectionActions,
   SectionHeader,
   StickyBooking,
@@ -22,7 +28,10 @@ import {
   frame,
   h3,
   mapsUrl,
+  ParkFaqBand,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'tipsaw-lake-recreation-area'
 
@@ -49,6 +58,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // src/content/defaults/tipsaw-lake-recreation-area.ts. Layout is the
 // Lakeside template.
 export default async function TipsawLakePage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const { sections, ctas } = content
@@ -62,16 +72,34 @@ export default async function TipsawLakePage() {
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/tipsaw-lake-recreation-area"
         name={content.seo.title}
         crumbName={content.name}
         description={content.seo.description}
         image={content.hero.src}
+        mainEntity={`${ORIGIN}/tipsaw-lake-recreation-area#place`}
+        spatialCoverage={`${ORIGIN}/tipsaw-lake-recreation-area#place`}
+        nodes={[
+          recreationArea({
+            url: '/tipsaw-lake-recreation-area',
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            telephone: phone,
+            geo: COORDS,
+            stateAbbr: 'IN',
+            campground: true,
+            amenities: content.features,
+          }),
+        faq('/tipsaw-lake-recreation-area', PARK_FAQS['tipsaw-lake-recreation-area']),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}
@@ -93,6 +121,7 @@ export default async function TipsawLakePage() {
           facts={content.stats}
         >
           <IconChipList items={content.features} className="mt-8" />
+          <ActivityCategoryLinks features={content.features} className="mt-6" />
           <SectionActions
             className="mt-8 md:mt-10"
             primary={ctas.hero}
@@ -116,6 +145,7 @@ export default async function TipsawLakePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.dayUseAmenities.heading ?? 'Day-Use Amenities'}</h3>
+            <SectionBridge heading={sections.dayUseAmenities.heading ?? 'Day-Use Amenities'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.dayUseAmenities.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -125,6 +155,7 @@ export default async function TipsawLakePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.trailsAndRecreation.heading ?? 'Trails and Recreation'}</h3>
+            <SectionBridge heading={sections.trailsAndRecreation.heading ?? 'Trails and Recreation'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.trailsAndRecreation.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -134,6 +165,7 @@ export default async function TipsawLakePage() {
             </div>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.fishing.heading ?? 'Fishing at Tipsaw Lake'}</h3>
+            <SectionBridge heading={sections.fishing.heading ?? 'Fishing at Tipsaw Lake'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.fishing.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -144,6 +176,7 @@ export default async function TipsawLakePage() {
             {fishSpecies.length > 0 && <IconChipList items={fishSpecies} className="mt-6" />}
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.accessAndOperations.heading ?? 'Access and Operations'}</h3>
+            <SectionBridge heading={sections.accessAndOperations.heading ?? 'Access and Operations'} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               {(sections.accessAndOperations.paragraphs ?? []).map((p) => (
                 <p key={p} className={body}>
@@ -170,6 +203,11 @@ export default async function TipsawLakePage() {
           <div className={frame}>
             <SectionHeader heading={sections.activities.heading ?? 'Activities'} intro={sections.activities.intro} />
             <CardRow columns={3} items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
+            <SectionActions
+              className="mt-10"
+              primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}
+              secondary={[{ label: 'View Camping & Park Pricing', url: '/pricing', kind: 'internal' }]}
+            />
           </div>
         </section>
 
@@ -181,13 +219,23 @@ export default async function TipsawLakePage() {
           </div>
         </section>
 
+        <ParkFaqBand items={PARK_FAQS['tipsaw-lake-recreation-area']} cta={ctas.hero} />
+
+        <RelatedParksBand currentSlug={SLUG} />
+
         <ClosingCta
-          photo={{ src: '/images/tipsaw-lake/campsite2.jpg', alt: 'RV campsites along a paved campground loop at Tipsaw Lake' }}
+          photo={{ src: '/images/tipsaw-lake/rickenbaugh-house.jpg', alt: 'Historic Rickenbaugh House surrounded by trees at Tipsaw Lake Recreation Area' }}
           heading={sections.closingCta.heading ?? content.name}
           text={sections.closingCta.intro}
           primary={ctas.footer}
           phone={phone}
           secondary={ctas.footerForest}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={[
+            ...(siblingsFor('/tipsaw-lake-recreation-area') ?? []),
+            { label: 'RV Camping & Site Selection Guide', href: '/guides/rv-camping-hookups-site-selection-guide' },
+          ]}
         />
         <StickyBooking name={content.name} cta={ctas.hero} phone={phone} />
       </LakesideShell>

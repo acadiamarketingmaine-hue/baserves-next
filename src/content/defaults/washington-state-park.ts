@@ -21,13 +21,13 @@ export const washingtonStatePark: PropertyContent = {
   summary:
     'Explore Washington State Park in De Soto, Missouri. 2,157 acres along the Big River with 11 lodging cabins, ancient petroglyphs, swimming pool, 9.7 miles of trails, and 140 bird species.',
   seo: {
-    title: 'Washington State Park | De Soto, Missouri | BA Services',
+    title: 'Washington State Park Cabins | De Soto, Missouri',
     description:
-      'Washington State Park in De Soto, Missouri: 2,157 acres, 11 cabins, a swimming pool, 9.7 miles of trails, and 140 bird species.',
+      'Stay at Washington State Park in De Soto, Missouri: 2,157 acres, 11 cabins, a swimming pool, 9.7 miles of trails, petroglyphs, and 140 bird species.',
   },
   hero: {
-    src: '/images/washington-thunderbird-lodge.png',
-    alt: 'Stone Thunderbird Lodge at Washington State Park in De Soto, Missouri',
+    src: '/images/washington-state-park/store.jpg',
+    alt: 'Camp store and visitor hub at Washington State Park in De Soto, Missouri',
   },
   gallery: [
     { src: '/images/washington-thunderbird-lodge.png', alt: 'Thunderbird Lodge at Washington State Park' },
@@ -129,18 +129,18 @@ export const washingtonStatePark: PropertyContent = {
       intro:
         'A 12-part educational series on the fish species, fishing techniques, and conservation practices of the Big River. Download any guide below.',
       items: [
-        { key: 'fishing-the-big-river', title: 'Fishing the Big River', href: '/downloads/washington-state-park/fish-of-the-big-river/Fishing the Big River.pdf' },
-        { key: 'channel-catfish', title: 'Channel Catfish', href: '/downloads/washington-state-park/fish-of-the-big-river/Channel Catfish.pdf' },
-        { key: 'smallmouth-bass', title: 'Smallmouth Bass', href: '/downloads/washington-state-park/fish-of-the-big-river/Smallmouth Bass.pdf' },
-        { key: 'spotted-bass', title: 'Spotted Bass', href: '/downloads/washington-state-park/fish-of-the-big-river/Spotted Bass.pdf' },
-        { key: 'longear-sunfish', title: 'Longear Sunfish', href: '/downloads/washington-state-park/fish-of-the-big-river/Longear Sunfish.pdf' },
-        { key: 'northern-rock-bass', title: 'Northern Rock Bass', href: '/downloads/washington-state-park/fish-of-the-big-river/Northern Rock Bass.pdf' },
-        { key: 'fish-habits-and-habitat', title: 'Fish Habits & Habitat', href: '/downloads/washington-state-park/fish-of-the-big-river/Fish Habits & Habitat.pdf' },
-        { key: 'fishing-ethics', title: 'Fishing Ethics', href: '/downloads/washington-state-park/fish-of-the-big-river/Fishing Ethics.pdf' },
-        { key: 'fishing-tips', title: 'Fishing Tips', href: '/downloads/washington-state-park/fish-of-the-big-river/Fishing Tips.pdf' },
-        { key: 'cleaning-and-prepping-fish', title: 'Cleaning & Prepping Fish', href: '/downloads/washington-state-park/fish-of-the-big-river/Cleaning & Prepping Fish.pdf' },
-        { key: 'cooking-fish', title: 'Cooking Fish', href: '/downloads/washington-state-park/fish-of-the-big-river/Cooking Fish.pdf' },
-        { key: 'fish-handling-and-release', title: 'Fish Handling & Release', href: '/downloads/washington-state-park/fish-of-the-big-river/Fish Handling & Release Guidelines.pdf' },
+        { key: 'fishing-the-big-river', title: 'Fishing the Big River', href: '/downloads/washington-state-park/fish-of-the-big-river/Fishing%20the%20Big%20River.pdf' },
+        { key: 'channel-catfish', title: 'Channel Catfish', href: '/downloads/washington-state-park/fish-of-the-big-river/Channel%20Catfish.pdf' },
+        { key: 'smallmouth-bass', title: 'Smallmouth Bass', href: '/downloads/washington-state-park/fish-of-the-big-river/Smallmouth%20Bass.pdf' },
+        { key: 'spotted-bass', title: 'Spotted Bass', href: '/downloads/washington-state-park/fish-of-the-big-river/Spotted%20Bass.pdf' },
+        { key: 'longear-sunfish', title: 'Longear Sunfish', href: '/downloads/washington-state-park/fish-of-the-big-river/Longear%20Sunfish.pdf' },
+        { key: 'northern-rock-bass', title: 'Northern Rock Bass', href: '/downloads/washington-state-park/fish-of-the-big-river/Northern%20Rock%20Bass.pdf' },
+        { key: 'fish-habits-and-habitat', title: 'Fish Habits & Habitat', href: '/downloads/washington-state-park/fish-of-the-big-river/Fish%20Habits%20&%20Habitat.pdf' },
+        { key: 'fishing-ethics', title: 'Fishing Ethics', href: '/downloads/washington-state-park/fish-of-the-big-river/Fishing%20Ethics.pdf' },
+        { key: 'fishing-tips', title: 'Fishing Tips', href: '/downloads/washington-state-park/fish-of-the-big-river/Fishing%20Tips.pdf' },
+        { key: 'cleaning-and-prepping-fish', title: 'Cleaning & Prepping Fish', href: '/downloads/washington-state-park/fish-of-the-big-river/Cleaning%20&%20Prepping%20Fish.pdf' },
+        { key: 'cooking-fish', title: 'Cooking Fish', href: '/downloads/washington-state-park/fish-of-the-big-river/Cooking%20Fish.pdf' },
+        { key: 'fish-handling-and-release', title: 'Fish Handling & Release', href: '/downloads/washington-state-park/fish-of-the-big-river/Fish%20Handling%20&%20Release%20Guidelines.pdf' },
       ],
     },
     recreation: {

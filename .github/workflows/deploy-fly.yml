@@ -1,0 +1,111 @@
+name: Deploy to Fly.io
+
+on:
+  push:
+    branches: [fly]
+  workflow_dispatch:
+    inputs:
+      builder:
+        description: "auto (this runner, then Depot) or depot (Depot only)"
+        type: choice
+        options: [auto, depot]
+        default: auto
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip if this commit already deployed
+        id: dedupe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            n="$(gh run list -R "$GITHUB_REPOSITORY" --workflow deploy-fly.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq length || echo 0)"
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "This commit was already deployed by an earlier run (main and fly pushed together); skipping."
+            fi
+          fi
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+        if: steps.dedupe.outputs.skip != 'true'
+
+      - name: Carry previous hashed static assets
+        if: steps.dedupe.outputs.skip != 'true'
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          # Always leave a valid archive behind: the Dockerfile COPYs and untars it.
+          tar -czf .prev-next-static.tgz --files-from /dev/null
+          B64="$RUNNER_TEMP/prev-static.b64"
+          CAND="$RUNNER_TEMP/prev-static.tgz"
+          if timeout 120 flyctl ssh console -q -a baserves-next -C "sh -c 'echo ===B64BEGIN===; tar -C /app/.next -cz static | base64 -w0; echo; echo ===B64END==='" > "$B64" 2>/dev/null; then
+            awk '/^===B64BEGIN===/{f=1;next} /^===B64END===/{f=0} f' "$B64" | tr -d '\r\n' | base64 -d > "$CAND" 2>/dev/null || true
+            if [ -s "$CAND" ] && gzip -t "$CAND" 2>/dev/null && tar -tzf "$CAND" >/dev/null 2>&1; then
+              cp "$CAND" .prev-next-static.tgz
+              echo "Packed previous .next/static ($(wc -c < .prev-next-static.tgz) bytes)"
+            else
+              echo "Previous static archive was not a valid tar.gz; shipping an empty one"
+            fi
+          else
+            echo "Could not read previous static assets; shipping an empty archive"
+          fi
+
+      - name: Deploy to Fly.io
+        if: steps.dedupe.outputs.skip != 'true'
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          BUILDER: ${{ inputs.builder }}
+        run: |
+          ARGS=(
+            --strategy bluegreen
+            --yes
+            --build-arg "NEXT_DEPLOYMENT_ID=${GITHUB_SHA::7}"
+          )
+          LOG="$RUNNER_TEMP/deploy.log"
+          set +e
+          rc=1
+          if [ "$BUILDER" != "depot" ]; then
+            # Build on this runner: its own CPU and Docker, so a burst of pushes across apps cannot starve it.
+            # (Fly's shared Depot/remote builders queued 6 simultaneous Next builds for 30+ min on Dec 3.)
+            for attempt in 1 2; do
+              timeout 1800 flyctl deploy --local-only "${ARGS[@]}" 2>&1 | tee "$LOG"
+              rc=${PIPESTATUS[0]}
+              # next/font fetches Google Fonts at build time and now and then gets an unusable answer; one retry fixes it.
+              if [ "$rc" -ne 0 ] && grep -q "An error occurred in .next/font" "$LOG"; then echo "next/font fetch failed; retrying once."; continue; fi
+              break
+            done
+            if [ "$rc" -ne 0 ] && grep -q "did not complete successfully" "$LOG" && ! grep -qE "exit code: 137|signal: killed|out of memory" "$LOG"; then
+              echo "A Dockerfile step failed (a real build error); not retrying."
+              exit "$rc"
+            fi
+          fi
+          if [ "$rc" -ne 0 ]; then
+            echo "Falling back to Fly's Depot builder."
+            timeout 1800 flyctl deploy --remote-only --depot=true "${ARGS[@]}" 2>&1 | tee "$LOG"
+            rc=${PIPESTATUS[0]}
+          fi
+          exit "$rc"
+
+      - name: Verify live
+        if: steps.dedupe.outputs.skip != 'true'
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code="$(curl -sL -o /dev/null -w '%{http_code}' --max-time 20 "https://baserves-next.fly.dev/" || true)"
+            echo "attempt $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          exit 1

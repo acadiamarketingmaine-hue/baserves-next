@@ -1,12 +1,17 @@
+import { PARK_FAQS } from '@/content/park-faqs'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { FAREHARBOR } from '@/data/fareharbor'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import {
+  AvailabilityCheck,
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -22,11 +27,14 @@ import {
   body,
   frame,
   mapsUrl,
+  ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Canal Bridge Campground | Saco River, Fryeburg, Maine | BA Services' },
-  description: 'Canal Bridge Campground on the Saco River in Fryeburg, Maine: 36 numbered campsites, river frontage, and White Mountain views.',
+  title: { absolute: 'Canal Bridge Campground in Fryeburg, Maine | BA Services' },
+  description: 'Canal Bridge Campground on the Saco River in Fryeburg, Maine: 36 numbered campsites, river frontage, mountain views and easy kayak access. Call to reserve.',
   alternates: { canonical: '/experiences/canal-bridge' },
   openGraph: og('/experiences/canal-bridge'),
 }
@@ -133,6 +141,22 @@ export default function CanalBridgePage() {
         description="Discover Canal Bridge Campground on the Saco River in Fryeburg, Maine. 36 numbered campsites, river frontage for kayaking, canoeing, and fishing with stunning White Mountain views."
         image="/images/canal-bridge/beach-1.jpg"
         crumbs={[{ name: 'Experiences', url: '/experiences' }]}
+        mainEntity={`${ORIGIN}/experiences/canal-bridge#place`}
+        spatialCoverage={`${ORIGIN}/experiences/canal-bridge#place`}
+        nodes={[
+          recreationArea({
+            url: '/experiences/canal-bridge',
+            name: 'Canal Bridge Campground',
+            description: 'Discover Canal Bridge Campground on the Saco River in Fryeburg, Maine. 36 numbered campsites, river frontage for kayaking, canoeing, and fishing with stunning White Mountain views.',
+            image: '/images/canal-bridge/beach-1.jpg',
+            telephone: PHONE,
+            geo: COORDS,
+            stateAbbr: 'ME',
+            campground: true,
+            amenities,
+          }),
+          faq('/experiences/canal-bridge', PARK_FAQS['canal-bridge']),
+        ]}
       />
 
       <LakesideShell>
@@ -149,6 +173,10 @@ export default function CanalBridgePage() {
           }}
         />
 
+        <div className={`${frame} relative z-10 mt-4`}>
+          <AvailabilityCheck bookingUrl={BOOK.url} phone={PHONE} place="Canal Bridge Campground" />
+        </div>
+
         <IntroFacts
           eyebrowRule
           heading="About Canal Bridge Campground"
@@ -162,7 +190,10 @@ export default function CanalBridgePage() {
           <SectionActions
             className="mt-8 md:mt-10"
             primary={BOOK}
-            secondary={[{ label: 'Get directions', url: mapsUrl(COORDS.lat, COORDS.lng), kind: 'external' }]}
+            secondary={[
+              { label: 'Get directions', url: mapsUrl(COORDS.lat, COORDS.lng), kind: 'external' },
+              { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide', kind: 'internal', style: 'link' },
+            ]}
           />
           <p className="mt-4 text-sm text-lake-mute">Reserve your campsite at Canal Bridge Campground on the Saco River.</p>
         </IntroFacts>
@@ -174,7 +205,7 @@ export default function CanalBridgePage() {
               eyebrow="The Saco River"
               eyebrowRule
               heading="River & Beach Access"
-              intro="The Saco River is one of Maine's most beloved waterways, known for its gentle currents, sandy beaches, and crystal-clear water. Canal Bridge's river frontage gives you unmatched access to paddle, swim, and fish throughout your stay."
+              intro={<>The Saco River is one of Maine's most beloved waterways, known for its gentle currents, sandy beaches, and crystal-clear water. Canal Bridge's river frontage gives you unmatched access to paddle, swim, and fish throughout your stay. Read our <Link href="/guides/maine-lake-access-boating-kayaking-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">lake access and kayaking guide</Link> before you launch.</>}
             />
             <p className={`${body} mb-10`}>
               Canal Bridge&apos;s Saco River frontage offers sandy beaches, gentle currents, and some of the best paddling and fishing in western Maine.
@@ -205,13 +236,17 @@ export default function CanalBridgePage() {
           <div className={frame}>
             <SectionHeader heading="Amenities" />
             <IconChipList items={amenities} />
+            <ActivityCategoryLinks
+              features={['River fishing', 'Kayaking', 'Sandy river beach', 'Picnic tables']}
+              className="mt-6"
+            />
           </div>
         </section>
 
         {/* Our Campsites: a real photo per numbered site. */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Our Campsites" intro="36 numbered sites (including 30a) spread across the campground along the Saco River." />
+            <SectionHeader heading="Our Campsites" intro={<>36 numbered sites (including 30a) spread across the campground along the Saco River. New to camping? Our <Link href="/guides/first-time-tent-camping-maine-gear-checklist-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">first-time tent camping checklist</Link> covers what to pack.</>} />
             <RuledRows rows={campsiteImages} />
           </div>
         </section>
@@ -227,7 +262,7 @@ export default function CanalBridgePage() {
         {/* Resources & Downloads */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <SectionHeader heading="Resources & Downloads" intro="Download the campground map to plan your visit." />
+            <SectionHeader heading="Resources & Downloads" intro={<>Download the campground map to plan your visit, and check the <Link href="/guides/maine-recreation-seasonal-access-day-use-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">seasonal access guide</Link> for opening dates and gate hours.</>} />
             <RuledRows rows={[{ key: 'map', title: 'Campground Map', href: '/downloads/canal-bridge/campground-map.pdf', linkLabel: 'Download PDF' }]} />
           </div>
         </section>
@@ -240,6 +275,10 @@ export default function CanalBridgePage() {
           </div>
         </section>
 
+        <ParkFaqBand items={PARK_FAQS['canal-bridge']} cta={BOOK} />
+
+        <RelatedParksBand currentSlug="canal-bridge" />
+
         <ClosingCta
           photo={{ src: '/images/canal-bridge/beach-1.jpg', alt: 'Sandy beach on the Saco River at Canal Bridge Campground' }}
           heading="Plan Your Stay at Canal Bridge"
@@ -247,6 +286,9 @@ export default function CanalBridgePage() {
           primary={BOOK}
           phone={PHONE}
           secondary={{ label: 'View All Experiences', url: '/experiences', kind: 'internal' }}
+          availability={{ place: 'Canal Bridge Campground' }}
+          placeName="Canal Bridge Campground"
+          siblings={siblingsFor('/experiences/canal-bridge')}
         />
         <OfficialDisclosure
           label="Statement of Work"

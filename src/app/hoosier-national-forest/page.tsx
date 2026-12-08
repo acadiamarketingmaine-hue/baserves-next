@@ -3,6 +3,9 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { PARK_STATE_HUB } from '@/content/related-parks'
+import { ORIGIN, recreationArea, faq } from '@/lib/schema'
+import { PARK_FAQS } from '@/content/park-faqs'
 import { getPropertyContent, getSiteSettings } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
@@ -12,7 +15,9 @@ import {
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkStateBreadcrumb,
   OfficialDisclosure,
+  ParkFaqBand,
   SectionActions,
   SectionHeader,
   SplitFeature,
@@ -21,6 +26,8 @@ import {
   bandWhite,
   frame,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'hoosier-national-forest'
 
@@ -47,6 +54,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // template. This page has no gallery of its own (content.gallery is empty —
 // the recreation areas carry their own), so no Gallery section is rendered.
 export default async function HoosierNationalForestPage() {
+  const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
   const settings = await getSiteSettings()
   const { sections, ctas } = content
@@ -62,23 +70,39 @@ export default async function HoosierNationalForestPage() {
   // shot: an unused, real Hoosier NF photo (from Indian-Celina, inside this
   // forest), not a stand-in for the Deam Wilderness itself.
   const forestPhoto = { src: '/images/indian-celina/fall-road.jpg', alt: 'Fall foliage along a road in Hoosier National Forest' }
-  // Unused elsewhere on this page: a real Hardin Ridge view of Monroe Lake.
-  const closingPhoto = { src: '/images/hardin-ridge/aerial.jpg', alt: 'Monroe Lake seen through the trees at Hardin Ridge, Hoosier National Forest' }
+  // Retina-sharp real Hoosier National Forest photo (4928x3264).
+  const closingPhoto = { src: '/images/indian-celina/fishing-pier.jpg', alt: 'Accessible fishing pier and forested shoreline in Hoosier National Forest' }
 
   return (
     <main className="min-h-screen">
       <Navigation />
       <PageSchema
+        crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
         url="/hoosier-national-forest"
         name={content.seo.title}
         crumbName={content.name}
         description={content.seo.description}
         image={content.hero.src}
+        mainEntity={`${ORIGIN}/hoosier-national-forest#place`}
+        spatialCoverage={`${ORIGIN}/hoosier-national-forest#place`}
+        nodes={[
+          recreationArea({
+            url: '/hoosier-national-forest',
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            telephone: phone,
+            stateAbbr: 'IN',
+            amenities: content.features,
+          }),
+          faq('/hoosier-national-forest', PARK_FAQS['hoosier-national-forest']),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 
       <LakesideShell>
         <Hero
+          breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}
@@ -100,6 +124,7 @@ export default async function HoosierNationalForestPage() {
           facts={content.stats}
         >
           <IconChipList items={content.features} className="mt-8" />
+          <ActivityCategoryLinks features={content.features} className="mt-6" />
           <SectionActions className="mt-8 md:mt-10" primary={ctas.sidebar} />
         </IntroFacts>
 
@@ -128,8 +153,8 @@ export default async function HoosierNationalForestPage() {
             />
             <SectionActions
               className="mt-12"
-              primary={ctas.footerHardinRidge}
-              secondary={[{ ...ctas.footerIndianCelina }, { ...ctas.footerTipsaw }]}
+              primary={ctas.sidebar}
+              secondary={[{ label: 'Indiana Parks Hub', url: '/states/indiana', kind: 'internal', style: 'link' }]}
             />
           </div>
         </section>
@@ -139,8 +164,15 @@ export default async function HoosierNationalForestPage() {
           <div className={frame}>
             <SectionHeader heading={sections.activities.heading ?? 'Activities'} intro={sections.activities.intro} />
             <CardRow columns={3} items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
+            <SectionActions
+              className="mt-10"
+              primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}
+              secondary={[{ label: 'View Camping & Park Pricing', url: '/pricing', kind: 'internal' }]}
+            />
           </div>
         </section>
+
+        <ParkFaqBand items={PARK_FAQS['hoosier-national-forest']} cta={ctas.sidebar} />
 
         <ClosingCta
           photo={closingPhoto}
@@ -149,6 +181,9 @@ export default async function HoosierNationalForestPage() {
           primary={ctas.footerHardinRidge}
           phone={phone}
           secondary={ctas.sidebar}
+          availability={{ place: content.name, bookingUrl: 'https://www.recreation.gov/camping/campgrounds/232056' }}
+          placeName={content.name}
+          siblings={siblingsFor('/hoosier-national-forest')}
         />
         <OfficialDisclosure
           label={scopeBadge?.title ?? 'Statement of Work'}
@@ -156,7 +191,7 @@ export default async function HoosierNationalForestPage() {
           intro={sections.scopeOfServices.intro}
           groups={scopeOfWork.map((c) => ({ key: c.key, title: c.title ?? '', body: c.body, items: c.items ?? [] }))}
         />
-        <StickyBooking name={content.name} cta={ctas.sidebar} phone={phone} />
+        <StickyBooking name={content.name} cta={ctas.footerHardinRidge} phone={phone} />
       </LakesideShell>
 
       <Footer />

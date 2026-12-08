@@ -22,9 +22,9 @@ export const alleghenyNationalForest: PropertyContent = {
   summary:
     'Established in 1923, the Allegheny National Forest covers more than half a million acres in the northwest corner of Pennsylvania. BA Services takes over the concession on January 1, 2027.',
   seo: {
-    title: 'Allegheny National Forest | Northwestern Pennsylvania | BA Services',
+    title: 'Allegheny National Forest | Pennsylvania | BA Services',
     description:
-      'Campgrounds, cabins and boat launches in the Allegheny National Forest, Pennsylvania. BA Services takes over the concession on January 1, 2027. Reserve on Recreation.gov.',
+      'Campgrounds, cabins, and boat launches in the Allegheny National Forest, Pennsylvania. BA Services begins concession operations January 1, 2027.',
   },
   hero: {
     src: '/images/allegheny/willow-bay-boats.jpg',
@@ -247,7 +247,7 @@ export const alleghenyNationalForest: PropertyContent = {
     closingCta: {
       heading: 'Plan your trip',
       intro:
-        'Find a campsite or a cabin on Recreation.gov, or look through the campgrounds above.',
+        'Find a campsite or a cabin on Recreation.gov, or explore the campgrounds on this page.',
     },
   },
 }

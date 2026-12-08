@@ -3,16 +3,24 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { ORIGIN, faq } from '@/lib/schema'
 import {
   CardRow,
   ClosingCta,
+  Eyebrow,
   Hero,
   LakesideShell,
+  SectionActions,
   SectionHeader,
   StickyBooking,
+  bandTint,
   bandWhite,
   frame,
+  h2 as h2Class,
 } from '@/components/property/lakeside'
+import { BOOKING_ORIGIN } from '@/lib/booking'
+import { EXPERIENCE_CATEGORIES } from '@/data/experience-categories'
+import { siblingsFor } from '@/data/experience-links'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import LocationCard from '@/components/pages/experiences/LocationCard'
 import { listedNewForests } from '@/data/new-forests'
@@ -55,7 +63,7 @@ const locations = [
     tagline: "Lakeside Camping on Monroe Lake",
     description: "195 campsites on Indiana's largest lake with beach, boat ramp, and cabins",
     location: 'Monroe County, IN',
-    image: '/images/hardin-ridge/beach.jpg',
+    image: '/images/hardin-ridge/overlook.jpg',
     slug: 'hardin-ridge-recreation-area',
   },
   {
@@ -125,18 +133,52 @@ const locations = [
   })),
 ]
 
-const categories = [
-  { name: 'Campground Rentals', count: 25, slug: 'campground-rentals', image: '/images/indian-celina/campsite2.jpg' },
-  { name: 'Conference Centers', count: 4, slug: 'conference-center-rentals', image: '/images/long-lake/weddings/dining-hall.jpg' },
-  { name: 'Hiking Trails', count: 30, slug: 'hiking', image: '/images/DSC_0103-2048x1365.jpg' },
-  { name: 'Kayak & Watercraft', count: 12, slug: 'kayak-and-watercraft-rentals', image: '/images/burlingame-kayaks.png' },
-  { name: 'Lookout Pavilions', count: 2, slug: 'lookout-pavillions', image: '/images/meramec-state-park/overlook-pavilion.jpg' },
-  { name: 'Scenic Drives', count: 8, slug: 'scenic-drives', image: '/images/monongahela/scenic-drive.jpg' },
+const categories = EXPERIENCE_CATEGORIES
+
+const bookingSteps = [
+  {
+    step: '01',
+    title: 'Choose Your Destination',
+    description: 'Browse 12+ recreation areas across seven states — lakeside campgrounds, national forests, state parks, and historic CCC lodges.',
+  },
+  {
+    step: '02',
+    title: 'Reserve Online in Minutes',
+    description: 'Check live site, cabin, and watercraft availability with clear published rates and instant confirmation.',
+  },
+  {
+    step: '03',
+    title: 'Arrive Ready to Unwind',
+    description: 'Pull into maintained campsites, clean bathhouses, and welcoming on-site campground hosts ready to help.',
+  },
+]
+
+const experienceFaqs = [
+  {
+    question: 'How do I reserve a campsite, cabin, or boat rental?',
+    answer:
+      'Pick any recreation area below and click its direct booking link to check live dates, view site photos and rates, and confirm your stay online.',
+  },
+  {
+    question: 'Which states have BA Services recreation areas?',
+    answer:
+      'BA Services manages campgrounds, cabins, and outdoor recreation areas across Alabama, Indiana, Maine, Michigan, Missouri, Rhode Island, and West Virginia.',
+  },
+  {
+    question: 'Are full-hookup RV sites, group camps, and watercraft rentals available?',
+    answer:
+      'Yes. Depending on the park, we offer full-hookup RV sites, tent loops, rustic cabins, group camps, conference lodges, and kayak or pontoon rentals.',
+  },
+  {
+    question: 'Are rates published up front, and what if my plans change?',
+    answer:
+      'Every park prints its rates before you pick dates, and you can compare cabin, motel, watercraft, shelter, and wedding rates on our Pricing page. Standard cancellations 14+ days before arrival receive a full refund minus a $10 processing fee, and severe weather closures earn a full refund, credit, or free reschedule.',
+  },
 ]
 
 export const metadata = {
-  title: 'Experiences',
-  description: 'Explore 12+ recreation areas managed by BA Services — campgrounds, national forests, and state parks across AL, IN, ME, MI, MO, RI, and WV. Book your stay today.',
+  title: { absolute: 'Campgrounds and Recreation Areas in 7 States | BA Services' },
+  description: 'Browse 12+ BA Services campgrounds, national forest areas, and state parks across AL, IN, ME, MI, MO, RI, and WV, with cabins, beaches, and trails.',
   alternates: {
     canonical: '/experiences',
   },
@@ -159,23 +201,65 @@ export default async function ExperiencesPage() {
         url="/experiences"
         name="Experiences | BA Services"
         crumbName="Experiences"
-        description="Explore 12+ recreation areas managed by BA Services — campgrounds, national forests, and state parks across AL, IN, ME, MI, MO, RI, and WV. Book your stay today."
+        description={metadata.description}
         type="CollectionPage"
         image="/images/Burlingame1-2048x1365.jpg"
+        nodes={[
+          {
+            '@type': 'ItemList',
+            '@id': `${ORIGIN}/experiences#parks`,
+            name: 'BA Services Recreation Areas and Parks',
+            numberOfItems: locations.length,
+            itemListElement: locations.map((loc, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              item: {
+                '@type': 'Park',
+                name: loc.name,
+                description: loc.description,
+                url: `${ORIGIN}/${loc.slug}`,
+              },
+            })),
+          },
+          faq('/experiences', experienceFaqs),
+        ]}
       />
 
       <LakesideShell>
         <Hero
-          photo={{ src: '/images/Burlingame1-2048x1365.jpg', alt: 'Watchaug Pond, one of the twelve recreation areas BA Services manages' }}
+          photo={{ src: '/images/Burlingame1-hero.jpg', alt: 'Watchaug Pond, one of the twelve recreation areas BA Services manages' }}
+          sizes="100vw"
           eyebrow="Our Locations"
           title="Explore Our Recreation Areas"
-          subline="From coast to coast, discover pristine outdoor destinations managed with care and dedication to preserving natural beauty while providing exceptional visitor experiences."
+          subhead="Campgrounds, national forests, and state parks in seven states."
+          subline="Pick a destination and reserve your site, cabin, or watercraft online."
           booking={{
             title: 'Find Your Experience',
             text: 'Twelve recreation areas across seven states — campgrounds, national forests, and state parks.',
-            cta: { label: 'Book Now', url: '#all-recreation-areas', kind: 'internal' },
+            cta: { label: 'Reserve / Check Availability', url: '#all-recreation-areas', kind: 'internal' },
+            phone: '+1 207 307-7903',
           }}
         />
+
+        <section className="pb-10 md:pb-14">
+          <div className={frame}>
+            <p className="mx-auto max-w-3xl text-center text-base text-lake-mute md:text-lg">
+              Start with our most-booked destinations:{' '}
+              <Link href="/long-lake-outdoor-center" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                Long Lake Outdoor Center
+              </Link>{' '}
+              in Michigan and{' '}
+              <Link href="/chief-noonday-outdoor-center" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                Chief Noonday Outdoor Center
+              </Link>{' '}
+              in Yankee Springs. Questions before you book?{' '}
+              <Link href="/contact" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">
+                Contact our team
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
 
         {/* Categories */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
@@ -193,6 +277,67 @@ export default async function ExperiencesPage() {
                 linkLabel: 'Explore',
               }))}
             />
+            <SectionActions
+              className="mt-10"
+              primary={{ label: 'RV & Group Site Finder', url: '/experiences/rv-and-group-finder', kind: 'internal' }}
+              secondary={[
+                { label: 'Browse All Categories', url: '/experiences/categories', kind: 'internal', style: 'link' },
+              ]}
+            />
+            <div className="mt-10 rounded-xl border border-lake-line bg-white p-6 md:p-8">
+              <h3 className="font-lake-serif text-[20px] text-lake-ink">Planning &amp; Recreation Guides</h3>
+              <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3 text-[15px]">
+                {[
+                  { label: '7-State Campground Planning Guide', url: '/campground-planning-guide' },
+                  { label: 'RV Hookup & Group Camping Guide', url: '/guides/rv-hookup-and-group-camping-guide' },
+                  { label: 'RV Camping & Site Selection Guide', url: '/guides/rv-camping-hookups-site-selection-guide' },
+                  { label: 'RV Hookups, Cabins & Boat Launch Guide', url: '/guides/rv-hookups-cabin-rentals-boat-launch-access-guide' },
+                  { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide' },
+                  { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide' },
+                  { label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide' },
+                  { label: 'Maine Trail & Wildlife Safety Guide', url: '/guides/maine-trail-hiking-wildlife-safety-guide' },
+                  { label: 'Reservation Timing & Peak Season Guide', url: '/guides/campground-reservation-timing-peak-season-planning-guide' },
+                  { label: 'Campground Reservation & Pass Planning Guide', url: '/guides/campground-reservation-planning' },
+                  { label: 'National Forest Camping Etiquette & Fire Safety Guide', url: '/guides/national-forest-camping-etiquette-fire-safety' },
+                  { label: 'National Forest Group Camping & Pavilion Reservations Guide', url: '/guides/national-forest-group-camping-pavilion-reservations' },
+                  { label: 'ADA-Accessible Camping & Group Pavilions Guide', url: '/guides/ada-accessible-camping-group-pavilions-multi-family-planning-guide' },
+                  { label: 'Campground Host & Work Camper Guide', url: '/guides/campground-host-work-camper-guide' },
+                  { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide' },
+                  { label: 'Family, Pet & Accessible Maine Guide', url: '/guides/family-pet-friendly-accessible-maine-camping-guide' },
+                  { label: 'Maine Winter Recreation & Snowshoeing Guide', url: '/guides/maine-winter-recreation-snowshoeing-off-season-access-guide' },
+                  { label: 'Maine Shoulder-Season & Winter Cabin Guide', url: '/guides/maine-shoulder-season-winter-cabin-recreation-guide' },
+                  { label: 'First-Time Tent Camping in Maine Guide', url: '/guides/first-time-tent-camping-maine-gear-checklist-guide' },
+                ].map((g) => (
+                  <li key={g.url}>
+                    <Link
+                      href={g.url}
+                      className="inline-flex min-h-11 items-center text-lake-spruce underline decoration-lake-line decoration-1 underline-offset-[5px] hover:decoration-lake-spruce"
+                    >
+                      {g.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Peak Interest & Mechanism — How Your Stay Works */}
+        <section className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line`}>
+          <div className={frame}>
+            <div className="max-w-2xl mb-10">
+              <Eyebrow label="How Booking Works" rule className="mb-4" />
+              <h2 className={`${h2Class} text-lake-ink`}>From Discovery to Campsite in Three Steps</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {bookingSteps.map((s) => (
+                <div key={s.step} className="rounded-xl border border-lake-line bg-white p-6">
+                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{s.step}</span>
+                  <h3 className="mt-2 font-lake-serif text-[22px] text-lake-ink">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{s.description}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -203,8 +348,10 @@ export default async function ExperiencesPage() {
               heading="All Recreation Areas"
               intro={
                 <>
-                  Learn about <Link href="/about" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">our story</Link> and the{' '}
-                  <Link href="/services" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">services</Link> that make it possible.
+                  Every park below links straight to live availability. Compare published rates on our{' '}
+                  <Link href="/pricing" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">pricing page</Link>{' '}
+                  or explore our{' '}
+                  <Link href="/services" className="underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">park management services</Link>.
                 </>
               }
             />
@@ -218,10 +365,28 @@ export default async function ExperiencesPage() {
                   body={loc.description}
                   exploreHref={loc.href}
                   book={loc.book}
-                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 520px, (min-width: 768px) 60vw, 120vw"
                 />
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* AI-Ready Answers — Frequently Asked Questions */}
+        <section className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line`}>
+          <div className={frame}>
+            <div className="max-w-3xl mx-auto">
+              <Eyebrow label="Quick Answers" rule className="mb-4" />
+              <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
+              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+                {experienceFaqs.map((item) => (
+                  <div key={item.question} className="py-6">
+                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.question}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -235,11 +400,7 @@ export default async function ExperiencesPage() {
               <Link href="/careers" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
                 career opportunities
               </Link>{' '}
-              with our team. Return to our{' '}
-              <Link href="/" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">
-                homepage
-              </Link>{' '}
-              to see everything we offer.
+              with our team.
             </p>
           </div>
         </section>
@@ -248,10 +409,18 @@ export default async function ExperiencesPage() {
           photo={{ src: '/images/Burlingame1-2048x1365.jpg', alt: 'Watchaug Pond, one of the twelve recreation areas BA Services manages' }}
           heading="Ready to Start Your Adventure?"
           text="Book your stay at one of our pristine recreation areas today."
-          primary={{ label: 'Book Now', url: '#all-recreation-areas', kind: 'internal' }}
+          primary={{ label: 'Reserve / Check Availability', url: '#all-recreation-areas', kind: 'internal' }}
+          phone="+1 207 307-7903"
           secondary={{ label: 'Leave a review after your visit', url: '/leave-a-review', kind: 'internal' }}
+          availability={{ place: 'BA Services recreation areas', bookingUrl: BOOKING_ORIGIN }}
+          placeName="BA Services recreation areas"
+          siblings={siblingsFor('/experiences')}
         />
-        <StickyBooking name="BA Services" cta={{ label: 'Book Now', url: '#all-recreation-areas', kind: 'internal' }} />
+        <StickyBooking
+          name="BA Services"
+          cta={{ label: 'Reserve / Check Availability', url: BOOKING_ORIGIN, kind: 'booking' }}
+          phone="+1 207 307-7903"
+        />
       </LakesideShell>
 
       <Footer />

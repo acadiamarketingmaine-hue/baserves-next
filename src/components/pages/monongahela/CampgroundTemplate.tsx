@@ -1,15 +1,20 @@
+import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { faq, recreationArea } from '@/lib/schema'
+import { PARK_FAQS } from '@/content/park-faqs'
 import type { PropertyContent } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
+  AvailabilityCheck,
   CardRow,
   ClosingCta,
   Hero,
   IconChipList,
   IntroFacts,
   LakesideShell,
+  ParkFaqBand,
   SectionActions,
   SectionHeader,
   StickyBooking,
@@ -18,7 +23,9 @@ import {
   frame,
   telHref,
 } from '@/components/property/lakeside'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import type { SiblingCampground } from './siblings'
+import { siblingsFor } from '@/data/experience-links'
 
 export interface CampgroundTemplateProps {
   content: PropertyContent
@@ -48,6 +55,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 export default function CampgroundTemplate({ content, phone, siblings }: CampgroundTemplateProps) {
   const { sections, ctas } = content
   const url = `/monongahela-national-forest/${content.slug}`
+  const faqs = PARK_FAQS[content.slug] ?? []
 
   return (
     <main className="min-h-screen">
@@ -59,6 +67,17 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
         description={content.seo.description}
         image={content.hero.src}
         crumbs={[{ name: 'Monongahela National Forest', url: '/monongahela-national-forest' }]}
+        nodes={[
+          recreationArea({
+            url,
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+            campground: true,
+            containedInName: 'Monongahela National Forest',
+          }),
+          ...(faqs.length ? [faq(url, faqs)] : []),
+        ]}
       />
       <NoticeBanner notices={content.notices} />
 
@@ -75,6 +94,10 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
             phone,
           }}
         />
+
+        <div className={`${frame} relative z-10 mt-4`}>
+          <AvailabilityCheck bookingUrl={ctas.hero.url} phone={phone} place={content.name} />
+        </div>
 
         <IntroFacts
           eyebrow={ctas.parentForest.label}
@@ -98,6 +121,7 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
           <div className={frame}>
             <SectionHeader heading={sections.features.heading ?? 'Features & Amenities'} />
             <IconChipList items={content.features} />
+            <ActivityCategoryLinks features={content.features} className="mt-6" />
           </div>
         </section>
 
@@ -126,9 +150,25 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
                   linkLabel: 'Explore',
                 }))}
               />
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-lake-line pt-6 text-[15px] font-medium">
+                <Link
+                  href="/monongahela-national-forest"
+                  className="inline-flex min-h-[44px] items-center text-lake-spruce underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  Monongahela National Forest overview &rarr;
+                </Link>
+                <Link
+                  href="/states#state-wv"
+                  className="inline-flex min-h-[44px] items-center text-lake-mute underline-offset-4 hover:text-lake-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  Explore all West Virginia parks &amp; campgrounds &rarr;
+                </Link>
+              </div>
             </div>
           </section>
         )}
+
+        {faqs.length > 0 && <ParkFaqBand items={faqs} tone="white" cta={ctas.reserve} />}
 
         {/* ClosingCta's heading/text render white at desktop width whether or
             not a photo is given, so a photo is required here, not optional —
@@ -140,6 +180,9 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
           primary={ctas.footer}
           phone={phone}
           secondary={ctas.footerBack}
+          availability={{ place: content.name }}
+          placeName={content.name}
+          siblings={siblingsFor(url)}
         />
 
         <StickyBooking name={content.name} cta={ctas.reserve} phone={phone} />

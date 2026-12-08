@@ -1,12 +1,18 @@
+import { PARK_FAQS } from '@/content/park-faqs'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import {
+  AvailabilityCheck,
   CardRow,
   ClosingCta,
+  RelatedParksBand,
   Gallery,
   Hero,
   IconChipList,
@@ -23,11 +29,14 @@ import {
   frame,
   h3,
   mapsUrl,
+  ParkFaqBand,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
+import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Burlingame State Park & Campground | Rhode Island | BA Services' },
-  description: 'Explore Burlingame State Park in Charlestown, RI. 755 campsites, 20 rustic cabins, Watchaug Pond swimming, hiking trails, and a rich history dating back to 1702.',
+  title: { absolute: 'Burlingame State Park Camping | Charlestown, RI' },
+  description: 'Camp at Burlingame State Park in Charlestown, RI: 755 campsites, 20 rustic cabins, swimming at Watchaug Pond, hiking trails, and history since 1702.',
   alternates: { canonical: '/experiences/burlingame-state-park' },
   openGraph: og('/experiences/burlingame-state-park'),
 }
@@ -200,6 +209,21 @@ export default function BurlingamePage() {
         description="Explore Burlingame State Park in Charlestown, RI. 755 campsites, 20 rustic cabins, Watchaug Pond swimming, hiking trails, and a rich history dating back to 1702."
         image="/images/Burlingame1-2048x1365.jpg"
         crumbs={[{ name: 'Experiences', url: '/experiences' }]}
+        mainEntity={`${ORIGIN}/experiences/burlingame-state-park#place`}
+        spatialCoverage={`${ORIGIN}/experiences/burlingame-state-park#place`}
+        nodes={[
+          recreationArea({
+            url: '/experiences/burlingame-state-park',
+            name: 'Burlingame State Park & Campground',
+            description: 'Explore Burlingame State Park in Charlestown, RI. 755 campsites, 20 rustic cabins, Watchaug Pond swimming, hiking trails, and a rich history dating back to 1702.',
+            image: '/images/Burlingame1-2048x1365.jpg',
+            telephone: PHONE,
+            geo: COORDS,
+            stateAbbr: 'RI',
+            campground: true,
+          }),
+          faq('/experiences/burlingame-state-park', PARK_FAQS['burlingame-state-park']),
+        ]}
       />
 
       <LakesideShell>
@@ -215,6 +239,10 @@ export default function BurlingamePage() {
             phone: PHONE,
           }}
         />
+
+        <div className={`${frame} relative z-10 mt-4`}>
+          <AvailabilityCheck bookingUrl={RESERVE.url} phone={PHONE} place="Burlingame State Park" />
+        </div>
 
         <IntroFacts eyebrowRule heading="About Burlingame" lead="Rhode Island's largest camping facility, on the shores of Watchaug Pond." facts={stats}>
           <p className="mt-6 text-[16px] leading-[1.65] text-lake-mute md:text-[17px]">
@@ -235,6 +263,10 @@ export default function BurlingamePage() {
           <div className={frame}>
             <SectionHeader heading="Activities" />
             <IconChipList items={activities} />
+            <ActivityCategoryLinks
+              features={['Fishing', 'Freshwater swimming', 'Boating', 'Picnic area']}
+              className="mt-6"
+            />
           </div>
         </section>
 
@@ -253,7 +285,7 @@ export default function BurlingamePage() {
           <div className={frame}>
             <SectionHeader
               heading="Camping Areas"
-              intro="Six distinct areas across the 3,100-acre park, with sites for tents (A), small trailers (B), large trailers & motorhomes (C/M)."
+              intro={<>Six distinct areas across the 3,100-acre park, with sites for tents (A), small trailers (B), large trailers & motorhomes (C/M). Our <Link href="/guides/rv-camping-hookups-site-selection-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV site selection guide</Link> helps you pick the right one.</>}
             />
             <CardRow columns={3} items={campAreas} />
 
@@ -299,18 +331,21 @@ export default function BurlingamePage() {
         {/* Wildlife */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
-            <SectionHeader heading="Wildlife at Burlingame" intro="With 80+ nesting bird species and diverse mammals, reptiles, and amphibians, Burlingame is a wildlife haven." />
+            <SectionHeader heading="Wildlife at Burlingame" intro={<>With 80+ nesting bird species and diverse mammals, reptiles, and amphibians, Burlingame is a wildlife haven for visitors who enjoy <Link href="/experiences/categories/hiking" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">hiking</Link>.</>} />
             <div className="grid gap-10 md:grid-cols-3">
               <div>
                 <h3 className={`${h3} mb-4 text-lake-ink`}>Mammals</h3>
+                <SectionBridge heading="Mammals" />
                 <IconChipList items={mammals} />
               </div>
               <div>
                 <h3 className={`${h3} mb-4 text-lake-ink`}>Birds (80+ nesting species)</h3>
+                <SectionBridge heading="Birds (80+ nesting species)" />
                 <IconChipList items={birds} />
               </div>
               <div>
                 <h3 className={`${h3} mb-4 text-lake-ink`}>Amphibians & Reptiles</h3>
+                <SectionBridge heading="Amphibians & Reptiles" />
                 <IconChipList items={reptiles} />
               </div>
             </div>
@@ -331,6 +366,7 @@ export default function BurlingamePage() {
             <SectionHeader heading="Key Campground Policies" intro="Important policies for your visit to Burlingame State Campground." />
             <RuledRows rows={keyPolicies} />
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Additional Notes</h3>
+            <SectionBridge heading="Additional Notes" />
             <RuledRows twoUp={false} rows={additionalNotes} />
           </div>
         </section>
@@ -343,12 +379,19 @@ export default function BurlingamePage() {
           </div>
         </section>
 
+        <ParkFaqBand items={PARK_FAQS['burlingame-state-park']} cta={RESERVE} />
+
+        <RelatedParksBand currentSlug="burlingame-state-park" />
+
         <ClosingCta
           photo={{ src: '/images/burlingame-picnic-area.png', alt: 'Picnic area with tables under trees at Burlingame State Park' }}
           heading="Experience Rhode Island's Premier Campground"
           text="From its CCC-era origins to today, Burlingame State Park offers 755 campsites on the shores of Watchaug Pond. Reserve your spot today."
           primary={RESERVE}
           secondary={{ label: 'View All Experiences', url: '/experiences', kind: 'internal' }}
+          availability={{ place: 'Burlingame State Park' }}
+          placeName="Burlingame State Park"
+          siblings={siblingsFor('/experiences/burlingame-state-park')}
         />
         <OfficialDisclosure
           label="Statement of Work"

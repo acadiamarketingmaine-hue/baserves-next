@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
+import { recreationArea } from '@/lib/schema'
 import { siteSettings } from '@/content/defaults/site'
 import type { Blurb, PropertyContent, Section } from '@/content/types'
 import { newForestRobots } from '@/data/new-forests'
@@ -17,12 +18,14 @@ import {
   RuledRows,
   SectionActions,
   SectionHeader,
+  StickyBooking,
   body,
   bandTint,
   bandWhite,
   frame,
   h3,
 } from '@/components/property/lakeside'
+import { siblingsFor } from '@/data/experience-links'
 
 /** Metadata for a gated page: noindex,nofollow until NEW_FORESTS_PUBLIC. */
 export function newForestMetadata(content: PropertyContent, path: string): Metadata {
@@ -37,6 +40,25 @@ export function newForestMetadata(content: PropertyContent, path: string): Metad
   }
 }
 
+/** Short jump-nav labels for section keys on the four National Forest preview pages. */
+const NAV_LABELS: Record<string, string> = {
+  lodging: 'Lodge & Cabins',
+  provided: 'What to Bring',
+  campground: 'Campground',
+  dayUse: 'Day Use & Parking',
+  trails: 'Trails',
+  shoresLake: 'Shores Lake',
+  weddings: 'Weddings',
+  goodToKnow: 'Good to Know',
+  areas: 'Campgrounds',
+  more: 'More Sites',
+  ourSite: 'White Rock Mountain',
+  around: 'Around the Forests',
+  landmarks: 'Landmarks',
+  booking: 'Campgrounds & Booking',
+  offices: 'Forest Service Offices',
+}
+
 /** One block of a page, laid out by the shape of what is in it. */
 function Block({ id, section, items }: { id: string; section: Section; items: Blurb[] }) {
   const lists = items.filter((i) => i.items)
@@ -46,7 +68,7 @@ function Block({ id, section, items }: { id: string; section: Section; items: Bl
   const prose = section.paragraphs ?? []
   return (
     <>
-      {section.heading && <SectionHeader heading={section.heading} intro={section.intro} />}
+      {section.heading && <SectionHeader heading={section.heading} intro={section.intro} showBridge={false} />}
       {prose.length > 0 && (
         <div className={sidePhoto ? 'grid gap-8 lg:grid-cols-2 lg:gap-12' : 'max-w-[760px]'}>
           <div className="space-y-5">
@@ -67,6 +89,7 @@ function Block({ id, section, items }: { id: string; section: Section; items: Bl
         <CardRow
           columns={cards.length === 2 || cards.length === 4 || cards.length === 8 ? 2 : 3}
           shape="wide"
+          showBridge={false}
           items={cards.map((c) => ({
             ...c,
             linkLabel: c.href?.includes('recreation.gov') ? 'Reserve on Recreation.gov' : undefined,
@@ -75,6 +98,7 @@ function Block({ id, section, items }: { id: string; section: Section; items: Bl
       )}
       {rows.length > 0 && (
         <RuledRows
+          showBridge={false}
           rows={rows.map((r) => ({
             ...r,
             linkLabel: r.href?.includes('recreation.gov') ? 'Reserve on Recreation.gov' : undefined,
@@ -82,9 +106,9 @@ function Block({ id, section, items }: { id: string; section: Section; items: Bl
         />
       )}
       {lists.length > 0 && (
-        <div data-block={id} className="grid gap-x-12 gap-y-10 md:grid-cols-2">
+        <div data-block={id} className="grid gap-6 md:grid-cols-2 md:gap-8">
           {lists.map((group) => (
-            <div key={group.key} className="border-t border-lake-line pt-6">
+            <div key={group.key} className="rounded-xl border border-lake-line bg-white/80 p-6 md:p-7">
               <h3 className={`${h3} text-lake-ink`}>{group.title}</h3>
               <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-lake-moss">
                 {group.items!.map((line) => (
@@ -126,6 +150,14 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
         crumbName={content.name}
         description={content.seo.description}
         image={content.hero.src}
+        nodes={[
+          recreationArea({
+            url: path,
+            name: content.name,
+            description: content.seo.description,
+            image: content.hero.src,
+          }),
+        ]}
       />
 
       <LakesideShell>
@@ -133,24 +165,57 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
           photo={content.hero}
           eyebrow={content.locationLine}
           title={content.name}
+          titleClassName={
+            content.name.length > 22
+              ? 'mt-4 font-lake-serif text-[42px] leading-[1.02] tracking-[-0.015em] [text-wrap:balance] md:text-[64px] lg:text-[84px]'
+              : 'mt-4 font-lake-serif text-[48px] leading-[1.0] tracking-[-0.015em] [text-wrap:balance] md:text-[76px] lg:text-[96px]'
+          }
           subline={content.summary}
+          showBridge={false}
           booking={{ title: content.name, text: sections.closingCta?.intro, cta: heroCta, phone }}
         />
 
+        <nav aria-label="On this page" className="border-t border-white/10 bg-lake-spruce text-white/90">
+          <div className={`${frame} flex items-center gap-6 overflow-x-auto whitespace-nowrap py-1`}>
+            <a
+              href="#about"
+              className="inline-flex min-h-[44px] items-center text-[13px] font-medium uppercase tracking-[0.06em] text-white/85 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Overview
+            </a>
+            {blocks.map(([key, section]) => {
+              const targetId = key === 'areas' ? 'campgrounds' : key
+              const label = NAV_LABELS[key] ?? section.heading
+              if (!label) return null
+              return (
+                <a
+                  key={key}
+                  href={`#${targetId}`}
+                  className="inline-flex min-h-[44px] items-center text-[13px] font-medium uppercase tracking-[0.06em] text-white/85 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {label}
+                </a>
+              )
+            })}
+          </div>
+        </nav>
+
         <IntroFacts
+          id="about"
           eyebrow={content.tagline}
           eyebrowRule
           heading={sections.about.heading}
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          showBridge={false}
         >
           {ctas.parentForest && <SectionActions className="mt-8 md:mt-10" primary={ctas.parentForest} />}
         </IntroFacts>
 
         <section className={`py-14 md:py-24 ${bandWhite}`}>
           <div className={frame}>
-            <SectionHeader heading={chips?.heading ?? 'Things to do'} />
+            <SectionHeader heading={chips?.heading ?? 'Things to do'} showBridge={false} />
             <IconChipList items={content.features} />
           </div>
         </section>
@@ -179,7 +244,12 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
           primary={closing}
           phone={phone}
           secondary={back}
+          availability={closing.kind === 'booking' ? { place: content.name } : undefined}
+          placeName={content.name}
+          showBridge={false}
+          siblings={[...(siblingsFor(path) ?? []).slice(0, 2), { label: 'Parks by State', href: '/states' }]}
         />
+        <StickyBooking name={content.name} cta={closing} phone={phone} />
       </LakesideShell>
 
       <Footer />

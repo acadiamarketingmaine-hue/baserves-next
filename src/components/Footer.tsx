@@ -84,8 +84,15 @@ const locationsByState = withNewForestStates<{ state: string; icon: string; loca
 
 const footerLinks = {
   experiences: [
+    { name: 'All Experience Categories', href: '/experiences/categories' },
+    { name: 'Fishing', href: '/experiences/categories/fishing' },
+    { name: 'Swimming & Beaches', href: '/experiences/categories/swimming-and-beaches' },
+    { name: 'Boat Launches', href: '/experiences/categories/boating-and-boat-launches' },
+    { name: 'Day-Use & Picnicking', href: '/experiences/categories/day-use-and-picnicking' },
     { name: 'Kayak & Watercraft', href: '/experiences/categories/kayak-and-watercraft-rentals' },
     { name: 'Campground Rentals', href: '/experiences/categories/campground-rentals' },
+    { name: 'RV Camping', href: '/experiences/categories/rv-camping' },
+    { name: 'Cabin Rentals', href: '/experiences/categories/cabin-rentals' },
     { name: 'Hiking Trails', href: '/experiences/categories/hiking' },
     { name: 'Scenic Drives', href: '/experiences/categories/scenic-drives' },
     { name: 'Conference Centers', href: '/experiences/categories/conference-center-rentals' },
@@ -94,6 +101,9 @@ const footerLinks = {
   company: [
     { name: 'About Us', href: '/about' },
     { name: 'Our Services', href: '/services' },
+    { name: 'Pricing', href: '/pricing' },
+    { name: 'Reviews', href: '/reviews' },
+    { name: 'Parks by State', href: '/states' },
     { name: 'Careers', href: '/careers' },
     { name: 'Contact', href: '/contact' },
   ],
@@ -162,7 +172,10 @@ export default function Footer() {
               {locationsByState.map((group) => (
                 <div key={group.state} className="mb-3">
                   <div className="inline-flex items-center gap-1.5 mb-1 px-2 py-0.5 bg-white/10 rounded-full">
-                    <Image src={group.icon} alt={group.state} width={12} height={12} className="brightness-0 invert opacity-70" />
+                    <svg className="w-3 h-3 text-white/70 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
                     <span className="text-xs font-semibold text-white/70 uppercase tracking-wider">{group.state}</span>
                   </div>
                   <ul className="lg:space-y-1">
