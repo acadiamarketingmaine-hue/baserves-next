@@ -700,6 +700,12 @@ html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-b
   }
 }
 
+/* The floating booking pill takes the block shape as well, so its square
+   gold button does not sit inside a capsule. */
+html[data-ba-v2="1"] .lk-sticky--top {
+  border-radius: 0;
+}
+
 /* Buttons follow the collection's block style: square, uppercase, accent
    gold with ink text (6.6:1). Applies to the pill buttons the pages already
    use; the floating widgets sit outside [data-a11y-scale-root] and keep
