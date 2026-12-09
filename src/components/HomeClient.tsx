@@ -17,6 +17,7 @@ import ScopeAccordion from '@/components/ScopeAccordion'
 import SocialFeedSection from '@/components/SocialFeedSection'
 import CampsiteFinder from '@/components/home/CampsiteFinder'
 import ContractPortfolio from '@/components/home/ContractPortfolio'
+import BookDirectShowcase from '@/components/home/BookDirectShowcase'
 import { StateDialog, QuickViewDialog } from '@/components/collection/HomeDialogs'
 import type { SocialFeedPost } from '@/lib/social-feed'
 import { useBaV2 } from '@/lib/ba-preview'
@@ -907,6 +908,11 @@ function BookingWidgets() {
   const v2 = useBaV2()
 
   useEffect(() => {
+    // v2 renders native React BookDirectShowcase powered directly by
+    // escape.baserves.com/api/embed/* + native FareHarborEmbed tabs.
+    // Never load or run escape.baserves.com/embed/widget.js on v2.
+    if (v2) return
+
     // widget.js hardcodes 640px property thumbnails (escape widget.js:757)
     // while the cards render ~596 CSS px wide, so they are soft on a 2x
     // screen. Escape's resizer accepts w=2048 (next.config deviceSizes).
@@ -960,67 +966,28 @@ function BookingWidgets() {
 
     loadAndInitWidgets()
     return () => obs.disconnect()
-  }, [])
+  }, [v2])
+
+  if (v2) {
+    return <BookDirectShowcase />
+  }
 
   return (
-    <section
-      data-ba-v2-section={v2 ? 'book-direct' : undefined}
-      className={v2 ? 'border-b border-lake-line bg-white py-16 md:py-20' : 'py-12 md:py-16 bg-lake-paper'}
-    >
-      <div className={v2 ? 'mx-auto max-w-[1290px] px-6' : 'max-w-[1400px] mx-auto px-5'}>
-        {v2 ? (
-          <div className="mb-8 flex items-center gap-5 md:mb-10">
-            <p className="shrink-0 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
-              Book Direct
-            </p>
-            <span aria-hidden="true" className="h-px flex-1 bg-[#d7ddd9]" />
-          </div>
-        ) : (
-          <Eyebrow label="Book Direct" rule className="mb-6 flex flex-col items-center text-center" />
-        )}
-        <div className={v2 ? 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8' : 'grid grid-cols-1 md:grid-cols-2 gap-8'}>
-          <div
-            className={
-              v2
-                ? 'rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white p-6 md:p-8'
-                : 'rounded-2xl border border-lake-line bg-white p-6 md:p-8'
-            }
-          >
-            <h3
-              className={
-                v2
-                  ? 'mb-6 border-b border-lake-line pb-4 font-lake-serif text-[24px] font-medium leading-[30px] tracking-[-0.01em] text-[#163822] md:text-[26px] md:leading-[32px]'
-                  : 'text-center font-lake-serif text-[22px] text-lake-ink mb-5'
-              }
-            >
+    <section className="py-12 md:py-16 bg-lake-paper">
+      <div className="max-w-[1400px] mx-auto px-5">
+        <Eyebrow label="Book Direct" rule className="mb-6 flex flex-col items-center text-center" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="rounded-2xl border border-lake-line bg-white p-6 md:p-8">
+            <h3 className="text-center font-lake-serif text-[22px] text-lake-ink mb-5">
               Chief Noonday Outdoor Center
             </h3>
-            {/* min-h matches the real rendered widget's measured height
-                (~394-418px depending on viewport/property) rather than the
-                old 300px guess, which was short enough to cause a layout
-                shift once escape.baserves.com's widget.js swaps the
-                placeholder for real content — below the fold at page load,
-                so it doesn't hit the load-time CLS score, but it does if a
-                visitor scrolls to it before the async fetch resolves. */}
             <div
               id="chief-noonday-widget"
               className="min-h-[420px]"
             />
           </div>
-          <div
-            className={
-              v2
-                ? 'rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white p-6 md:p-8'
-                : 'rounded-2xl border border-lake-line bg-white p-6 md:p-8'
-            }
-          >
-            <h3
-              className={
-                v2
-                  ? 'mb-6 border-b border-lake-line pb-4 font-lake-serif text-[24px] font-medium leading-[30px] tracking-[-0.01em] text-[#163822] md:text-[26px] md:leading-[32px]'
-                  : 'text-center font-lake-serif text-[22px] text-lake-ink mb-5'
-              }
-            >
+          <div className="rounded-2xl border border-lake-line bg-white p-6 md:p-8">
+            <h3 className="text-center font-lake-serif text-[22px] text-lake-ink mb-5">
               Long Lake
             </h3>
             <div

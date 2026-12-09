@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Book Direct Showcase (v2 only — scoped to html[data-ba-v2="1"])
+   Three-pillar synthesis: Delaware North architectural header/tabs,
+   Yosemite asymmetric 24px breakout curve + topographic forest panel +
+   tactile 4px pressed-lip gold CTA, and Enterprise live booking flows.
+   ?v=1 stays 100% untouched on legacy widget.js.
+   ========================================================================== */
+
+html[data-ba-v2="1"] [data-ba-book-direct] {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+}
+
+/* Destination tab bar */
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-tab {
+  position: relative;
+  border-radius: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-tab[aria-selected="true"] {
+  background-color: #163822;
+  color: #ffffff;
+}
+
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-tab[aria-selected="true"]::after {
+  background-color: #c9a227;
+}
+
+/* Michigan Outdoor Center card: Yosemite 24px top-right breakout curve */
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-card {
+  border-radius: 0 24px 0 0;
+  overflow: hidden;
+  border: 1px solid rgba(22, 56, 34, 0.16);
+  background-color: #163822;
+  box-shadow: 0 22px 46px -28px rgba(14, 34, 21, 0.42);
+  transition: box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-media {
+  border-radius: 0 23px 0 0;
+}
+
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-photo {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Faint custom BA topographic contour SVG texture on deep-forest panel */
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-topo {
+  background-color: #163822;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none' stroke='%23ffffff' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M-40 52C76 14 176 96 318 58C446 24 540 84 680 42'/%3E%3Cpath d='M-40 132C94 88 212 180 356 138C486 98 566 158 680 120'/%3E%3Cpath d='M-40 226C108 176 238 274 388 228C516 188 584 246 680 212'/%3E%3Cpath d='M-40 314C122 268 262 348 412 308C532 276 594 330 680 298'/%3E%3Cpath d='M-40 182C112 142 224 226 374 184C502 148 576 204 680 170' stroke='%23c9a227' stroke-opacity='0.07'/%3E%3C/svg%3E");
+  background-size: 640px 360px;
+  background-position: right bottom;
+}
+
+/* Tactile Yosemite 4px pressed-lip gold primary CTA */
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-cta-gold {
+  border-radius: 2px;
+  background-color: #c9a227;
+  color: #132a1a;
+  box-shadow: 0 4px 0 #8f6f12;
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-cta-gold:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #8f6f12;
+}
+
+/* Square 44x44 carousel buttons */
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-nav-btn {
+  border-radius: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+/* Secondary underlined link with animated underline & arrow glide */
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-secondary-link {
+  border-radius: 0;
+}
+
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-secondary-label {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-secondary-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: rgba(232, 203, 104, 0.72);
+  transition: background-color 0.2s ease, transform 0.22s ease;
+}
+
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-arrow {
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-tab[aria-selected="false"]:hover {
+    background-color: #eef2ef;
+    color: #163822;
+  }
+
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-card:hover {
+    box-shadow: 0 28px 56px -26px rgba(14, 34, 21, 0.54);
+  }
+
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-card:hover .ba-bd-photo {
+    transform: scale(1.04);
+  }
+
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-cta-gold:hover {
+    background-color: #dcb83a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #8f6f12;
+  }
+
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-cta-gold:hover .ba-bd-arrow,
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-secondary-link:hover .ba-bd-arrow {
+    transform: translateX(4px);
+  }
+
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-nav-btn:hover {
+    background-color: #c9a227;
+    border-color: #c9a227;
+    color: #132a1a;
+  }
+
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-secondary-link:hover .ba-bd-secondary-label::after {
+    background-color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-card,
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-photo,
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-cta-gold,
+  html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-arrow {
+    transition: none;
+  }
+}

@@ -32,6 +32,8 @@ export interface FareHarborEmbedProps {
   phone?: string
   /** Section band background surface. */
   band?: 'tint' | 'white' | 'paper'
+  /** Render only the inner booking frame without an outer <section> or section heading (for tabbed containers). */
+  embedded?: boolean
 }
 
 function detectShortname(tabs: readonly FareHarborTab[]): FareHarborShortname {
@@ -215,6 +217,7 @@ export default function FareHarborEmbed({
   tabs,
   phone,
   band = 'tint',
+  embedded = false,
 }: FareHarborEmbedProps) {
   const baseId = useId()
   const shortname = useMemo(() => detectShortname(tabs), [tabs])
@@ -269,37 +272,11 @@ export default function FareHarborEmbed({
 
   const bandClass = band === 'white' ? bandWhite : band === 'tint' ? bandTint : ''
 
-  return (
-    <section
-      id="book-online"
-      data-fh-embed-section=""
-      className={`scroll-mt-28 py-14 md:py-24 lg:py-[120px] ${bandClass}`}
+  const frameContent = (
+    <div
+      data-fh-embed-frame=""
+      className="overflow-hidden rounded-lg border border-lake-line border-t-[3px] border-t-[#c9a227] bg-white shadow-[0_20px_50px_-28px_rgba(18,32,23,0.22)]"
     >
-      <div className="mx-auto w-full max-w-[1290px] px-5 md:px-10 lg:px-12">
-        <div
-          data-lk-section-header="split"
-          className="mb-8 md:mb-12 lg:flex lg:items-end lg:justify-between lg:gap-16"
-        >
-          <div data-lk-section-title-group="">
-            <p
-              data-lk-eyebrow-label=""
-              className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-lake-ember"
-            >
-              {eyebrow}
-            </p>
-            <h2 data-lk-section-heading="" className={`${h2} text-lake-ink`}>
-              {heading}
-            </h2>
-          </div>
-          <p data-lk-section-intro="" className={`${body} mt-4 max-w-[520px] lg:mt-0 lg:pb-2`}>
-            {intro}
-          </p>
-        </div>
-
-        <div
-          data-fh-embed-frame=""
-          className="overflow-hidden rounded-lg border border-lake-line border-t-[3px] border-t-[#c9a227] bg-white shadow-[0_20px_50px_-28px_rgba(18,32,23,0.22)]"
-        >
           {/* BA forest green architectural header bar */}
           <div
             data-fh-embed-header=""
@@ -524,6 +501,40 @@ export default function FareHarborEmbed({
             )}
           </div>
         </div>
+  )
+
+  if (embedded) {
+    return frameContent
+  }
+
+  return (
+    <section
+      id="book-online"
+      data-fh-embed-section=""
+      className={`scroll-mt-28 py-14 md:py-24 lg:py-[120px] ${bandClass}`}
+    >
+      <div className="mx-auto w-full max-w-[1290px] px-5 md:px-10 lg:px-12">
+        <div
+          data-lk-section-header="split"
+          className="mb-8 md:mb-12 lg:flex lg:items-end lg:justify-between lg:gap-16"
+        >
+          <div data-lk-section-title-group="">
+            <p
+              data-lk-eyebrow-label=""
+              className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-lake-ember"
+            >
+              {eyebrow}
+            </p>
+            <h2 data-lk-section-heading="" className={`${h2} text-lake-ink`}>
+              {heading}
+            </h2>
+          </div>
+          <p data-lk-section-intro="" className={`${body} mt-4 max-w-[520px] lg:mt-0 lg:pb-2`}>
+            {intro}
+          </p>
+        </div>
+
+        {frameContent}
       </div>
     </section>
   )
