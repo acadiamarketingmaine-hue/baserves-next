@@ -422,6 +422,7 @@ export function PlanAndGuides() {
                     src={guide.image}
                     alt={guide.alt}
                     fill
+                    loading="eager"
                     sizes="(min-width: 1280px) 660px, (min-width: 768px) 52vw, 100vw"
                     className="object-cover"
                   />

@@ -1315,6 +1315,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
   const touchDeltaRef = useRef(0)
   const [isDragging, setIsDragging] = useState(false)
   const [dragOffset, setDragOffset] = useState(0)
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false)
   const autoAdvanceRef = useRef<ReturnType<typeof setInterval> | null>(null)
   // Same 12 cards, same design — just reordered so a different destination
   // leads each UTC day (see src/lib/featured-rotation.ts). Deterministic on
@@ -1372,14 +1373,14 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
     else if (touchDeltaRef.current > threshold) prev()
   }, [next, prev])
 
-  // Auto-advance, resets on interaction. Stop animations: no auto-rotate —
-  // the carousel stays put until the visitor swipes/clicks the dots/arrows.
+  // Auto-advance, resets on interaction and pauses while hovered/focused.
+  // Stop animations: no auto-rotate — the carousel stays put until the visitor swipes/clicks.
   useEffect(() => {
     if (autoAdvanceRef.current) clearInterval(autoAdvanceRef.current)
-    if (reducedMotion) return
+    if (reducedMotion || isCarouselPaused) return
     autoAdvanceRef.current = setInterval(next, 6000)
     return () => { if (autoAdvanceRef.current) clearInterval(autoAdvanceRef.current) }
-  }, [currentIndex, next, reducedMotion])
+  }, [currentIndex, next, reducedMotion, isCarouselPaused])
 
   useEffect(() => {
     const el = statsRef.current
@@ -1517,7 +1518,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             aria-label="Plan your stay quick park finder"
             className="ba-dark-topo ba-topo-surface relative z-20 w-full border-t-2 border-[#c9a227] shadow-[0_-12px_32px_rgba(8,20,12,0.28)]"
           >
-            <div className="mx-auto grid w-full max-w-[1320px] grid-cols-2 items-center gap-2.5 px-5 py-3.5 sm:px-8 sm:py-4 lg:min-h-[78px] lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] lg:gap-4 lg:px-12 lg:py-3.5">
+            <div className="mx-auto grid w-full max-w-[1320px] grid-cols-2 items-center gap-2 px-4 py-3.5 sm:gap-3 sm:px-8 sm:py-4 lg:min-h-[78px] lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] lg:gap-4 lg:px-12 lg:py-3.5">
               <div className="col-span-2 flex items-center gap-2.5 lg:col-span-1 lg:pr-3">
                 <span aria-hidden="true" className="h-5 w-[3px] shrink-0 bg-[#c9a227]" />
                 <p className="ba-poster-display text-[14px] leading-none tracking-[0.06em] text-white sm:text-[15px] lg:text-[17px]">
@@ -1877,6 +1878,10 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             {/* Sliding track with vertical hover-lift & shadow breathing buffer */}
             <div
               className="-my-4 overflow-x-hidden py-4"
+              onMouseEnter={() => setIsCarouselPaused(true)}
+              onMouseLeave={() => setIsCarouselPaused(false)}
+              onFocus={() => setIsCarouselPaused(true)}
+              onBlur={() => setIsCarouselPaused(false)}
               onTouchStart={onTouchStart}
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
@@ -1913,7 +1918,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                         </span>
                       </div>
                     </div>
-                    <div className="ba-kinetic-body relative flex min-w-0 flex-1 flex-col p-6">
+                    <div className="ba-kinetic-body relative flex w-full min-w-0 flex-1 flex-col p-6">
                       <span aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--forest">
                         <ActionSymbol forceModal className="h-4 w-4 shrink-0" />
                       </span>

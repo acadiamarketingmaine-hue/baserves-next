@@ -5868,19 +5868,24 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main form[data-ba-hero-dock="1"] sel
   font-family: var(--font-dn-sans);
   font-size: 16px;
   font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.25;
-  padding: 0 38px 0 14px;
+  padding: 0 28px 0 10px;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23163822' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 13px center;
-  background-size: 16px 16px;
+  background-position: right 9px center;
+  background-size: 14px 14px;
   box-shadow: 0 2px 8px rgba(8, 20, 12, 0.16);
 }
 @media (min-width: 768px) {
   html[data-ba-v2="1"] [data-a11y-scale-root] main form[data-ba-hero-dock="1"] select.ba-hero-dock-select {
     font-size: 14.5px;
+    letter-spacing: 0;
     min-height: 48px;
     height: 48px;
+    padding: 0 38px 0 14px;
+    background-position: right 13px center;
+    background-size: 16px 16px;
   }
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] main form[data-ba-hero-dock="1"] select.ba-hero-dock-select:focus {
@@ -5926,12 +5931,14 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main form[data-ba-hero-dock="1"] but
 
 /* 3. Asymmetric 28px single-corner breakout split photos (Who We Are, Lead Guide, SplitFeature) */
 html[data-ba-v2="1"] [data-ba-breakout-photo="left"],
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-split-photo][data-lk-split-side="left"] {
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] section:not([data-lk-hero-section]) [data-lk-split] [data-lk-split-photo].relative.overflow-hidden.rounded-md[data-lk-split-side="left"],
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-split] [data-lk-split-photo][data-lk-split-side="left"] {
   border-radius: 0 28px 0 0;
   box-shadow: 0 20px 46px rgba(10, 24, 15, 0.16);
 }
 html[data-ba-v2="1"] [data-ba-breakout-photo="right"],
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-split-photo][data-lk-split-side="right"] {
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] section:not([data-lk-hero-section]) [data-lk-split] [data-lk-split-photo].relative.overflow-hidden.rounded-md[data-lk-split-side="right"],
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-split] [data-lk-split-photo][data-lk-split-side="right"] {
   border-radius: 28px 0 0 0;
   box-shadow: 0 20px 46px rgba(10, 24, 15, 0.16);
 }
