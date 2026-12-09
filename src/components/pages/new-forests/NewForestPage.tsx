@@ -5,7 +5,6 @@ import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { recreationArea } from '@/lib/schema'
-import { siteSettings } from '@/content/defaults/site'
 import type { Blurb, PropertyContent, Section } from '@/content/types'
 import { newForestRobots } from '@/data/new-forests'
 import {
@@ -134,7 +133,7 @@ function Block({ id, section, items }: { id: string; section: Section; items: Bl
  */
 export default function NewForestPage({ content, path }: { content: PropertyContent; path: string }) {
   const { sections, ctas } = content
-  const phone = content.phone ?? siteSettings.phone
+  const phone = content.phone
   const heroCta = ctas.hero
   const closing = ctas.book ?? ctas.reserve ?? ctas.recreationGov ?? ctas.hero
   const back = ctas.footerBack ?? ctas.footerExperiences

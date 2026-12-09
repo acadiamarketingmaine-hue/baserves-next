@@ -6,7 +6,7 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import {ORIGIN, recreationArea, faq } from '@/lib/schema'
 import { PARK_FAQS } from '@/content/park-faqs'
-import { getPropertyContent, getSiteSettings } from '@/content'
+import { getPropertyContent } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
@@ -60,9 +60,8 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 // CTAs rather than picking a winner.
 export default async function YankeeSpringsPage() {
   const content = (await getPropertyContent(SLUG))!
-  const settings = await getSiteSettings()
   const { sections, ctas } = content
-  const phone = content.phone ?? settings.phone
+  const phone = content.phone
 
   const subProperties = sections.subProperties.items ?? []
   const lodging = sections.lodging.items ?? []

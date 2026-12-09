@@ -1,14 +1,14 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import type { Cta } from '@/content'
 import { useBaV2 } from '@/lib/ba-preview'
 import Arrow from './Arrow'
 import { externalProps, telHref } from './styles'
 
-/** Non-property corporate routes where ParentHeader already pins the booking CTA. */
-const CORPORATE_V2_NO_STICKY_PATHS = new Set(['/', '/about', '/pricing', '/contact', '/careers'])
+function isCorporatePhone(phone?: string): boolean {
+  return Boolean(phone && phone.replace(/\D/g, '').endsWith('2073077903'))
+}
 
 export interface StickyBookingProps {
   /** Short name shown in the desktop pill, e.g. "Long Lake". */
@@ -50,8 +50,11 @@ const BAR_LIFT_V2 = 'calc(68px + env(safe-area-inset-bottom, 0px))'
  */
 export default function StickyBooking({ name, cta, phone, mobileBar = true }: StickyBookingProps) {
   const isV2 = useBaV2()
-  const pathname = usePathname()
-  const suppressDesktopV2 = isV2 && (!mobileBar || CORPORATE_V2_NO_STICKY_PATHS.has(pathname || ''))
+  // In v2, every page already pins a sticky header with the primary booking CTA;
+  // suppress the redundant floating desktop pill across all v2 pages (zero-diff parity).
+  const suppressDesktopV2 = isV2
+  // Never display BA Services' Bangor corporate number as a park/property phone button in v2.
+  const effectivePhone = isV2 && mobileBar && isCorporatePhone(phone) ? undefined : phone
   const [desktopShown, setDesktopShown] = useState(false)
   const [phoneShown, setPhoneShown] = useState(false)
   const [isMobileViewport, setIsMobileViewport] = useState(false)
@@ -250,11 +253,11 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
         className="lk-sticky lk-sticky--top fixed right-6 z-40 hidden items-center gap-1 rounded-full bg-lake-paper/[0.97] py-1.5 pl-5 pr-1.5 text-lake-ink shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] ring-1 ring-lake-line md:flex"
       >
         <span data-lk-sticky-name="" className="mr-2 font-lake-serif text-[18px] leading-none">{name}</span>
-        {phone && (
+        {effectivePhone && (
           <a
             data-lk-sticky-phone=""
-            href={telHref(phone)}
-            aria-label={`Call ${phone}`}
+            href={telHref(effectivePhone)}
+            aria-label={`Call ${effectivePhone}`}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full text-lake-ink transition-colors hover:bg-lake-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
           >
             {phoneIcon}
@@ -290,14 +293,14 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
             {...externalProps(href)}
             className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-lake-spruce px-4 text-[15px] font-semibold text-lake-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
           >
-            Book Your Stay
+            {isV2 ? cta.label : 'Book Your Stay'}
             <Arrow className="h-4 w-4" />
           </a>
-          {phone && (
+          {effectivePhone && (
             <a
               data-lk-sticky-phone=""
-              href={telHref(phone)}
-              aria-label={`Call ${phone}`}
+              href={telHref(effectivePhone)}
+              aria-label={`Call ${effectivePhone}`}
               className="inline-flex h-11 w-12 shrink-0 items-center justify-center rounded-full border border-lake-ink/25 text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
             >
               {phoneIcon}

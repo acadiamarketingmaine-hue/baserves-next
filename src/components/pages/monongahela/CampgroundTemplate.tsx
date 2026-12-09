@@ -29,7 +29,7 @@ import { siblingsFor } from '@/data/experience-links'
 
 export interface CampgroundTemplateProps {
   content: PropertyContent
-  phone: string
+  phone?: string
   siblings: SiblingCampground[]
 }
 

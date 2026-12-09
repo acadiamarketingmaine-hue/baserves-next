@@ -23,9 +23,13 @@ import {
 import { siblingsFor } from '@/data/experience-links'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
-// The company number shown on every property in this template's sidebar
-// ("Call +1 207 307-7903"), unchanged.
-const COMPANY_PHONE = '+1 207 307-7903'
+// Only display verified property-specific local phone numbers (never BA corporate Bangor line).
+const EXPERIENCE_PHONES: Record<string, string> = {
+  'canal-bridge': '207.935.2286',
+  'corinth-recreation-area': '205-300-1463',
+  'clear-creek-recreation-area': '205-300-1463',
+  'burlingame-state-park': '(401) 322-7337',
+}
 
 // Experience data - will be replaced with Sanity CMS
 const experiences: Record<string, any> = {
@@ -216,6 +220,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
     label: humanizeStatKey(key),
   }))
   const bookCta = { label: 'Book Your Stay', url: experience.bookingUrl, kind: 'booking' as const }
+  const propertyPhone = EXPERIENCE_PHONES[params.slug]
   const galleryPhotos = (experience.gallery as string[]).map((src, i) => ({
     src,
     alt: `${experience.name} gallery image ${i + 1}`,
@@ -240,7 +245,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
             name: experience.name,
             description: experience.longDescription?.split('\n\n')[0] || experience.description,
             image: experience.image,
-            telephone: COMPANY_PHONE,
+            telephone: propertyPhone,
             campground: true,
             amenities: experience.features as string[],
           }),
@@ -257,7 +262,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
             title: experience.name,
             text: experience.description,
             cta: bookCta,
-            phone: COMPANY_PHONE,
+            phone: propertyPhone,
           }}
         />
 
@@ -315,12 +320,12 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
           heading={experience.name}
           text={`Book your stay and experience everything ${experience.name} has to offer.`}
           primary={bookCta}
-          phone={COMPANY_PHONE}
+          phone={propertyPhone}
           availability={{ place: experience.name }}
           placeName={experience.name}
           siblings={siblingsFor(`/experiences/${params.slug}`)}
         />
-        <StickyBooking name={experience.name} cta={bookCta} phone={COMPANY_PHONE} />
+        <StickyBooking name={experience.name} cta={bookCta} phone={propertyPhone} />
       </LakesideShell>
 
       <Footer />

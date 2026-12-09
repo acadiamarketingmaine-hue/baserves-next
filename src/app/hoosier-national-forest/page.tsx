@@ -6,7 +6,7 @@ import { PageSchema } from '@/components/SchemaMarkup'
 import { PARK_STATE_HUB } from '@/content/related-parks'
 import { ORIGIN, recreationArea, faq } from '@/lib/schema'
 import { PARK_FAQS } from '@/content/park-faqs'
-import { getPropertyContent, getSiteSettings } from '@/content'
+import { getPropertyContent } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
@@ -56,9 +56,8 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 export default async function HoosierNationalForestPage() {
   const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
-  const settings = await getSiteSettings()
   const { sections, ctas } = content
-  const phone = content.phone ?? settings.phone
+  const phone = content.phone
 
   const recreationAreas = sections.recreationAreas.items ?? []
   const activities = sections.activities.items ?? []

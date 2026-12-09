@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { og } from '@/lib/seo'
-import { getPropertyContent, getSiteSettings } from '@/content'
+import { getPropertyContent } from '@/content'
 import CampgroundTemplate from '@/components/pages/monongahela/CampgroundTemplate'
 import { getSiblingCampgrounds } from '@/components/pages/monongahela/siblings'
 
@@ -33,8 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function JessJudyGroupCampgroundPage() {
   const content = (await getPropertyContent(SLUG))!
-  const [settings, siblings] = await Promise.all([getSiteSettings(), getSiblingCampgrounds(SLUG)])
-  const phone = content.phone ?? settings.phone
+  const siblings = await getSiblingCampgrounds(SLUG)
+  const phone = content.phone
 
   return <CampgroundTemplate content={content} phone={phone} siblings={siblings} />
 }

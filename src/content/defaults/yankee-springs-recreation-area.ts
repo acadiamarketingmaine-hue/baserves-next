@@ -18,6 +18,7 @@ export const yankeeSpringsRecreationArea: PropertyContent = {
   name: 'Yankee Springs Recreation Area',
   tagline: 'Michigan Recreation Area',
   locationLine: 'Barry County, Michigan',
+  phone: '616-644-9459',
   summary:
     'Explore Yankee Springs Recreation Area in Barry County, Michigan. 5,200+ acres, 200+ campsites, 30+ miles of trails, historic CCC cabins, and year-round outdoor recreation.',
   seo: {

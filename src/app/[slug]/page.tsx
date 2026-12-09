@@ -6,7 +6,7 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { PARK_STATE_HUB } from '@/content/related-parks'
 import { ORIGIN, faq, recreationArea } from '@/lib/schema'
-import { getPropertyContent, getSiteSettings, SLUG_TEMPLATE_SLUGS } from '@/content'
+import { getPropertyContent, SLUG_TEMPLATE_SLUGS } from '@/content'
 import { PARK_FAQS } from '@/content/park-faqs'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
@@ -80,8 +80,7 @@ export default async function LocationPage({ params }: { params: { slug: string 
 
   if (!content) notFound()
 
-  const settings = await getSiteSettings()
-  const phone = content.phone ?? settings.phone
+  const phone = content.phone
   const built = content.stats.find((s) => s.key === 'built')
   const facts = content.stats.filter((s) => s.key !== 'built')
   const faqs = PARK_FAQS[params.slug] ?? []

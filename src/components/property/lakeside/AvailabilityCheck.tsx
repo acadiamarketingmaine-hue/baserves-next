@@ -3,14 +3,16 @@
 import { useId, useState } from 'react'
 import Arrow from './Arrow'
 import {
-  COMPANY_PHONE_DISPLAY,
-  COMPANY_PHONE_E164,
   bookingFormTarget,
   bookingUrlFor,
   nightsBetween,
   todayISO,
 } from '@/lib/booking'
-import { pillPrimary } from './styles'
+import { pillPrimary, telHref } from './styles'
+
+function isCorporatePhone(phone?: string): boolean {
+  return Boolean(phone && phone.replace(/\D/g, '').endsWith('2073077903'))
+}
 
 export interface AvailabilityCheckProps {
   /** The page's real booking destination (its location path is the prefill). */
@@ -125,6 +127,8 @@ export default function AvailabilityCheck({ bookingUrl, phone, place, className 
     </p>
   )
 
+  const propertyPhone = phone && !isCorporatePhone(phone) ? phone : undefined
+
   const footer = (
     <>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -139,15 +143,17 @@ export default function AvailabilityCheck({ bookingUrl, phone, place, className 
             <Arrow className="h-4 w-4" />
           </a>
         )}
-        <p className="text-[14px] leading-snug text-lake-mute">
-          Prefer to talk it through?{' '}
-          <a
-            href={`tel:${COMPANY_PHONE_E164}`}
-            className="font-medium text-lake-ink underline decoration-1 underline-offset-4 hover:decoration-lake-ink"
-          >
-            Call {phone ?? COMPANY_PHONE_DISPLAY}
-          </a>
-        </p>
+        {propertyPhone && (
+          <p className="text-[14px] leading-snug text-lake-mute">
+            Prefer to talk it through?{' '}
+            <a
+              href={telHref(propertyPhone)}
+              className="font-medium text-lake-ink underline decoration-1 underline-offset-4 hover:decoration-lake-ink"
+            >
+              Call {propertyPhone}
+            </a>
+          </p>
+        )}
       </div>
       <p className="mt-3 text-[13px] leading-snug text-lake-mute">
         You confirm dates and availability on the next step.

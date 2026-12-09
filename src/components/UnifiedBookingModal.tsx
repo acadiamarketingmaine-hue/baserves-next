@@ -321,7 +321,15 @@ export default function UnifiedBookingModal() {
         )
       }
       if (!matchedItem && opts?.unitSlug) {
-        matchedItem = targetItems.find((i) => i.unitSlug === opts.unitSlug)
+        const needle = opts.unitSlug.trim().toLowerCase()
+        const slugified = needle.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+        matchedItem = targetItems.find(
+          (i) =>
+            i.unitSlug?.toLowerCase() === needle ||
+            i.unitSlug?.toLowerCase() === slugified ||
+            i.title.trim().toLowerCase() === needle ||
+            i.title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === slugified,
+        )
       }
 
       const resolvedCategory =
@@ -448,6 +456,40 @@ export default function UnifiedBookingModal() {
         return
       }
       const target = event.target as HTMLElement | null
+
+      // Intercept escape.baserves.com/embed/widget.js Book Direct clicks
+      // (.baserves-book-btn "Learn More" & .baserves-image-wrapper photo click)
+      // in capture phase so widget.js's legacy Airbnb iframe modal never opens in v2;
+      // instead open the Whitewater 2-column checkout modal pre-selected to that exact unit.
+      const widgetRoot = target?.closest?.('.baserves-widget') as HTMLElement | null
+      if (
+        widgetRoot &&
+        document.documentElement.getAttribute('data-ba-v2') === '1' &&
+        !target?.closest?.('.baserves-nav-btn, .baserves-dot') &&
+        (target?.closest?.('.baserves-book-btn') || target?.closest?.('.baserves-image-wrapper'))
+      ) {
+        event.preventDefault()
+        event.stopPropagation()
+        event.stopImmediatePropagation()
+        document.querySelectorAll('.baserves-iframe-overlay').forEach((el) => el.remove())
+
+        const host = widgetRoot.closest('#chief-noonday-widget, #long-lake-widget') as HTMLElement | null
+        const hostId = (host?.id || widgetRoot.id || '').toLowerCase()
+        const cardText = (widgetRoot.textContent || '').toLowerCase()
+        const targetPark: UnifiedParkId =
+          hostId.includes('long-lake') || (!hostId.includes('chief-noonday') && cardText.includes('long lake'))
+            ? 'long-lake-outdoor-center'
+            : 'chief-noonday-outdoor-center'
+        const unitTitle = widgetRoot.querySelector('h3')?.textContent?.trim() || undefined
+
+        openModalWithTarget({
+          parkId: targetPark,
+          unitSlug: unitTitle,
+          sourceUrl: `https://escape.baserves.com/${targetPark}`,
+        })
+        return
+      }
+
       const anchor = target?.closest?.('a[href]') as HTMLAnchorElement | null
       if (!anchor || isDirectBypass(anchor)) return
 

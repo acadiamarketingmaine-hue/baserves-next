@@ -6,7 +6,7 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { PARK_STATE_HUB } from '@/content/related-parks'
 import { ORIGIN, faq, recreationArea } from '@/lib/schema'
-import { getPropertyContent, getSiteSettings } from '@/content'
+import { getPropertyContent } from '@/content'
 import { PARK_FAQS } from '@/content/park-faqs'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
@@ -86,8 +86,7 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 export default async function LongLakePage() {
   const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
-  const settings = await getSiteSettings()
-  const phone = content.phone ?? settings.phone
+  const phone = content.phone
   const { sections, ctas } = content
 
   const established = content.stats.find((s) => s.key === 'established')

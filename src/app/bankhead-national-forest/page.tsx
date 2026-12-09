@@ -6,7 +6,7 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { PARK_STATE_HUB } from '@/content/related-parks'
 import { ORIGIN, recreationArea } from '@/lib/schema'
-import { getPropertyContent, getSiteSettings } from '@/content'
+import { getPropertyContent } from '@/content'
 import NoticeBanner from '@/content/NoticeBanner'
 import {
   CardRow,
@@ -70,9 +70,8 @@ const block = 'pb-14 md:pb-24 lg:pb-[120px]'
 export default async function BankheadNationalForestPage() {
   const stateHub = PARK_STATE_HUB[SLUG]
   const content = (await getPropertyContent(SLUG))!
-  const settings = await getSiteSettings()
   const { sections, ctas } = content
-  const rangerPhone = ctas.rangerPhone?.label ?? settings.phone
+  const rangerPhone = ctas.rangerPhone?.label ?? '205-300-1463'
 
   const campgrounds = sections.campgrounds.items ?? []
   const recreationAreas = sections.otherRecreationAreas.items ?? []
