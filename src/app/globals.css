@@ -2463,7 +2463,7 @@ html[data-ba-v2="1"] [data-ba-faq-lead] {
 html[data-ba-v2="1"] [data-ba-faq-grid] {
   gap: 24px;
 }
-html[data-ba-v2="1"] [data-ba-faq-item] {
+html[data-ba-v2="1"] [data-lakeside] article[data-ba-faq-item] {
   border-radius: 0;
   border: 1px solid #d7ddd9;
   border-top: 2px solid #163822;
@@ -2561,10 +2561,10 @@ html[data-ba-v2="1"] [data-ba-pricing-page] section:not([data-ba-hero]):not([dat
 html[data-ba-v2="1"] [data-lakeside] section[data-ba-pricing-reserves] {
   background-color: #ffffff;
 }
-html[data-ba-v2="1"] [data-ba-pricing-showcase] > ul {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-pricing-showcase] > ul {
   border-top: 1px solid #1c2520;
 }
-html[data-ba-v2="1"] [data-ba-pricing-showcase] > ul > li {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-pricing-showcase] > ul > li {
   border-bottom: 1px solid #d7ddd9;
 }
 html[data-ba-v2="1"] [data-ba-pricing-showcase] .lk-zoom {
@@ -2654,11 +2654,11 @@ html[data-ba-v2="1"] [data-ba-rate-board] h3 {
   font-weight: 400;
   color: #163822;
 }
-html[data-ba-v2="1"] [data-ba-rate-board] dl {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-rate-board] dl {
   border-top: 1px solid #1c2520;
   margin-top: 20px;
 }
-html[data-ba-v2="1"] [data-ba-rate-row] {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-rate-row] {
   border-bottom: 1px solid #d7ddd9;
   padding-block: 16px;
 }
@@ -2701,7 +2701,7 @@ html[data-ba-v2="1"] a[data-ba-pricing-other-link] {
   text-underline-offset: 6px;
   text-decoration-color: #163822;
 }
-html[data-ba-v2="1"] [data-ba-pricing-other] {
+html[data-ba-v2="1"] [data-lakeside] div[data-ba-pricing-other] {
   border-top: 1px solid #1c2520;
   padding-top: 32px;
   margin-top: 48px;
@@ -2727,7 +2727,7 @@ html[data-ba-v2="1"] [data-lakeside] section[data-ba-pricing-faq].bg-white {
 html[data-ba-v2="1"] [data-ba-pricing-faq-col] {
   max-width: 720px;
 }
-html[data-ba-v2="1"] [data-ba-pricing-faq-col] .divide-y {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-pricing-faq-col] .divide-y {
   border-top: 1px solid #1c2520;
   border-bottom: 1px solid #d7ddd9;
 }
@@ -2742,9 +2742,9 @@ html[data-ba-v2="1"] [data-ba-pricing-faq-col] .divide-y p {
   line-height: 28px;
   color: #323234;
 }
-html[data-ba-v2="1"] [data-ba-pricing-page] section[aria-label] a.group.rounded-md {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-pricing-page] section[aria-label] a.group.rounded-md {
   border-radius: 0;
-  border-color: #d7ddd9;
+  border: 1px solid #d7ddd9;
   border-top: 2px solid #163822;
   box-shadow: none;
 }
@@ -2922,6 +2922,12 @@ html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):no
   text-decoration-color: #163822;
 }
 @media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) ol[class*="md:grid-cols-2"]:not([class*="lg:grid-cols-3"]) > li[class*="border"]:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) ol[class*="md:grid-cols-2"]:not([class*="lg:grid-cols-3"]) > li[class*="border"]:last-child:nth-child(odd) p {
+    max-width: 760px;
+  }
   html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) ol > li[class*="border"] h3,
   html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) .grid > :is(div, article)[class*="rounded-"][class*="border"]:not(.lk-card) h3 {
     font-size: 26px;
