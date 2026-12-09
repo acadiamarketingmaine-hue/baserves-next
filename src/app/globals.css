@@ -1164,3 +1164,76 @@ html[data-ba-v2="1"] [data-reader-pill] p {
 html[data-ba-v2="1"] [data-reader-pill] p span {
   color: #fff;
 }
+
+/* PDF viewer (PdfViewerModal.tsx), collection design only: the dialog
+   family's square panel and ink header with the gold rule, gold Download,
+   outlined Open in New Tab, square close. Same controls. */
+html[data-ba-v2="1"] [data-pdf-modal] {
+  z-index: 10000;
+  background: rgba(28, 37, 32, 0.75);
+  backdrop-filter: none;
+}
+html[data-ba-v2="1"] [data-pdf-modal] > div {
+  border-radius: 0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+html[data-ba-v2="1"] [data-pdf-modal] > div > div:first-child {
+  background: #1c2520;
+  border-bottom: 3px solid #c9a227;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+html[data-ba-v2="1"] [data-pdf-modal] h2 {
+  color: #fff;
+  font-family: var(--font-lake-serif, Georgia), Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
+}
+html[data-ba-v2="1"] [data-pdf-modal] a,
+html[data-ba-v2="1"] [data-pdf-modal] button {
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-pdf-modal] a {
+  min-height: 40px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+html[data-ba-v2="1"] [data-pdf-modal] a[download] {
+  background: #c9a227;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-pdf-modal] a[download]:hover {
+  background: #dcb83a;
+}
+html[data-ba-v2="1"] [data-pdf-modal] a[target='_blank'],
+html[data-ba-v2="1"] [data-pdf-modal] button[aria-label='Close PDF viewer'] {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+html[data-ba-v2="1"] [data-pdf-modal] a[target='_blank']:hover,
+html[data-ba-v2="1"] [data-pdf-modal] button[aria-label='Close PDF viewer']:hover {
+  background: #fff;
+  color: #1c2520;
+}
+
+/* Property photo viewer (lakeside/Gallery.tsx), collection design only:
+   square outlined controls and a gold counter. Same controls. */
+html[data-ba-v2="1"] .lk-lightbox button {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+html[data-ba-v2="1"] .lk-lightbox button:hover {
+  background: #fff;
+  color: #1c2520;
+  border-color: #fff;
+}
+html[data-ba-v2="1"] .lk-lightbox > div:first-child > p {
+  color: #e2c25a;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
