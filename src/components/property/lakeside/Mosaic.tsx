@@ -27,8 +27,14 @@ export default function Mosaic({ photos, caption, className = '' }: MosaicProps)
             className="object-cover"
           />
         </div>
-        {small.map((photo) => (
-          <div key={photo.src} data-reveal="wipe" data-lk-mosaic-tile="small" className="lk-zoom relative aspect-[170/200] overflow-hidden rounded-md md:aspect-[4/3] lg:aspect-auto">
+        {small.map((photo, idx) => (
+          <div
+            key={photo.src}
+            data-reveal="wipe"
+            data-lk-mosaic-tile="small"
+            data-lk-mosaic-slot={idx === 0 ? 'top-right' : 'bottom-right'}
+            className="lk-zoom relative aspect-[170/200] overflow-hidden rounded-md md:aspect-[4/3] lg:aspect-auto"
+          >
             <Image
               src={photo.src}
               alt={photo.alt}

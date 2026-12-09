@@ -1,0 +1,339 @@
+/* ------------------------------------------------------------------
+   Superfusion Pillar 2: Organic Curvature SVG Section Borders &
+   Asymmetric Curved Scenic Photo Frames (v2-only).
+
+   Strictly gated under html[data-ba-v2="1"] so ?v=1 stays pixel-identical.
+   Corporate B2B tables, IntroFacts <dl> ledgers, RuledRows PDF download
+   rows, and OfficialDisclosure remain razor-sharp 0px architectural frames.
+   ------------------------------------------------------------------ */
+
+/* Hide TerrainDivider completely when ?v=1 is active */
+.ba-terrain-divider,
+[data-ba-terrain-divider] {
+  display: none;
+}
+
+/* Reveal TerrainDivider under v2 with gap-free -1px overlap at all DPRs */
+html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider] {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  font-size: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider] .ba-terrain-divider__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mountain-horizon & river-bend height cadence: 36px mobile / 52px desktop */
+html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider="mountain-horizon"],
+html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider="river-bend"] {
+  height: 36px;
+}
+
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider="mountain-horizon"],
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider="river-bend"] {
+    height: 52px;
+  }
+}
+
+/* Canyon-arch height cadence crowning ClosingCta: 32px mobile / 48px desktop */
+html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider="canyon-arch"] {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 32px;
+}
+
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider="canyon-arch"] {
+    height: 48px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   1. HeritageBand: seamless mountain-horizon top & river-bend bottom
+      bridging the continuous light topo canvas into deep forest #163822
+      textured with faint BA topographic elevation contours.
+   ------------------------------------------------------------------ */
+
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] {
+  background-color: transparent;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] [data-ba-terrain-divider][data-ba-divider-pos="top"] {
+  margin-bottom: -1px;
+  --ba-divider-fill: #163822;
+  --ba-divider-mid: rgba(22, 56, 34, 0.2);
+}
+
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] [data-ba-terrain-divider][data-ba-divider-pos="bottom"] {
+  margin-top: -1px;
+  --ba-divider-fill: #163822;
+  --ba-divider-mid: rgba(22, 56, 34, 0.14);
+}
+
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] [data-lk-heritage-body] {
+  position: relative;
+  background-color: #163822;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200' viewBox='0 0 1600 1200' fill='none' stroke='%23ffffff' stroke-opacity='0.075' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M-80 180C110 80 260 220 460 150C660 80 790 260 1020 190C1250 120 1420 260 1680 180'/%3E%3Cpath d='M-80 320C140 215 315 385 555 295C795 205 965 395 1215 305C1410 235 1510 370 1680 320'/%3E%3Cpath d='M-80 560C165 455 355 625 605 533C845 445 1015 630 1265 543C1450 480 1540 605 1680 560'/%3E%3Cpath d='M-80 820C180 730 390 880 645 793C890 710 1065 880 1315 797C1485 740 1565 850 1680 820'/%3E%3Cpath d='M1040 315C1145 248 1315 262 1380 342C1442 418 1365 528 1235 546C1095 566 962 495 966 408C969 356 998 342 1040 315Z'/%3E%3Cpath d='M1098 352C1168 310 1282 320 1326 372C1368 422 1315 492 1226 504C1135 516 1046 470 1050 414C1052 380 1072 368 1098 352Z'/%3E%3Cpath d='M260 725C355 665 515 678 572 752C628 822 555 922 436 938C310 956 192 892 196 812C199 764 224 748 260 725Z'/%3E%3C/svg%3E");
+  background-size: 1440px 1080px;
+  background-repeat: repeat;
+  padding-top: 48px;
+  padding-bottom: 52px;
+}
+
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] [data-lk-heritage-body] {
+    padding-top: 76px;
+    padding-bottom: 84px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] [data-lk-heritage-body] {
+    padding-top: 96px;
+    padding-bottom: 104px;
+  }
+}
+
+/* HeritageBand asymmetric curved scenic photo frame (beats lakeside.css 0px reset) */
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] [data-lk-heritage-body] [data-lk-heritage-photo].rounded-md {
+  border-radius: 22px 0 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 48px -22px rgba(6, 16, 10, 0.55);
+}
+
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] [data-lk-heritage-body] [data-lk-heritage-photo].rounded-md::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 42px;
+  height: 42px;
+  border-top: 1.5px solid rgba(201, 162, 39, 0.72);
+  border-left: 1.5px solid rgba(201, 162, 39, 0.72);
+  border-top-left-radius: 14px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] [data-lk-heritage-body] [data-lk-heritage-photo].rounded-md {
+    border-radius: 28px 0 0 0;
+  }
+
+  html[data-ba-v2="1"] [data-lakeside] section[data-lk-heritage] [data-lk-heritage-body] [data-lk-heritage-photo].rounded-md::after {
+    width: 50px;
+    height: 50px;
+    border-top-left-radius: 20px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   2. ClosingCta: subtle canyon-arch horizon crowning scenic banners
+      with generous top padding so headings & buttons are never clipped.
+   ------------------------------------------------------------------ */
+
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing]:has([data-ba-terrain-divider="canyon-arch"]) {
+  padding-top: 84px;
+}
+
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing] [data-lk-closing-inner] {
+  position: relative;
+  z-index: 3;
+}
+
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing]:has([data-ba-terrain-divider="canyon-arch"]) {
+    padding-top: 112px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing]:has([data-ba-terrain-divider="canyon-arch"]) {
+    padding-top: 128px;
+  }
+}
+
+/* Match preceding tint band on non-property corporate/guide pages */
+html[data-ba-v2="1"]:not(:has([data-ba-property-header="1"])) [data-lakeside] section.bg-lake-tint + section[data-lk-closing] [data-ba-terrain-divider="canyon-arch"] {
+  --ba-divider-fill: #f5f6f5;
+}
+
+html[data-ba-v2="1"] [data-lakeside] section.bg-lake-spruce:not([data-lk-heritage]) + section[data-lk-closing] [data-ba-terrain-divider="canyon-arch"] {
+  --ba-divider-fill: #163822;
+}
+
+/* ------------------------------------------------------------------
+   3. Lakeside Hero Bottom Edge: crisp white/paper organic river-horizon
+      curve (18px mobile / 28px desktop) overlapping the bottom of the
+      hero photo, strictly below [data-lk-hero-frame] padding so zero
+      hero copy, breadcrumb, scroll chevron, or BookingCard is touched.
+   ------------------------------------------------------------------ */
+
+html[data-ba-v2="1"] [data-lakeside] [data-lk-hero-section]:not(:has(+ section.bg-lake-spruce)):not(:has(+ section.bg-lake-ink)) {
+  position: relative;
+}
+
+html[data-ba-v2="1"] [data-lakeside] [data-lk-hero-section]:not(:has(+ section.bg-lake-spruce)):not(:has(+ section.bg-lake-ink)) [data-lk-hero-frame] {
+  position: relative;
+  z-index: 3;
+}
+
+html[data-ba-v2="1"] [data-lakeside] [data-lk-hero-section]:not(:has(+ section.bg-lake-spruce)):not(:has(+ section.bg-lake-ink))::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 18px;
+  z-index: 2;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 28' preserveAspectRatio='none'%3E%3Cpath d='M-4,29 L-4,12 C240,24 480,25 720,20 C980,15 1210,7 1444,15 L1444,29 Z' fill='%23ffffff'/%3E%3Cpath d='M-12,7.5 C240,19.5 480,20.5 720,15.5 C980,10.5 1210,2.5 1452,10.5' fill='none' stroke='%23c9a227' stroke-opacity='0.52' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-hero-section]:not(:has(+ section.bg-lake-spruce)):not(:has(+ section.bg-lake-ink))::after {
+    height: 28px;
+  }
+
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] {
+    padding-bottom: 76px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] {
+    padding-bottom: 88px;
+  }
+}
+
+@media (max-width: 767px) {
+  html[data-ba-v2="1"]:not(:has([data-pro-cookie])) [data-lakeside] [data-lk-shared-hero] {
+    padding-bottom: 68px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   4. Mosaic Asymmetric Curved Scenic Photo Frames (Yosemite-inspired
+      single-corner geometry with crisp forest hairline & subtle gold
+      corner contour accent). Higher specificity beats lakeside.css
+      0px global reset cleanly without affecting B2B tables or ledgers.
+   ------------------------------------------------------------------ */
+
+html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile].lk-zoom {
+  border: 1px solid rgba(22, 56, 34, 0.14);
+  box-shadow: 0 14px 34px -22px rgba(14, 34, 21, 0.28);
+}
+
+html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="large"].lk-zoom {
+  border-radius: 22px 0 0 0;
+}
+
+html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="small"][data-lk-mosaic-slot="top-right"].lk-zoom {
+  border-radius: 0 20px 0 0;
+}
+
+html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="small"][data-lk-mosaic-slot="bottom-right"].lk-zoom {
+  border-radius: 0 0 20px 0;
+}
+
+/* Subtle gold corner contour keyline accent inside curved outer corners */
+html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="large"].lk-zoom::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 40px;
+  height: 40px;
+  border-top: 1.5px solid rgba(201, 162, 39, 0.72);
+  border-left: 1.5px solid rgba(201, 162, 39, 0.72);
+  border-top-left-radius: 14px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="small"][data-lk-mosaic-slot="top-right"].lk-zoom::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 32px;
+  height: 32px;
+  border-top: 1.5px solid rgba(201, 162, 39, 0.68);
+  border-right: 1.5px solid rgba(201, 162, 39, 0.68);
+  border-top-right-radius: 12px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="small"][data-lk-mosaic-slot="bottom-right"].lk-zoom::after {
+  content: '';
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  width: 32px;
+  height: 32px;
+  border-bottom: 1.5px solid rgba(201, 162, 39, 0.68);
+  border-right: 1.5px solid rgba(201, 162, 39, 0.68);
+  border-bottom-right-radius: 12px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="large"].lk-zoom {
+    border-radius: 32px 0 0 0;
+  }
+
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="small"][data-lk-mosaic-slot="top-right"].lk-zoom {
+    border-radius: 0 28px 0 0;
+  }
+
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="small"][data-lk-mosaic-slot="bottom-right"].lk-zoom {
+    border-radius: 0 0 28px 0;
+  }
+
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="large"].lk-zoom::after {
+    top: 12px;
+    left: 12px;
+    width: 52px;
+    height: 52px;
+    border-top-left-radius: 22px;
+  }
+
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="small"][data-lk-mosaic-slot="top-right"].lk-zoom::after {
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-top-right-radius: 19px;
+  }
+
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-mosaic] [data-lk-mosaic-grid] [data-lk-mosaic-tile="small"][data-lk-mosaic-slot="bottom-right"].lk-zoom::after {
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-bottom-right-radius: 19px;
+  }
+}

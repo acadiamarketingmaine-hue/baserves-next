@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Cta, Photo } from '@/content'
 import ActionSymbol from '@/components/ActionSymbol'
+import TerrainDivider from '@/components/superfusion/TerrainDivider'
 import AvailabilityCheck from './AvailabilityCheck'
 import SectionBridge from './SectionBridge'
 import { externalProps, pillGhost, pillGhostLight, pillLight, pillPrimary, telHref } from './styles'
@@ -60,6 +61,7 @@ export default function ClosingCta({
       // photo-less closing section gets a spruce band on desktop instead.
       className={`relative isolate overflow-hidden py-14 md:flex md:min-h-[640px] md:items-center md:py-24 ${photo ? '' : 'md:bg-lake-spruce'}`}
     >
+      <TerrainDivider variant="canyon-arch" position="top" />
       {photo && (
         <div data-lk-closing-bg="" className="absolute inset-0 -z-10 hidden overflow-hidden md:block">
           {/* Spare photo above and below for the scrubbed parallax. */}

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { lakeSans, lakeSerif } from './fonts'
 import LakesideMotion from './LakesideMotion'
 import './lakeside.css'
+import '@/components/superfusion/curvature.css'
 
 /*
  * Runs before the hero is parsed, so the hero words can start hidden and rise
