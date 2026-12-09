@@ -710,35 +710,116 @@ html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-b
   }
 }
 
-/* The floating booking pill takes the block shape as well, so its square
-   gold button does not sit inside a capsule. */
-html[data-ba-v2="1"] .lk-sticky--top {
+/* Architectural v2 design tokens (Delaware North grammar in BA forest palette).
+   Scoped strictly to html[data-ba-v2="1"] so ?v=1 stays untouched. */
+html[data-ba-v2="1"] {
+  --ba-v2-brand: #163822;
+  --ba-v2-brand-hover: #0f2918;
+  --ba-v2-ink: #1c2520;
+  --ba-v2-canvas: #ffffff;
+  --ba-v2-tint: #f5f6f5;
+  --ba-v2-line: rgba(28, 37, 32, 0.14);
+  --ba-v2-line-solid: #d7ddd9;
+  --ba-v2-radius: 0px;
+}
+
+/* The floating booking bar takes 0px architectural edges in v2. */
+html[data-ba-v2="1"] .lk-sticky--top,
+html[data-ba-v2="1"] .lk-sticky--bar {
   border-radius: 0;
 }
 
-/* Buttons follow the collection's block style: square, uppercase, accent
-   gold with ink text (6.6:1). Applies to the pill buttons the pages already
-   use; the floating widgets sit outside [data-a11y-scale-root] and keep
-   their own look. Outlined buttons keep their outline and lose the pill. */
-html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["] {
+/* Mobile chat dock clears both --ba-bookbar-lift and --ba-banner-lift so it
+   never collides with the mobile StickyBooking bar when the cookie banner is
+   closed (ProSiteWidgets resets --ba-banner-lift to 0px). */
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] [data-assistant-dock] {
+    bottom: max(
+      calc(0.5rem + env(safe-area-inset-bottom, 0px)),
+      var(--ba-bookbar-lift, 0px),
+      var(--ba-banner-lift, 0px)
+    );
+  }
+}
+
+/* Inner-page buttons follow Delaware North's restrained architectural grammar
+   in BA brand colors: 0px corners, uppercase 14px medium tracking 0.08em,
+   BA forest green (#163822) primary, crisp white (#ffffff) light buttons on
+   dark/photo surfaces, and 1px square ghost buttons. Floating widgets sit
+   outside [data-a11y-scale-root] and keep their own styling. */
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["],
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).rounded-full.bg-lake-spruce,
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).rounded-full.bg-lake-paper {
   border-radius: 0;
+  min-height: 44px;
+  padding-block: 0.625rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 13px;
-  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  font-weight: 500;
 }
-html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["]:is([class*="bg-lake-spruce"], [class*="bg-lake-paper"]) {
-  background-color: #c9a227;
-  color: #1c2520;
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["].bg-lake-spruce,
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).rounded-full.bg-lake-spruce {
+  background-color: #163822;
+  color: #ffffff;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["]:is([class*="bg-lake-spruce"], [class*="bg-lake-paper"]):hover {
-  background-color: #dcb83a;
-  color: #1c2520;
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["].bg-lake-spruce:not(:disabled):hover,
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).rounded-full.bg-lake-spruce:not(:disabled):hover {
+  background-color: #0f2918;
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["].bg-lake-paper,
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).rounded-full.bg-lake-paper {
+  background-color: #ffffff;
+  color: #163822;
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["].bg-lake-paper:not(:disabled):hover,
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).rounded-full.bg-lake-paper:not(:disabled):hover {
+  background-color: #f0f3f1;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["].border {
+  border-radius: 0;
+  border-width: 1px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"]:is([class*="min-h-[48px]"], [class*="min-h-[56px]"]) {
+  min-height: 48px;
+}
+html[data-ba-v2="1"] .btn-primary,
+html[data-ba-v2="1"] .btn-secondary,
+html[data-ba-v2="1"] .btn-outline-white {
+  border-radius: 0;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-ba-v2="1"] .btn-primary {
+  background: #163822;
+  color: #ffffff;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] .btn-primary:hover {
+  background: #0f2918;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] .btn-secondary,
+html[data-ba-v2="1"] .btn-outline-white {
+  border-width: 1px;
 }
 @media (max-width: 640px) {
-  html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["] {
-    letter-spacing: 0.05em;
-    font-size: 12.5px;
+  html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["],
+  html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).rounded-full.bg-lake-spruce,
+  html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).rounded-full.bg-lake-paper {
+    letter-spacing: 0.06em;
+    font-size: 13px;
     padding-inline: 1rem;
     text-align: center;
   }

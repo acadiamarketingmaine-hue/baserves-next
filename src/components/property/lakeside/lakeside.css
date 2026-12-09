@@ -82,7 +82,8 @@
 .lk-sticky--top[data-shown='false'] {
   transform: translateY(-8px);
 }
-.lk-sticky--bottom[data-shown='false'] {
+.lk-sticky--bottom[data-shown='false'],
+.lk-sticky--bar[data-shown='false'] {
   transform: translateY(12px);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -96,9 +97,147 @@
     transition: opacity 0.2s ease;
   }
   .lk-sticky--top[data-shown='false'],
-  .lk-sticky--bottom[data-shown='false'] {
+  .lk-sticky--bottom[data-shown='false'],
+  .lk-sticky--bar[data-shown='false'] {
     transform: none;
   }
+}
+
+/* ------------------------------------------------------------------
+   v2 architectural overrides (Delaware North shell in BA palette).
+   Strictly gated under html[data-ba-v2="1"] so ?v=1 stays untouched.
+   ------------------------------------------------------------------ */
+
+/* Crisp white primary canvas and subtle cool alternating tint (#f5f6f5)
+   with hairline borders instead of warm cream everywhere. */
+html[data-ba-v2="1"] [data-lakeside] {
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-lakeside] .bg-lake-paper {
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-lakeside] .bg-lake-paper\/40 {
+  background-color: #f5f6f5;
+}
+html[data-ba-v2="1"] [data-lakeside] .bg-lake-tint {
+  background-color: #f5f6f5;
+}
+html[data-ba-v2="1"] [data-lakeside] .bg-lake-tint\/40 {
+  background-color: rgba(245, 246, 245, 0.7);
+}
+html[data-ba-v2="1"] [data-lakeside] .bg-lake-tint\/60 {
+  background-color: #eef1ef;
+}
+html[data-ba-v2="1"] [data-lakeside] .border-lake-line {
+  border-color: #d7ddd9;
+}
+html[data-ba-v2="1"] [data-lakeside] .ring-lake-line {
+  --tw-ring-color: rgba(28, 37, 32, 0.14);
+}
+
+/* 0px architectural corner radius across all cards, photo frames, booking
+   panels, accordions, inputs, and chips inside LakesideShell. Preserves
+   Leaflet map internals, tiny live-status dots, and missed-field badges. */
+html[data-ba-v2="1"] [data-lakeside] :is(
+  .rounded-sm,
+  .rounded,
+  .rounded-md,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl,
+  .rounded-t-2xl,
+  .rounded-b-2xl,
+  .lk-card,
+  .lk-zoom,
+  .badge,
+  .location-card,
+  .experience-card
+):not(.leaflet-container):not(.leaflet-container *) {
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-lakeside] :is(li, span)[class*="rounded-full"][class*="border-lake-line"] {
+  border-radius: 0;
+}
+
+/* StickyBooking v2: desktop right-aligned architectural bar + mobile 0px bar. */
+html[data-ba-v2="1"] .lk-sticky--top {
+  border-radius: 0;
+  background-color: #ffffff;
+  border: 1px solid rgba(28, 37, 32, 0.14);
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: 0 8px 24px -10px rgba(20, 30, 24, 0.18);
+  padding: 6px 6px 6px 18px;
+  gap: 8px;
+  max-width: calc(100vw - 48px);
+}
+html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-name] {
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  color: #1c2520;
+  margin-right: 4px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-phone] {
+  border-radius: 0;
+  border: 1px solid rgba(28, 37, 32, 0.18);
+  background-color: #ffffff;
+  color: #163822;
+}
+html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-phone]:hover {
+  background-color: #f5f6f5;
+  border-color: #163822;
+}
+html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-cta] {
+  border-radius: 0;
+  background-color: #163822;
+  color: #ffffff;
+  min-height: 44px;
+  padding-inline: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-cta]:hover {
+  background-color: #0f2918;
+  color: #ffffff;
+}
+
+html[data-ba-v2="1"] .lk-sticky--bar [data-lk-sticky-bar-inner] {
+  border-radius: 0;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(28, 37, 32, 0.14);
+  box-shadow: 0 -8px 24px -12px rgba(20, 30, 24, 0.18);
+}
+html[data-ba-v2="1"] .lk-sticky--bar [data-lk-sticky-cta] {
+  border-radius: 0;
+  background-color: #163822;
+  color: #ffffff;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-ba-v2="1"] .lk-sticky--bar [data-lk-sticky-cta]:hover {
+  background-color: #0f2918;
+  color: #ffffff;
+}
+html[data-ba-v2="1"] .lk-sticky--bar [data-lk-sticky-phone] {
+  border-radius: 0;
+  border: 1px solid rgba(28, 37, 32, 0.22);
+  background-color: #ffffff;
+  color: #163822;
+  width: 44px;
+  height: 44px;
+}
+html[data-ba-v2="1"] .lk-sticky--bar [data-lk-sticky-phone]:hover {
+  background-color: #f5f6f5;
+  border-color: #163822;
 }
 
 /* Gallery lightbox. */
