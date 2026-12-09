@@ -212,7 +212,8 @@ export default function ProSiteWidgets({
         node = walker.nextNode();
         if (el.closest('[data-pro-widgets],[data-pro-cookie],svg,math,canvas,video,audio,iframe,script,style,noscript,template')) continue;
         const tag = el.tagName;
-        let hasText = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON';
+        let hasText = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' ||
+          ((tag === 'H1' || tag === 'H2' || tag === 'H3' || tag === 'H4' || tag === 'H5' || tag === 'H6' || tag === 'P' || tag === 'LI' || tag === 'BLOCKQUOTE' || tag === 'FIGCAPTION') && (el.textContent || '').trim().length > 0);
         if (!hasText) {
           for (let child = el.firstChild; child; child = child.nextSibling) {
             if (child.nodeType === 3 && child.nodeValue && child.nodeValue.trim().length > 0) {
@@ -229,19 +230,10 @@ export default function ProSiteWidgets({
         candidates.push([el, baseFs, baseLh]);
       }
       root.dataset.proScale = String(scale);
-      const writes: [HTMLElement, number, number | null][] = [];
-      for (let i = 0; i < candidates.length; i++) {
-        const [el, baseFs, baseLh] = candidates[i];
-        const cs2 = window.getComputedStyle(el);
-        const newFs = parseFloat(cs2.fontSize);
-        const newLh = parseFloat(cs2.lineHeight);
-        if (newFs < baseFs * factor - 0.5) {
-          const targetLh = !Number.isNaN(baseLh) && (Number.isNaN(newLh) || newLh < baseLh * factor - 0.5) ? baseLh * factor : null;
-          writes.push([el, baseFs * factor, targetLh]);
-        }
-      }
-      for (let j = 0; j < writes.length; j++) {
-        const [target, targetFs, targetLh] = writes[j];
+      for (let j = 0; j < candidates.length; j++) {
+        const [target, baseFs, baseLh] = candidates[j];
+        const targetFs = baseFs * factor;
+        const targetLh = !Number.isNaN(baseLh) ? baseLh * factor : null;
         if (!origInlineMapRef.current.has(target)) {
           origInlineMapRef.current.set(target, {
             fs: target.style.getPropertyValue('font-size'),
@@ -614,8 +606,8 @@ export default function ProSiteWidgets({
   return (
     <div data-pro-widgets="true" style={{ ['--psw-accent' as string]: accentColor }}>
       <style>{`
-        html[data-pro-scale="1"] { font-size: 112% !important; }
-        html[data-pro-scale="2"] { font-size: 125% !important; }
+        html[data-pro-scale="1"],
+        html[data-pro-scale="2"],
         html[data-pro-scale="1"] body,
         html[data-pro-scale="2"] body { overflow-x: clip !important; }
         html[data-pro-scale="1"] :is(h1,h2,h3,h4,p,li,a,blockquote,td,th),
