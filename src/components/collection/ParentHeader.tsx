@@ -46,7 +46,7 @@ const accentBlock =
 type DesktopMenu = 'services' | 'locations' | 'book' | null
 
 const navLink =
-  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#c9a227] xl:text-[14px] 2xl:text-[15px]'
+  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent px-2 text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#c9a227] xl:px-2.5 xl:text-[14px] 2xl:text-[15px]'
 
 const navLinkActive = (isHighlighted: boolean) =>
   isHighlighted ? `${navLink} !border-[#c9a227] !text-[#e0be4c]` : navLink
@@ -246,8 +246,8 @@ export default function ParentHeader({
         </Link>
 
         {/* Primary uppercase nav — full 96px hit height, 4px gold bottom border on hover/focus/open, zero pipes or chevrons */}
-        <nav aria-label="Main" className="hidden flex-1 items-stretch justify-center px-3 lg:flex xl:px-6" onMouseEnter={clearHeaderNavFocusOnHover}>
-          <ul className="flex h-full items-stretch gap-3 xl:gap-6 min-[1400px]:gap-8 2xl:gap-10">
+        <nav aria-label="Main" className="hidden flex-1 items-stretch justify-center px-2 lg:flex xl:px-4" onMouseEnter={clearHeaderNavFocusOnHover}>
+          <ul className="flex h-full items-stretch gap-0 xl:gap-1 min-[1400px]:gap-3 2xl:gap-5">
             {topNavLinks
               .filter((l) => l.name === 'Home' || l.name === 'About')
               .map((l) => (

@@ -164,11 +164,25 @@ html[data-ba-v2="1"] [data-lakeside] :is(li, span)[class*="rounded-full"][class*
   border-radius: 0;
 }
 
-/* StickyBooking v2: hidden on non-property corporate pages (ParentHeader already
-   pins BOOK YOUR ADVENTURE at top-right) and docked cleanly at bottom-center on
-   property/stay pages so it never occludes right-column prose or carousel arrows. */
+/* StickyBooking v2: visually suppressed on non-property corporate pages
+   (ParentHeader already pins BOOK YOUR ADVENTURE at top-right) while preserving
+   zero-diff DOM parity (inert + aria-hidden + visually clipped), and docked
+   cleanly at bottom-center on property/stay pages so it never occludes
+   right-column prose or carousel arrows. */
 html[data-ba-v2="1"] .lk-sticky--top[data-lk-sticky-dock="hidden"] {
-  display: none !important;
+  visibility: visible !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+  max-width: 1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
 }
 html[data-ba-v2="1"] .lk-sticky--top {
   top: auto;

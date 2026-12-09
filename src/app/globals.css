@@ -2232,12 +2232,13 @@ html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-lk-shared-hero], [data-ba-
   width: auto;
   border-radius: 0;
   min-height: 44px;
-  padding: 0 14px;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  color: rgba(255, 255, 255, 0.92);
+  padding: 0 16px;
+  background-color: rgba(12, 20, 15, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  color: #ffffff;
+  font-family: var(--font-dn-sans);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   box-shadow: none;
@@ -2265,8 +2266,8 @@ html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-lk-shared-hero], [data-ba-
   }
   html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-lk-shared-hero], [data-ba-inner-hero]) button[data-reader-skip][class*="rounded-full"].border {
     font-size: 12px;
-    letter-spacing: 0.06em;
-    padding: 0 12px;
+    letter-spacing: 0.08em;
+    padding: 0 14px;
   }
 }
 
@@ -4949,13 +4950,6 @@ html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing][data-ba-v2-section
   }
 }
 
-/* ParentHeader already holds a permanent BOOK YOUR ADVENTURE CTA at top-right;
-   hide the duplicate floating .lk-sticky--top bar on the v2 home page so it
-   never covers right-column eyebrows, H2 headings, Listen buttons, or cards. */
-html[data-ba-v2="1"]:has([data-ba-v2-section="hero"]) .lk-sticky--top {
-  display: none !important;
-}
-
 /* Floating widget & Cookie Preferences coordination (Design Unit 1 — v2 only) */
 html[data-ba-v2="1"]:has([data-pro-cookie]) [data-chat='hint'] {
   opacity: 0 !important;
@@ -4969,7 +4963,8 @@ html[data-ba-v2="1"]:has([data-pro-cookie]) [data-chat='hint'] {
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   html[data-ba-v2="1"]:has(.lk-sticky--top[data-lk-sticky-dock="bottom"][data-shown="true"]) [data-chat='hint'] {
-    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 }
 @media (min-width: 768px) {
@@ -5147,10 +5142,11 @@ html[data-ba-v2="1"] [data-pdf-modal] > div > div:first-child :where(a, button):
   outline: 2px solid #c9a227;
   outline-offset: 2px;
 }
-/* Full-height 96px top-nav links keep all four focus edges inside the header. */
+/* Full-height 96px top-nav links keep all four focus edges inside the header
+   with horizontal padding clear of the label text. */
 html[data-ba-v2="1"] [data-ba-parent-header] nav[aria-label="Main"] > ul > li > a:focus-visible {
   outline: 2px solid #c9a227;
-  outline-offset: -4px;
+  outline-offset: -3px;
 }
 /* Light islands inside dark containers restore forest-green focus contrast. */
 html[data-ba-v2="1"] :is(
