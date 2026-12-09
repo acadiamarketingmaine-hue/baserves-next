@@ -7,6 +7,49 @@ import { ReaderButton } from '@/components/reader'
 import { locationsByState, searchIndex } from '@/components/Navigation'
 import type { PropertyMicrositeConfig } from '@/data/property-microsites'
 
+/**
+ * Playful Property Destination Header in the Niagara Falls State Park /
+ * Grand Canyon crisp-white menu style + thin 32px "← Back to Main Site"
+ * collection strip on top.
+ *
+ * - Zero clip-art vector mountain/sun/pine icons.
+ * - Crisp white Tier-2 header bar with bold Bree Serif park typographic lockup,
+ *   3 spacious uppercase Montserrat dropdown pillars with delicate thin downward
+ *   V-chevrons stacked beneath each label, crisp white connected dropdown panels,
+ *   a 5px-rounded BOOK NOW CTA, and a clean magnifying-glass search icon.
+ * - Never displays BA Services' Bangor corporate phone number.
+ */
+
+interface DropdownLink {
+  label: string
+  href: string
+  external?: boolean
+}
+
+interface MenuPillar {
+  id: 'stay' | 'explore' | 'info'
+  label: string
+  href: string
+  links: DropdownLink[]
+}
+
+function DownChevron({ open }: { open: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 18 10"
+      className={`mt-[7px] h-[9px] w-[17px] transition-transform duration-200 ${
+        open ? 'rotate-180 text-[#163822]' : 'text-[#1a1818]/75 group-hover/nav:text-[#163822]'
+      }`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.2}
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M1.5 1.5L9 8.5L16.5 1.5" />
+    </svg>
+  )
+}
+
 function filterSearchIndex(rawQuery: string) {
   if (!rawQuery.trim()) return []
   const terms = rawQuery.toLowerCase().split(/\s+/)
@@ -26,44 +69,98 @@ function filterSearchIndex(rawQuery: string) {
     .slice(0, 8)
 }
 
-function PineMark({ className = 'h-3.5 w-3.5' }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="currentColor">
-      <path d="M12 2L6.5 10h2.8L5 16.5h4.2L6.8 20h4.2v2h2v-2h4.2l-2.4-3.5H19L14.7 10h2.8L12 2z" />
-    </svg>
-  )
-}
+function buildPillars(config: PropertyMicrositeConfig, ctaHref: string): MenuPillar[] {
+  const isExternalBook = /^https?:\/\//.test(config.bookHref)
 
-function CrestMark({ className = 'h-5 w-5' }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 28 28" className={className} fill="none">
-      <path d="M4 21L10.5 10L15 17L18.5 12.5L24 21H4Z" fill="#c9a227" fillOpacity="0.92" />
-      <path d="M7 21L12 13L16 19L19.2 15L22.5 21" stroke="#163822" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="19.5" cy="7.5" r="2.2" fill="#e2c25a" />
-      <path d="M3 23.5C7 22 10.5 24.5 14 23C17.5 21.5 21 24.5 25 23" stroke="#e2c25a" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  )
+  if (config.href === '/washington-state-park') {
+    return [
+      {
+        id: 'stay',
+        label: 'Cabins & Stay',
+        href: '#lodging',
+        links: [
+          { label: 'Cabins & Lodging', href: '#lodging' },
+          { label: 'Reserve Online', href: config.bookHref, external: isExternalBook },
+          { label: 'Pricing & Rates', href: '/pricing' },
+          { label: 'My Reservations', href: ctaHref, external: true },
+        ],
+      },
+      {
+        id: 'explore',
+        label: 'Park Attractions',
+        href: '#recreation',
+        links: [
+          { label: 'Ancient Petroglyphs', href: '#petroglyphs' },
+          { label: 'Recreation & Swimming Pool', href: '#recreation' },
+          { label: 'Fish of the Big River Guides', href: '#fish-guides' },
+          { label: 'Outdoor Activities', href: '/experiences/categories' },
+        ],
+      },
+      {
+        id: 'info',
+        label: 'Park Information',
+        href: '#overview',
+        links: [
+          { label: 'Park Overview', href: '#overview' },
+          { label: 'Visitor FAQs & Map', href: '#faq-map' },
+          { label: 'Meramec State Park', href: '/experiences/meramec-state-park' },
+          { label: 'All Missouri Parks', href: '/states/missouri' },
+        ],
+      },
+    ]
+  }
+
+  const primaryItems = config.navItems.map((i) => ({ label: i.label, href: i.href }))
+  const splitIdx = Math.max(1, Math.ceil(primaryItems.length / 2))
+  const firstHalf = primaryItems.slice(0, splitIdx)
+  const secondHalf = primaryItems.slice(splitIdx)
+
+  return [
+    {
+      id: 'stay',
+      label: 'Explore Park',
+      href: firstHalf[0]?.href ?? config.href,
+      links: [
+        ...firstHalf,
+        { label: config.bookLabel, href: config.bookHref, external: isExternalBook },
+      ],
+    },
+    {
+      id: 'explore',
+      label: 'Things To Do',
+      href: secondHalf[0]?.href ?? '/experiences/categories',
+      links: [
+        ...(secondHalf.length ? secondHalf : [{ label: 'Campground Rentals', href: '/experiences/categories/campground-rentals' }]),
+        { label: 'Hiking Trails', href: '/experiences/categories/hiking' },
+        { label: 'Kayak & Watercraft', href: '/experiences/categories/kayak-and-watercraft-rentals' },
+      ],
+    },
+    {
+      id: 'info',
+      label: 'Park Information',
+      href: '/campground-planning-guide',
+      links: [
+        { label: 'Trip Planning Guides', href: '/campground-planning-guide' },
+        { label: 'Pricing & Rates', href: '/pricing' },
+        { label: 'My Reservations', href: ctaHref, external: true },
+        { label: 'All BA Services Parks', href: '/experiences' },
+      ],
+    },
+  ]
 }
 
 export interface PropertyMicrositeHeaderProps {
   config: PropertyMicrositeConfig
   ctaLabel?: string
   ctaHref?: string
-  phoneHref?: string
-  phoneDisplay?: string
 }
 
 export default function PropertyMicrositeHeader({
   config,
   ctaHref = 'https://escape.baserves.com/customer/login',
 }: PropertyMicrositeHeaderProps) {
-  // Never fall back to BA Services' Bangor corporate phone (207-307-7903) on park pages.
-  const localPhoneHref =
-    config.phoneHref && !config.phoneHref.replace(/\D/g, '').endsWith('2073077903')
-      ? config.phoneHref
-      : undefined
-  const localPhoneDisplay = localPhoneHref ? config.phoneDisplay : undefined
   const [parksOpen, setParksOpen] = useState(false)
+  const [openPillar, setOpenPillar] = useState<MenuPillar['id'] | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileParksOpen, setMobileParksOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -79,6 +176,7 @@ export default function PropertyMicrositeHeader({
   const pathname = usePathname()
   const router = useRouter()
 
+  const pillars = useMemo(() => buildPillars(config, ctaHref), [config, ctaHref])
   const results = useMemo(() => filterSearchIndex(query), [query])
   const mobileResults = useMemo(() => filterSearchIndex(mobileQuery), [mobileQuery])
 
@@ -88,14 +186,14 @@ export default function PropertyMicrositeHeader({
       if (i < 2) cols[0].push(group)
       else if (i < 4) cols[1].push(group)
       else if (i < 6) cols[2].push(group)
-      else if (i === 6) cols[3].push(group)
-      else cols[(i - 7) % 4].push(group)
+      else cols[3].push(group)
     })
     return cols
   }, [])
 
   useEffect(() => {
     setParksOpen(false)
+    setOpenPillar(null)
     setMenuOpen(false)
     setSearchOpen(false)
   }, [pathname])
@@ -121,10 +219,12 @@ export default function PropertyMicrositeHeader({
       if (e.key === 'Escape') {
         setSearchOpen(false)
         setParksOpen(false)
+        setOpenPillar(null)
       }
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
         setParksOpen(false)
+        setOpenPillar(null)
         setSearchOpen(true)
       }
     }
@@ -190,40 +290,41 @@ export default function PropertyMicrositeHeader({
     <header
       data-ba-parent-header=""
       data-ba-property-header="1"
-      className="fixed inset-x-0 top-0 z-50 bg-[#14281d] text-white shadow-[0_2px_18px_rgba(0,0,0,0.22)]"
+      className="fixed inset-x-0 top-0 z-50 bg-white text-[#1a1818] shadow-[0_2px_14px_rgba(0,0,0,0.08)]"
     >
-      {/* TIER 1: Thin 32px Top Collection Bar ("← Back to Main Site" + All BA Parks switcher + utilities) */}
-      <div className="ba-microsite-topbar relative z-20 h-[32px] border-b border-white/12 bg-[#0c1b12]/90">
-        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5 lg:px-4 xl:px-8 2xl:px-10">
-          {/* Left: Back to Main Site + All BA Parks switcher */}
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      {/* TIER 1: Thin 32px Top "← Back to Main Site" Collection Bar */}
+      <div
+        data-ba-dark-panel="1"
+        className="relative z-20 h-[32px] bg-[#163822] text-white"
+      >
+        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
-              className="group inline-flex h-[32px] items-center gap-1.5 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.09em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] sm:text-[11.5px]"
+              className="group inline-flex h-[32px] items-center gap-1.5 whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.09em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
             >
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-150 group-hover:-translate-x-0.5"
-              >
+              <span aria-hidden="true" className="inline-block transition-transform duration-150 group-hover:-translate-x-0.5">
                 &larr;
               </span>
-              <PineMark className="hidden h-3 w-3 shrink-0 text-[#c9a227] sm:inline-block" />
               <span>Back to Main Site</span>
             </Link>
 
-            <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-white/20" />
+            <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-white/25" />
 
             <div ref={parksHostRef} className="static sm:relative">
               <button
                 type="button"
                 aria-expanded={parksOpen}
                 aria-controls="ba-all-parks-switcher"
-                onClick={() => setParksOpen((v) => !v)}
-                className={`inline-flex h-[32px] items-center gap-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] sm:text-[11.5px] ${
-                  parksOpen ? 'text-[#e2c25a]' : 'text-white/85 hover:text-[#e2c25a]'
+                onClick={() => {
+                  setOpenPillar(null)
+                  setParksOpen((v) => !v)
+                }}
+                className={`inline-flex h-[32px] items-center gap-1 whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] ${
+                  parksOpen ? 'text-[#e2c25a]' : 'text-white/90 hover:text-[#e2c25a]'
                 }`}
               >
-                <span>All BA Parks</span>
+                <span>All Parks</span>
                 <svg
                   aria-hidden="true"
                   className={`h-3 w-3 shrink-0 transition-transform duration-150 ${parksOpen ? 'rotate-180' : ''}`}
@@ -231,39 +332,39 @@ export default function PropertyMicrositeHeader({
                   stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M19 9l-7 7-7-7" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
 
               {parksOpen && (
                 <div
                   id="ba-all-parks-switcher"
-                  className="ba-topo-surface fixed inset-x-0 top-[32px] z-[65] max-h-[calc(100vh-48px)] overflow-y-auto border-b border-white/15 border-t-2 border-t-[#c9a227] bg-[#102418]/98 text-white shadow-2xl backdrop-blur-md"
+                  className="fixed inset-x-0 top-[32px] z-[65] max-h-[calc(100vh-48px)] overflow-y-auto border-b border-[#e5eae7] bg-white text-[#1a1818] shadow-[0_22px_48px_rgba(16,28,20,0.16)]"
                 >
-                  <div className="mx-auto max-w-[1320px] px-5 py-6 lg:px-10 lg:py-7">
-                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3.5">
+                  <div className="mx-auto max-w-[1320px] px-6 py-7 lg:px-12">
+                    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#e5eae7] pb-4">
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e2c25a]">
-                          BA Services Park &amp; Recreation Collection
+                        <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#163822]">
+                          BA Services Park Collection
                         </p>
-                        <p className="mt-0.5 text-[14px] text-white/80">
-                          Jump to another BA Services destination or return to the main company site.
+                        <p className="mt-0.5 text-[14px] text-[#4b534e]">
+                          Switch to another BA Services destination or return to the main company site.
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-3">
                         <Link
                           href="/"
                           onClick={() => setParksOpen(false)}
-                          className="inline-flex min-h-[38px] items-center gap-1.5 border border-white/30 px-3.5 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-white transition-colors hover:border-[#c9a227] hover:text-[#e2c25a]"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] border border-[#163822] px-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#163822] transition-colors hover:bg-[#163822] hover:text-white"
                         >
-                          &larr; BA Services Main Site
+                          &larr; Main Site
                         </Link>
                         <Link
                           href="/experiences"
                           onClick={() => setParksOpen(false)}
-                          className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#c9a227] px-3.5 text-[11.5px] font-bold uppercase tracking-[0.09em] text-[#132a1a] transition-colors hover:bg-[#dcb83a]"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] bg-[#163822] px-4 text-[12px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1f4d30]"
                         >
-                          Browse All Locations &rarr;
+                          All Locations &rarr;
                         </Link>
                       </div>
                     </div>
@@ -273,49 +374,39 @@ export default function PropertyMicrositeHeader({
                         <div key={ci} className="space-y-5">
                           {column.map((group) => (
                             <div key={group.state}>
-                              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e2c25a]">
+                              <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-[#163822]">
                                 {group.state}
                               </p>
-                              <div className="space-y-2.5">
-                                {group.locations.map((loc) => {
-                                  const isCurrent = pathname === loc.href
-                                  return (
-                                    <div key={loc.href}>
-                                      <Link
-                                        href={loc.href}
-                                        onClick={() => setParksOpen(false)}
-                                        className={`group/item block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] ${
-                                          isCurrent ? 'text-[#e2c25a]' : 'text-white'
-                                        }`}
-                                      >
-                                        <span className="block text-[14px] font-semibold leading-snug transition-colors group-hover/item:text-[#e2c25a]">
-                                          {loc.name}
-                                        </span>
-                                        {loc.blurb ? (
-                                          <span className="block text-[11.5px] leading-snug text-white/65">
-                                            {loc.blurb}
-                                          </span>
-                                        ) : null}
-                                      </Link>
-                                      {loc.children?.length ? (
-                                        <div className="mt-1.5 space-y-1 border-l border-white/15 pl-3">
-                                          {loc.children.map((child) => (
-                                            <Link
-                                              key={child.href}
-                                              href={child.href}
-                                              onClick={() => setParksOpen(false)}
-                                              className={`block text-[12.5px] leading-snug transition-colors hover:text-[#e2c25a] ${
-                                                pathname === child.href ? 'font-semibold text-[#e2c25a]' : 'text-white/75'
-                                              }`}
-                                            >
-                                              {child.name}
-                                            </Link>
-                                          ))}
-                                        </div>
-                                      ) : null}
-                                    </div>
-                                  )
-                                })}
+                              <div className="space-y-1.5">
+                                {group.locations.map((loc) => (
+                                  <div key={loc.href}>
+                                    <Link
+                                      href={loc.href}
+                                      onClick={() => setParksOpen(false)}
+                                      className={`block py-0.5 text-[15px] font-medium leading-[26px] transition-colors hover:text-[#163822] hover:underline ${
+                                        pathname === loc.href ? 'font-bold text-[#163822]' : 'text-[#242020]'
+                                      }`}
+                                    >
+                                      {loc.name}
+                                    </Link>
+                                    {loc.children?.length ? (
+                                      <div className="mt-0.5 space-y-0.5 border-l border-[#e1e6e2] pl-3">
+                                        {loc.children.map((child) => (
+                                          <Link
+                                            key={child.href}
+                                            href={child.href}
+                                            onClick={() => setParksOpen(false)}
+                                            className={`block py-0.5 text-[14px] leading-[24px] transition-colors hover:text-[#163822] hover:underline ${
+                                              pathname === child.href ? 'font-semibold text-[#163822]' : 'text-[#4b534e]'
+                                            }`}
+                                          >
+                                            {child.name}
+                                          </Link>
+                                        ))}
+                                      </div>
+                                    ) : null}
+                                  </div>
+                                ))}
                               </div>
                             </div>
                           ))}
@@ -328,44 +419,15 @@ export default function PropertyMicrositeHeader({
             </div>
           </div>
 
-          {/* Right: Region location tag + Listen + Search + My Reservations */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3.5">
-            <span className="hidden items-center gap-1.5 whitespace-nowrap text-[11px] font-medium tracking-[0.05em] text-white/75 md:inline-flex">
-              <svg aria-hidden="true" className="h-3 w-3 shrink-0 text-[#c9a227]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z" />
-                <circle cx="12" cy="11" r="2" />
-              </svg>
+          <div className="flex shrink-0 items-center gap-4">
+            <span className="hidden text-[11px] font-medium tracking-[0.04em] text-white/80 md:inline">
               {config.regionLabel}
             </span>
-
-            <span aria-hidden="true" className="hidden h-3 w-px bg-white/20 md:inline-block" />
-
-            <div className="hidden h-[32px] items-center sm:flex [&_button]:!inline-flex [&_button]:!h-[30px] [&_button]:!min-h-[30px] [&_button]:!items-center [&_button]:!gap-1 [&_button]:!border-0 [&_button]:!bg-transparent [&_button]:!px-1 [&_button]:!py-0 [&_button]:!text-[11px] [&_button]:!font-semibold [&_button]:!uppercase [&_button]:!tracking-[0.08em] [&_svg]:!h-3.5 [&_svg]:!w-3.5">
-              <ReaderButton
-                className="!text-white/90 hover:!text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
-              />
-            </div>
-
-            <button
-              type="button"
-              aria-label="Search"
-              onClick={() => {
-                setParksOpen(false)
-                setSearchOpen(true)
-              }}
-              className="hidden h-[30px] items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] sm:inline-flex"
-            >
-              <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
-              </svg>
-              <span className="hidden lg:inline">Search</span>
-            </button>
-
             <a
               href={ctaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-[30px] items-center whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] sm:inline-flex"
+              className="hidden h-[32px] items-center whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white/95 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] sm:inline-flex"
             >
               My Reservations
             </a>
@@ -373,163 +435,190 @@ export default function PropertyMicrositeHeader({
         </div>
       </div>
 
-      {/* TIER 2: Distinct Playful Property Destination Header (70px desktop / 58px mobile) */}
-      <div className="relative z-10 h-[58px] lg:h-[70px]">
-        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5 lg:gap-3 lg:px-4 xl:px-8 2xl:px-10">
-          {/* Left: Yosemite Off-Key Hanging Property Badge Tab (+18px overhang at y=0, tucks flush on scroll) */}
-          <div className="relative flex h-full shrink-0 items-start">
-            <Link
-              href={config.href}
-              aria-label={`${config.name} home`}
-              className="ba-microsite-badge group relative flex flex-col justify-center overflow-hidden bg-[#163822] px-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] sm:px-3.5 xl:px-5"
-            >
-              {/* Subtle topographic watermark lines inside badge */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 92"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-0 h-full w-full text-white opacity-[0.09]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1"
-              >
-                <path d="M-10 22 C40 6, 95 36, 155 18 C185 8, 205 16, 230 12" />
-                <path d="M-10 48 C48 30, 108 62, 165 42 C192 34, 210 40, 230 38" />
-                <path d="M-10 74 C55 58, 120 84, 180 68 C202 62, 215 68, 230 66" />
-              </svg>
-              <div className="relative z-10 flex items-center gap-2 xl:gap-2.5">
-                <CrestMark className="h-6 w-6 shrink-0 xl:h-7 xl:w-7" />
-                <div className="min-w-0 leading-none">
-                  <span className="ba-park-display block whitespace-nowrap text-[13.5px] font-normal uppercase tracking-[0.03em] text-white transition-colors group-hover:text-[#f6e3a1] sm:text-[15px] lg:text-[14.5px] xl:text-[17px]">
-                    {config.badgeLine1}
-                  </span>
-                  <span className="mt-0.5 block whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.14em] text-[#e2c25a] sm:text-[9.5px] xl:text-[10px] xl:tracking-[0.16em]">
-                    {config.badgeLine2}
-                  </span>
-                </div>
-              </div>
-              <span className="ba-microsite-badge-sub relative z-10 hidden whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[0.14em] text-white/75 xl:block">
-                {config.subline}
-              </span>
-            </Link>
-          </div>
-
-          {/* Center: Property-Specific Destination Nav (desktop >=1024px) */}
-          <nav
-            aria-label={`${config.name} navigation`}
-            className="hidden min-w-0 flex-1 items-center justify-center overflow-hidden px-1 lg:flex xl:px-4"
+      {/* TIER 2: Crisp White Niagara Falls / Grand Canyon Playful Park Header */}
+      <div className="relative z-10 h-[66px] bg-white lg:h-[88px]">
+        <div className="mx-auto flex h-full w-full max-w-[1440px] items-stretch px-4 sm:px-6 lg:px-10 xl:px-14">
+          {/* Left: Playful National-Park typographic destination wordmark (zero clip-art icons) */}
+          <Link
+            href={config.href}
+            aria-label={`${config.name} home`}
+            className="group my-auto flex shrink-0 flex-col justify-center py-1 pr-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
           >
-            <ul className="flex items-center gap-0.5 lg:gap-1 xl:gap-3.5 2xl:gap-5">
-              {config.navItems.map((item) => {
-                const isAnchor = item.href.startsWith('#')
-                const isActive = !isAnchor && pathname === item.href
-                const cls = `ba-microsite-navlink relative inline-flex h-[44px] items-center whitespace-nowrap px-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] xl:px-2.5 xl:text-[13px] xl:tracking-[0.07em] ${
-                  isActive ? 'text-[#e2c25a]' : 'text-white/95 hover:text-[#e2c25a]'
-                }`
-                const labelNode = item.shortLabel ? (
-                  <>
-                    <span className="xl:hidden">{item.shortLabel}</span>
-                    <span className="hidden xl:inline">{item.label}</span>
-                  </>
-                ) : (
-                  item.label
-                )
-                return (
-                  <li key={item.href + item.label} className="shrink-0">
-                    {isAnchor ? (
-                      <a href={item.href} className={cls}>
-                        {labelNode}
-                      </a>
-                    ) : (
-                      <Link href={item.href} className={cls}>
-                        {labelNode}
-                      </Link>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
+            <span className="ba-park-display block whitespace-nowrap text-[20px] font-normal uppercase leading-none tracking-[0.02em] text-[#163822] transition-colors group-hover:text-[#1f4d30] sm:text-[23px] lg:text-[26px]">
+              {config.badgeLine1}
+            </span>
+            <span className="mt-1 block whitespace-nowrap text-[10px] font-bold uppercase leading-none tracking-[0.22em] text-[#3a4a40] sm:text-[10.5px] lg:text-[11px]">
+              {config.badgeLine2}
+            </span>
+          </Link>
 
-          {/* Right: Playful Tactile Pressed Adventure CTA + Mobile Controls */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {isExternalBook ? (
-              <a
-                href={config.bookHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ba-btn-adventure-hdr group inline-flex h-[38px] items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[11.5px] font-bold uppercase tracking-[0.07em] sm:px-4 lg:h-[42px] lg:px-3.5 lg:text-[11.5px] xl:h-[44px] xl:px-5 xl:text-[12.5px] xl:tracking-[0.08em]"
-              >
-                <span className="sm:hidden">{config.bookLabelMobile ?? 'Book'}</span>
-                <span className="hidden lg:inline xl:hidden">
-                  {config.bookLabelLg ?? config.bookLabelMobile ?? config.bookLabel}
-                </span>
-                <span className="hidden sm:inline lg:hidden xl:inline">{config.bookLabel}</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+          {/* Right-aligned Niagara / Grand Canyon menu cluster */}
+          <div className="ml-auto flex items-stretch gap-2 lg:gap-4 xl:gap-6">
+            <nav aria-label={`${config.name} navigation`} className="hidden items-stretch lg:flex">
+              <ul className="flex h-full items-stretch gap-1 xl:gap-3 2xl:gap-5">
+                {pillars.map((pillar) => {
+                  const isOpen = openPillar === pillar.id
+                  const isAnchor = pillar.href.startsWith('#')
+                  const triggerCls = `group/nav relative inline-flex h-full flex-col items-center justify-center whitespace-nowrap px-3.5 pt-2 text-[14px] font-semibold uppercase leading-none tracking-[0.04em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#163822] xl:px-5 xl:text-[15.5px] ${
+                    isOpen ? 'bg-white text-[#163822]' : 'text-[#1a1818] hover:text-[#163822]'
+                  }`
+
+                  return (
+                    <li
+                      key={pillar.id}
+                      data-ba-panel-host={pillar.id}
+                      className="relative flex h-full items-stretch"
+                      onMouseEnter={() => {
+                        setParksOpen(false)
+                        setOpenPillar(pillar.id)
+                      }}
+                      onMouseLeave={() => setOpenPillar((cur) => (cur === pillar.id ? null : cur))}
+                      onFocus={(e) => {
+                        if (e.target.matches(':focus-visible')) {
+                          setParksOpen(false)
+                          setOpenPillar(pillar.id)
+                        }
+                      }}
+                      onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                          setOpenPillar((cur) => (cur === pillar.id ? null : cur))
+                        }
+                      }}
+                    >
+                      {isAnchor ? (
+                        <a
+                          href={pillar.href}
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenPillar(null)}
+                          className={triggerCls}
+                        >
+                          <span>{pillar.label}</span>
+                          <DownChevron open={isOpen} />
+                        </a>
+                      ) : (
+                        <Link
+                          href={pillar.href}
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenPillar(null)}
+                          className={triggerCls}
+                        >
+                          <span>{pillar.label}</span>
+                          <DownChevron open={isOpen} />
+                        </Link>
+                      )}
+
+                      <div
+                        className={`absolute left-0 top-full z-50 border-t border-[#e8ece9] bg-white text-[#242020] shadow-[0_20px_42px_rgba(16,28,20,0.14)] transition-opacity duration-150 ${
+                          isOpen ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
+                        }`}
+                      >
+                        <ul className="w-[268px] py-4">
+                          {pillar.links.map((item) => (
+                            <li key={item.href + item.label}>
+                              {item.external ? (
+                                <a
+                                  href={item.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={() => setOpenPillar(null)}
+                                  className="block px-6 py-2.5 text-[16px] font-normal leading-[24px] text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822]"
+                                >
+                                  {item.label}
+                                </a>
+                              ) : item.href.startsWith('#') ? (
+                                <a
+                                  href={item.href}
+                                  onClick={() => setOpenPillar(null)}
+                                  className="block px-6 py-2.5 text-[16px] font-normal leading-[24px] text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822]"
+                                >
+                                  {item.label}
+                                </a>
+                              ) : (
+                                <Link
+                                  href={item.href}
+                                  onClick={() => setOpenPillar(null)}
+                                  className="block px-6 py-2.5 text-[16px] font-normal leading-[24px] text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822]"
+                                >
+                                  {item.label}
+                                </Link>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
+
+            {/* Right: 5px-rounded BOOK NOW + Listen + Magnifying Glass Search */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:gap-3">
+              {isExternalBook ? (
+                <a
+                  href={config.bookHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-[38px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3.5 text-[12px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
                 >
-                  &rarr;
-                </span>
-              </a>
-            ) : (
-              <Link
-                href={config.bookHref}
-                className="ba-btn-adventure-hdr group inline-flex h-[38px] items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[11.5px] font-bold uppercase tracking-[0.07em] sm:px-4 lg:h-[42px] lg:px-3.5 lg:text-[11.5px] xl:h-[44px] xl:px-5 xl:text-[12.5px] xl:tracking-[0.08em]"
-              >
-                <span className="sm:hidden">{config.bookLabelMobile ?? 'Book'}</span>
-                <span className="hidden lg:inline xl:hidden">
-                  {config.bookLabelLg ?? config.bookLabelMobile ?? config.bookLabel}
-                </span>
-                <span className="hidden sm:inline lg:hidden xl:inline">{config.bookLabel}</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-1"
-                >
-                  &rarr;
-                </span>
-              </Link>
-            )}
-
-            <button
-              type="button"
-              aria-label="Search site"
-              onClick={() => {
-                setParksOpen(false)
-                setSearchOpen(true)
-              }}
-              className="inline-flex h-[42px] w-[40px] items-center justify-center text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] sm:hidden"
-            >
-              <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
-              </svg>
-            </button>
-
-            <button
-              ref={menuButtonRef}
-              type="button"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((v) => !v)}
-              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:hidden"
-            >
-              <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
-              {menuOpen ? (
-                <svg aria-hidden="true" viewBox="0 0 28 28" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round">
-                  <path d="M6 6l16 16M22 6L6 22" />
-                </svg>
+                  Book Now
+                </a>
               ) : (
-                <svg aria-hidden="true" viewBox="0 0 28 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.85} strokeLinecap="square">
-                  <line x1="2" y1="6.5" x2="26" y2="6.5" />
-                  <line x1="8" y1="12.5" x2="26" y2="12.5" />
-                  <line x1="2" y1="18.5" x2="26" y2="18.5" />
-                </svg>
+                <Link
+                  href={config.bookHref}
+                  className="inline-flex h-[38px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3.5 text-[12px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
+                >
+                  Book Now
+                </Link>
               )}
-            </button>
+
+              <div className="flex items-center gap-0.5">
+                <ReaderButton
+                  compact
+                  className="!text-[#1a1818] hover:!text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                />
+                <button
+                  type="button"
+                  aria-label="Search"
+                  onClick={() => {
+                    setParksOpen(false)
+                    setOpenPillar(null)
+                    setSearchOpen(true)
+                  }}
+                  className="inline-flex h-[44px] w-[44px] items-center justify-center text-[#1a1818] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                >
+                  <svg aria-hidden="true" className="h-[23px] w-[23px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+                  </svg>
+                </button>
+              </div>
+
+              <button
+                ref={menuButtonRef}
+                type="button"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#1a1818] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:hidden"
+              >
+                <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+                {menuOpen ? (
+                  <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">
+                    <path d="M6 6l16 16M22 6L6 22" />
+                  </svg>
+                ) : (
+                  <svg aria-hidden="true" viewBox="0 0 28 24" className="h-6 w-7" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round">
+                    <line x1="2" y1="6" x2="26" y2="6" />
+                    <line x1="2" y1="12" x2="26" y2="12" />
+                    <line x1="2" y1="18" x2="26" y2="18" />
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Full-Screen Topographic Property Mobile Navigation Drawer */}
+      {/* Crisp white mobile drawer (zero BA corporate phone number) */}
       <div
         ref={drawerRef}
         role="dialog"
@@ -538,27 +627,43 @@ export default function PropertyMicrositeHeader({
         aria-hidden={!menuOpen}
         data-ba-menu-open={menuOpen ? 'true' : undefined}
         {...((!menuOpen ? { inert: '' } : {}) as Record<string, unknown>)}
-        className={`ba-topo-surface fixed inset-0 z-[75] flex flex-col bg-[#0f2217] text-white transition-opacity duration-200 lg:hidden ${
+        className={`fixed inset-0 z-[70] flex flex-col bg-white text-[#1a1818] transition-opacity duration-200 lg:hidden ${
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        {/* Top bar inside drawer: Back to Main Site + Close */}
-        <div className="flex shrink-0 items-center justify-between border-b border-white/15 bg-[#0a1710] px-4 py-2.5">
+        <div className="flex h-[32px] shrink-0 items-center justify-between bg-[#163822] px-5 text-white">
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}
-            className="inline-flex min-h-[44px] items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#e2c25a] hover:text-white"
+            className="inline-flex h-[32px] items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-white"
           >
-            <span aria-hidden="true">&larr;</span>
-            <PineMark className="h-3.5 w-3.5 text-[#c9a227]" />
-            <span>Back to Main Site</span>
+            &larr; Back to Main Site
+          </Link>
+          <a
+            href={ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/90"
+          >
+            My Reservations
+          </a>
+        </div>
+
+        <div className="flex h-[66px] shrink-0 items-center justify-between border-b border-[#e5eae7] bg-white px-5">
+          <Link href={config.href} onClick={() => setMenuOpen(false)} className="flex flex-col justify-center">
+            <span className="ba-park-display text-[20px] uppercase leading-none text-[#163822]">
+              {config.badgeLine1}
+            </span>
+            <span className="mt-1 text-[9.5px] font-bold uppercase tracking-[0.2em] text-[#3a4a40]">
+              {config.badgeLine2}
+            </span>
           </Link>
           <button
             ref={menuCloseRef}
             type="button"
             onClick={closeMenu}
             aria-label="Close menu"
-            className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center text-[#1a1818]"
           >
             <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">
               <path d="M6 6l16 16M22 6L6 22" />
@@ -566,35 +671,22 @@ export default function PropertyMicrositeHeader({
           </button>
         </div>
 
-        {/* Property identity + search */}
-        <div className="shrink-0 px-5 pb-4 pt-4">
-          <div className="flex items-center gap-2.5">
-            <CrestMark className="h-7 w-7 shrink-0" />
-            <div>
-              <p className="ba-park-display text-[20px] uppercase leading-tight text-white">
-                {config.name}
-              </p>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#e2c25a]">
-                {config.regionLabel}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4 flex h-[46px] w-full items-center rounded-sm bg-white pl-3.5 pr-2 text-gray-900">
+        <div className="shrink-0 bg-[#f7f8f6] px-5 py-4">
+          <div className="flex h-[46px] w-full items-center rounded-[5px] border border-[#d6ddd8] bg-white pl-4 pr-2">
             <input
               type="search"
-              aria-label="Search BA Services"
-              placeholder="Search parks, cabins, trails..."
+              aria-label="Search parks and amenities"
+              placeholder="Search parks & amenities..."
               value={mobileQuery}
               onChange={(e) => setMobileQuery(e.target.value)}
-              className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-gray-900 placeholder:text-gray-500 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-full min-w-0 flex-1 bg-transparent text-[15.5px] text-[#1a1818] placeholder:text-[#5a625b] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {mobileQuery && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setMobileQuery('')}
-                className="inline-flex h-[40px] w-[36px] shrink-0 items-center justify-center text-gray-500"
+                className="inline-flex h-[40px] w-[36px] shrink-0 items-center justify-center text-[#5a625b]"
               >
                 <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
@@ -604,90 +696,93 @@ export default function PropertyMicrositeHeader({
           </div>
         </div>
 
-        {/* Scrollable property sections + All BA Parks accordion */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-8">
           {mobileQuery.trim() ? (
             mobileResults.length === 0 ? (
-              <p className="border-t border-white/15 py-6 text-center text-[15px] text-white/70">
-                No results for &ldquo;{mobileQuery}&rdquo;
-              </p>
+              <p className="py-6 text-center text-[15px] text-[#5a625b]">No results for &ldquo;{mobileQuery}&rdquo;</p>
             ) : (
-              <div className="divide-y divide-white/15 border-y border-white/15">
+              <div className="divide-y divide-[#e5eae7] border-y border-[#e5eae7]">
                 {mobileResults.map((item) => (
                   <button
                     key={item.href}
                     type="button"
                     onClick={() => handleResultClick(item.href)}
-                    className="flex min-h-[54px] w-full items-center justify-between gap-3 py-3 text-left"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-3 py-3 text-left"
                   >
                     <div className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#e2c25a]">
-                        {item.category}
-                      </span>
-                      <span className="mt-0.5 block text-[15.5px] font-medium text-white">{item.title}</span>
+                      <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#163822]">{item.category}</span>
+                      <span className="mt-0.5 block text-[16px] font-medium text-[#1a1818]">{item.title}</span>
                     </div>
-                    <span aria-hidden="true" className="text-white/60">&rarr;</span>
                   </button>
                 ))}
               </div>
             )
           ) : (
-            <nav aria-label={`${config.name} mobile navigation`} className="divide-y divide-white/15 border-t border-white/15">
-              {config.navItems.map((item) => {
-                const isAnchor = item.href.startsWith('#')
-                const cls =
-                  'flex min-h-[54px] items-center justify-between text-[16px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:text-[#e2c25a]'
-                return isAnchor ? (
-                  <a key={item.href + item.label} href={item.href} onClick={() => setMenuOpen(false)} className={cls}>
-                    <span>{item.label}</span>
-                    <span aria-hidden="true" className="text-[#c9a227]">&rarr;</span>
-                  </a>
-                ) : (
-                  <Link key={item.href + item.label} href={item.href} onClick={() => setMenuOpen(false)} className={cls}>
-                    <span>{item.label}</span>
-                    <span aria-hidden="true" className="text-[#c9a227]">&rarr;</span>
-                  </Link>
-                )
-              })}
+            <nav aria-label={`${config.name} mobile navigation`} className="divide-y divide-[#e5eae7] border-t border-[#e5eae7]">
+              {pillars.map((pillar) => (
+                <div key={pillar.id} className="py-3">
+                  <p className="mb-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-[#163822]">
+                    {pillar.label}
+                  </p>
+                  <div className="space-y-0.5">
+                    {pillar.links.map((item) =>
+                      item.external ? (
+                        <a
+                          key={item.href + item.label}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex min-h-[42px] items-center text-[15.5px] text-[#242020]"
+                        >
+                          {item.label}
+                        </a>
+                      ) : item.href.startsWith('#') ? (
+                        <a
+                          key={item.href + item.label}
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="flex min-h-[42px] items-center text-[15.5px] text-[#242020]"
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.href + item.label}
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="flex min-h-[42px] items-center text-[15.5px] text-[#242020]"
+                        >
+                          {item.label}
+                        </Link>
+                      ),
+                    )}
+                  </div>
+                </div>
+              ))}
 
-              {/* All BA Parks Accordion */}
               <div>
                 <button
                   type="button"
                   aria-expanded={mobileParksOpen}
                   onClick={() => setMobileParksOpen((v) => !v)}
-                  className="flex min-h-[54px] w-full items-center justify-between text-left text-[15px] font-semibold uppercase tracking-[0.08em] text-[#e2c25a]"
+                  className="flex min-h-[54px] w-full items-center justify-between text-left text-[15px] font-semibold uppercase tracking-[0.06em] text-[#163822]"
                 >
-                  <span>All BA Parks &amp; Properties</span>
-                  <svg
-                    aria-hidden="true"
-                    className={`h-4 w-4 transition-transform ${mobileParksOpen ? 'rotate-180' : ''}`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  <span>All BA Parks</span>
+                  <svg aria-hidden="true" viewBox="0 0 18 10" className={`h-3 w-4 transition-transform ${mobileParksOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth={1.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M1.5 1.5L9 8.5L16.5 1.5" />
                   </svg>
                 </button>
                 {mobileParksOpen && (
-                  <div className="space-y-4 pb-4 pl-2 pt-1">
+                  <div className="space-y-3 pb-4 pl-2">
                     {locationsByState.map((group) => (
                       <div key={group.state}>
-                        <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e2c25a]">
-                          {group.state}
-                        </p>
-                        <div className="space-y-0.5">
-                          {group.locations.map((loc) => (
-                            <Link
-                              key={loc.href}
-                              href={loc.href}
-                              onClick={() => setMenuOpen(false)}
-                              className="flex min-h-[44px] items-center text-[15px] text-white/90 hover:text-[#e2c25a]"
-                            >
-                              {loc.name}
-                            </Link>
-                          ))}
-                        </div>
+                        <p className="mb-1 text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#163822]">{group.state}</p>
+                        {group.locations.map((loc) => (
+                          <Link key={loc.href} href={loc.href} onClick={() => setMenuOpen(false)} className="flex min-h-[40px] items-center text-[14.5px] text-[#343434]">
+                            {loc.name}
+                          </Link>
+                        ))}
                       </div>
                     ))}
                   </div>
@@ -697,118 +792,77 @@ export default function PropertyMicrositeHeader({
           )}
         </div>
 
-        {/* Bottom Drawer Footer: Pressed Gold Book CTA + My Reservations + Back to Main Site */}
-        <div className="mt-auto shrink-0 space-y-2.5 border-t border-white/15 bg-[#0a1710] px-5 py-4">
+        <div className="mt-auto shrink-0 border-t border-[#e5eae7] bg-[#f7f8f6] px-5 py-4">
           {isExternalBook ? (
             <a
               href={config.bookHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="ba-btn-adventure-hdr flex min-h-[48px] w-full items-center justify-center gap-2 text-[13px] font-bold uppercase tracking-[0.1em]"
+              className="flex min-h-[46px] w-full items-center justify-center rounded-[5px] bg-[#163822] text-[13.5px] font-bold uppercase tracking-[0.11em] text-white"
             >
-              <span>{config.bookLabel}</span>
-              <span aria-hidden="true">&rarr;</span>
+              Book Now
             </a>
           ) : (
             <Link
               href={config.bookHref}
               onClick={() => setMenuOpen(false)}
-              className="ba-btn-adventure-hdr flex min-h-[48px] w-full items-center justify-center gap-2 text-[13px] font-bold uppercase tracking-[0.1em]"
+              className="flex min-h-[46px] w-full items-center justify-center rounded-[5px] bg-[#163822] text-[13.5px] font-bold uppercase tracking-[0.11em] text-white"
             >
-              <span>{config.bookLabel}</span>
-              <span aria-hidden="true">&rarr;</span>
+              Book Now
             </Link>
           )}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[12.5px]">
-            <a
-              href={ctaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center font-semibold uppercase tracking-[0.08em] text-white/90 hover:text-[#e2c25a]"
-            >
-              My Reservations
-            </a>
-            {localPhoneHref && localPhoneDisplay && (
-              <a
-                href={localPhoneHref}
-                className="inline-flex min-h-[44px] items-center text-white/80 hover:text-white"
-              >
-                {localPhoneDisplay}
-              </a>
-            )}
-          </div>
-          <Link
-            href="/"
-            onClick={() => setMenuOpen(false)}
-            className="flex min-h-[44px] w-full items-center justify-center gap-2 border border-white/25 text-[12px] font-semibold uppercase tracking-[0.1em] text-white/95 hover:border-[#c9a227] hover:text-[#e2c25a]"
-          >
-            <span aria-hidden="true">&larr;</span>
-            <span>Back to Main Site (BA Services)</span>
-          </Link>
         </div>
       </div>
 
-      {/* Full-Width Top Search Overlay */}
+      {/* Full-width top search overlay */}
       {searchOpen && (
         <div data-ba-search-open="true" className="fixed inset-0 z-[100]" onClick={() => setSearchOpen(false)}>
           <div className="absolute inset-0 bg-black/45" />
-          <div
-            className="fixed inset-x-0 top-0 z-[101] bg-white text-[#1c2520] shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center gap-3 px-5 sm:gap-4 lg:px-10 xl:px-14">
+          <div className="fixed inset-x-0 top-0 z-[101] bg-white text-[#1a1818] shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center gap-3 px-5 sm:gap-4 lg:h-[92px] lg:px-10 xl:px-14">
               <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-[#5a625b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
               </svg>
               <input
                 ref={searchInputRef}
                 type="text"
-                aria-label="Search the site"
-                placeholder="Search locations, cabins, campgrounds & services..."
+                aria-label="Search parks and amenities"
+                placeholder={`Search ${config.name} or all BA parks...`}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-[#1c2520] placeholder:text-[#5a625b]/80 focus:outline-none sm:text-[18px]"
+                className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-[#1a1818] placeholder:text-[#5a625b]/80 focus:outline-none sm:text-[18px]"
               />
               <button
                 type="button"
                 aria-label="Close search"
                 onClick={() => setSearchOpen(false)}
-                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#163822]"
+                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#1a1818] hover:text-[#163822]"
               >
                 <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
             {query.trim() && (
-              <div className="border-t border-[#d7ddd9] bg-white shadow-2xl">
-                <div className="mx-auto max-h-[calc(100vh-88px)] max-w-4xl overflow-y-auto overscroll-contain px-5 lg:px-10">
+              <div className="border-t border-[#e5eae7] bg-white shadow-2xl">
+                <div className="mx-auto max-h-[calc(100vh-92px)] max-w-4xl overflow-y-auto overscroll-contain px-5 lg:px-10">
                   {results.length === 0 ? (
-                    <div className="py-10 text-center text-[15px] text-[#5a625b]">
-                      No results for &ldquo;{query}&rdquo;
-                    </div>
+                    <div className="py-10 text-center text-[15px] text-[#5a625b]">No results for &ldquo;{query}&rdquo;</div>
                   ) : (
-                    <div className="divide-y divide-[#d7ddd9]">
+                    <div className="divide-y divide-[#e5eae7]">
                       {results.map((item) => (
                         <button
                           key={item.href}
                           type="button"
                           onClick={() => handleResultClick(item.href)}
-                          className="group flex w-full items-center gap-4 py-4 text-left transition-colors hover:bg-[#f5f6f5] focus-visible:bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822] sm:px-3"
+                          className="group flex w-full items-center gap-4 py-4 text-left transition-colors hover:bg-[#f5f7f5] sm:px-3"
                         >
                           <div className="min-w-0 flex-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#163822]">
-                              {item.category}
-                            </span>
-                            <div className="mt-0.5 text-[17px] font-medium leading-snug text-[#1c2520]">
-                              {item.title}
-                            </div>
+                            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#163822]">{item.category}</span>
+                            <div className="mt-0.5 text-[17px] font-medium text-[#1a1818]">{item.title}</div>
                             <p className="mt-0.5 truncate text-[13px] text-[#5a625b]">{item.description}</p>
                           </div>
-                          <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-[#5a625b] transition-transform group-hover:translate-x-0.5 group-hover:text-[#163822]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="square" strokeWidth={2} d="M5 12h14m-5-5l5 5-5 5" />
-                          </svg>
                         </button>
                       ))}
                     </div>

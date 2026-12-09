@@ -6,16 +6,18 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { ReaderButton } from '@/components/reader'
 import { listedNewForests } from '@/data/new-forests'
-import { locationsByState, searchIndex, secondaryNavLinks, topNavLinks } from '@/components/Navigation'
+import { locationsByState, searchIndex, secondaryNavLinks } from '@/components/Navigation'
 import { COLLECTION_LOGO } from './collection-data'
 import { getPropertyMicrosite } from '@/data/property-microsites'
 import PropertyMicrositeHeader from './PropertyMicrositeHeader'
 
 /**
- * The BA Services (parent) header for the collection design preview: the
- * wordmark top left, an uppercase nav with pipe separators, and one large
- * accent booking block flush right that leads into the properties. Every
- * link, menu, search and sign-in the current header carries is here too.
+ * Corporate parent header in the Niagara Falls State Park / Grand Canyon
+ * crisp-white menu style: full-color BA Services logo left, generous open
+ * whitespace, 4 spacious uppercase Montserrat dropdown pillars with delicate
+ * thin downward V-chevrons stacked beneath each label, crisp white connected
+ * dropdown & mega-menu panels, a 5px-rounded BOOK NOW button, and a clean
+ * search icon far right. Every existing link and control remains in the DOM.
  */
 
 const SERVICES = [
@@ -26,38 +28,85 @@ const SERVICES = [
 ]
 
 const DOT = [
-  { name: 'Iowa DOT', href: '/services/iowa-dot', image: '/images/iowa-dot-collage-web.jpg', sub: 'I-29 corridor — Sergeant Bluff' },
-  { name: 'Utah DOT', href: '/services/utah-dot', image: '/images/utah-welcome-sign-1600.jpg', sub: '28 rest areas — 3 regions statewide' },
+  { name: 'Iowa DOT', href: '/services/iowa-dot', sub: 'I-29 corridor — Sergeant Bluff' },
+  { name: 'Utah DOT', href: '/services/utah-dot', sub: '28 rest areas — 3 regions statewide' },
+]
+
+const EXPERIENCE_LINKS = [
+  { name: 'Campground Rentals', href: '/experiences/categories/campground-rentals' },
+  { name: 'Kayak & Watercraft Rentals', href: '/experiences/categories/kayak-and-watercraft-rentals' },
+  { name: 'Hiking Trails', href: '/experiences/categories/hiking' },
+  { name: 'Scenic Drives', href: '/experiences/categories/scenic-drives' },
+  { name: 'Conference Center Rentals', href: '/experiences/categories/conference-center-rentals' },
+  { name: 'Swimming & Beaches', href: '/experiences/categories/swimming-and-beaches' },
+  { name: 'Boating & Boat Launches', href: '/experiences/categories/boating-and-boat-launches' },
+]
+
+const PLAN_LINKS = [
+  { name: 'Browse All Locations', href: '/experiences' },
+  { name: 'Parks by State', href: '/states' },
+  { name: 'Trip Planning Guides', href: '/campground-planning-guide' },
+  { name: 'Pricing & Rates', href: '/pricing' },
+  { name: '2027 Day-Use Passes', href: '/bankhead-national-forest' },
 ]
 
 const MANAGED = [
-  { name: 'Bankhead National Forest', href: '/bankhead-national-forest', image: '/images/bankhead-bicycle-trail.jpg', sub: 'Alabama — 2 Recreation Areas' },
-  { name: 'Burlingame State Park', href: '/experiences/burlingame-state-park', image: '/images/Burlingame2-1536x1152.jpg', sub: 'Rhode Island — 755 sites, 20 cabins' },
-  { name: 'Canal Bridge Campground', href: '/experiences/canal-bridge', image: '/images/canal-bridge/beach-1.jpg', sub: 'Maine — 36 sites on the Saco River' },
-  { name: 'Hoosier National Forest', href: '/hoosier-national-forest', image: '/images/indian-celina/fall-road.jpg', sub: 'Indiana — 3 recreation areas' },
-  { name: 'Meramec State Park', href: '/experiences/meramec-state-park', image: '/images/meramec-state-park/cabin-2.jpg', sub: 'Missouri — lodging, dining, watercraft' },
-  { name: 'Monongahela National Forest', href: '/monongahela-national-forest', image: '/images/monongahela/spruce-knob-panorama.jpg', sub: 'West Virginia — 6 campgrounds' },
-  { name: 'Washington State Park', href: '/washington-state-park', image: '/images/washington-thunderbird-lodge.png', sub: 'Missouri — cabins, pool, trails' },
-  { name: 'Yankee Springs Recreation Area', href: '/yankee-springs-recreation-area', image: '/images/yankee-springs/hill-cabins.jpg', sub: 'Michigan — 200+ sites, 30+ miles of trails' },
+  { name: 'Bankhead National Forest', href: '/bankhead-national-forest' },
+  { name: 'Burlingame State Park', href: '/experiences/burlingame-state-park' },
+  { name: 'Canal Bridge Campground', href: '/experiences/canal-bridge' },
+  { name: 'Hoosier National Forest', href: '/hoosier-national-forest' },
+  { name: 'Meramec State Park', href: '/experiences/meramec-state-park' },
+  { name: 'Monongahela National Forest', href: '/monongahela-national-forest' },
+  { name: 'Washington State Park', href: '/washington-state-park' },
+  { name: 'Yankee Springs Recreation Area', href: '/yankee-springs-recreation-area' },
 ]
 
-/** The accent for the booking CTA (BA's existing gold, ink text on it is 6.6:1). */
-const accentBlock =
-  'bg-[#c9a227] text-[#121a15] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
+type DesktopMenu = 'locations' | 'experiences' | 'services' | 'about' | 'book' | null
+type MobileAccordion = 'locations' | 'experiences' | 'services' | 'about' | null
 
-type DesktopMenu = 'services' | 'locations' | 'book' | null
+function DownChevron({ open }: { open: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 18 10"
+      className={`mt-[7px] h-[9px] w-[17px] transition-transform duration-200 ${
+        open ? 'rotate-180 text-[#163822]' : 'text-[#1a1818]/75 group-hover/nav:text-[#163822]'
+      }`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.2}
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M1.5 1.5L9 8.5L16.5 1.5" />
+    </svg>
+  )
+}
 
-const navLink =
-  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent px-2 text-[12.5px] font-semibold uppercase leading-none tracking-[0.04em] text-[#1c2520] transition-colors hover:border-[#163822] hover:text-[#163822] focus-visible:border-[#163822] focus-visible:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#163822] xl:px-2.5 xl:text-[14px] 2xl:text-[15px]'
+const navTriggerBase =
+  'group/nav relative inline-flex h-full flex-col items-center justify-center whitespace-nowrap px-3 pt-2 text-[13.5px] font-semibold uppercase leading-none tracking-[0.04em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#163822] xl:px-5 xl:text-[15.5px] 2xl:px-6 2xl:text-[16px]'
 
-const navLinkActive = (isHighlighted: boolean) =>
-  isHighlighted ? `${navLink} !border-[#163822] !text-[#163822]` : navLink
+const navTriggerClass = (isOpen: boolean, isRouteActive: boolean) =>
+  `${navTriggerBase} ${
+    isOpen
+      ? 'bg-white text-[#163822] z-[52]'
+      : isRouteActive
+        ? 'text-[#163822]'
+        : 'text-[#1a1818] hover:text-[#163822]'
+  }`
 
-/** Full-width dark translucent mega-bar docked flush beneath the 96px header; stays out of tab/pointer order while closed. */
-const megaBarClasses = (isOpen: boolean) =>
-  `absolute inset-x-0 top-full z-50 border-t border-white/10 bg-[#121915]/95 text-white shadow-2xl backdrop-blur-md transition-opacity duration-150 ${
+/** Crisp solid white full-width mega-panel connected seamlessly under the white 110px header. */
+const whiteMegaPanel = (isOpen: boolean) =>
+  `absolute inset-x-0 top-full z-50 border-t border-[#e8ece9] bg-white text-[#242020] shadow-[0_22px_48px_rgba(16,28,20,0.14)] transition-opacity duration-150 ${
     isOpen ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
   }`
+
+/** Crisp solid white Niagara-style single-column connected dropdown panel. */
+const whiteDropdownPanel = (isOpen: boolean) =>
+  `absolute left-0 top-full z-50 border-t border-[#e8ece9] bg-white text-[#242020] shadow-[0_20px_42px_rgba(16,28,20,0.14)] transition-opacity duration-150 ${
+    isOpen ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
+  }`
+
+const primaryButton =
+  'inline-flex items-center justify-center rounded-[5px] bg-[#163822] text-white font-bold uppercase tracking-[0.11em] transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
 
 function filterSearchIndex(rawQuery: string) {
   if (!rawQuery.trim()) return []
@@ -78,8 +127,6 @@ function filterSearchIndex(rawQuery: string) {
     .slice(0, 8)
 }
 
-type MobileAccordion = 'services' | 'locations' | 'quick' | null
-
 export interface ParentHeaderProps {
   ctaLabel?: string
   ctaHref?: string
@@ -96,8 +143,6 @@ export default function ParentHeader(props: ParentHeaderProps) {
         config={microsite}
         ctaLabel={props.ctaLabel}
         ctaHref={props.ctaHref}
-        phoneHref={props.phoneHref}
-        phoneDisplay={props.phoneDisplay}
       />
     )
   }
@@ -120,10 +165,11 @@ function CorporateParentHeader({
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const menuCloseRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
-  const mobileSectionRefs = useRef<Record<'services' | 'locations' | 'quick', HTMLDivElement | null>>({
-    services: null,
+  const mobileSectionRefs = useRef<Record<'locations' | 'experiences' | 'services' | 'about', HTMLDivElement | null>>({
     locations: null,
-    quick: null,
+    experiences: null,
+    services: null,
+    about: null,
   })
   const router = useRouter()
   const pathname = usePathname()
@@ -185,7 +231,6 @@ function CorporateParentHeader({
     else setQuery('')
   }, [searchOpen])
 
-  // Escape closes search and lets go of an open menu; Cmd/Ctrl+K opens search.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -207,7 +252,6 @@ function CorporateParentHeader({
     menuButtonRef.current?.focus()
   }, [])
 
-  // Drawer: focus moves in, Tab is trapped inside, Escape closes and returns focus.
   useEffect(() => {
     if (!menuOpen) return
     menuCloseRef.current?.focus()
@@ -216,7 +260,11 @@ function CorporateParentHeader({
         e.preventDefault()
         closeMenu()
       } else if (e.key === 'Tab' && drawerRef.current) {
-        const f = Array.from(drawerRef.current.querySelectorAll<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])')).filter((el) => !el.hasAttribute('disabled'))
+        const f = Array.from(
+          drawerRef.current.querySelectorAll<HTMLElement>(
+            'button, [href], input, [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => !el.hasAttribute('disabled'))
         if (!f.length) return
         const first = f[0]
         const last = f[f.length - 1]
@@ -241,389 +289,622 @@ function CorporateParentHeader({
     else router.push(href)
   }
 
-  const managed = [...MANAGED, ...listedNewForests().map((f) => ({ name: f.name, href: f.href, image: f.image, sub: `${f.state} — ${f.blurb}` }))]
+  const managed = useMemo(
+    () => [
+      ...MANAGED,
+      ...listedNewForests().map((f) => ({ name: f.name, href: f.href })),
+    ],
+    [],
+  )
+
   const locationColumns = useMemo(() => {
-    const cols: (typeof locationsByState)[] = [[], [], [], []]
+    const cols: (typeof locationsByState)[] = [[], [], []]
     locationsByState.forEach((group, i) => {
       if (i < 2) cols[0].push(group)
-      else if (i < 4) cols[1].push(group)
-      else if (i < 6) cols[2].push(group)
-      else if (i === 6) cols[3].push(group)
-      else cols[(i - 7) % 4].push(group)
+      else if (i < 5) cols[1].push(group)
+      else cols[2].push(group)
     })
     return cols
   }, [])
-  const bookLinks = [
-    { name: 'Browse All Locations', href: '/experiences', external: false },
-    ...secondaryNavLinks.filter((l) => l.name !== 'Book' && l.name !== 'Pricing').map((l) => ({ name: l.name, href: l.href, external: Boolean((l as { external?: boolean }).external) })),
-  ]
+
+  const bookLinks = useMemo(
+    () => [
+      { name: 'Browse All Locations', href: '/experiences', external: false },
+      ...secondaryNavLinks
+        .filter((l) => l.name !== 'Book')
+        .map((l) => ({
+          name: l.name,
+          href: l.href,
+          external: Boolean((l as { external?: boolean }).external),
+        })),
+    ],
+    [],
+  )
 
   return (
     <header
       data-ba-parent-header=""
       data-ba-corporate-header="1"
-      className="fixed inset-x-0 top-0 z-50 bg-white text-[#1c2520] shadow-[0_1px_0_rgba(22,56,34,0.10),0_4px_18px_rgba(16,28,20,0.06)]"
+      className="fixed inset-x-0 top-0 z-50 bg-white text-[#1a1818] shadow-[0_2px_14px_rgba(0,0,0,0.08)]"
     >
-      <div className="relative z-10 flex h-[72px] items-stretch lg:h-[96px]">
-        {/* Original full-color BA Services logo on crisp white header */}
-        <Link href="/" aria-label="BA Services home" className="my-auto flex shrink-0 items-center py-1 pl-4 pr-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:pl-6 xl:pl-10 min-[1400px]:pl-14 2xl:pl-20">
-          <Image src={COLLECTION_LOGO.src} alt="BA Services" width={180} height={60} className="h-[42px] w-auto lg:h-[48px] xl:h-[52px] min-[1400px]:h-[56px]" priority />
+      <div className="relative z-10 mx-auto flex h-[76px] w-full max-w-[1440px] items-stretch px-4 sm:px-6 lg:h-[110px] lg:px-10 xl:px-14">
+        {/* Left: Original full-color BA Services logo with open breathing room */}
+        <Link
+          href="/"
+          aria-label="BA Services home"
+          className="my-auto flex shrink-0 items-center py-1 pr-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+        >
+          <Image
+            src={COLLECTION_LOGO.src}
+            alt="BA Services"
+            width={186}
+            height={62}
+            className="h-[44px] w-auto lg:h-[54px] xl:h-[60px]"
+            priority
+          />
         </Link>
 
-        {/* Primary uppercase nav — full 96px hit height, 4px gold bottom border on hover/focus/open, zero pipes or chevrons */}
-        <nav aria-label="Main" className="hidden flex-1 items-stretch justify-center px-2 lg:flex xl:px-4" onMouseEnter={clearHeaderNavFocusOnHover}>
-          <ul className="flex h-full items-stretch gap-0 xl:gap-1 min-[1400px]:gap-3 2xl:gap-5">
-            {topNavLinks
-              .filter((l) => l.name === 'Home' || l.name === 'About')
-              .map((l) => (
-                <li key={l.href} className="relative flex h-full items-stretch">
-                  <Link
-                    href={l.href}
-                    aria-current={pathname === l.href ? 'page' : undefined}
-                    className={navLinkActive(openMenu === null && isRouteActive(l.href))}
-                  >
-                    {l.name}
-                  </Link>
-                </li>
-              ))}
-
-            <li
-              data-ba-panel-host="services"
-              className="static flex h-full items-stretch"
-              onMouseEnter={() => setOpenMenu('services')}
-              onMouseLeave={() => setOpenMenu((cur) => (cur === 'services' ? null : cur))}
-              onFocus={(e) => {
-                if (e.target.matches(':focus-visible')) setOpenMenu('services')
-              }}
-              onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                  setOpenMenu((cur) => (cur === 'services' ? null : cur))
-                }
-              }}
-            >
-              <Link
-                href="/services"
-                aria-current={pathname === '/services' ? 'page' : undefined}
-                aria-expanded={openMenu === 'services'}
-                onClick={closeDesktopMenu}
-                className={navLinkActive(openMenu === 'services' || (openMenu === null && isRouteActive('/services')))}
+        {/* Right-aligned Niagara Falls / Grand Canyon menu cluster */}
+        <div className="ml-auto flex items-stretch gap-2 lg:gap-4 xl:gap-6">
+          <nav
+            aria-label="Main"
+            className="hidden items-stretch lg:flex"
+            onMouseEnter={clearHeaderNavFocusOnHover}
+          >
+            <ul className="flex h-full items-stretch gap-0.5 xl:gap-2 2xl:gap-4">
+              {/* 1. LOCATIONS — Grand Canyon 4-column crisp white mega-menu */}
+              <li
+                data-ba-panel-host="locations"
+                className="static flex h-full items-stretch"
+                onMouseEnter={() => setOpenMenu('locations')}
+                onMouseLeave={() => setOpenMenu((cur) => (cur === 'locations' ? null : cur))}
+                onFocus={(e) => {
+                  if (e.target.matches(':focus-visible')) setOpenMenu('locations')
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setOpenMenu((cur) => (cur === 'locations' ? null : cur))
+                  }
+                }}
               >
-                Services
-              </Link>
-              <div data-ba-dark-panel="1" className={megaBarClasses(openMenu === 'services')}>
-                <div className="mx-auto max-w-[1320px] px-6 py-8 xl:px-8">
-                  <div className="grid grid-cols-4 gap-6 xl:gap-8">
-                    <div>
-                      <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
-                        Government · DOT Rest Areas
-                      </p>
-                      <div className="space-y-3.5">
-                        {DOT.map((d) => (
+                <Link
+                  href="/experiences"
+                  aria-current={pathname === '/experiences' ? 'page' : undefined}
+                  aria-expanded={openMenu === 'locations'}
+                  onClick={closeDesktopMenu}
+                  className={navTriggerClass(
+                    openMenu === 'locations',
+                    openMenu === null && (isRouteActive('/experiences') || isRouteActive('/states')),
+                  )}
+                >
+                  <span>Locations</span>
+                  <DownChevron open={openMenu === 'locations'} />
+                </Link>
+                <div className={whiteMegaPanel(openMenu === 'locations')}>
+                  <div className="mx-auto max-w-[1320px] px-8 py-9 xl:px-12">
+                    <div className="grid max-h-[calc(100vh-12rem)] grid-cols-4 gap-8 overflow-y-auto xl:gap-10">
+                      {locationColumns.map((column, ci) => (
+                        <div key={ci} className="space-y-6">
+                          {column.map((group) => (
+                            <div key={group.state}>
+                              <p className="mb-2 text-[14px] font-bold uppercase tracking-[0.04em] text-[#163822]">
+                                {group.state}
+                              </p>
+                              <div className="space-y-1">
+                                {group.locations.map((loc) => (
+                                  <div key={loc.href}>
+                                    <Link
+                                      href={loc.href}
+                                      onClick={closeDesktopMenu}
+                                      className="block py-0.5 text-[16px] font-medium leading-[28px] text-[#242020] transition-colors hover:text-[#163822] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                                    >
+                                      {loc.name}
+                                    </Link>
+                                    {loc.children?.length ? (
+                                      <div className="mt-1 space-y-0.5 border-l border-[#e1e6e2] pl-3">
+                                        {loc.children.map((child) => (
+                                          <Link
+                                            key={child.href}
+                                            href={child.href}
+                                            onClick={closeDesktopMenu}
+                                            className="block py-0.5 text-[15px] leading-[26px] text-[#4b534e] transition-colors hover:text-[#163822] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                                          >
+                                            {child.name}
+                                          </Link>
+                                        ))}
+                                      </div>
+                                    ) : null}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+
+                      {/* Column 4: Grand Canyon FEATURED spotlight card */}
+                      <div className="flex flex-col">
+                        <p className="mb-3 text-[14px] font-bold uppercase tracking-[0.04em] text-[#163822]">
+                          Featured
+                        </p>
+                        <Link
+                          href="/bankhead-national-forest"
+                          onClick={closeDesktopMenu}
+                          className="group/feat block overflow-hidden rounded-[5px] bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                        >
+                          <div className="relative aspect-[16/10] w-full overflow-hidden">
+                            <Image
+                              src="/images/bankhead-bicycle-trail.jpg"
+                              alt="Bankhead National Forest in Alabama"
+                              fill
+                              sizes="280px"
+                              className="object-cover transition-transform duration-300 group-hover/feat:scale-[1.04]"
+                            />
+                          </div>
+                        </Link>
+                        <p className="ba-park-display mt-3.5 text-[22px] uppercase leading-[1.15] text-[#1a1818]">
+                          Bankhead National Forest
+                        </p>
+                        <p className="mt-1 text-[14px] leading-[22px] text-[#4b534e]">
+                          Waterfalls, Sipsey Wilderness, and Lewis Smith Lake camping.
+                        </p>
+                        <div className="mt-4">
                           <Link
-                            key={d.href}
-                            href={d.href}
+                            href="/bankhead-national-forest"
                             onClick={closeDesktopMenu}
-                            className="group/item block py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+                            className={`${primaryButton} h-[42px] px-5 text-[12.5px]`}
                           >
-                            <span className="block text-[15px] font-semibold leading-snug text-white transition-colors group-hover/item:text-[#e0be4c]">
-                              {d.name}
-                            </span>
-                            <span className="mt-0.5 block text-[12px] leading-snug text-white/65">
-                              {d.sub}
-                            </span>
+                            Learn More
                           </Link>
-                        ))}
+                        </div>
+                        <div className="mt-6 space-y-2 border-t border-[#e8ece9] pt-4 text-[14px]">
+                          <Link
+                            href="/experiences/categories/campground-rentals"
+                            onClick={closeDesktopMenu}
+                            className="block font-semibold text-[#163822] hover:underline"
+                          >
+                            Browse Campgrounds &rarr;
+                          </Link>
+                          <Link
+                            href="/experiences"
+                            onClick={closeDesktopMenu}
+                            className="block font-semibold text-[#163822] hover:underline"
+                          >
+                            View All Locations &rarr;
+                          </Link>
+                        </div>
                       </div>
                     </div>
-
-                    <div>
-                      <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
-                        Core Services
-                      </p>
-                      <div className="space-y-2.5">
-                        {SERVICES.map((s) => (
-                          <Link
-                            key={s.href}
-                            href={s.href}
-                            onClick={closeDesktopMenu}
-                            className="block text-[16px] leading-[26px] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
-                          >
-                            {s.name}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="col-span-2">
-                      <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
-                        Concessions · Recreation Management
-                      </p>
-                      <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-                        {managed.map((p) => (
-                          <Link
-                            key={p.href}
-                            href={p.href}
-                            onClick={closeDesktopMenu}
-                            className="group/item block py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
-                          >
-                            <span className="block text-[15px] font-semibold leading-snug text-white transition-colors group-hover/item:text-[#e0be4c]">
-                              {p.name}
-                            </span>
-                            <span className="mt-0.5 block text-[12px] leading-snug text-white/65">
-                              {p.sub}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-white/[0.12] pt-5">
-                    <Link
-                      href="/services"
-                      onClick={closeDesktopMenu}
-                      className="inline-flex min-h-[44px] items-center text-[13px] font-bold uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
-                    >
-                      View All Services &rarr;
-                    </Link>
-                    <Link
-                      href="/contact?topic=partnership"
-                      onClick={closeDesktopMenu}
-                      className={`${accentBlock} inline-flex min-h-[44px] items-center px-5 text-[12.5px] font-bold uppercase tracking-[0.1em]`}
-                    >
-                      Partnership Inquiries
-                    </Link>
                   </div>
                 </div>
-              </div>
-            </li>
+              </li>
 
-            <li
-              data-ba-panel-host="locations"
-              className="static flex h-full items-stretch"
-              onMouseEnter={() => setOpenMenu('locations')}
-              onMouseLeave={() => setOpenMenu((cur) => (cur === 'locations' ? null : cur))}
+              {/* 2. EXPERIENCES — Crisp white mega-menu */}
+              <li
+                data-ba-panel-host="experiences"
+                className="static flex h-full items-stretch"
+                onMouseEnter={() => setOpenMenu('experiences')}
+                onMouseLeave={() => setOpenMenu((cur) => (cur === 'experiences' ? null : cur))}
+                onFocus={(e) => {
+                  if (e.target.matches(':focus-visible')) setOpenMenu('experiences')
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setOpenMenu((cur) => (cur === 'experiences' ? null : cur))
+                  }
+                }}
+              >
+                <Link
+                  href="/experiences/categories"
+                  aria-current={pathname === '/experiences/categories' ? 'page' : undefined}
+                  aria-expanded={openMenu === 'experiences'}
+                  onClick={closeDesktopMenu}
+                  className={navTriggerClass(
+                    openMenu === 'experiences',
+                    openMenu === null && (isRouteActive('/experiences/categories') || isRouteActive('/campground-planning-guide') || isRouteActive('/guides')),
+                  )}
+                >
+                  <span>Experiences</span>
+                  <DownChevron open={openMenu === 'experiences'} />
+                </Link>
+                <div className={whiteMegaPanel(openMenu === 'experiences')}>
+                  <div className="mx-auto max-w-[1320px] px-8 py-9 xl:px-12">
+                    <div className="grid grid-cols-3 gap-10">
+                      <div>
+                        <p className="mb-3 text-[14px] font-bold uppercase tracking-[0.04em] text-[#163822]">
+                          Outdoor Activities
+                        </p>
+                        <div className="space-y-1">
+                          {EXPERIENCE_LINKS.map((item) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={closeDesktopMenu}
+                              className="block py-0.5 text-[16px] leading-[30px] text-[#343434] transition-colors hover:text-[#163822] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                            >
+                              {item.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="mb-3 text-[14px] font-bold uppercase tracking-[0.04em] text-[#163822]">
+                          Plan &amp; Passes
+                        </p>
+                        <div className="space-y-1">
+                          {PLAN_LINKS.map((item) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={closeDesktopMenu}
+                              className="block py-0.5 text-[16px] leading-[30px] text-[#343434] transition-colors hover:text-[#163822] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                            >
+                              {item.name}
+                            </Link>
+                          ))}
+                          <a
+                            href={ctaHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeDesktopMenu}
+                            className="block py-0.5 text-[16px] font-medium leading-[30px] text-[#163822] transition-colors hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                          >
+                            My Reservations ({ctaLabel})
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col">
+                        <p className="mb-3 text-[14px] font-bold uppercase tracking-[0.04em] text-[#163822]">
+                          Featured Stay
+                        </p>
+                        <Link
+                          href="/washington-state-park"
+                          onClick={closeDesktopMenu}
+                          className="group/feat block overflow-hidden rounded-[5px] bg-[#f5f6f5]"
+                        >
+                          <div className="relative aspect-[16/10] w-full overflow-hidden">
+                            <Image
+                              src="/images/washington-thunderbird-lodge.png"
+                              alt="Washington State Park in Missouri"
+                              fill
+                              sizes="320px"
+                              className="object-cover transition-transform duration-300 group-hover/feat:scale-[1.04]"
+                            />
+                          </div>
+                        </Link>
+                        <p className="ba-park-display mt-3.5 text-[22px] uppercase leading-[1.15] text-[#1a1818]">
+                          Washington State Park
+                        </p>
+                        <p className="mt-1 text-[14px] leading-[22px] text-[#4b534e]">
+                          Historic Ozark cabins, swimming pool, petroglyphs, and Big River trails.
+                        </p>
+                        <div className="mt-4">
+                          <Link
+                            href="/washington-state-park"
+                            onClick={closeDesktopMenu}
+                            className={`${primaryButton} h-[42px] px-5 text-[12.5px]`}
+                          >
+                            Explore Park
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              {/* 3. SERVICES — Crisp white mega-menu */}
+              <li
+                data-ba-panel-host="services"
+                className="static flex h-full items-stretch"
+                onMouseEnter={() => setOpenMenu('services')}
+                onMouseLeave={() => setOpenMenu((cur) => (cur === 'services' ? null : cur))}
+                onFocus={(e) => {
+                  if (e.target.matches(':focus-visible')) setOpenMenu('services')
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setOpenMenu((cur) => (cur === 'services' ? null : cur))
+                  }
+                }}
+              >
+                <Link
+                  href="/services"
+                  aria-current={pathname === '/services' ? 'page' : undefined}
+                  aria-expanded={openMenu === 'services'}
+                  onClick={closeDesktopMenu}
+                  className={navTriggerClass(
+                    openMenu === 'services',
+                    openMenu === null && isRouteActive('/services'),
+                  )}
+                >
+                  <span>Services</span>
+                  <DownChevron open={openMenu === 'services'} />
+                </Link>
+                <div className={whiteMegaPanel(openMenu === 'services')}>
+                  <div className="mx-auto max-w-[1320px] px-8 py-9 xl:px-12">
+                    <div className="grid grid-cols-4 gap-8 xl:gap-10">
+                      <div>
+                        <p className="mb-3 text-[14px] font-bold uppercase tracking-[0.04em] text-[#163822]">
+                          Core Services
+                        </p>
+                        <div className="space-y-1">
+                          {SERVICES.map((s) => (
+                            <Link
+                              key={s.href}
+                              href={s.href}
+                              onClick={closeDesktopMenu}
+                              className="block py-0.5 text-[16px] leading-[29px] text-[#343434] transition-colors hover:text-[#163822] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                            >
+                              {s.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="mb-3 text-[14px] font-bold uppercase tracking-[0.04em] text-[#163822]">
+                          DOT Rest Areas
+                        </p>
+                        <div className="space-y-3">
+                          {DOT.map((d) => (
+                            <Link
+                              key={d.href}
+                              href={d.href}
+                              onClick={closeDesktopMenu}
+                              className="group/item block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                            >
+                              <span className="block text-[16px] font-medium leading-[26px] text-[#242020] group-hover/item:text-[#163822] group-hover/item:underline">
+                                {d.name}
+                              </span>
+                              <span className="block text-[13px] leading-[20px] text-[#5a625b]">
+                                {d.sub}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                        <div className="mt-6 space-y-1 border-t border-[#e8ece9] pt-4">
+                          <Link
+                            href="/services#verified-credentials"
+                            onClick={closeDesktopMenu}
+                            className="block py-0.5 text-[15px] font-medium leading-[26px] text-[#163822] hover:underline"
+                          >
+                            Agency Partnerships &amp; RFPs
+                          </Link>
+                          <Link
+                            href="/contact?topic=partnership"
+                            onClick={closeDesktopMenu}
+                            className="block py-0.5 text-[15px] font-medium leading-[26px] text-[#163822] hover:underline"
+                          >
+                            Partnership Inquiries
+                          </Link>
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="mb-3 text-[14px] font-bold uppercase tracking-[0.04em] text-[#163822]">
+                          Managed Parks
+                        </p>
+                        <div className="space-y-1">
+                          {managed.map((p) => (
+                            <Link
+                              key={p.href}
+                              href={p.href}
+                              onClick={closeDesktopMenu}
+                              className="block py-0.5 text-[15.5px] leading-[28px] text-[#343434] transition-colors hover:text-[#163822] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                            >
+                              {p.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col">
+                        <p className="mb-3 text-[14px] font-bold uppercase tracking-[0.04em] text-[#163822]">
+                          Operations
+                        </p>
+                        <Link
+                          href="/services/utah-dot"
+                          onClick={closeDesktopMenu}
+                          className="group/feat block overflow-hidden rounded-[5px] bg-[#f5f6f5]"
+                        >
+                          <div className="relative aspect-[16/10] w-full overflow-hidden">
+                            <Image
+                              src="/images/utah-welcome-sign-1600.jpg"
+                              alt="Utah DOT rest area operations"
+                              fill
+                              sizes="280px"
+                              className="object-cover transition-transform duration-300 group-hover/feat:scale-[1.04]"
+                            />
+                          </div>
+                        </Link>
+                        <p className="ba-park-display mt-3.5 text-[22px] uppercase leading-[1.15] text-[#1a1818]">
+                          Public Lands &amp; Highways
+                        </p>
+                        <p className="mt-1 text-[14px] leading-[22px] text-[#4b534e]">
+                          Turnkey operations for national forests, state parks, and DOT rest areas.
+                        </p>
+                        <div className="mt-4">
+                          <Link
+                            href="/services"
+                            onClick={closeDesktopMenu}
+                            className={`${primaryButton} h-[42px] px-5 text-[12.5px]`}
+                          >
+                            View All Services
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              {/* 4. ABOUT — Crisp Niagara Falls single-column white connected dropdown */}
+              <li
+                data-ba-panel-host="about"
+                className="relative flex h-full items-stretch"
+                onMouseEnter={() => setOpenMenu('about')}
+                onMouseLeave={() => setOpenMenu((cur) => (cur === 'about' ? null : cur))}
+                onFocus={(e) => {
+                  if (e.target.matches(':focus-visible')) setOpenMenu('about')
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setOpenMenu((cur) => (cur === 'about' ? null : cur))
+                  }
+                }}
+              >
+                <Link
+                  href="/about"
+                  aria-current={pathname === '/about' ? 'page' : undefined}
+                  aria-expanded={openMenu === 'about'}
+                  onClick={closeDesktopMenu}
+                  className={navTriggerClass(
+                    openMenu === 'about',
+                    openMenu === null && (isRouteActive('/about') || isRouteActive('/pricing') || isRouteActive('/careers') || isRouteActive('/contact')),
+                  )}
+                >
+                  <span>About</span>
+                  <DownChevron open={openMenu === 'about'} />
+                </Link>
+                <div className={whiteDropdownPanel(openMenu === 'about')}>
+                  <ul className="w-[260px] py-4">
+                    {[
+                      { label: 'About BA Services', href: '/about' },
+                      { label: 'Pricing & Rates', href: '/pricing' },
+                      { label: 'Careers', href: '/careers' },
+                      { label: 'Contact Us', href: '/contact' },
+                      { label: 'Home', href: '/' },
+                    ].map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={closeDesktopMenu}
+                          className="block px-6 py-2.5 text-[16.5px] font-normal leading-[24px] text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822] focus-visible:bg-[#f5f7f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                    <li className="mt-1 border-t border-[#ecefed] pt-1">
+                      <a
+                        href={ctaHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeDesktopMenu}
+                        className="block px-6 py-2.5 text-[15.5px] font-semibold leading-[24px] text-[#163822] transition-colors hover:bg-[#f5f7f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                      >
+                        {ctaLabel} &rarr;
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </nav>
+
+          {/* Right Action Cluster: 5px-rounded BOOK NOW + Listen + Magnifying Glass Search */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:gap-3">
+            <div
+              data-ba-panel-host="book"
+              className="relative flex h-full items-center"
+              onMouseEnter={() => setOpenMenu('book')}
+              onMouseLeave={() => setOpenMenu((cur) => (cur === 'book' ? null : cur))}
               onFocus={(e) => {
-                if (e.target.matches(':focus-visible')) setOpenMenu('locations')
+                if (e.target.matches(':focus-visible')) setOpenMenu('book')
               }}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                  setOpenMenu((cur) => (cur === 'locations' ? null : cur))
+                  setOpenMenu((cur) => (cur === 'book' ? null : cur))
                 }
               }}
             >
               <Link
                 href="/experiences"
-                aria-current={pathname === '/experiences' ? 'page' : undefined}
-                aria-expanded={openMenu === 'locations'}
+                aria-label="Book Now"
+                aria-expanded={openMenu === 'book'}
                 onClick={closeDesktopMenu}
-                className={navLinkActive(openMenu === 'locations' || (openMenu === null && isRouteActive('/experiences')))}
+                className={`${primaryButton} h-[38px] px-3.5 text-[12px] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]`}
               >
-                Locations
+                Book Now
               </Link>
-              <div data-ba-dark-panel="1" className={megaBarClasses(openMenu === 'locations')}>
-                <div className="mx-auto max-w-[1320px] px-6 py-8 xl:px-8">
-                  <div className="grid max-h-[calc(100vh-12rem)] grid-cols-4 gap-6 overflow-y-auto xl:gap-8">
-                    {locationColumns.map((column, ci) => (
-                      <div key={ci} className="space-y-6">
-                        {column.map((group) => (
-                          <div key={group.state}>
-                            <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
-                              {group.state}
-                            </p>
-                            <div className="space-y-3">
-                              {group.locations.map((loc) => (
-                                <div key={loc.href}>
-                                  <Link
-                                    href={loc.href}
-                                    onClick={closeDesktopMenu}
-                                    className="group/item block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
-                                  >
-                                    <span className="block text-[15px] font-medium leading-snug text-white transition-colors group-hover/item:text-[#e0be4c]">
-                                      {loc.name}
-                                    </span>
-                                    {loc.blurb ? (
-                                      <span className="mt-0.5 block text-[12px] leading-snug text-white/60">
-                                        {loc.blurb}
-                                      </span>
-                                    ) : null}
-                                  </Link>
-                                  {loc.children?.length ? (
-                                    <div className="mt-2 space-y-1.5 border-l border-white/15 pl-3">
-                                      {loc.children.map((child) => (
-                                        <Link
-                                          key={child.href}
-                                          href={child.href}
-                                          onClick={closeDesktopMenu}
-                                          className="block text-[13px] leading-snug text-white/75 transition-colors hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
-                                        >
-                                          {child.name}
-                                        </Link>
-                                      ))}
-                                    </div>
-                                  ) : null}
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-white/[0.12] pt-5">
-                    <Link
-                      href="/experiences/categories/campground-rentals"
-                      onClick={closeDesktopMenu}
-                      className="inline-flex min-h-[44px] items-center text-[13px] font-bold uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
-                    >
-                      Browse Campgrounds &rarr;
-                    </Link>
-                    <Link
-                      href="/experiences"
-                      onClick={closeDesktopMenu}
-                      className={`${accentBlock} inline-flex min-h-[44px] items-center px-5 text-[12.5px] font-bold uppercase tracking-[0.1em]`}
-                    >
-                      View All Locations
-                    </Link>
-                  </div>
-                </div>
+              <div
+                className={`absolute right-0 top-full z-50 hidden border-t border-[#e8ece9] bg-white text-[#242020] shadow-[0_20px_42px_rgba(16,28,20,0.14)] transition-opacity duration-150 lg:block ${
+                  openMenu === 'book' ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
+                }`}
+              >
+                <ul className="w-[256px] py-3">
+                  {bookLinks.map((l) => (
+                    <li key={l.name}>
+                      {l.external ? (
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={closeDesktopMenu}
+                          className="block px-6 py-2.5 text-[15.5px] font-normal text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                        >
+                          {l.name}
+                        </a>
+                      ) : (
+                        <Link
+                          href={l.href}
+                          onClick={closeDesktopMenu}
+                          className="block px-6 py-2.5 text-[15.5px] font-normal text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                        >
+                          {l.name}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </li>
-
-            <li className="relative flex h-full items-stretch">
-              <Link
-                href="/pricing"
-                aria-current={pathname === '/pricing' ? 'page' : undefined}
-                className={navLinkActive(openMenu === null && isRouteActive('/pricing'))}
-              >
-                Pricing
-              </Link>
-            </li>
-            {topNavLinks
-              .filter((l) => l.name === 'Careers' || l.name === 'Contact Us')
-              .map((l) => (
-                <li key={l.href} className="relative flex h-full items-stretch">
-                  <Link
-                    href={l.href}
-                    aria-current={pathname === l.href ? 'page' : undefined}
-                    className={navLinkActive(openMenu === null && isRouteActive(l.href))}
-                  >
-                    {l.name}
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </nav>
-
-        {/* Right side: Listen, Search, Log In, refined vertically centered Book CTA */}
-        <div className="ml-auto flex shrink-0 items-stretch gap-1 pr-2 lg:ml-0 lg:gap-2 lg:pr-6 xl:pr-10 min-[1400px]:pr-12">
-          <div className="flex items-center gap-0.5 lg:gap-1">
-            <ReaderButton compact className="!text-[#1c2520] hover:!text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]" />
-            <button
-              type="button"
-              aria-label="Search"
-              onClick={() => {
-                setOpenMenu(null)
-                setSearchOpen(true)
-              }}
-              className="inline-flex h-[44px] w-[44px] items-center justify-center text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
-            >
-              <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
-              </svg>
-            </button>
-            <a
-              href={ctaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[12.5px] font-semibold uppercase leading-none tracking-[0.04em] text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:inline-flex xl:px-3 xl:text-[14px]"
-            >
-              {ctaLabel}
-            </a>
-          </div>
-
-          <div
-            data-ba-panel-host="book"
-            className="relative flex h-full items-center"
-            onMouseEnter={() => setOpenMenu('book')}
-            onMouseLeave={() => setOpenMenu((cur) => (cur === 'book' ? null : cur))}
-            onFocus={(e) => {
-              if (e.target.matches(':focus-visible')) setOpenMenu('book')
-            }}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                setOpenMenu((cur) => (cur === 'book' ? null : cur))
-              }
-            }}
-          >
-            <Link
-              href="/experiences"
-              aria-label="Book your adventure"
-              aria-expanded={openMenu === 'book'}
-              onClick={closeDesktopMenu}
-              className={`${accentBlock} inline-flex h-[38px] items-center justify-center whitespace-nowrap px-3.5 text-[12px] font-bold uppercase leading-none tracking-[0.08em] lg:h-[44px] lg:px-4 lg:text-[13px] xl:px-5`}
-            >
-              <span className="xl:hidden">Book</span>
-              <span className="hidden xl:inline">Book Your Adventure</span>
-            </Link>
-            <div
-              data-ba-dark-panel="1"
-              className={`absolute right-0 top-full z-50 hidden transition-opacity duration-150 lg:block ${
-                openMenu === 'book' ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
-              }`}
-            >
-              <ul className="w-[248px] border-t-2 border-[#c9a227] bg-[#121915]/95 py-2 text-white shadow-2xl backdrop-blur-md">
-                {bookLinks.map((l) => (
-                  <li key={l.name}>
-                    {l.external ? (
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={closeDesktopMenu}
-                        className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:bg-white/5 hover:text-[#e0be4c] focus-visible:bg-white/5 focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
-                      >
-                        {l.name}
-                      </a>
-                    ) : (
-                      <Link
-                        href={l.href}
-                        onClick={closeDesktopMenu}
-                        className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:bg-white/5 hover:text-[#e0be4c] focus-visible:bg-white/5 focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
-                      >
-                        {l.name}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
             </div>
-          </div>
 
-          <button
-            ref={menuButtonRef}
-            type="button"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center self-center text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:hidden"
-          >
-            <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
-            {menuOpen ? (
-              <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
-                <path d="M6 6l16 16M22 6L6 22" />
-              </svg>
-            ) : (
-              <svg aria-hidden="true" viewBox="0 0 28 24" className="h-6 w-7" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="square">
-                <line x1="2" y1="8.5" x2="26" y2="8.5" />
-                <line x1="12" y1="15.5" x2="26" y2="15.5" />
-              </svg>
-            )}
-          </button>
+            <div className="flex items-center gap-0.5">
+              <ReaderButton compact className="!text-[#1a1818] hover:!text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]" />
+              <button
+                type="button"
+                aria-label="Search"
+                onClick={() => {
+                  setOpenMenu(null)
+                  setSearchOpen(true)
+                }}
+                className="inline-flex h-[44px] w-[44px] items-center justify-center text-[#1a1818] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+              >
+                <svg aria-hidden="true" className="h-[23px] w-[23px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+                </svg>
+              </button>
+            </div>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#1a1818] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:hidden"
+            >
+              <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+              {menuOpen ? (
+                <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">
+                  <path d="M6 6l16 16M22 6L6 22" />
+                </svg>
+              ) : (
+                <svg aria-hidden="true" viewBox="0 0 28 24" className="h-6 w-7" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round">
+                  <line x1="2" y1="6" x2="26" y2="6" />
+                  <line x1="2" y1="12" x2="26" y2="12" />
+                  <line x1="2" y1="18" x2="26" y2="18" />
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Full-screen mobile navigation overlay with crisp white original-logo top bar */}
+      {/* Crisp white mobile navigation drawer */}
       <div
         ref={drawerRef}
         role="dialog"
@@ -631,102 +912,84 @@ function CorporateParentHeader({
         aria-label="Mobile menu"
         aria-hidden={!menuOpen}
         data-ba-menu-open={menuOpen ? 'true' : undefined}
-        data-ba-dark-panel="1"
         {...((!menuOpen ? { inert: '' } : {}) as Record<string, unknown>)}
-        className={`fixed inset-0 z-[70] flex flex-col bg-[#0d1310] text-white transition-opacity duration-200 lg:hidden ${
+        className={`fixed inset-0 z-[70] flex flex-col bg-white text-[#1a1818] transition-opacity duration-200 lg:hidden ${
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        {/* Top row: crisp white header strip with original full-color BA Services logo */}
-        <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-[#e3e8e5] bg-white px-5 text-[#1c2520]">
+        <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#e5eae7] bg-white px-5">
           <Link
             href="/"
             aria-label="BA Services home"
             onClick={() => setMenuOpen(false)}
             className="flex min-h-[44px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
           >
-            <Image
-              src={COLLECTION_LOGO.src}
-              alt="BA Services"
-              width={180}
-              height={60}
-              className="h-[40px] w-auto"
-            />
+            <Image src={COLLECTION_LOGO.src} alt="BA Services" width={180} height={60} className="h-[42px] w-auto" />
           </Link>
           <button
             ref={menuCloseRef}
             type="button"
             onClick={closeMenu}
             aria-label="Close menu"
-            className="inline-flex h-[44px] w-[44px] items-center justify-center text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center text-[#1a1818] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
           >
-            <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
+            <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round">
               <path d="M6 6l16 16M22 6L6 22" />
             </svg>
           </button>
         </div>
 
-        {/* Full-width white search bar */}
-        <div className="shrink-0 px-5 pb-5">
-          <div className="flex h-[48px] w-full items-center bg-white pl-4 pr-2 text-gray-900">
+        <div className="shrink-0 bg-[#f7f8f6] px-5 py-4">
+          <div className="flex h-[46px] w-full items-center rounded-[5px] border border-[#d6ddd8] bg-white pl-4 pr-2 text-[#1a1818]">
             <input
               type="search"
               aria-label="Search the site"
-              placeholder="Search..."
+              placeholder="Search parks, cabins & services..."
               value={mobileQuery}
               onChange={(e) => setMobileQuery(e.target.value)}
-              className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-gray-900 placeholder:text-gray-500 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-full min-w-0 flex-1 bg-transparent text-[15.5px] text-[#1a1818] placeholder:text-[#5a625b] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {mobileQuery && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setMobileQuery('')}
-                className="inline-flex h-[40px] w-[36px] shrink-0 items-center justify-center text-gray-500 transition-colors hover:text-gray-900"
+                className="inline-flex h-[40px] w-[36px] shrink-0 items-center justify-center text-[#5a625b] hover:text-[#1a1818]"
               >
                 <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             )}
-            <span aria-hidden="true" className="inline-flex h-[40px] w-[36px] shrink-0 items-center justify-center text-gray-800">
+            <span aria-hidden="true" className="inline-flex h-[40px] w-[36px] shrink-0 items-center justify-center text-[#163822]">
               <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
               </svg>
             </span>
           </div>
         </div>
 
-        {/* Scrollable body: inline search results (when typing) + accordion navigation rows */}
         <div className="flex-1 overflow-y-auto overscroll-contain">
           {mobileQuery.trim() ? (
             <div className="px-5 pb-6">
               {mobileResults.length === 0 ? (
-                <p className="border-t border-white/15 py-6 text-center text-[15px] text-white/65">
-                  No results for &ldquo;{mobileQuery}&rdquo;
-                </p>
+                <p className="py-6 text-center text-[15px] text-[#5a625b]">No results for &ldquo;{mobileQuery}&rdquo;</p>
               ) : (
-                <div className="divide-y divide-white/15 border-y border-white/15">
+                <div className="divide-y divide-[#e5eae7] border-y border-[#e5eae7]">
                   {mobileResults.map((item) => (
                     <button
                       key={item.href}
                       type="button"
                       onClick={() => handleResultClick(item.href)}
-                      className="flex min-h-[56px] w-full items-center justify-between gap-3 py-3.5 text-left transition-colors hover:bg-white/5 focus-visible:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
+                      className="flex min-h-[56px] w-full items-center justify-between gap-3 py-3.5 text-left transition-colors hover:bg-[#f5f7f5]"
                     >
                       <div className="min-w-0 flex-1">
-                        <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#c9a227]">
-                          {item.category}
-                        </span>
-                        <span className="mt-0.5 block text-[16px] font-medium leading-snug text-white">
-                          {item.title}
-                        </span>
-                        <span className="mt-0.5 block truncate text-[13px] text-white/65">
-                          {item.description}
-                        </span>
+                        <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[#163822]">{item.category}</span>
+                        <span className="mt-0.5 block text-[16px] font-medium text-[#1a1818]">{item.title}</span>
+                        <span className="mt-0.5 block truncate text-[13px] text-[#5a625b]">{item.description}</span>
                       </div>
-                      <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-white/55" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="square" strokeWidth={1.75} d="M5 12h14m-5-5l5 5-5 5" />
+                      <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-[#5a625b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeWidth={1.75} d="M5 12h14m-5-5l5 5-5 5" />
                       </svg>
                     </button>
                   ))}
@@ -734,126 +997,11 @@ function CorporateParentHeader({
               )}
             </div>
           ) : (
-            <nav aria-label="Mobile navigation" className="divide-y divide-white/15 border-t border-white/15 px-5 pb-10">
-              {/* HOME */}
-              <Link
-                href="/"
-                aria-current={pathname === '/' ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
-                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                  pathname === '/' ? 'text-[#e0be4c]' : 'text-white'
-                }`}
-              >
-                Home
-              </Link>
-
-              {/* ABOUT */}
-              <Link
-                href="/about"
-                aria-current={pathname === '/about' ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
-                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                  pathname === '/about' ? 'text-[#e0be4c]' : 'text-white'
-                }`}
-              >
-                About
-              </Link>
-
-              {/* SERVICES accordion */}
-              <div ref={(el) => { mobileSectionRefs.current.services = el }}>
-                <div className="flex min-h-[60px] items-center justify-between gap-2">
-                  <Link
-                    href="/services"
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex min-h-[60px] flex-1 items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                      mobileSection === 'services' || pathname?.startsWith('/services') ? 'text-[#e0be4c]' : 'text-white'
-                    }`}
-                  >
-                    Services
-                  </Link>
-                  <button
-                    type="button"
-                    aria-expanded={mobileSection === 'services'}
-                    aria-controls="mobile-nav-services"
-                    aria-label={mobileSection === 'services' ? 'Collapse Services' : 'Expand Services'}
-                    onClick={() => setMobileSection((cur) => (cur === 'services' ? null : 'services'))}
-                    className={`inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                      mobileSection === 'services' ? 'text-[#e0be4c]' : 'text-white'
-                    }`}
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5}>
-                      <line x1="3" y1="10" x2="17" y2="10" />
-                      {mobileSection !== 'services' && <line x1="10" y1="3" x2="10" y2="17" />}
-                    </svg>
-                  </button>
-                </div>
-                {mobileSection === 'services' && (
-                  <div id="mobile-nav-services" className="space-y-4 pb-5 pl-3 pt-1">
-                    <div>
-                      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
-                        Core Services
-                      </p>
-                      <div className="space-y-0.5">
-                        {SERVICES.map((s) => (
-                          <Link
-                            key={s.href}
-                            href={s.href}
-                            onClick={() => setMenuOpen(false)}
-                            className="flex min-h-[44px] items-center text-[15px] text-white/90 transition-colors hover:text-[#e0be4c]"
-                          >
-                            {s.name}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                    <div>
-                      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
-                        Government · DOT Rest Areas
-                      </p>
-                      <div className="space-y-1">
-                        {DOT.map((d) => (
-                          <Link
-                            key={d.href}
-                            href={d.href}
-                            onClick={() => setMenuOpen(false)}
-                            className="flex min-h-[44px] flex-col justify-center py-1 transition-colors hover:text-[#e0be4c]"
-                          >
-                            <span className="text-[15px] text-white/90">{d.name}</span>
-                            <span className="text-[12px] text-white/55">{d.sub}</span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-1 border-t border-white/10 pt-3">
-                      <Link
-                        href="/services"
-                        onClick={() => setMenuOpen(false)}
-                        className="flex min-h-[44px] items-center text-[13px] font-semibold uppercase tracking-[0.1em] text-[#e0be4c]"
-                      >
-                        View All Services &rarr;
-                      </Link>
-                      <Link
-                        href="/contact?topic=partnership"
-                        onClick={() => setMenuOpen(false)}
-                        className="flex min-h-[44px] items-center text-[13px] font-semibold uppercase tracking-[0.1em] text-white/90 hover:text-[#e0be4c]"
-                      >
-                        Partnership Inquiries
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </div>
-
+            <nav aria-label="Mobile navigation" className="divide-y divide-[#e5eae7] border-t border-[#e5eae7] px-5 pb-8">
               {/* LOCATIONS accordion */}
               <div ref={(el) => { mobileSectionRefs.current.locations = el }}>
-                <div className="flex min-h-[60px] items-center justify-between gap-2">
-                  <Link
-                    href="/experiences"
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex min-h-[60px] flex-1 items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                      mobileSection === 'locations' || pathname?.startsWith('/experiences') ? 'text-[#e0be4c]' : 'text-white'
-                    }`}
-                  >
+                <div className="flex min-h-[58px] items-center justify-between gap-2">
+                  <Link href="/experiences" onClick={() => setMenuOpen(false)} className="flex min-h-[58px] flex-1 items-center text-[16px] font-semibold uppercase tracking-[0.04em] text-[#1a1818]">
                     Locations
                   </Link>
                   <button
@@ -862,42 +1010,28 @@ function CorporateParentHeader({
                     aria-controls="mobile-nav-locations"
                     aria-label={mobileSection === 'locations' ? 'Collapse Locations' : 'Expand Locations'}
                     onClick={() => setMobileSection((cur) => (cur === 'locations' ? null : 'locations'))}
-                    className={`inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                      mobileSection === 'locations' ? 'text-[#e0be4c]' : 'text-white'
-                    }`}
+                    className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#163822]"
                   >
-                    <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5}>
-                      <line x1="3" y1="10" x2="17" y2="10" />
-                      {mobileSection !== 'locations' && <line x1="10" y1="3" x2="10" y2="17" />}
+                    <svg aria-hidden="true" viewBox="0 0 18 10" className={`h-3 w-4 transition-transform ${mobileSection === 'locations' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M1.5 1.5L9 8.5L16.5 1.5" />
                     </svg>
                   </button>
                 </div>
                 {mobileSection === 'locations' && (
-                  <div id="mobile-nav-locations" className="space-y-4 pb-5 pl-3 pt-1">
+                  <div id="mobile-nav-locations" className="space-y-4 pb-5 pl-2">
                     {locationsByState.map((group) => (
                       <div key={group.state}>
-                        <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
-                          {group.state}
-                        </p>
+                        <p className="mb-1 text-[12px] font-bold uppercase tracking-[0.08em] text-[#163822]">{group.state}</p>
                         <div className="space-y-0.5">
                           {group.locations.map((loc) => (
                             <div key={loc.href}>
-                              <Link
-                                href={loc.href}
-                                onClick={() => setMenuOpen(false)}
-                                className="flex min-h-[44px] items-center text-[15px] font-medium text-white/95 transition-colors hover:text-[#e0be4c]"
-                              >
+                              <Link href={loc.href} onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] font-medium text-[#242020]">
                                 {loc.name}
                               </Link>
                               {loc.children?.length ? (
-                                <div className="mb-1 ml-1 border-l border-white/15 pl-3.5">
+                                <div className="ml-2 border-l border-[#dce2de] pl-3">
                                   {loc.children.map((child) => (
-                                    <Link
-                                      key={child.href}
-                                      href={child.href}
-                                      onClick={() => setMenuOpen(false)}
-                                      className="flex min-h-[44px] items-center text-[14px] text-white/75 transition-colors hover:text-white"
-                                    >
+                                    <Link key={child.href} href={child.href} onClick={() => setMenuOpen(false)} className="flex min-h-[40px] items-center text-[14px] text-[#4b534e]">
                                       {child.name}
                                     </Link>
                                   ))}
@@ -908,100 +1042,106 @@ function CorporateParentHeader({
                         </div>
                       </div>
                     ))}
-                    <div className="border-t border-white/10 pt-3">
-                      <Link
-                        href="/experiences"
-                        onClick={() => setMenuOpen(false)}
-                        className="flex min-h-[44px] items-center text-[13px] font-semibold uppercase tracking-[0.1em] text-[#e0be4c]"
-                      >
-                        View All Locations &rarr;
+                  </div>
+                )}
+              </div>
+
+              {/* EXPERIENCES accordion */}
+              <div ref={(el) => { mobileSectionRefs.current.experiences = el }}>
+                <div className="flex min-h-[58px] items-center justify-between gap-2">
+                  <Link href="/experiences/categories" onClick={() => setMenuOpen(false)} className="flex min-h-[58px] flex-1 items-center text-[16px] font-semibold uppercase tracking-[0.04em] text-[#1a1818]">
+                    Experiences
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={mobileSection === 'experiences'}
+                    aria-controls="mobile-nav-experiences"
+                    aria-label={mobileSection === 'experiences' ? 'Collapse Experiences' : 'Expand Experiences'}
+                    onClick={() => setMobileSection((cur) => (cur === 'experiences' ? null : 'experiences'))}
+                    className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#163822]"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 18 10" className={`h-3 w-4 transition-transform ${mobileSection === 'experiences' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M1.5 1.5L9 8.5L16.5 1.5" />
+                    </svg>
+                  </button>
+                </div>
+                {mobileSection === 'experiences' && (
+                  <div id="mobile-nav-experiences" className="space-y-0.5 pb-4 pl-2">
+                    {[...EXPERIENCE_LINKS, ...PLAN_LINKS].map((item) => (
+                      <Link key={item.href + item.name} href={item.href} onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] text-[#343434]">
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* SERVICES accordion */}
+              <div ref={(el) => { mobileSectionRefs.current.services = el }}>
+                <div className="flex min-h-[58px] items-center justify-between gap-2">
+                  <Link href="/services" onClick={() => setMenuOpen(false)} className="flex min-h-[58px] flex-1 items-center text-[16px] font-semibold uppercase tracking-[0.04em] text-[#1a1818]">
+                    Services
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={mobileSection === 'services'}
+                    aria-controls="mobile-nav-services"
+                    aria-label={mobileSection === 'services' ? 'Collapse Services' : 'Expand Services'}
+                    onClick={() => setMobileSection((cur) => (cur === 'services' ? null : 'services'))}
+                    className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#163822]"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 18 10" className={`h-3 w-4 transition-transform ${mobileSection === 'services' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M1.5 1.5L9 8.5L16.5 1.5" />
+                    </svg>
+                  </button>
+                </div>
+                {mobileSection === 'services' && (
+                  <div id="mobile-nav-services" className="space-y-3 pb-4 pl-2">
+                    <div className="space-y-0.5">
+                      {SERVICES.map((s) => (
+                        <Link key={s.href} href={s.href} onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] text-[#343434]">
+                          {s.name}
+                        </Link>
+                      ))}
+                      {DOT.map((d) => (
+                        <Link key={d.href} href={d.href} onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] text-[#343434]">
+                          {d.name}
+                        </Link>
+                      ))}
+                      <Link href="/contact?topic=partnership" onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] font-semibold text-[#163822]">
+                        Partnership Inquiries &rarr;
                       </Link>
                     </div>
                   </div>
                 )}
               </div>
 
-              {/* PRICING */}
-              <Link
-                href="/pricing"
-                aria-current={pathname === '/pricing' ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
-                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                  pathname === '/pricing' ? 'text-[#e0be4c]' : 'text-white'
-                }`}
-              >
-                Pricing
-              </Link>
-
-              {/* CAREERS */}
-              <Link
-                href="/careers"
-                aria-current={pathname === '/careers' ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
-                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                  pathname === '/careers' ? 'text-[#e0be4c]' : 'text-white'
-                }`}
-              >
-                Careers
-              </Link>
-
-              {/* CONTACT US */}
-              <Link
-                href="/contact"
-                aria-current={pathname === '/contact' ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
-                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                  pathname === '/contact' ? 'text-[#e0be4c]' : 'text-white'
-                }`}
-              >
-                Contact Us
-              </Link>
-
-              {/* QUICK LINKS accordion */}
-              <div ref={(el) => { mobileSectionRefs.current.quick = el }}>
-                <button
-                  type="button"
-                  aria-expanded={mobileSection === 'quick'}
-                  aria-controls="mobile-nav-quick"
-                  onClick={() => setMobileSection((cur) => (cur === 'quick' ? null : 'quick'))}
-                  className={`flex min-h-[60px] w-full items-center justify-between gap-2 text-left text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
-                    mobileSection === 'quick' ? 'text-[#e0be4c]' : 'text-white'
-                  }`}
-                >
-                  <span>Quick Links</span>
-                  <span className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center">
-                    <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5}>
-                      <line x1="3" y1="10" x2="17" y2="10" />
-                      {mobileSection !== 'quick' && <line x1="10" y1="3" x2="10" y2="17" />}
+              {/* ABOUT & COMPANY links */}
+              <div ref={(el) => { mobileSectionRefs.current.about = el }}>
+                <div className="flex min-h-[58px] items-center justify-between gap-2">
+                  <Link href="/about" onClick={() => setMenuOpen(false)} className="flex min-h-[58px] flex-1 items-center text-[16px] font-semibold uppercase tracking-[0.04em] text-[#1a1818]">
+                    About
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={mobileSection === 'about'}
+                    aria-controls="mobile-nav-about"
+                    aria-label={mobileSection === 'about' ? 'Collapse About' : 'Expand About'}
+                    onClick={() => setMobileSection((cur) => (cur === 'about' ? null : 'about'))}
+                    className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#163822]"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 18 10" className={`h-3 w-4 transition-transform ${mobileSection === 'about' ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth={1.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M1.5 1.5L9 8.5L16.5 1.5" />
                     </svg>
-                  </span>
-                </button>
-                {mobileSection === 'quick' && (
-                  <div id="mobile-nav-quick" className="space-y-0.5 pb-4 pl-3">
-                    {secondaryNavLinks
-                      .filter((item) => item.name !== 'Pricing')
-                      .map((item) =>
-                        (item as { external?: boolean }).external ? (
-                          <a
-                            key={item.name}
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex min-h-[44px] items-center text-[15px] text-white/90 transition-colors hover:text-[#e0be4c]"
-                          >
-                            {item.name}
-                          </a>
-                        ) : (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            onClick={() => setMenuOpen(false)}
-                            className="flex min-h-[44px] items-center text-[15px] text-white/90 transition-colors hover:text-[#e0be4c]"
-                          >
-                            {item.name}
-                          </Link>
-                        ),
-                      )}
+                  </button>
+                </div>
+                {mobileSection === 'about' && (
+                  <div id="mobile-nav-about" className="space-y-0.5 pb-4 pl-2">
+                    <Link href="/" onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] text-[#343434]">Home</Link>
+                    <Link href="/about" onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] text-[#343434]">About BA Services</Link>
+                    <Link href="/pricing" onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] text-[#343434]">Pricing &amp; Rates</Link>
+                    <Link href="/careers" onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] text-[#343434]">Careers</Link>
+                    <Link href="/contact" onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] text-[#343434]">Contact Us</Link>
                   </div>
                 )}
               </div>
@@ -1009,78 +1149,87 @@ function CorporateParentHeader({
           )}
         </div>
 
-        {/* Bottom utility bar: full-width gold Log In + centered phone */}
-        <div className="mt-auto shrink-0 space-y-3 border-t border-white/15 px-5 py-5">
-          <a
-            href={ctaHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${accentBlock} flex min-h-[48px] w-full items-center justify-center text-[13px] font-bold uppercase tracking-[0.12em]`}
+        {/* Bottom actions: 5px-rounded BOOK NOW + Log In + corporate phone */}
+        <div className="mt-auto shrink-0 space-y-2.5 border-t border-[#e5eae7] bg-[#f7f8f6] px-5 py-4">
+          <Link
+            href="/experiences"
+            onClick={() => setMenuOpen(false)}
+            className={`${primaryButton} min-h-[46px] w-full text-[13.5px]`}
           >
-            {ctaLabel}
-          </a>
-          <a
-            href={phoneHref}
-            className="flex min-h-[44px] items-center justify-center gap-2 text-[14px] text-white/85 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227]"
-          >
-            <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
-            {phoneDisplay}
-          </a>
+            Book Now
+          </Link>
+          <div className="flex items-center justify-between gap-3 pt-1">
+            <a
+              href={ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center text-[13.5px] font-semibold uppercase tracking-[0.06em] text-[#163822]"
+            >
+              {ctaLabel}
+            </a>
+            <a
+              href={phoneHref}
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-[#343434]"
+            >
+              <svg aria-hidden="true" className="h-4 w-4 text-[#163822]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              {phoneDisplay}
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Full-width top search bar (Delaware North pattern) */}
+      {/* Full-width top search overlay */}
       {searchOpen && (
         <div data-ba-search-open="true" className="fixed inset-0 z-[100]" onClick={() => setSearchOpen(false)}>
           <div className="absolute inset-0 bg-black/45" />
-          <div className="fixed inset-x-0 top-0 z-[101] bg-white text-[#1c2520] shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center gap-3 px-5 sm:gap-4 lg:px-10 xl:px-14">
+          <div className="fixed inset-x-0 top-0 z-[101] bg-white text-[#1a1818] shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center gap-3 px-5 sm:gap-4 lg:h-[92px] lg:px-10 xl:px-14">
               <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-[#5a625b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
               </svg>
               <input
                 ref={searchInputRef}
                 type="text"
                 aria-label="Search the site"
-                placeholder="Search locations & services..."
+                placeholder="Search parks, cabins, campgrounds & services..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="h-full min-w-0 flex-1 bg-transparent text-[15.5px] text-[#1c2520] placeholder:text-[#5a625b]/80 focus:outline-none sm:text-[18px]"
+                className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-[#1a1818] placeholder:text-[#5a625b]/80 focus:outline-none sm:text-[18px]"
               />
               <button
                 type="button"
                 aria-label="Close search"
                 onClick={() => setSearchOpen(false)}
-                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#163822]"
+                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#1a1818] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#163822]"
               >
                 <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
             {query.trim() && (
-              <div className="border-t border-[#d7ddd9] bg-white shadow-2xl">
-                <div className="mx-auto max-h-[calc(100vh-88px)] max-w-4xl overflow-y-auto overscroll-contain px-5 lg:px-10">
+              <div className="border-t border-[#e5eae7] bg-white shadow-2xl">
+                <div className="mx-auto max-h-[calc(100vh-92px)] max-w-4xl overflow-y-auto overscroll-contain px-5 lg:px-10">
                   {results.length === 0 ? (
                     <div className="py-10 text-center text-[15px] text-[#5a625b]">No results for &ldquo;{query}&rdquo;</div>
                   ) : (
-                    <div className="divide-y divide-[#d7ddd9]">
+                    <div className="divide-y divide-[#e5eae7]">
                       {results.map((item) => (
                         <button
                           key={item.href}
                           type="button"
                           onClick={() => handleResultClick(item.href)}
-                          className="group flex w-full items-center gap-4 py-4 text-left transition-colors hover:bg-[#f5f6f5] focus-visible:bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822] sm:px-3"
+                          className="group flex w-full items-center gap-4 py-4 text-left transition-colors hover:bg-[#f5f7f5] focus-visible:bg-[#f5f7f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822] sm:px-3"
                         >
                           <div className="min-w-0 flex-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#163822]">{item.category}</span>
-                            <div className="mt-0.5 text-[17px] font-medium leading-snug text-[#1c2520]">{item.title}</div>
+                            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#163822]">{item.category}</span>
+                            <div className="mt-0.5 text-[17px] font-medium leading-snug text-[#1a1818]">{item.title}</div>
                             <p className="mt-0.5 truncate text-[13px] text-[#5a625b]">{item.description}</p>
                           </div>
                           <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-[#5a625b] transition-transform group-hover:translate-x-0.5 group-hover:text-[#163822]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="square" strokeWidth={2} d="M5 12h14m-5-5l5 5-5 5" />
+                            <path strokeLinecap="round" strokeWidth={2} d="M5 12h14m-5-5l5 5-5 5" />
                           </svg>
                         </button>
                       ))}

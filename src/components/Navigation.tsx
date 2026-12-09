@@ -11,7 +11,7 @@ import { useBaV2 } from '@/lib/ba-preview'
 
 // The collection header: the live default, rendered on the server.
 const ParentHeader = dynamic(() => import('@/components/collection/ParentHeader'), {
-  loading: () => <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-[72px] bg-lake-ink lg:h-[96px]" />,
+  loading: () => <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-[76px] bg-white shadow-[0_2px_14px_rgba(0,0,0,0.08)] lg:h-[110px]" />,
 })
 
 export const topNavLinks = [

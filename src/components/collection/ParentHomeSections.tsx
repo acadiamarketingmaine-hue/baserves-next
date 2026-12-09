@@ -335,19 +335,19 @@ export function PlanAndGuides() {
     <section
       data-ba-v2-section="guides"
       aria-labelledby="ba-v2-guides"
-      className="border-b border-[#d7ddd9] bg-white py-16 md:py-20"
+      className="ba-light-topo bg-white py-20 md:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1290px] px-6">
-        <div className="mb-9 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-10">
+      <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+        <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-12">
           <h2
             id="ba-v2-guides"
-            className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
+            className="font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]"
           >
             Plan Your Trip
           </h2>
           <Link
             href="/campground-planning-guide"
-            className="group inline-flex min-h-[44px] shrink-0 items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
+            className="group inline-flex min-h-[44px] shrink-0 items-center text-[15px] font-semibold uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
           >
             <span className="border-b-2 border-[#163822] pb-1.5 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
               View All Guides
@@ -355,14 +355,14 @@ export function PlanAndGuides() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-y-12 md:grid-cols-3 md:gap-x-5 md:gap-y-0">
+        <div className="grid grid-cols-1 gap-y-12 md:grid-cols-3 md:gap-x-8 md:gap-y-0 lg:gap-x-10">
           {GUIDES.map((guide) => (
             <article key={guide.href} className="flex flex-col">
               <Link
                 href={guide.href}
-                className="group flex h-full flex-col rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#163822]"
+                className="group flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#163822]"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-[#f5f6f5]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#f5f6f5]">
                   <Image
                     src={guide.image}
                     alt={guide.alt}
@@ -436,17 +436,17 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
     <section
       data-ba-v2-section="updates"
       aria-labelledby="social-feed-heading"
-      className="border-t border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
+      className="bg-[#f7f8f6] py-20 md:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1290px] px-6">
-        <div className="mb-9 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-10">
+      <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+        <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-12">
           <div>
-            <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+            <p className="mb-3 text-[14px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
               Live From the Field
             </p>
             <h2
               id="social-feed-heading"
-              className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
+              className="font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]"
             >
               Updates From Our Parks &amp; Campgrounds
             </h2>
@@ -455,7 +455,7 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
             href="https://www.facebook.com/canalbridgecampground"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-[44px] shrink-0 items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
+            className="group inline-flex min-h-[44px] shrink-0 items-center text-[15px] font-semibold uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
           >
             <span className="inline-flex items-center gap-2 border-b-2 border-[#163822] pb-1.5 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
               Follow Our Parks
@@ -472,7 +472,7 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-7">
           {posts.map((post) => {
             const isLetterboxedLogoPost = post.image.includes('post-4')
             const heroSrc = isLetterboxedLogoPost ? '/images/canal-bridge/beach-1.jpg' : post.image
@@ -481,14 +481,14 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
             return (
               <article
                 key={post.id}
-                className="group flex flex-col rounded-none border border-[#d7ddd9] bg-white transition-transform duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group flex flex-col overflow-hidden rounded-[6px] border border-[#dfe5e1] bg-white shadow-[0_6px_22px_rgba(16,28,20,0.04)] transition-all duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_12px_30px_rgba(16,28,20,0.09)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <a
                   href={post.permalink}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View post from ${post.accountName}`}
-                  className="block aspect-[4/3] w-full overflow-hidden rounded-none border-b border-[#d7ddd9] bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  className="block aspect-[4/3] w-full overflow-hidden border-b border-[#e6ebe8] bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                 >
                   <img
                     src={heroSrc}
@@ -638,17 +638,17 @@ export function UnifiedClosingBanner() {
         </svg>
       </div>
 
-      {/* Left-aligned architectural container matching 1290px site grid */}
-      <div className="relative z-10 mx-auto w-full max-w-[1290px] px-6">
+      {/* Left-aligned architectural container matching 1320px site grid */}
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 sm:px-8 lg:px-12">
         {/* Upper lockup */}
         <div className="max-w-[720px]">
           <h2
             id="ba-v2-closing-heading"
-            className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] md:text-[45px] md:leading-[50px]"
+            className="ba-park-display text-[40px] font-normal leading-[46px] tracking-[-0.01em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] md:text-[48px] md:leading-[54px]"
           >
             Ready for Your Next Adventure?
           </h2>
-          <p className="mt-5 max-w-[640px] text-[17px] leading-[27px] text-white/90 md:text-[18px] md:leading-[28px]">
+          <p className="mt-5 max-w-[640px] text-[17px] leading-[28px] text-white/90 md:text-[18px]">
             Book your stay at one of our pristine recreation areas and create memories that last a lifetime.{' '}
             <Link
               href="/contact"
@@ -662,7 +662,7 @@ export function UnifiedClosingBanner() {
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link
               href="/experiences"
-              className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-none border-b-4 border-[#967617] bg-[#c9a227] px-7 text-[14px] font-semibold uppercase tracking-[0.1em] text-[#1c2520] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-[#dcb83a] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-8 text-[14px] font-bold uppercase tracking-[0.11em] text-[#1c2520] transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Book Now
               <svg

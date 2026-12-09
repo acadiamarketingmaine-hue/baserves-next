@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { usePathname } from 'next/navigation'
+import { getPropertyMicrosite } from '@/data/property-microsites'
 import { tourStops } from '@/data/property-tour'
 import { SpeakerOnIcon, SpeakerOffIcon, PlayIcon, PauseIcon, CloseIcon } from '@/components/Icons'
 import { PinIcon } from '@/components/Icons'
@@ -36,6 +37,7 @@ export default function AssistantPanel({
   const inputRef = useRef<HTMLInputElement>(null)
 
   const pathname = usePathname()
+  const propertyMicrosite = getPropertyMicrosite(pathname)
 
   useEffect(() => { tourPausedRef.current = tourPaused }, [tourPaused])
   useEffect(() => { audioEnabledRef.current = audioEnabled }, [audioEnabled])
@@ -322,16 +324,24 @@ export default function AssistantPanel({
       >
         <div data-chat="head" className="flex items-center justify-between bg-lake-spruce px-4 py-3">
           <div>
-            <p id="assistant-panel-title" className="text-sm font-semibold text-lake-paper">BA Services</p>
-            <p className="text-xs text-lake-paper/70">Trip planning assistant</p>
+            <p id="assistant-panel-title" className="text-sm font-semibold text-lake-paper">
+              {propertyMicrosite ? propertyMicrosite.name : 'BA Services'}
+            </p>
+            <p className="text-xs text-lake-paper/70">Trip planning &amp; visitor help</p>
           </div>
           <button ref={closeBtnRef} data-chat="close" onClick={onClose} aria-label="Close chat" className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-lake-paper/80 transition-colors hover:text-lake-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             <CloseIcon className="h-5 w-5" />
           </button>
         </div>
         <p data-chat="note" className="border-b border-gray-100 bg-gray-50 px-4 py-2 text-xs text-gray-500">
-          Automated assistant. For bookings or anything urgent, call{' '}
-          <a href="tel:+12073077903" className="font-medium underline hover:text-gray-700">(207) 307-7903</a>.
+          {propertyMicrosite ? (
+            <>Planning a visit? Ask about cabins, campsites, activities, or directions.</>
+          ) : (
+            <>
+              Questions about our parks or services? Ask below or call{' '}
+              <a href="tel:+12073077903" className="font-medium underline hover:text-gray-700">(207) 307-7903</a>.
+            </>
+          )}
         </p>
         <div className={`space-y-3 overflow-y-auto p-4 ${touring ? 'max-h-40 md:max-h-56' : 'max-h-72'}`} id="assistant-messages">
           {messages.map((msg, i) => (

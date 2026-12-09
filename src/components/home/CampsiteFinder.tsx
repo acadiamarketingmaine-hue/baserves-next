@@ -65,21 +65,21 @@ export default function CampsiteFinder({
       <section
         id="plan-your-stay"
         data-ba-v2-section="plan-your-stay"
-        className="border-b border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
+        className="bg-white py-20 md:py-24 lg:py-28"
         aria-labelledby="plan-your-stay-title"
       >
-        <div className="mx-auto max-w-[1290px] px-6">
-          <div className="mb-10 max-w-3xl">
-            <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+        <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+          <div className="mb-12 max-w-3xl">
+            <p className="mb-3 text-[14px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
               Plan Your Stay
             </p>
             <h2
               id="plan-your-stay-title"
-              className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
+              className="font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]"
             >
               Find the Right Campsite
             </h2>
-            <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
+            <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[28px] text-[#323234] md:text-[18px]">
               Choose a state and what matters to you. Places that list all of it appear below. You can also{' '}
               <Link
                 href="/experiences"
@@ -91,9 +91,9 @@ export default function CampsiteFinder({
             </p>
           </div>
 
-          <div className="rounded-none border border-[#d7ddd9] border-t-2 border-t-[#163822] bg-white p-5 md:p-6">
+          <div className="rounded-[6px] border border-[#dfe5e1] bg-[#f7f8f6] p-6 md:p-7">
             <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
-              <div className="lg:border-r lg:border-[#d7ddd9] lg:pr-8">
+              <div className="lg:border-r lg:border-[#dce2de] lg:pr-8">
                 <label
                   htmlFor="finder-state"
                   className="mb-2.5 block text-[12px] font-semibold uppercase tracking-[0.14em] text-[#163822]"
@@ -105,7 +105,7 @@ export default function CampsiteFinder({
                     id="finder-state"
                     value={state}
                     onChange={(e) => setState(e.target.value)}
-                    className={`min-h-[44px] w-full cursor-pointer appearance-none rounded-none border pl-3.5 pr-10 text-[15px] font-medium transition-colors ${focusRing} ${
+                    className={`min-h-[44px] w-full cursor-pointer appearance-none rounded-[5px] border pl-3.5 pr-10 text-[15px] font-medium transition-colors ${focusRing} ${
                       state !== 'all'
                         ? 'border-[#163822] bg-[#163822] text-white'
                         : 'border-[#cbd5d1] bg-white text-[#1c2520] [@media(hover:hover)]:hover:border-[#163822]'
@@ -151,7 +151,7 @@ export default function CampsiteFinder({
                         aria-pressed={on}
                         disabled={empty}
                         onClick={() => toggle(f.id)}
-                        className={`inline-flex min-h-[44px] items-center rounded-none border px-4 text-[13px] font-medium uppercase tracking-[0.06em] transition-colors ${focusRing} ${
+                        className={`inline-flex min-h-[44px] items-center rounded-[5px] border px-4 text-[13px] font-medium uppercase tracking-[0.06em] transition-colors ${focusRing} ${
                           on
                             ? 'border-[#163822] bg-[#163822] text-white'
                             : empty
@@ -192,7 +192,7 @@ export default function CampsiteFinder({
           {matches.length === 0 ? (
             <div
               data-ba-finder-empty=""
-              className="mt-6 rounded-none border border-[#d7ddd9] border-t-2 border-t-[#163822] bg-white p-8 md:p-10"
+              className="mt-8 rounded-[6px] border border-[#dfe5e1] bg-[#f7f8f6] p-8 md:p-10"
             >
               <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#163822]">
                 No Matching Locations
@@ -207,20 +207,20 @@ export default function CampsiteFinder({
                 <button
                   type="button"
                   onClick={clear}
-                  className={`inline-flex min-h-[44px] items-center justify-center rounded-none bg-[#163822] px-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:bg-[#0f2918] ${focusRing}`}
+                  className={`inline-flex min-h-[44px] items-center justify-center rounded-[5px] bg-[#163822] px-6 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-colors [@media(hover:hover)]:hover:bg-[#1f4d30] ${focusRing}`}
                 >
                   Clear filters
                 </button>
                 <a
                   href="tel:+12073077903"
-                  className={`inline-flex min-h-[44px] items-center rounded-none text-[14px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] ${focusRing}`}
+                  className={`inline-flex min-h-[44px] items-center text-[14px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] ${focusRing}`}
                 >
                   <span className="border-b-2 border-[#163822] pb-1">+1 207 307-7903</span>
                 </a>
               </div>
             </div>
           ) : (
-            <ul className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
               {visible.map((p) => (
                 <li key={p.id}>
                   <PlaceCardV2 place={p} picked={picked} />
@@ -386,9 +386,9 @@ function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] 
   return (
     <Link
       href={place.href}
-      className={`group flex h-full flex-col rounded-none border border-[#d7ddd9] bg-white transition-colors duration-200 [@media(hover:hover)]:hover:border-[#163822] ${focusRing}`}
+      className={`group flex h-full flex-col overflow-hidden rounded-[6px] border border-[#dfe5e1] bg-white shadow-[0_6px_22px_rgba(16,28,20,0.04)] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:shadow-[0_12px_28px_rgba(16,28,20,0.09)] ${focusRing}`}
     >
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-none bg-[#e8ece9]">
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#e8ece9]">
         <Image
           src={place.image}
           alt={`${place.name}, ${place.location}`}
@@ -407,7 +407,7 @@ function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] 
           {chips.map((id) => (
             <li
               key={id}
-              className={`rounded-none border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${
+              className={`rounded-[4px] border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${
                 picked.includes(id)
                   ? 'border-[#163822] bg-[#163822] text-white'
                   : 'border-[#d7ddd9] bg-[#f5f6f5] text-[#1c2520]'

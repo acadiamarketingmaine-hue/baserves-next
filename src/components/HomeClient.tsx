@@ -1010,35 +1010,31 @@ function StatesGrid() {
       {v2 ? (
         <section
           data-ba-v2-section="browse-by-state"
-          className="border-b border-[#d7ddd9] bg-white py-16 md:py-20"
+          className="ba-light-topo bg-white py-20 md:py-24 lg:py-28"
         >
-          <div className="mx-auto max-w-[1290px] px-6">
-            <div className="mb-10 max-w-3xl">
-              <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+          <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+            <div className="mb-12 max-w-3xl">
+              <p className="mb-3 text-[14px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                 Browse by State
               </p>
-              <h2 className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
+              <h2 className="font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]">
                 Outdoor Experiences &amp; Bookings By State
               </h2>
-              <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
+              <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[28px] text-[#323234] md:text-[18px]">
                 Click a state to explore our recreation areas and book your next adventure
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-px border border-[#d7ddd9] bg-[#d7ddd9] md:grid-cols-4 lg:grid-cols-7">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7 lg:gap-5">
               {statesData.map((state, idx) => (
                 <button
                   key={state.name}
                   type="button"
                   onClick={() => setSelectedState(state)}
-                  className={`group relative flex min-h-[136px] cursor-pointer flex-col items-center justify-center gap-3.5 rounded-none bg-white px-3 py-6 text-center transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#f5f6f5] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822] lg:min-h-[156px] lg:py-7 ${
+                  className={`group relative flex min-h-[144px] cursor-pointer flex-col items-center justify-center gap-3.5 rounded-[6px] border border-[#dfe5e1] bg-white px-4 py-6 text-center shadow-[0_4px_14px_rgba(16,28,20,0.03)] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:shadow-[0_10px_24px_rgba(16,28,20,0.08)] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:min-h-[164px] lg:py-7 ${
                     idx === statesData.length - 1 ? 'col-span-2 md:col-span-2 lg:col-span-1' : ''
                   }`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-transparent transition-colors duration-200 [@media(hover:hover)]:group-hover:bg-[#163822]"
-                  />
                   <div className="relative h-14 w-14 transition-transform duration-300 [@media(hover:hover)]:group-hover:scale-105 lg:h-16 lg:w-16">
                     <Image
                       src={state.icon}
@@ -1046,7 +1042,7 @@ function StatesGrid() {
                       fill
                       loading="eager"
                       sizes="(min-width: 1024px) 64px, 56px"
-                      className="object-contain opacity-75 transition-opacity duration-200 [@media(hover:hover)]:group-hover:opacity-100"
+                      className="object-contain opacity-80 transition-opacity duration-200 [@media(hover:hover)]:group-hover:opacity-100"
                     />
                   </div>
                   <span className="font-lake-serif text-[15px] font-medium leading-tight tracking-[0.01em] text-[#1c2520] transition-colors [@media(hover:hover)]:group-hover:text-[#163822] xl:text-[16px]">
@@ -1423,11 +1419,11 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.34)_0%,transparent_24%,transparent_72%,rgba(0,0,0,0.42)_100%)]" />
           </div>
 
-          {/* Left-aligned Delaware North architectural lockup inside 1290px container */}
-          <div className="relative z-10 mx-auto w-full max-w-[1290px] px-6 pt-[74px] pb-[196px] sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
-            <div className="max-w-[680px]">
-              <div className="mb-1 flex flex-wrap items-center gap-x-4 gap-y-0 sm:mb-4 sm:gap-x-5">
-                <p className="text-[12.5px] font-medium uppercase leading-[18px] tracking-[0.14em] text-white/90 sm:text-[14px] sm:tracking-[0.16em]">
+          {/* Left-aligned architectural lockup with generous clearance under the 110px white header */}
+          <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pt-[108px] pb-[196px] sm:px-8 sm:pt-36 sm:pb-24 lg:px-12 lg:pt-[156px] lg:pb-28">
+            <div className="max-w-[700px]">
+              <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-0 sm:mb-4 sm:gap-x-5">
+                <p className="text-[12.5px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-white/90 sm:text-[14px] sm:tracking-[0.16em]">
                   Outdoor Recreation Management
                 </p>
                 <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/35 sm:inline-block" />
@@ -1442,21 +1438,21 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 </a>
               </div>
 
-              <h1 className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] sm:text-[54px] sm:leading-[58px] lg:text-[60px] lg:leading-[65px]">
+              <h1 className="ba-park-display text-[44px] font-normal leading-[48px] tracking-[-0.01em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] sm:text-[58px] sm:leading-[62px] lg:text-[66px] lg:leading-[70px]">
                 Find Your<br />
                 Adventure.
               </h1>
-              <h2 className="mt-2.5 max-w-[580px] font-lake-sans text-[18px] font-medium leading-[24px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:mt-4 sm:text-[20px] sm:leading-[28px] md:mt-5 md:text-[22px] md:leading-[30px]">
+              <h2 className="mt-3 max-w-[580px] font-lake-sans text-[18px] font-medium leading-[26px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:mt-4 sm:text-[20px] sm:leading-[28px] md:mt-5 md:text-[22px] md:leading-[30px]">
                 Parks and recreation areas, ready when you are.
               </h2>
-              <p className="mt-1.5 max-w-[540px] text-[15px] leading-[22px] text-white/90 sm:mt-2.5 sm:text-[16px] sm:leading-[26px] md:mt-3 md:text-[18px] md:leading-[28px]">
+              <p className="mt-2 max-w-[540px] text-[15px] leading-[24px] text-white/90 sm:mt-3 sm:text-[16px] sm:leading-[26px] md:text-[18px] md:leading-[28px]">
                 Well-kept facilities and unspoiled scenery at every managed site.
               </p>
 
-              <div className="mt-3.5 flex flex-col items-start gap-1 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
+              <div className="mt-5 flex flex-col items-start gap-2 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
                 <a
                   href="/experiences"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-none bg-[#c9a227] px-7 text-[14px] font-semibold uppercase tracking-[0.1em] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-8 text-[14px] font-bold uppercase tracking-[0.11em] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Book Your Adventure
                   <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1587,10 +1583,10 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
       {/* Editorial Intro / Tagline Split + Integrated 4-Stat Strip (v2) vs Legacy Intro (v1) */}
       {v2 ? (
-        <section data-ba-v2-section="intro" className="bg-white py-16 md:py-20 lg:py-24">
-          <div className="mx-auto max-w-[1290px] px-6">
+        <section data-ba-v2-section="intro" className="ba-light-topo bg-white py-20 md:py-24 lg:py-28">
+          <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
             <div className="grid grid-cols-1 items-stretch gap-10 lg:min-h-[524px] lg:grid-cols-12 lg:gap-14 xl:gap-16">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-lake-ink sm:aspect-[16/9] lg:col-span-6 lg:aspect-auto lg:min-h-[524px]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-lake-ink sm:aspect-[16/9] lg:col-span-6 lg:aspect-auto lg:min-h-[524px]">
                 <Image
                   src="/images/monongahela/spruce-knob-panorama.jpg"
                   alt="Panoramic view of forested mountain ridges in Monongahela National Forest managed by BA Services"
@@ -1602,39 +1598,37 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
               <div className="flex flex-col justify-center lg:col-span-6">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+                  <p className="text-[14px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                     Who We Are
                   </p>
-                  <ListenButton className="!min-h-[44px] !rounded-none !border-lake-line !bg-white !px-3.5 !text-[12px] !font-medium !tracking-[0.1em] !text-[#163822] hover:!border-[#163822] hover:!bg-[#163822]/5" />
+                  <ListenButton className="!min-h-[44px] !rounded-[5px] !border-lake-line !bg-white !px-3.5 !text-[12px] !font-medium !tracking-[0.1em] !text-[#163822] hover:!border-[#163822] hover:!bg-[#163822]/5" />
                 </div>
 
-                <h2 className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
+                <h2 className="font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]">
                   {COLLECTION_TAGLINE}
                 </h2>
 
-                <p className="mt-6 border-l-2 border-[#163822] pl-5 text-[20px] font-medium leading-[28px] text-[#323234]">
+                <p className="mt-6 border-l-2 border-[#163822] pl-5 text-[20px] font-medium leading-[30px] text-[#323234]">
                   BA Services manages campgrounds, national forests, state parks, and DOT rest areas across 9 states, with well-kept facilities for visitors.
                 </p>
 
-                <p className="mt-5 text-[18px] leading-[28px] text-[#323234]">
+                <p className="mt-5 text-[18px] leading-[29px] text-[#323234]">
                   From the rockbound coast of Maine to the salt flats of Utah, from the storied mountains of West Virginia to the sandy shores of Rhode Island, across the endless plains of Iowa and the richly contoured landscapes of Indiana and Michigan, to the rugged heart of Missouri—our managed sites offer well-kept facilities, unspoiled scenery, and seamless experiences for every visitor.
                 </p>
 
-                <div className="mt-7">
+                <div className="mt-8">
                   <Link
                     href="/about"
-                    className="group inline-flex min-h-[44px] items-center rounded-none text-[16px] font-medium uppercase tracking-[0.06em] text-[#163822] transition-colors hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-[5px] bg-[#163822] px-6 text-[13.5px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                   >
-                    <span className="border-b-2 border-[#163822] pb-1 transition-colors group-hover:border-lake-ink">
-                      Who We Are
-                    </span>
+                    Who We Are
                   </Link>
                 </div>
               </div>
             </div>
 
             {/* Integrated Four Stats Strip */}
-            <div ref={statsRef} className="mt-14 lg:mt-16">
+            <div ref={statsRef} className="mt-16 lg:mt-20">
               <dl className="grid grid-cols-2 border-y border-lake-line lg:grid-cols-4">
                 {stats.map((stat, idx) => (
                   <div
@@ -2115,28 +2109,28 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
         <section
           data-ba-v2-section="experiences"
           aria-labelledby="ba-v2-experiences"
-          className="border-b border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
+          className="bg-[#f7f8f6] py-20 md:py-24 lg:py-28"
         >
-          <div className="mx-auto max-w-[1290px] px-6">
-            <div className="mb-10 flex flex-col items-start justify-between gap-6 md:mb-12 md:flex-row md:items-end">
+          <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+            <div className="mb-12 flex flex-col items-start justify-between gap-6 md:mb-14 md:flex-row md:items-end">
               <div className="max-w-3xl">
-                <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+                <p className="mb-3 text-[14px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                   What We Offer
                 </p>
                 <h2
                   id="ba-v2-experiences"
-                  className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
+                  className="font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]"
                 >
                   Explore by Experience
                 </h2>
-                <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] font-medium leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
+                <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] font-medium leading-[28px] text-[#323234] md:text-[18px]">
                   Whether you&apos;re seeking adventure or relaxation, we have something for everyone
                 </p>
               </div>
 
               <Link
                 href="/experiences/categories"
-                className="group inline-flex min-h-[44px] shrink-0 items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
+                className="group inline-flex min-h-[44px] shrink-0 items-center text-[15px] font-semibold uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
               >
                 <span className="border-b-2 border-[#163822] pb-1.5 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
                   View All Categories
@@ -2144,7 +2138,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 gap-px border border-[#d7ddd9] bg-[#d7ddd9] md:grid-cols-6 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-5 lg:gap-6">
               {experienceCategories.map((category, idx) => {
                 const isLast = idx === experienceCategories.length - 1
                 const spanClass =
@@ -2157,14 +2151,14 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   <Link
                     key={category.name}
                     href={`/experiences/categories/${category.slug}`}
-                    className={`group relative flex min-h-[148px] flex-col justify-between rounded-none bg-white p-4 text-left transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#163822] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822] sm:min-h-[164px] sm:p-6 lg:min-h-[176px] ${spanClass} ${
+                    className={`group relative flex min-h-[156px] flex-col justify-between rounded-[6px] border border-[#dfe5e1] bg-white p-5 text-left shadow-[0_4px_14px_rgba(16,28,20,0.03)] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:bg-[#163822] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:min-h-[172px] sm:p-6 lg:min-h-[184px] ${spanClass} ${
                       isLast ? 'max-md:min-h-0 max-md:flex-row max-md:items-center max-md:gap-4' : ''
                     }`}
                   >
                     <div className={`flex items-center justify-between gap-3 ${isLast ? 'max-md:shrink-0' : 'mb-5 sm:mb-6'}`}>
                       <span
                         aria-hidden="true"
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-[#d7ddd9] bg-[#f5f6f5] text-[#163822] transition-colors duration-200 [&_svg]:h-6 [&_svg]:w-6 [@media(hover:hover)]:group-hover:border-white/25 [@media(hover:hover)]:group-hover:bg-white/10 [@media(hover:hover)]:group-hover:text-white"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-[5px] border border-[#dfe5e1] bg-[#f7f8f6] text-[#163822] transition-colors duration-200 [&_svg]:h-6 [&_svg]:w-6 [@media(hover:hover)]:group-hover:border-white/25 [@media(hover:hover)]:group-hover:bg-white/10 [@media(hover:hover)]:group-hover:text-white"
                       >
                         {category.icon}
                       </span>
@@ -2250,26 +2244,26 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
       {/* State Department of Transportation Contracts */}
       {v2 ? (
-        <section data-ba-v2-section="rest-areas" className="border-b border-[#d7ddd9] bg-white py-16 md:py-20">
-          <div className="mx-auto max-w-[1290px] px-6">
-            <div className="mb-10 max-w-3xl">
-              <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+        <section data-ba-v2-section="rest-areas" className="bg-white py-20 md:py-24 lg:py-28">
+          <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+            <div className="mb-12 max-w-3xl">
+              <p className="mb-3 text-[14px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                 State Department of Transportation Contracts
               </p>
-              <h2 className="mb-5 font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
+              <h2 className="mb-5 font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]">
                 Rest Area Management
               </h2>
-              <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-lake-ink md:text-[20px]">
+              <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[29px] text-lake-ink md:text-[20px]">
                 We partner with state Departments of Transportation to operate and maintain rest area facilities, ensuring safe and welcoming stops for millions of travelers.
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid gap-8 md:grid-cols-2 lg:gap-10">
               <Link
                 href="/services/iowa-dot"
-                className="group flex flex-col justify-between overflow-hidden rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white transition-colors hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                className="group flex flex-col justify-between overflow-hidden rounded-[6px] border border-[#dfe5e1] bg-white shadow-[0_8px_28px_rgba(16,28,20,0.04)] transition-all hover:border-[#163822] hover:shadow-[0_14px_34px_rgba(16,28,20,0.09)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-lake-line bg-[#e8ece9]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#e6ebe8] bg-[#e8ece9]">
                   <Image
                     src="/images/iowa-dot-collage-web.jpg"
                     alt="Lewis and Clark historical relief panels at Iowa DOT I-29 rest area facilities managed by BA Services"
@@ -2278,10 +2272,10 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                     className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
+                <div className="flex flex-1 flex-col justify-between p-7 md:p-8">
                   <div>
                     <div className="mb-4 flex items-center gap-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-lake-line bg-[#f5f6f5] text-[#163822]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[5px] border border-[#dfe5e1] bg-[#f7f8f6] text-[#163822]">
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                       </div>
                       <div>
@@ -2293,11 +2287,11 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                         </p>
                       </div>
                     </div>
-                    <p className="mb-5 text-[15px] leading-relaxed text-lake-mute">
+                    <p className="mb-5 text-[16px] leading-relaxed text-lake-mute">
                       Rest area facilities along the I-29 corridor near Sioux City, serving northbound and southbound travelers.
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-4 border-t border-lake-line pt-4 text-sm text-lake-mute">
+                  <div className="flex flex-wrap items-center gap-4 border-t border-[#e6ebe8] pt-4 text-sm text-lake-mute">
                     <span><span className="font-semibold text-lake-ink">2</span> Rest Areas</span>
                     <span className="text-lake-line">|</span>
                     <span><span className="font-semibold text-lake-ink">I-29</span> Corridor</span>
@@ -2307,9 +2301,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
               <Link
                 href="/services/utah-dot"
-                className="group flex flex-col justify-between overflow-hidden rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white transition-colors hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                className="group flex flex-col justify-between overflow-hidden rounded-[6px] border border-[#dfe5e1] bg-white shadow-[0_8px_28px_rgba(16,28,20,0.04)] transition-all hover:border-[#163822] hover:shadow-[0_14px_34px_rgba(16,28,20,0.09)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-lake-line bg-[#e8ece9]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#e6ebe8] bg-[#e8ece9]">
                   <Image
                     src="/images/utah-welcome-sign-1600.jpg"
                     alt="Welcome to Utah highway sign against red rock canyon cliffs at Utah DOT rest area managed by BA Services"
@@ -2318,10 +2312,10 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                     className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
+                <div className="flex flex-1 flex-col justify-between p-7 md:p-8">
                   <div>
                     <div className="mb-4 flex items-center gap-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-lake-line bg-[#f5f6f5] text-[#163822]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[5px] border border-[#dfe5e1] bg-[#f7f8f6] text-[#163822]">
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                       </div>
                       <div>
@@ -2333,11 +2327,11 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                         </p>
                       </div>
                     </div>
-                    <p className="mb-5 text-[15px] leading-relaxed text-lake-mute">
+                    <p className="mb-5 text-[16px] leading-relaxed text-lake-mute">
                       Statewide rest area management across 28 facilities spanning I-15, I-80, I-70, and scenic byways through three regions.
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-4 border-t border-lake-line pt-4 text-sm text-lake-mute">
+                  <div className="flex flex-wrap items-center gap-4 border-t border-[#e6ebe8] pt-4 text-sm text-lake-mute">
                     <span><span className="font-semibold text-lake-ink">28</span> Rest Areas</span>
                     <span className="text-lake-line">|</span>
                     <span><span className="font-semibold text-lake-ink">3</span> Regions</span>
@@ -2353,10 +2347,10 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             <div className="mt-10">
               <Link
                 href="/services"
-                className="group inline-flex min-h-[44px] items-center gap-2 rounded-none border-b-2 border-[#163822] pb-1 text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors hover:border-lake-ink hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-6 text-[13.5px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
               >
                 Explore our services
-                <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </Link>
@@ -2427,7 +2421,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
       {/* Services Section */}
       {v2 ? (
-        <section data-ba-v2-section="services" className="relative overflow-hidden bg-[#163822] py-16 text-white md:py-24">
+        <section data-ba-v2-section="services" className="relative overflow-hidden bg-[#163822] py-20 text-white md:py-24 lg:py-28">
           <div className="absolute inset-0" aria-hidden="true">
             <Image
               src="/images/long-lake/grounds.jpg"
@@ -2439,16 +2433,16 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             <div className="absolute inset-0 bg-gradient-to-r from-[#163822]/95 via-[#163822]/85 to-[#163822]/75" />
           </div>
 
-          <div className="relative z-10 mx-auto max-w-[1290px] px-6">
-            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="relative z-10 mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-5">
-                <p className="mb-4 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-white/85">
+                <p className="mb-4 text-[14px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-white/85">
                   Our Services
                 </p>
-                <h2 className="mb-6 font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-white md:text-[45px] md:leading-[50px]">
+                <h2 className="mb-6 font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-white md:text-[45px] md:leading-[52px]">
                   Professional Recreation Area Management
                 </h2>
-                <p className="mb-8 border-l-2 border-white/60 pl-5 text-[18px] font-medium leading-[28px] text-white/90">
+                <p className="mb-8 border-l-2 border-white/60 pl-5 text-[18px] font-medium leading-[29px] text-white/90">
                   Beyond providing unforgettable outdoor experiences, we offer comprehensive management
                   services to keep recreation areas pristine and welcoming for all visitors. Our{' '}
                   <Link href="/careers" className="text-white underline underline-offset-4 transition-colors hover:text-[#dcb83a]">
@@ -2458,22 +2452,22 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 </p>
                 <Link
                   href="/services"
-                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-none border-b-2 border-white pb-1 text-[15px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:border-[#dcb83a] hover:text-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-6 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#1c2520] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Learn About Our Services
-                  <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
                 {services.map((service) => (
                   <div
                     key={service.title}
-                    className="rounded-none border border-white/20 bg-[#163822]/65 p-6 backdrop-blur-[2px] transition-colors hover:border-white/45"
+                    className="rounded-[6px] border border-white/20 bg-[#163822]/70 p-7 backdrop-blur-[2px] transition-colors hover:border-white/45"
                   >
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-none border border-white/25 bg-white/10 text-white">
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[5px] border border-white/25 bg-white/10 text-white">
                       {service.icon}
                     </div>
                     <h3 className="mb-2 font-lake-serif text-[20px] font-medium leading-snug tracking-[-0.01em] text-white">
