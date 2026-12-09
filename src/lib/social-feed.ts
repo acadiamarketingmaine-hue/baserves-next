@@ -79,9 +79,9 @@ export const BUNDLED_SOCIAL_POSTS: SocialFeedPost[] = [
     caption: '“This is your sign to book the camping trip.” www.canalbridgeme.com 2026 camping reservations open now',
     timestamp: '2026-03-15T09:25:23+0000',
     permalink: 'https://www.facebook.com/reel/1488177046236062/',
-    image: '/images/social-feed/post-4.webp',
-    width: 960,
-    height: 720,
+    image: '/images/canal-bridge/beach-1.jpg',
+    width: 2048,
+    height: 1365,
   },
 ];
 

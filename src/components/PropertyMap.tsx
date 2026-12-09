@@ -8,6 +8,7 @@ import 'leaflet/dist/leaflet.css'
 import { utahRestAreas } from '@/data/utah-rest-areas'
 import { iowaRestAreas } from '@/data/iowa-rest-areas'
 import { tourStops } from '@/data/property-tour'
+import { useBaV2 } from '@/lib/ba-preview'
 
 const properties = [
   // Alabama
@@ -56,35 +57,37 @@ const dotPinIcon = new L.DivIcon({
 
 const compactPinIcon = new L.DivIcon({
   className: '',
-  html: `<svg width="13" height="19" viewBox="0 0 28 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.268 21.732 0 14 0z" fill="#163822" stroke="white" stroke-width="2"/>
+  html: `<svg width="14" height="20" viewBox="0 0 28 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.268 21.732 0 14 0z" fill="#1B5E20" stroke="white" stroke-width="2.2"/>
     <circle cx="14" cy="14" r="5.5" fill="white"/>
   </svg>`,
-  iconSize: [13, 19],
-  iconAnchor: [6.5, 19],
+  iconSize: [14, 20],
+  iconAnchor: [7, 20],
 })
 
 const compactDotPinIcon = new L.DivIcon({
   className: '',
-  html: `<svg width="10" height="15" viewBox="0 0 28 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.268 21.732 0 14 0z" fill="#1565C0" stroke="white" stroke-width="2"/>
+  html: `<svg width="11" height="16" viewBox="0 0 28 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.268 21.732 0 14 0z" fill="#1565C0" stroke="white" stroke-width="2.2"/>
     <circle cx="14" cy="14" r="5.5" fill="white"/>
   </svg>`,
-  iconSize: [10, 15],
-  iconAnchor: [5, 15],
+  iconSize: [11, 16],
+  iconAnchor: [5.5, 16],
 })
 
 const COMPACT_US_BOUNDS: L.LatLngBoundsExpression = [
-  [31.5, -115.0],
-  [46.0, -68.5],
+  [31.5, -116.0],
+  [45.5, -69.5],
 ]
+
+const V2_FONT_STACK = "var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif)"
 
 const allRestAreas = [
   ...utahRestAreas.map(ra => ({ ...ra, state: 'Utah' })),
   ...iowaRestAreas.map(ra => ({ ...ra, state: 'Iowa' })),
 ]
 
-function HoverMarker({ property }: { property: typeof properties[number] }) {
+function HoverMarker({ property, v2 }: { property: typeof properties[number]; v2: boolean }) {
   const markerRef = useRef<L.Marker>(null)
 
   return (
@@ -96,7 +99,7 @@ function HoverMarker({ property }: { property: typeof properties[number] }) {
       alt={property.name}
       eventHandlers={{
         mouseover: () => markerRef.current?.openPopup(),
-        mouseout: (e) => {
+        mouseout: () => {
           const popup = markerRef.current?.getPopup()
           if (popup) {
             const popupEl = popup.getElement()
@@ -114,44 +117,95 @@ function HoverMarker({ property }: { property: typeof properties[number] }) {
           mouseout: () => markerRef.current?.closePopup(),
         }}
       >
-        <div style={{ width: 260, overflow: 'hidden', borderRadius: 12, margin: -14, marginBottom: -24 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={property.image}
-            alt={property.name}
-            style={{ width: '100%', height: 140, objectFit: 'cover', display: 'block' }}
-          />
-          <div style={{ padding: '12px 14px 14px' }}>
-            <div style={{ fontWeight: 700, fontSize: 14, color: '#111', marginBottom: 4, lineHeight: 1.3 }}>
-              {property.name}
+        {v2 ? (
+          <div
+            data-ba-map-popup=""
+            style={{
+              width: 272,
+              overflow: 'hidden',
+              borderRadius: 0,
+              margin: -14,
+              marginBottom: -24,
+              fontFamily: V2_FONT_STACK,
+              backgroundColor: '#ffffff',
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={property.image}
+              alt={property.name}
+              style={{ width: '100%', height: 144, objectFit: 'cover', display: 'block' }}
+            />
+            <div style={{ padding: '14px 16px 16px' }}>
+              <div style={{ fontWeight: 600, fontSize: 15, color: '#163822', marginBottom: 6, lineHeight: 1.3 }}>
+                {property.name}
+              </div>
+              <div style={{ fontSize: 12.5, color: '#323234', lineHeight: 1.55, marginBottom: 14 }}>
+                {property.excerpt}
+              </div>
+              <Link
+                href={`/${property.slug}`}
+                data-ba-map-popup-cta=""
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  minHeight: 44,
+                  padding: '10px 16px',
+                  backgroundColor: '#163822',
+                  color: '#ffffff',
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  borderRadius: 0,
+                  textDecoration: 'none',
+                }}
+              >
+                View Property
+              </Link>
             </div>
-            <div style={{ fontSize: 12, color: '#6b7280', lineHeight: 1.5, marginBottom: 10 }}>
-              {property.excerpt}
-            </div>
-            <Link
-              href={`/${property.slug}`}
-              style={{
-                display: 'block',
-                textAlign: 'center',
-                padding: '8px 16px',
-                backgroundColor: '#1a472a',
-                color: 'white',
-                fontSize: 13,
-                fontWeight: 600,
-                borderRadius: 8,
-                textDecoration: 'none',
-              }}
-            >
-              View Property
-            </Link>
           </div>
-        </div>
+        ) : (
+          <div style={{ width: 260, overflow: 'hidden', borderRadius: 12, margin: -14, marginBottom: -24 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={property.image}
+              alt={property.name}
+              style={{ width: '100%', height: 140, objectFit: 'cover', display: 'block' }}
+            />
+            <div style={{ padding: '12px 14px 14px' }}>
+              <div style={{ fontWeight: 700, fontSize: 14, color: '#111', marginBottom: 4, lineHeight: 1.3 }}>
+                {property.name}
+              </div>
+              <div style={{ fontSize: 12, color: '#6b7280', lineHeight: 1.5, marginBottom: 10 }}>
+                {property.excerpt}
+              </div>
+              <Link
+                href={`/${property.slug}`}
+                style={{
+                  display: 'block',
+                  textAlign: 'center',
+                  padding: '8px 16px',
+                  backgroundColor: '#1a472a',
+                  color: 'white',
+                  fontSize: 13,
+                  fontWeight: 600,
+                  borderRadius: 8,
+                  textDecoration: 'none',
+                }}
+              >
+                View Property
+              </Link>
+            </div>
+          </div>
+        )}
       </Popup>
     </Marker>
   )
 }
 
-function RestAreaMarker({ restArea }: { restArea: typeof allRestAreas[number] }) {
+function RestAreaMarker({ restArea, v2 }: { restArea: typeof allRestAreas[number]; v2: boolean }) {
   const markerRef = useRef<L.Marker>(null)
   const dotPage = restArea.state === 'Iowa' ? '/services/iowa-dot' : '/services/utah-dot'
 
@@ -164,7 +218,7 @@ function RestAreaMarker({ restArea }: { restArea: typeof allRestAreas[number] })
       alt={`${restArea.name} rest area`}
       eventHandlers={{
         mouseover: () => markerRef.current?.openPopup(),
-        mouseout: (e) => {
+        mouseout: () => {
           const popup = markerRef.current?.getPopup()
           if (popup) {
             const popupEl = popup.getElement()
@@ -176,31 +230,120 @@ function RestAreaMarker({ restArea }: { restArea: typeof allRestAreas[number] })
     >
       <Popup className="property-card-popup" closeButton={false} autoPan={false}
         eventHandlers={{ mouseout: () => markerRef.current?.closePopup() }}>
-        <div style={{ width: 220, overflow: 'hidden', borderRadius: 12, margin: -14, marginBottom: -24 }}>
-          <div style={{ padding: '12px 14px 14px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-              <span style={{ display: 'inline-block', padding: '2px 8px', backgroundColor: '#E3F2FD', color: '#1565C0', fontSize: 10, fontWeight: 700, borderRadius: 12 }}>
-                {restArea.state} DOT
-              </span>
-            </div>
-            <div style={{ fontWeight: 700, fontSize: 13, color: '#111', marginBottom: 4, lineHeight: 1.3 }}>
-              {restArea.name}
-            </div>
-            <div style={{ fontSize: 11, color: '#6b7280', lineHeight: 1.5, marginBottom: 4 }}>
-              {restArea.route}{restArea.direction ? ` ${restArea.direction}` : ''} &middot; {restArea.city}
-            </div>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <a href={restArea.googleMapsLink} target="_blank" rel="noopener noreferrer"
-                style={{ fontSize: 11, color: '#1565C0', fontWeight: 600, textDecoration: 'none' }}>
-                Directions &rarr;
-              </a>
-              <Link href={dotPage}
-                style={{ fontSize: 11, color: '#1a472a', fontWeight: 600, textDecoration: 'none' }}>
-                View Contract &rarr;
-              </Link>
+        {v2 ? (
+          <div
+            data-ba-map-popup=""
+            style={{
+              width: 248,
+              overflow: 'hidden',
+              borderRadius: 0,
+              margin: -14,
+              marginBottom: -24,
+              fontFamily: V2_FONT_STACK,
+              backgroundColor: '#ffffff',
+            }}
+          >
+            <div style={{ padding: '14px 16px 16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+                <span
+                  style={{
+                    display: 'inline-block',
+                    padding: '3px 8px',
+                    backgroundColor: '#f5f6f5',
+                    border: '1px solid #163822',
+                    color: '#163822',
+                    fontSize: 10,
+                    fontWeight: 600,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    borderRadius: 0,
+                  }}
+                >
+                  {restArea.state} DOT
+                </span>
+              </div>
+              <div style={{ fontWeight: 600, fontSize: 14, color: '#163822', marginBottom: 4, lineHeight: 1.3 }}>
+                {restArea.name}
+              </div>
+              <div style={{ fontSize: 12, color: '#323234', lineHeight: 1.5, marginBottom: 12 }}>
+                {restArea.route}{restArea.direction ? ` ${restArea.direction}` : ''} &middot; {restArea.city}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <Link
+                  href={dotPage}
+                  data-ba-map-popup-cta=""
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minHeight: 44,
+                    padding: '8px 12px',
+                    backgroundColor: '#163822',
+                    color: '#ffffff',
+                    fontSize: 11.5,
+                    fontWeight: 600,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    borderRadius: 0,
+                    textDecoration: 'none',
+                  }}
+                >
+                  View Contract &rarr;
+                </Link>
+                <a
+                  href={restArea.googleMapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-ba-map-popup-secondary=""
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minHeight: 44,
+                    padding: '8px 12px',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #d7ddd9',
+                    color: '#163822',
+                    fontSize: 11.5,
+                    fontWeight: 600,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    borderRadius: 0,
+                    textDecoration: 'none',
+                  }}
+                >
+                  Directions &rarr;
+                </a>
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div style={{ width: 220, overflow: 'hidden', borderRadius: 12, margin: -14, marginBottom: -24 }}>
+            <div style={{ padding: '12px 14px 14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                <span style={{ display: 'inline-block', padding: '2px 8px', backgroundColor: '#E3F2FD', color: '#1565C0', fontSize: 10, fontWeight: 700, borderRadius: 12 }}>
+                  {restArea.state} DOT
+                </span>
+              </div>
+              <div style={{ fontWeight: 700, fontSize: 13, color: '#111', marginBottom: 4, lineHeight: 1.3 }}>
+                {restArea.name}
+              </div>
+              <div style={{ fontSize: 11, color: '#6b7280', lineHeight: 1.5, marginBottom: 4 }}>
+                {restArea.route}{restArea.direction ? ` ${restArea.direction}` : ''} &middot; {restArea.city}
+              </div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <a href={restArea.googleMapsLink} target="_blank" rel="noopener noreferrer"
+                  style={{ fontSize: 11, color: '#1565C0', fontWeight: 600, textDecoration: 'none' }}>
+                  Directions &rarr;
+                </a>
+                <Link href={dotPage}
+                  style={{ fontSize: 11, color: '#1a472a', fontWeight: 600, textDecoration: 'none' }}>
+                  View Contract &rarr;
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
       </Popup>
     </Marker>
   )
@@ -262,7 +405,18 @@ function TourHandler() {
       let imgIndex = 0
       const slug = stop?.slug || ''
 
-      const makeContent = (idx: number) => `
+      const isV2 = document.documentElement.getAttribute('data-ba-v2') === '1'
+      const makeContent = (idx: number) => isV2 ? `
+        <div data-ba-map-popup="" style="width:280px;overflow:hidden;border-radius:0;margin:-14px -14px -24px;font-family:${V2_FONT_STACK};background:#ffffff;">
+          <div style="position:relative;height:160px;overflow:hidden;">
+            <img src="${images[idx] || '/images/bankhead-bicycle-trail.jpg'}" alt="${stop?.name || 'Recreation area'}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            ${images.length > 1 ? `<div style="position:absolute;bottom:8px;right:8px;background:rgba(22,56,34,0.9);color:#ffffff;font-size:11px;font-weight:600;letter-spacing:0.06em;padding:3px 8px;border-radius:0;">${idx + 1} / ${images.length}</div>` : ''}
+          </div>
+          <div style="padding:14px 16px 16px;">
+            <div style="font-weight:600;font-size:15px;color:#163822;margin-bottom:10px;line-height:1.3;">${stop?.name || ''}</div>
+            <a href="/${slug}" data-ba-map-popup-cta="" style="display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;background:#163822;color:#ffffff;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border-radius:0;text-decoration:none;">View Property</a>
+          </div>
+        </div>` : `
         <div style="width:280px;overflow:hidden;border-radius:12px;margin:-14px -14px -24px;">
           <div style="position:relative;height:160px;overflow:hidden;">
             <img src="${images[idx] || '/images/bankhead-bicycle-trail.jpg'}" alt="${stop?.name || 'Recreation area'}" style="width:100%;height:100%;object-fit:cover;display:block;" />
@@ -334,6 +488,7 @@ function ScrollZoomHandler({ onScrollAttempt }: { onScrollAttempt: () => void })
 }
 
 export default function PropertyMap({ compact = false }: { compact?: boolean } = {}) {
+  const v2 = useBaV2()
   const [showScrollMsg, setShowScrollMsg] = useState(false)
   const [tourMode, setTourMode] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -360,10 +515,11 @@ export default function PropertyMap({ compact = false }: { compact?: boolean } =
 
   if (compact) {
     return (
-      <div className="relative z-10 h-full min-h-0 w-full">
+      <div data-ba-property-map="compact" className="relative z-10 h-full min-h-0 w-full">
         <MapContainer
           bounds={COMPACT_US_BOUNDS}
-          boundsOptions={{ padding: [8, 8] }}
+          boundsOptions={{ padding: [6, 6] }}
+          zoomSnap={0.25}
           zoomControl={false}
           attributionControl={false}
           scrollWheelZoom={false}
@@ -404,12 +560,21 @@ export default function PropertyMap({ compact = false }: { compact?: boolean } =
   }
 
   return (
-    <div className={`relative z-10 w-full transition-all duration-700 ${tourMode ? 'min-h-[85vh]' : 'h-full min-h-[400px]'}`}>
+    <div
+      data-ba-property-map="full"
+      className={`relative z-10 w-full transition-all duration-700 ${tourMode ? 'min-h-[85vh]' : 'h-full min-h-[400px]'}`}
+    >
       <MapContainer
         center={[39.5, -96.0]}
         zoom={4}
         scrollWheelZoom={false}
-        style={{ height: '100%', width: '100%', minHeight: tourMode ? '85vh' : '400px', borderRadius: '1rem', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
+        style={{
+          height: '100%',
+          width: '100%',
+          minHeight: tourMode ? '85vh' : '400px',
+          borderRadius: v2 ? 0 : '1rem',
+          boxShadow: v2 ? 'none' : '0 10px 15px -3px rgba(0,0,0,0.1)',
+        }}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -425,16 +590,19 @@ export default function PropertyMap({ compact = false }: { compact?: boolean } =
           detectRetina={true}
         />
         {properties.map((property) => (
-          <HoverMarker key={property.slug} property={property} />
+          <HoverMarker key={property.slug} property={property} v2={v2} />
         ))}
         {allRestAreas.map((ra) => (
-          <RestAreaMarker key={`${ra.name}-${ra.direction}`} restArea={ra} />
+          <RestAreaMarker key={`${ra.name}-${ra.direction}`} restArea={ra} v2={v2} />
         ))}
         <TourHandler />
         <ScrollZoomHandler onScrollAttempt={handleScrollAttempt} />
       </MapContainer>
       {/* Legend */}
-      <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm rounded-lg shadow-md px-4 py-3 z-[1000] text-xs space-y-2">
+      <div
+        data-ba-map-legend=""
+        className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm rounded-lg shadow-md px-4 py-3 z-[1000] text-xs space-y-2"
+      >
         <div className="flex items-center gap-2">
           <svg width="14" height="20" viewBox="0 0 28 40" fill="none"><path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.268 21.732 0 14 0z" fill="#1B5E20"/><circle cx="14" cy="14" r="6" fill="white"/></svg>
           <span className="text-gray-700 font-medium">Recreation Areas</span>
@@ -445,6 +613,7 @@ export default function PropertyMap({ compact = false }: { compact?: boolean } =
         </div>
       </div>
       <div
+        data-ba-map-scroll-hint=""
         className={`absolute inset-0 flex items-center justify-center rounded-2xl z-[1000] pointer-events-none transition-opacity duration-300 ${
           showScrollMsg ? 'opacity-100' : 'opacity-0'
         }`}

@@ -109,26 +109,26 @@ export default function ParentFooter({
                 </p>
               </div>
 
-              <div className="mt-6 w-full max-w-[248px]">
-                <div className="aspect-[16/11] w-full overflow-hidden border border-white/25 bg-[#0f2918]">
+              <div className="mt-6 w-full max-w-[240px]">
+                <div className="aspect-[4/3] h-[180px] w-full overflow-hidden border border-white/25 bg-[#0f2918]">
                   <PropertyMap compact />
                 </div>
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] tracking-[0.03em] text-white/80">
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] tracking-[0.04em] text-white/85">
                   <span className="inline-flex items-center gap-1.5">
-                    <span aria-hidden="true" className="inline-block h-2 w-2 border border-white/70 bg-[#1B5E20]" />
+                    <span aria-hidden="true" className="inline-block h-2.5 w-2.5 border border-white/75 bg-[#1B5E20]" />
                     Recreation Areas
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span aria-hidden="true" className="inline-block h-2 w-2 border border-white/70 bg-[#1565C0]" />
+                    <span aria-hidden="true" className="inline-block h-2.5 w-2.5 border border-white/75 bg-[#1565C0]" />
                     DOT Rest Areas
                   </span>
                 </div>
-                <p className="mt-1 text-[10px] leading-tight text-white/50">
+                <p className="mt-1.5 text-[10px] leading-tight text-white/70">
                   <a
                     href="https://leafletjs.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline-offset-2 hover:text-white/80 hover:underline"
+                    className="underline-offset-2 hover:text-white hover:underline"
                   >
                     Leaflet
                   </a>{' '}
@@ -137,7 +137,7 @@ export default function ParentFooter({
                     href="https://www.openstreetmap.org/copyright"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline-offset-2 hover:text-white/80 hover:underline"
+                    className="underline-offset-2 hover:text-white hover:underline"
                   >
                     OpenStreetMap
                   </a>{' '}

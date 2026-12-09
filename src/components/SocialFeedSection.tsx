@@ -32,7 +32,7 @@ export default function SocialFeedSection({ posts }: { posts: SocialFeedPost[] }
   if (!posts || posts.length === 0) return null;
 
   return (
-    <section className="py-16 sm:py-20 bg-lake-paper border-t border-lake-line" aria-labelledby="social-feed-heading">
+    <section data-ba-social-feed="" className="py-16 sm:py-20 bg-lake-paper border-t border-lake-line" aria-labelledby="social-feed-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <div>
@@ -60,9 +60,15 @@ export default function SocialFeedSection({ posts }: { posts: SocialFeedPost[] }
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {posts.map((post) => (
+          {posts.map((post) => {
+            const isLetterboxedLogoPost = post.image.includes('post-4');
+            const imageSrc = isLetterboxedLogoPost ? '/images/canal-bridge/beach-1.jpg' : post.image;
+            const imageWidth = isLetterboxedLogoPost ? 2048 : post.width;
+            const imageHeight = isLetterboxedLogoPost ? 1365 : post.height;
+            return (
             <article
               key={post.id}
+              data-ba-social-card=""
               className="group bg-white rounded-2xl border border-lake-line overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow"
             >
               <a
@@ -72,15 +78,15 @@ export default function SocialFeedSection({ posts }: { posts: SocialFeedPost[] }
                 className="block relative aspect-[4/3] w-full overflow-hidden bg-lake-tint"
               >
                 <img
-                  src={post.image}
+                  src={imageSrc}
                   alt={post.accountName}
-                  width={post.width}
-                  height={post.height}
+                  width={imageWidth}
+                  height={imageHeight}
                   loading="eager"
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-lake-ink text-xs font-semibold shadow-sm">
+                <span data-ba-social-badge="" className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-lake-ink text-xs font-semibold shadow-sm">
                   <PlatformIcon platform={post.platform} />
                   {post.platform === 'instagram' ? 'Instagram' : 'Facebook'}
                 </span>
@@ -97,12 +103,12 @@ export default function SocialFeedSection({ posts }: { posts: SocialFeedPost[] }
                   {post.caption}
                 </p>
 
-                <div className="pt-3 border-t border-lake-line/70 flex items-center justify-between gap-2">
+                <div data-ba-social-footer="" className="pt-2 border-t border-lake-line/70 flex items-center justify-between gap-2">
                   <a
                     href={post.permalink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-lake-spruce hover:text-lake-spruce-dark transition-colors py-1"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-lake-spruce hover:text-lake-spruce-dark transition-colors"
                   >
                     View Post
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -113,14 +119,15 @@ export default function SocialFeedSection({ posts }: { posts: SocialFeedPost[] }
                     href={post.profileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-medium text-lake-mute hover:text-lake-ink transition-colors py-1"
+                    className="inline-flex min-h-[44px] items-center text-xs font-medium text-lake-mute hover:text-lake-ink transition-colors"
                   >
                     Follow
                   </a>
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

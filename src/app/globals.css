@@ -1339,22 +1339,30 @@ html[data-ba-v2="1"] [data-pdf-modal] button[aria-label='Close PDF viewer']:hove
 }
 
 /* Property photo viewer (lakeside/Gallery.tsx), collection design only:
-   square outlined controls and a gold counter. Same controls. */
+   square 44x44px outlined controls and a gold counter. Same controls. */
 html[data-ba-v2="1"] .lk-lightbox button {
   border-radius: 0;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
 }
-html[data-ba-v2="1"] .lk-lightbox button:hover {
-  background: #fff;
-  color: #1c2520;
-  border-color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] .lk-lightbox button:hover {
+    background: #ffffff;
+    color: #163822;
+    border-color: #ffffff;
+  }
 }
 html[data-ba-v2="1"] .lk-lightbox > div:first-child > p {
+  font-family: var(--font-dn-sans);
   color: #e2c25a;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 12px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
 }
 
 /* While the phone menu drawer or the desktop search overlay is open, the
@@ -5169,80 +5177,351 @@ html[data-ba-v2="1"] .psw-trigger:focus-visible {
   box-shadow: 0 0 0 4px rgba(28, 37, 32, 0.85);
 }
 
-/* Architectural 0px overrides for injected escape.baserves.com widget.js */
-html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget),
-html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) * {
+/* ==========================================================================
+   Design Unit 2 (v2 only — ?v=1 untouched):
+   1. Lightweight Delaware North 0px fallback overrides for injected
+      escape.baserves.com/embed/widget.js (.baserves-widget + modal/iframe)
+   2. Unified >=44x44px square carousel controls & pagination dot hitboxes
+   3. Architectural 0px Leaflet maps, 44x44px zoom buttons, & popups across
+      /, /about, /services/iowa-dot, and /services/utah-dot
+   4. SocialFeedSection v2 fallback styling
+   ========================================================================== */
+
+/* 1. Architectural 0px overrides for injected escape.baserves.com widget.js */
+html[data-ba-v2="1"] .baserves-widget,
+html[data-ba-v2="1"] .baserves-widget *,
+html[data-ba-v2="1"] .baserves-iframe-overlay,
+html[data-ba-v2="1"] .baserves-iframe-overlay *,
+html[data-ba-v2="1"] .baserves-modal-overlay,
+html[data-ba-v2="1"] .baserves-modal-overlay * {
   border-radius: 0 !important;
   font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
 }
-html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-nav-btn {
+html[data-ba-v2="1"] .baserves-widget > div:first-child {
+  background: #ffffff !important;
+  border: 1px solid #d7ddd9 !important;
+  box-shadow: none !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-image-wrapper {
+  height: 240px !important;
+  background: #1c2520 !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-image-wrapper > div[style*="top: 12px"][style*="left: 12px"] {
+  background: rgba(28, 37, 32, 0.88) !important;
+  color: #ffffff !important;
+  padding: 6px 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  backdrop-filter: none !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-image-wrapper > div[style*="top: 12px"][style*="right: 12px"] {
+  background: #163822 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  padding: 7px 12px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-image-wrapper > div[style*="top: 12px"][style*="right: 12px"] span {
+  color: rgba(255, 255, 255, 0.84) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-image-wrapper > div[style*="bottom: 12px"] span {
+  background: rgba(22, 56, 34, 0.92) !important;
+  color: #ffffff !important;
+  padding: 4px 8px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  backdrop-filter: none !important;
+}
+html[data-ba-v2="1"] .baserves-widget > div:first-child > div:last-child {
+  background: #ffffff !important;
+  border-top: 1px solid #d7ddd9 !important;
+  padding: 18px 20px 20px !important;
+}
+html[data-ba-v2="1"] .baserves-widget > div:first-child > div:last-child > p:first-of-type {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #163822 !important;
+  margin: 0 0 4px 0 !important;
+}
+html[data-ba-v2="1"] .baserves-widget > div:first-child > div:last-child > h3 {
+  font-size: 20px !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  color: #163822 !important;
+  margin: 0 0 6px 0 !important;
+}
+html[data-ba-v2="1"] .baserves-widget > div:first-child > div:last-child > p:last-of-type {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: #4a544e !important;
+  margin: 0 0 16px 0 !important;
+}
+html[data-ba-v2="1"] .baserves-widget button.baserves-nav-btn,
+html[data-ba-v2="1"] .baserves-widget .baserves-nav-btn,
+html[data-ba-v2="1"] .baserves-modal-overlay button.baserves-nav-btn {
   width: 44px !important;
   height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
   border: 1px solid #d7ddd9 !important;
+  border-radius: 0 !important;
   background: rgba(255, 255, 255, 0.96) !important;
   color: #163822 !important;
   box-shadow: none !important;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease !important;
 }
-html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-book-btn {
-  min-height: 46px !important;
-  background: #c9a227 !important;
-  color: #1c2520 !important;
-  border: 0 !important;
+html[data-ba-v2="1"] .baserves-widget .baserves-nav-btn svg,
+html[data-ba-v2="1"] .baserves-modal-overlay .baserves-nav-btn svg {
+  stroke: currentColor !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-nav-btn:focus-visible,
+html[data-ba-v2="1"] .baserves-widget .baserves-book-btn:focus-visible,
+html[data-ba-v2="1"] .baserves-widget .baserves-dot:focus-visible {
+  outline: 2px solid #163822 !important;
+  outline-offset: 2px !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-book-btn {
+  min-height: 44px !important;
+  padding: 12px 20px !important;
+  background: #163822 !important;
+  color: #ffffff !important;
+  border: 1px solid #163822 !important;
   font-size: 13px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.1em !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   box-shadow: none !important;
-  transition: background-color 160ms ease !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
 }
-html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-dot {
-  width: 12px !important;
+html[data-ba-v2="1"] .baserves-widget .baserves-indicator {
+  margin-top: 8px !important;
+  gap: 8px !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-indicator > span {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0.06em !important;
+  color: #4a544e !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-dots {
+  gap: 0 !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-dot {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-dot::after {
+  content: '' !important;
+  display: block !important;
+  width: 14px !important;
   height: 3px !important;
+  background: #cbd5d1 !important;
+  transition: background-color 160ms ease, width 160ms ease !important;
+}
+html[data-ba-v2="1"] .baserves-widget .baserves-dot[style*="7cb97c"]::after,
+html[data-ba-v2="1"] .baserves-widget .baserves-dot[style*="124, 185, 124"]::after {
+  width: 22px !important;
+  background: #163822 !important;
+}
+html[data-ba-v2="1"] .baserves-iframe-overlay button.baserves-iframe-close {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  border: 1px solid #d7ddd9 !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  color: #163822 !important;
+  box-shadow: none !important;
+}
+html[data-ba-v2="1"] .baserves-iframe-overlay button.baserves-iframe-close svg {
+  stroke: currentColor !important;
 }
 @media (hover: hover) and (pointer: fine) {
-  html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-nav-btn:hover {
+  html[data-ba-v2="1"] .baserves-widget button.baserves-nav-btn:hover,
+  html[data-ba-v2="1"] .baserves-widget .baserves-nav-btn:hover,
+  html[data-ba-v2="1"] .baserves-modal-overlay button.baserves-nav-btn:hover,
+  html[data-ba-v2="1"] .baserves-iframe-overlay button.baserves-iframe-close:hover {
     background: #163822 !important;
     color: #ffffff !important;
     border-color: #163822 !important;
   }
-  html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-book-btn:hover {
-    background: #dcb83a !important;
-    color: #1c2520 !important;
+  html[data-ba-v2="1"] .baserves-widget .baserves-book-btn:hover {
+    background: #0f2918 !important;
+    border-color: #0f2918 !important;
+    color: #ffffff !important;
+    transform: none !important;
+  }
+  html[data-ba-v2="1"] .baserves-widget .baserves-dot:hover::after {
+    background: #163822 !important;
   }
 }
 
-/* Architectural 0px overrides & 44x44px zoom buttons on #property-map-container */
-html[data-ba-v2="1"] #property-map-container [class*="rounded-"],
-html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom,
-html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom a,
-html[data-ba-v2="1"] #property-map-container .leaflet-popup-content-wrapper,
-html[data-ba-v2="1"] #property-map-container .property-card-popup * {
-  border-radius: 0 !important;
+/* 2. Unified >=44x44px square carousel pagination hitboxes on Discover Our Recreation Areas */
+html[data-ba-v2="1"] [data-ba-v2-section="featured-destinations"] div:has(> button[aria-label^="Show slide"]) {
+  flex-wrap: wrap;
+  gap: 0;
 }
-html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom {
-  border: 1px solid #d7ddd9 !important;
+html[data-ba-v2="1"] [data-ba-v2-section="featured-destinations"] button[aria-label^="Show slide"] {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-ba-v2-section="featured-destinations"] button[aria-label^="Show slide"] > span {
+  height: 3px;
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-ba-v2-section="featured-destinations"] button[aria-label^="Show slide"][aria-current="true"] > span {
+  width: 22px;
+}
+html[data-ba-v2="1"] [data-ba-v2-section="featured-destinations"] button[aria-label^="Show slide"]:not([aria-current="true"]) > span {
+  width: 12px;
+}
+
+/* 3. Architectural 0px Leaflet maps, 44x44px zoom buttons & popups (/, /about, DOT pages) */
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) {
+  border-radius: 0 !important;
   box-shadow: none !important;
 }
-html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom a {
+html[data-ba-v2="1"] [data-ba-property-map="full"],
+html[data-ba-v2="1"] [data-ba-rest-area-map] {
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+}
+html[data-ba-v2="1"] #property-map-container > [data-ba-property-map="full"] {
+  border: 0;
+}
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-container {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
+}
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) [class*="rounded-"],
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-zoom,
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-zoom a,
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-popup-content-wrapper,
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-popup-content-wrapper * {
+  border-radius: 0 !important;
+}
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-zoom {
+  border: 1px solid #d7ddd9 !important;
+  box-shadow: none !important;
+  margin: 12px !important;
+}
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-zoom a {
   width: 44px !important;
   height: 44px !important;
   line-height: 42px !important;
   font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
-  font-weight: 500 !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
   color: #163822 !important;
   background-color: #ffffff !important;
   border-color: #d7ddd9 !important;
+  transition: background-color 150ms ease, color 150ms ease;
 }
-html[data-ba-v2="1"] #property-map-container > div > div.absolute.top-3.right-3 {
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-zoom a:focus-visible {
+  outline: 2px solid #163822;
+  outline-offset: -2px;
+}
+html[data-ba-v2="1"] [data-ba-property-map="full"] [data-ba-map-legend] {
+  border: 1px solid #d7ddd9 !important;
+  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: none !important;
+  padding: 10px 14px !important;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
+}
+html[data-ba-v2="1"] [data-ba-property-map="full"] [data-ba-map-legend] span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-property-map="full"] [data-ba-map-scroll-hint] > div {
   border: 1px solid #d7ddd9;
   box-shadow: none;
-  background: rgba(255, 255, 255, 0.98);
   font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  color: #1c2520;
+}
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-popup-content-wrapper {
+  border: 1px solid #d7ddd9 !important;
+  border-top: 2px solid #163822 !important;
+  box-shadow: 0 12px 30px -10px rgba(20, 30, 24, 0.24) !important;
+  background: #ffffff !important;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
+}
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-popup-tip {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+html[data-ba-v2="1"] [data-ba-rest-area-map] .leaflet-popup-close-button {
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 34px !important;
+  font-size: 20px !important;
+  color: #4a544e !important;
+}
+html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-attribution {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
+  font-size: 11px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #4a544e !important;
 }
 @media (hover: hover) and (pointer: fine) {
-  html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom a:hover {
+  html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-zoom a:hover {
     background-color: #163822 !important;
     color: #ffffff !important;
   }
+  html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) a[data-ba-map-popup-cta]:hover {
+    background-color: #0f2918 !important;
+    color: #ffffff !important;
+  }
+  html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) a[data-ba-map-popup-secondary]:hover {
+    border-color: #163822 !important;
+    background-color: #f5f6f5 !important;
+  }
+  html[data-ba-v2="1"] [data-ba-rest-area-map] .leaflet-popup-close-button:hover {
+    color: #163822 !important;
+  }
+}
+
+/* 4. SocialFeedSection v2 architectural fallback (if mounted under v2) */
+html[data-ba-v2="1"] [data-ba-social-feed] [data-ba-social-card],
+html[data-ba-v2="1"] [data-ba-social-feed] [data-ba-social-badge] {
+  border-radius: 0;
+  border-color: #d7ddd9;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-ba-social-feed] [data-ba-social-footer] {
+  border-top-color: #d7ddd9;
 }
