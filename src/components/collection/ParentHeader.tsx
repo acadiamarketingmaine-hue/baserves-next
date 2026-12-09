@@ -61,7 +61,7 @@ function Chevron() {
 
 function Thumb({ src, alt, size = 40 }: { src: string; alt: string; size?: number }) {
   return (
-    <div className="relative shrink-0 overflow-hidden bg-gray-100" style={{ width: size, height: size }}>
+    <div className="relative shrink-0 overflow-hidden bg-lake-tint" style={{ width: size, height: size }}>
       <Image src={src} alt={alt} fill sizes={`${size}px`} className="object-cover" />
     </div>
   )
@@ -200,50 +200,50 @@ export default function ParentHeader({
                 <Chevron />
               </Link>
               <div className={`${panelShell} left-1/2 -translate-x-1/3`}>
-                <div className="w-[700px] max-w-[calc(100vw-2rem)] border border-gray-200 bg-white p-6 text-gray-900 shadow-2xl">
+                <div className="w-[700px] max-w-[calc(100vw-2rem)] border-t-[3px] border-[#c9a227] bg-white p-7 text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
                   <div className="grid grid-cols-2 gap-6">
                     <div>
-                      <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-lake-mute">Government · DOT Rest Areas</p>
+                      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Government · DOT Rest Areas</p>
                       <div className="space-y-1">
                         {DOT.map((d) => (
-                          <Link key={d.href} href={d.href} className="group/item flex items-center gap-3 px-2 py-2 hover:bg-gray-50">
+                          <Link key={d.href} href={d.href} className="group/item flex items-center gap-3 px-2 py-2 hover:bg-lake-paper">
                             <Thumb src={d.image} alt={d.name.replace(' DOT', '')} />
                             <span>
-                              <span className="block text-sm font-semibold text-gray-900 group-hover/item:text-forest">{d.name}</span>
-                              <span className="block text-xs text-gray-500">{d.sub}</span>
+                              <span className="block text-sm font-semibold text-lake-ink group-hover/item:text-lake-spruce">{d.name}</span>
+                              <span className="block text-xs text-lake-mute">{d.sub}</span>
                             </span>
                           </Link>
                         ))}
                       </div>
-                      <div className="mt-4 border-t border-gray-100 pt-3">
-                        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-500">Services</p>
+                      <div className="mt-4 border-t border-lake-line pt-3">
+                        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Services</p>
                         {SERVICES.map((s) => (
-                          <Link key={s.href} href={s.href} className="block px-2 py-1.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-forest">
+                          <Link key={s.href} href={s.href} className="block px-2 py-1.5 text-sm text-lake-mute hover:bg-lake-paper hover:text-lake-spruce">
                             {s.name}
                           </Link>
                         ))}
                       </div>
                     </div>
                     <div>
-                      <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.12em] text-lake-mute">Concessions · Recreation Management</p>
+                      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Concessions · Recreation Management</p>
                       <div className="space-y-1">
                         {managed.map((p) => (
-                          <Link key={p.href} href={p.href} className="group/item flex items-center gap-3 px-2 py-1.5 hover:bg-gray-50">
+                          <Link key={p.href} href={p.href} className="group/item flex items-center gap-3 px-2 py-1.5 hover:bg-lake-paper">
                             <Thumb src={p.image} alt={p.name} />
                             <span>
-                              <span className="block text-sm font-semibold text-gray-900 group-hover/item:text-forest">{p.name}</span>
-                              <span className="block text-xs text-gray-500">{p.sub}</span>
+                              <span className="block text-sm font-semibold text-lake-ink group-hover/item:text-lake-spruce">{p.name}</span>
+                              <span className="block text-xs text-lake-mute">{p.sub}</span>
                             </span>
                           </Link>
                         ))}
                       </div>
                     </div>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
-                    <Link href="/services" className="text-sm font-semibold text-forest hover:underline">
+                  <div className="mt-4 flex items-center justify-between border-t border-lake-line pt-4">
+                    <Link href="/services" className="text-[12.5px] font-bold uppercase tracking-[0.1em] text-lake-ink underline-offset-4 hover:underline">
                       View All Services &rarr;
                     </Link>
-                    <Link href="/contact?topic=partnership" className="bg-forest px-4 py-2 text-sm font-semibold uppercase tracking-[0.08em] text-white hover:bg-forest-dark">
+                    <Link href="/contact?topic=partnership" className={`${accentBlock} inline-flex min-h-[44px] items-center px-5 text-[12.5px] font-bold uppercase tracking-[0.1em]`}>
                       Partnership Inquiries
                     </Link>
                   </div>
@@ -257,7 +257,7 @@ export default function ParentHeader({
                 <Chevron />
               </Link>
               <div className={`${panelShell} right-0`}>
-                <div className="w-[680px] max-w-[calc(100vw-2rem)] border border-gray-200 bg-white p-5 text-gray-900 shadow-2xl">
+                <div className="w-[680px] max-w-[calc(100vw-2rem)] border-t-[3px] border-[#c9a227] bg-white p-6 text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
                   <div className="grid max-h-[calc(100vh-12rem)] grid-cols-2 gap-6 overflow-y-auto">
                     {[locationsByState.slice(0, 4), locationsByState.slice(4)].map((column, ci) => (
                       <div key={ci} className="space-y-4">
@@ -265,21 +265,21 @@ export default function ParentHeader({
                           <div key={group.state}>
                             <div className="mb-1.5 flex items-center gap-2 px-2">
                               <Image src={group.icon} alt={group.state} width={14} height={14} className="opacity-60" />
-                              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">{group.state}</span>
+                              <span className="text-xs font-bold uppercase tracking-wider text-lake-mute">{group.state}</span>
                             </div>
                             {group.locations.map((loc) => (
                               <div key={loc.href}>
-                                <Link href={loc.href} className="group/item flex items-center gap-3 px-2 py-2 hover:bg-gray-50">
+                                <Link href={loc.href} className="group/item flex items-center gap-3 px-2 py-2 hover:bg-lake-paper">
                                   <Thumb src={loc.image} alt={loc.name} />
                                   <span className="min-w-0">
-                                    <span className="block text-sm font-semibold text-gray-900 group-hover/item:text-forest">{loc.name}</span>
-                                    {loc.blurb ? <span className="block truncate text-xs text-gray-500">{loc.blurb}</span> : null}
+                                    <span className="block text-sm font-semibold text-lake-ink group-hover/item:text-lake-spruce">{loc.name}</span>
+                                    {loc.blurb ? <span className="block truncate text-xs text-lake-mute">{loc.blurb}</span> : null}
                                   </span>
                                 </Link>
                                 {loc.children?.length ? (
-                                  <div className="mb-1 ml-[3.25rem] border-l border-gray-100 pl-2">
+                                  <div className="mb-1 ml-[3.25rem] border-l border-lake-line pl-2">
                                     {loc.children.map((child) => (
-                                      <Link key={child.href} href={child.href} className="block px-2 py-1 text-sm text-gray-600 hover:bg-gray-50 hover:text-forest">
+                                      <Link key={child.href} href={child.href} className="block px-2 py-1 text-sm text-lake-mute hover:bg-lake-paper hover:text-lake-spruce">
                                         {child.name}
                                       </Link>
                                     ))}
@@ -292,11 +292,11 @@ export default function ParentHeader({
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4">
-                    <Link href="/experiences/categories/campground-rentals" className="text-sm font-semibold text-forest hover:underline">
+                  <div className="mt-4 flex items-center justify-between border-t border-lake-line pt-4">
+                    <Link href="/experiences/categories/campground-rentals" className="text-[12.5px] font-bold uppercase tracking-[0.1em] text-lake-ink underline-offset-4 hover:underline">
                       Browse Campgrounds &rarr;
                     </Link>
-                    <Link href="/experiences" className="bg-forest px-4 py-2 text-sm font-semibold uppercase tracking-[0.08em] text-white hover:bg-forest-dark">
+                    <Link href="/experiences" className={`${accentBlock} inline-flex min-h-[44px] items-center px-5 text-[12.5px] font-bold uppercase tracking-[0.1em]`}>
                       View All Locations
                     </Link>
                   </div>
@@ -345,15 +345,15 @@ export default function ParentHeader({
               </span>
             </Link>
             <div className={`${panelShell} right-0 hidden xl:block`}>
-              <ul className="w-[240px] border-t-4 border-[#c9a227] bg-white py-2 text-gray-900 shadow-2xl">
+              <ul className="w-[240px] border-t-[3px] border-[#c9a227] bg-white py-2 text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
                 {bookLinks.map((l) => (
                   <li key={l.name}>
                     {l.external ? (
-                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] hover:bg-gray-50">
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] hover:bg-lake-paper">
                         {l.name}
                       </a>
                     ) : (
-                      <Link href={l.href} className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] hover:bg-gray-50">
+                      <Link href={l.href} className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] hover:bg-lake-paper">
                         {l.name}
                       </Link>
                     )}
@@ -390,14 +390,14 @@ export default function ParentHeader({
           role="dialog"
           aria-modal={menuOpen}
           aria-label="Mobile menu"
-          className={`absolute right-0 top-0 flex h-full w-80 max-w-[88vw] flex-col bg-white text-gray-900 shadow-2xl transition-transform duration-300 ease-out ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+          className={`absolute right-0 top-0 flex h-full w-80 max-w-[88vw] flex-col bg-white text-lake-ink shadow-2xl transition-transform duration-300 ease-out ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
         >
-          <div className="bg-lake-ink text-white">
+          <div className="border-b-[3px] border-[#c9a227] bg-lake-ink text-white">
             <div className="flex items-center justify-between px-5 py-3">
               <Link href="/" aria-label="BA Services home" onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center bg-white px-3">
                 <Image src={COLLECTION_LOGO.src} alt="BA Services" width={120} height={40} className="h-8 w-auto" />
               </Link>
-              <button ref={menuCloseRef} onClick={closeMenu} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-white" aria-label="Close menu">
+              <button ref={menuCloseRef} onClick={closeMenu} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-white/25 text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label="Close menu">
                 <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -420,12 +420,12 @@ export default function ParentHeader({
             <div className="px-5 py-3">
               {topNavLinks.map((item) => (
                 <div key={item.name}>
-                  <Link href={item.href} onClick={() => setMenuOpen(false)} className="flex min-h-[48px] items-center border-b border-gray-100 text-[13px] font-semibold uppercase tracking-[0.1em]">
+                  <Link href={item.href} onClick={() => setMenuOpen(false)} className="flex min-h-[48px] items-center border-b border-lake-line text-[13px] font-semibold uppercase tracking-[0.1em] text-lake-ink">
                     {item.name}
                   </Link>
                   {item.name === 'Services' &&
                     [...SERVICES, ...DOT].map((s) => (
-                      <Link key={s.href} href={s.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center border-b border-gray-50 pl-4 text-sm text-gray-600">
+                      <Link key={s.href} href={s.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center border-b border-lake-line/60 pl-4 text-sm text-lake-mute">
                         {s.name}
                       </Link>
                     ))}
@@ -433,22 +433,22 @@ export default function ParentHeader({
               ))}
             </div>
 
-            <div className="bg-gray-50 px-5 py-4">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-500">Locations</p>
+            <div className="bg-lake-paper px-5 py-5">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Locations</p>
               {locationsByState.map((group) => (
                 <div key={group.state}>
                   <div className="flex items-center gap-2 pb-1 pt-3">
                     <Image src={group.icon} alt={group.state} width={16} height={16} className="opacity-70" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-gray-600">{group.state}</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-lake-ink">{group.state}</span>
                   </div>
                   {group.locations.map((loc) => (
                     <div key={loc.href}>
-                      <Link href={loc.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center gap-3 py-1.5 pl-1 text-sm text-gray-700">
+                      <Link href={loc.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center gap-3 py-1.5 pl-1 text-sm text-lake-ink">
                         <Thumb src={loc.image} alt={loc.name} size={28} />
                         {loc.name}
                       </Link>
                       {loc.children?.map((child) => (
-                        <Link key={child.href} href={child.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center gap-3 py-1 pl-6 text-sm text-gray-500">
+                        <Link key={child.href} href={child.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center gap-3 py-1 pl-6 text-sm text-lake-mute">
                           <Thumb src={child.image} alt={child.name} size={20} />
                           {child.name}
                         </Link>
@@ -457,20 +457,20 @@ export default function ParentHeader({
                   ))}
                 </div>
               ))}
-              <Link href="/experiences" onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center pt-3 text-sm font-semibold text-forest">
+              <Link href="/experiences" onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center pt-3 text-[12.5px] font-bold uppercase tracking-[0.1em] text-lake-ink">
                 View All Locations &rarr;
               </Link>
             </div>
 
             <div className="px-5 py-4">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-500">Quick Links</p>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Quick Links</p>
               {secondaryNavLinks.map((item) =>
                 (item as { external?: boolean }).external ? (
-                  <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center text-sm text-gray-700">
+                  <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center text-sm text-lake-ink">
                     {item.name}
                   </a>
                 ) : (
-                  <Link key={item.name} href={item.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center text-sm text-gray-700">
+                  <Link key={item.name} href={item.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center text-sm text-lake-ink">
                     {item.name}
                   </Link>
                 ),
@@ -483,7 +483,7 @@ export default function ParentHeader({
                   setMenuOpen(false)
                   setTimeout(() => setSearchOpen(true), 200)
                 }}
-                className="flex w-full items-center gap-3 bg-gray-100 px-4 py-3 text-sm text-gray-600"
+                className="flex min-h-[48px] w-full items-center gap-3 border border-lake-line bg-white px-4 py-3 text-sm text-lake-mute"
               >
                 <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
