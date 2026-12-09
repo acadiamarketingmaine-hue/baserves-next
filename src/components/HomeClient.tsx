@@ -1435,7 +1435,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
         <section
           data-lk-hero-section=""
           data-ba-v2-section="hero"
-          className="relative flex min-h-[680px] items-start overflow-hidden bg-lake-ink sm:items-center md:min-h-[780px] lg:min-h-[900px]"
+          className="relative flex min-h-[max(680px,100svh)] items-start overflow-hidden bg-lake-ink sm:items-center md:min-h-[780px] lg:min-h-[900px]"
         >
           {/* Background Video — zero play/pause buttons or native controls */}
           <div className="absolute inset-0">
