@@ -442,12 +442,12 @@ export default function PropertyMicrositeHeader({
           <Link
             href={config.href}
             aria-label={`${config.name} home`}
-            className="group my-auto flex shrink-0 flex-col justify-center py-1 pr-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+            className="group my-auto flex shrink-0 flex-col justify-center py-1 pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:pr-4"
           >
-            <span className="ba-park-display block whitespace-nowrap text-[20px] font-normal uppercase leading-none tracking-[0.02em] text-[#163822] transition-colors group-hover:text-[#1f4d30] sm:text-[23px] lg:text-[26px]">
+            <span className="ba-park-display block whitespace-nowrap text-[17.5px] font-normal uppercase leading-none tracking-[0.02em] text-[#163822] transition-colors group-hover:text-[#1f4d30] sm:text-[23px] lg:text-[26px]">
               {config.badgeLine1}
             </span>
-            <span className="mt-1 block whitespace-nowrap text-[10px] font-bold uppercase leading-none tracking-[0.22em] text-[#3a4a40] sm:text-[10.5px] lg:text-[11px]">
+            <span className="mt-1 block whitespace-nowrap text-[9.5px] font-bold uppercase leading-none tracking-[0.15em] text-[#3a4a40] sm:text-[10.5px] sm:tracking-[0.22em] lg:text-[11px]">
               {config.badgeLine2}
             </span>
           </Link>
@@ -559,24 +559,26 @@ export default function PropertyMicrositeHeader({
                   href={config.bookHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3.5 text-[12px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
+                  className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:px-3.5 sm:text-[12px] sm:tracking-[0.11em] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
                 >
                   Book Now
                 </a>
               ) : (
                 <Link
                   href={config.bookHref}
-                  className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3.5 text-[12px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
+                  className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:px-3.5 sm:text-[12px] sm:tracking-[0.11em] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
                 >
                   Book Now
                 </Link>
               )}
 
               <div className="flex items-center gap-0.5">
-                <ReaderButton
-                  compact
-                  className="!text-[#1a1818] hover:!text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
-                />
+                <span className="hidden sm:inline-flex">
+                  <ReaderButton
+                    compact
+                    className="!text-[#1a1818] hover:!text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  />
+                </span>
                 <button
                   type="button"
                   aria-label="Search"
