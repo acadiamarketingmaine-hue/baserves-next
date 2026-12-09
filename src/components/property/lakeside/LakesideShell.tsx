@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { lakeSans, lakeSerif } from './fonts'
 import LakesideMotion from './LakesideMotion'
 import './lakeside.css'
+import '../microsite/property-microsite.css'
 
 /*
  * Runs before the hero is parsed, so the hero words can start hidden and rise
@@ -16,10 +17,18 @@ const prePaint = "document.documentElement.classList.add('lk-pre')"
  * Everything in src/components/property/lakeside expects to sit inside this.
  * It also hosts the template's motion runtime (see LakesideMotion).
  */
-export default function LakesideShell({ children }: { children: ReactNode }) {
+export default function LakesideShell({
+  children,
+  propertyMicrosite = false,
+}: {
+  children: ReactNode
+  /** Activates the v2 Grand Canyon + Yosemite outdoor destination microsite theme. */
+  propertyMicrosite?: boolean
+}) {
   return (
     <div
       data-lakeside=""
+      data-ba-property-microsite={propertyMicrosite ? '1' : undefined}
       className={`${lakeSerif.variable} ${lakeSans.variable} bg-lake-paper font-lake-sans text-lake-ink antialiased`}
     >
       <script dangerouslySetInnerHTML={{ __html: prePaint }} />

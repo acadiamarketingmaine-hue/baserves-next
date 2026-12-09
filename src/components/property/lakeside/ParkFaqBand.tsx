@@ -10,6 +10,7 @@ export interface ParkFaqItem {
 }
 
 export interface ParkFaqBandProps {
+  id?: string
   eyebrow?: string
   heading?: string
   intro?: string
@@ -26,6 +27,7 @@ export interface ParkFaqBandProps {
  * structured FAQPage JSON-LD matches visible page content 1:1.
  */
 export default function ParkFaqBand({
+  id,
   eyebrow = 'Seasonal guide & visitor FAQs',
   heading = 'Planning your stay',
   intro,
@@ -37,9 +39,10 @@ export default function ParkFaqBand({
 
   return (
     <section
+      id={id}
       data-lk-faq-band=""
       aria-label={heading}
-      className={`${tone === 'tint' ? bandTint : bandWhite} py-14 md:py-24 lg:py-[112px]`}
+      className={`${tone === 'tint' ? bandTint : bandWhite} scroll-mt-32 py-14 md:py-24 lg:py-[112px]`}
     >
       <div className={frame}>
         <SectionHeader eyebrow={eyebrow} eyebrowRule heading={heading} intro={intro} />

@@ -1,0 +1,500 @@
+/* --------------------------------------------------------------------------
+   Grand Canyon + Yosemite Property Microsite Destination Theme (v2 ONLY).
+   Strictly gated under html[data-ba-v2="1"] [data-ba-property-microsite="1"]
+   so ?v=1 AND corporate Delaware North pages stay 100% untouched.
+   -------------------------------------------------------------------------- */
+
+html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] {
+  background-color: #faf7f0;
+}
+
+/* Warm sandstone paper surface alternating with crisp white and deep forest-spruce */
+html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] .bg-lake-paper {
+  background-color: #faf7f0;
+}
+html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] .bg-lake-tint {
+  background-color: #f3ede0;
+}
+
+/* Hero layout tuned for the 2-tier property header + hanging badge tab + bottom dock */
+html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] {
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding-top: 132px;
+  padding-bottom: 0;
+  min-height: 700px;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] {
+    min-height: 760px;
+    padding-top: 148px;
+  }
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] {
+    min-height: 820px;
+    padding-top: 162px;
+  }
+}
+
+html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] [data-lk-hero-frame] {
+  padding-bottom: 24px;
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] [data-lk-hero-frame] {
+    align-items: flex-end;
+    padding-bottom: 16px;
+  }
+}
+
+/* Mobile clearance so Reader Assist / Chat / Cookie never overlap hero buttons */
+@media (max-width: 1023px) {
+  html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] [data-lk-hero-frame] {
+    padding-bottom: 8px;
+  }
+}
+
+/* National-Park Display Font ('Bree Serif') on Hero H1 + scenic section H2s + stamps */
+html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] [data-lk-hero-title] {
+  font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
+  font-size: clamp(40px, 9.8vw, 52px);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.55);
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] [data-lk-hero-title] {
+    font-size: 62px;
+    line-height: 1.03;
+  }
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] [data-lk-hero-title] {
+    font-size: 74px;
+    line-height: 1.02;
+    max-width: 760px;
+  }
+}
+
+/* Scenic section H2 headings wear 'Bree Serif' while prose/FAQs/specs stay Montserrat */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section:not([data-lk-hero-section]):not([data-lk-disclosure]) h2.font-lake-serif,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] h2.font-lake-serif,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .ba-microsite-heading {
+  font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.01em;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-intro-facts] dl dd.font-lake-serif {
+  font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
+  font-weight: 400;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-intro-facts] p.font-lake-serif[data-reveal="up"] {
+  font-weight: 400;
+  color: #163822;
+}
+
+/* Hero Park Stamp badge asymmetric trail-corner styling */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .ba-park-stamp {
+  border-radius: 12px 2px 12px 2px;
+}
+
+/* Hero BookingCard on property microsites: warm sandstone Yosemite accent card */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] div[data-lk-booking-card] {
+  border-radius: 22px 2px 14px 2px;
+  background-color: rgba(250, 247, 240, 0.96);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-top: 4px solid #c9a227;
+  box-shadow: 0 24px 54px -20px rgba(8, 18, 12, 0.65);
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-booking-card] [data-lk-booking-title] {
+  font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
+  font-weight: 400;
+  font-size: 26px;
+}
+
+/* Playful Tactile Pressed Adventure CTAs inside property microsites */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] a[data-lk-hero-primary][class*="rounded-full"],
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-booking-card] a[class*="rounded-full"],
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-actions] a.bg-lake-spruce[class*="rounded-full"],
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] section[data-lk-closing] a[data-lk-closing-primary][class*="rounded-full"] {
+  border-radius: 10px 2px 10px 2px;
+  background-color: #c9a227;
+  border: 0;
+  color: #132a1a;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 #8f6f12;
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] a[data-lk-hero-primary][class*="rounded-full"]:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-booking-card] a[class*="rounded-full"]:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-actions] a.bg-lake-spruce[class*="rounded-full"]:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] section[data-lk-closing] a[data-lk-closing-primary][class*="rounded-full"]:hover {
+    background-color: #dcb83a;
+    color: #132a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #8f6f12;
+  }
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] a[data-lk-hero-primary][class*="rounded-full"]:active,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-booking-card] a[class*="rounded-full"]:active,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-actions] a.bg-lake-spruce[class*="rounded-full"]:active,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] section[data-lk-closing] a[data-lk-closing-primary][class*="rounded-full"]:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #8f6f12;
+}
+
+/* Secondary trail-sign outlined button silhouette */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-actions] a.border[class*="rounded-full"] {
+  border-radius: 10px 2px 10px 2px;
+  border: 1.5px solid #163822;
+  color: #163822;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Yosemite Asymmetric Breakout Photography Frames (28px single organic corner) */
+html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-breakout-photo-tr {
+  border-radius: 0 28px 0 0;
+  overflow: hidden;
+  box-shadow: 0 26px 52px -20px rgba(8, 20, 12, 0.55);
+}
+html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-breakout-photo-tl {
+  border-radius: 28px 0 0 0;
+  overflow: hidden;
+  box-shadow: 0 26px 52px -20px rgba(8, 20, 12, 0.55);
+}
+
+/* Yosemite Kinetic Hover-Reveal Recreation Cards (100% readable on mobile touch,
+   desktop-only lift + photo zoom + circular seam badge glide under hover: hover) */
+html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-kinetic-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px 2px 14px 2px;
+  border: 1px solid #dfd7c5;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -20px rgba(18, 42, 26, 0.35);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease;
+}
+html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-kinetic-card-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 23px 0 0 0;
+}
+html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-kinetic-card-media img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-kinetic-seam-badge {
+  position: absolute;
+  right: 16px;
+  top: -20px;
+  z-index: 10;
+  display: inline-flex;
+  height: 40px;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #faf7f0;
+  border: 1.5px solid #c9a227;
+  color: #163822;
+  box-shadow: 0 6px 16px -6px rgba(14, 34, 21, 0.4);
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-kinetic-card-accent {
+  height: 3px;
+  width: 100%;
+  background-color: #c9a227;
+  transform: scaleX(0.28);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-kinetic-card:hover {
+    transform: translateY(-6px);
+    border-color: #c9a227;
+    box-shadow: 0 26px 46px -22px rgba(16, 40, 24, 0.42);
+  }
+  html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-kinetic-card:hover .ba-kinetic-card-media img {
+    transform: scale(1.045);
+  }
+  html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-kinetic-card:hover .ba-kinetic-seam-badge {
+    background-color: #c9a227;
+    color: #132a1a;
+    transform: translateX(3px) scale(1.06);
+  }
+  html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-kinetic-card:hover .ba-kinetic-card-accent {
+    transform: scaleX(1);
+  }
+}
+
+/* Interactive Big River Fish PDF Field-Guide Cards */
+html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-field-guide-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px 2px 10px 2px;
+  border: 1px solid #dfd7c5;
+  border-left: 4px solid #163822;
+  background-color: #ffffff;
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-field-guide-card:hover {
+    transform: translateY(-4px);
+    border-color: #c9a227;
+    border-left-color: #c9a227;
+    box-shadow: 0 18px 34px -18px rgba(18, 42, 26, 0.34);
+  }
+  html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-field-guide-card:hover .ba-guide-arrow {
+    transform: translateX(4px);
+  }
+}
+html[data-ba-v2="1"] [data-ba-property-microsite="1"] .ba-guide-arrow {
+  transition: transform 0.2s ease;
+}
+
+/* FAQ cards on property microsites get subtle warm sandstone borders & asymmetric corner */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-faq-band] dl > div.rounded-2xl {
+  border-radius: 18px 2px 12px 2px;
+  border: 1px solid #dfd7c5;
+  border-top: 3px solid #163822;
+  background-color: #ffffff;
+}
+
+/* Gallery photos get clean asymmetric park curvature on property microsites */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] ul > li.lk-card.lk-zoom.rounded-md,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] ul > li.lk-card.lk-zoom.rounded-md > a.rounded-md {
+  border-radius: 20px 2px 12px 2px;
+}
+
+/* Related parks cards share the warm asymmetric outdoor card language */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[aria-label="Nearby parks & related recreation"] a.rounded-2xl {
+  border-radius: 22px 2px 14px 2px;
+  border-color: #dfd7c5;
+  background-color: #faf7f0;
+}
+
+/* ClosingCta topographic enhancement on property microsites */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] {
+  background-color: #142d1e;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] [data-lk-closing-scrim] {
+  background-image: linear-gradient(
+    to right,
+    rgba(16, 40, 24, 0.88) 0%,
+    rgba(16, 40, 24, 0.72) 55%,
+    rgba(16, 40, 24, 0.42) 100%
+  );
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none' stroke='%23ffffff' stroke-width='1.1'%3E%3Cpath d='M-40 60C80 15 180 105 320 65C450 28 540 90 680 48'/%3E%3Cpath d='M-40 150C100 105 210 200 360 155C490 115 565 175 680 138'/%3E%3Cpath d='M-40 245C110 195 240 295 390 245C520 205 585 265 680 230'/%3E%3Cpath d='M-40 325C125 280 265 360 415 320C535 288 595 340 680 310'/%3E%3C/svg%3E");
+  background-size: 640px 360px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] [data-lk-closing-inner] {
+  position: relative;
+  z-index: 1;
+}
+
+/* StickyBooking on property microsite wears warm gold accent & tactile button */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .lk-sticky--top {
+  border-radius: 14px 2px 14px 2px;
+  border-top: 3px solid #c9a227;
+  background-color: #faf7f0;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .lk-sticky--top [data-lk-sticky-cta] {
+  border-radius: 8px 2px 8px 2px;
+  background-color: #c9a227;
+  color: #132a1a;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #8f6f12;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .lk-sticky--top [data-lk-sticky-cta]:hover {
+  background-color: #dcb83a;
+  color: #132a1a;
+}
+
+/* FareHarborEmbed native card polish inside property microsite */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-fh-embed-frame] {
+  border-radius: 24px 2px 14px 2px;
+  border-color: #dfd7c5;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-fh-embed-frame] article {
+  border-radius: 16px 2px 10px 2px;
+  border-color: #dfd7c5;
+}
+
+/* --------------------------------------------------------------------------
+   Washington State Park Flagship Microsite Sections (v2 ONLY — ?v=1 untouched)
+   -------------------------------------------------------------------------- */
+
+/* 1. Ancient Petroglyphs: Yosemite dark-spruce topographic breakout panel */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs] {
+  background-color: #163822;
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs] [data-lk-eyebrow-label] {
+  color: #e2c25a;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs] [data-lk-section-heading] {
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs] [data-lk-section-intro] {
+  color: rgba(255, 255, 255, 0.9);
+  border-left-color: #c9a227;
+  font-weight: 400;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs] [data-lk-section-header] + p {
+  color: rgba(255, 255, 255, 0.78);
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs] [data-lk-section-header] + p a {
+  color: #f3d87d;
+  text-decoration-color: rgba(243, 216, 125, 0.6);
+}
+
+/* 2. Cabins & Lodging: Yosemite asymmetric 28px breakout photo cards over dark topo base */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-lodging] ul[data-lk-card-row] {
+  gap: 28px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-lodging] li.lk-card {
+  position: relative;
+  padding: 0 0 22px 0;
+  background-color: #163822;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M-40 60C80 15 180 105 320 65C450 28 540 90 680 48'/%3E%3Cpath d='M-40 160C100 115 210 210 360 165C490 125 565 185 680 148'/%3E%3Cpath d='M-40 260C110 210 240 310 390 260C520 220 585 280 680 245'/%3E%3C/svg%3E");
+  border-radius: 0 28px 12px 12px;
+  border-bottom: 4px solid #c9a227;
+  box-shadow: 0 22px 44px -22px rgba(14, 34, 21, 0.45);
+  overflow: visible;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-lodging] li.lk-card:nth-child(2) {
+  border-radius: 28px 0 12px 12px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-lodging] li.lk-card [data-lk-card-media] {
+  border-radius: 0 28px 0 0;
+  margin-top: -12px;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.48);
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-lodging] li.lk-card:nth-child(2) [data-lk-card-media] {
+  border-radius: 28px 0 0 0;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-lodging] li.lk-card h3[data-lk-card-title] {
+  font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
+  font-weight: 400;
+  color: #ffffff;
+  margin-top: 20px;
+  padding-inline: 24px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-lodging] li.lk-card h3[data-lk-card-title]::after {
+  content: 'CCC Historic Cabin · Big River';
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e2c25a;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-lodging] li.lk-card:hover {
+    transform: translateY(-5px);
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-lodging] li.lk-card:hover [data-lk-card-media] img {
+    transform: scale(1.045);
+  }
+}
+
+/* 3. Recreation & Pool: crisp white canvas hosting 4 kinetic Yosemite cards */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-recreation] {
+  background-color: #ffffff;
+}
+
+/* 4. Fish of the Big River & Resources: warm sandstone field-guide grid */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-fish],
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-downloads] {
+  background-color: #faf7f0;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-downloads] {
+  padding-top: 24px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-gallery] {
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-fish] ul[data-ba-fish-grid] {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 0;
+}
+@media (min-width: 640px) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-fish] ul[data-ba-fish-grid] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-fish] ul[data-ba-fish-grid] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-downloads] ul[data-ba-downloads-grid] {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 0;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-downloads] ul[data-ba-downloads-grid] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Preserve ?v=1 styling for fish/download cards when html[data-ba-v2="1"] is absent */
+html:not([data-ba-v2="1"]) section[data-ba-wash-fish] .ba-field-guide-card,
+html:not([data-ba-v2="1"]) section[data-ba-wash-downloads] .ba-field-guide-card {
+  border: 0;
+  border-bottom: 1px solid rgba(28, 37, 32, 0.14);
+  border-radius: 0;
+  background: transparent;
+  padding: 24px 0;
+}
+html:not([data-ba-v2="1"]) section[data-ba-wash-recreation] .ba-kinetic-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html:not([data-ba-v2="1"]) section[data-ba-wash-recreation] .ba-kinetic-card-body {
+  padding: 0;
+}
+

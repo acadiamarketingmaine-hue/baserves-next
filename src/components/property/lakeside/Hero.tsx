@@ -33,6 +33,10 @@ export interface HeroProps {
    * Next for candidates at least 832px wide, and deviceSizes stops at 750.
    */
   sizes?: string
+  /** Optional v2-only National-Park heritage coordinate stamp rendered inside the hero copy. */
+  stamp?: ReactNode
+  /** Optional v2-only bottom-docked quick-booking bar flush at the hero bottom edge. */
+  bottomDock?: ReactNode
 }
 
 /**
@@ -55,6 +59,8 @@ export default function Hero({
   booking,
   listen = true,
   sizes = '130vw',
+  stamp,
+  bottomDock,
 }: HeroProps) {
   return (
     <section
@@ -113,6 +119,7 @@ export default function Hero({
               {subline}
             </p>
           )}
+          {stamp}
           {showBridge && <SectionBridge heading={subhead || title} tone="light" />}
           {(booking.availabilityCue || booking.cta.kind === 'booking') && (
             <p
@@ -141,6 +148,7 @@ export default function Hero({
           <BookingCard {...booking} />
         </div>
       </div>
+      {bottomDock}
     </section>
   )
 }

@@ -669,7 +669,8 @@ html[data-ba-v2="1"] [data-ba-legacy] {
    keep the collection header and footer out of sight until its own header and
    footer take over after hydration. */
 html:not([data-ba-v2="1"]) [data-ba-parent-header],
-html:not([data-ba-v2="1"]) [data-ba-parent-footer] {
+html:not([data-ba-v2="1"]) [data-ba-parent-footer],
+html:not([data-ba-v2="1"]) [data-ba-v2-only] {
   display: none !important;
 }
 
@@ -696,6 +697,15 @@ html[data-ba-v2="1"] [data-ba-parent-header]::before {
   pointer-events: none;
   transition: opacity 0.25s ease;
 }
+html[data-ba-v2="1"] [data-ba-parent-header][data-ba-property-header="1"]::before {
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(10, 23, 16, 0.9) 0%,
+    rgba(15, 34, 23, 0.76) 64%,
+    rgba(15, 34, 23, 0.34) 100%
+  );
+}
 html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header] {
   background-color: transparent;
   box-shadow: none;
@@ -710,10 +720,109 @@ html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-b
   }
 }
 
+/* Property Microsite 2-Tier Header: Yosemite hanging badge tab, tactile pressed CTA,
+   subtle animated underline, and guaranteed hero top clearance across breakpoints. */
+html[data-ba-v2="1"] .ba-park-display {
+  font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
+  font-style: normal;
+}
+html[data-ba-v2="1"] [data-ba-property-header="1"] .ba-microsite-badge {
+  height: 58px;
+  border-radius: 0;
+  border-bottom: 0;
+  background-color: transparent;
+  box-shadow: none;
+  transition:
+    height 0.24s ease,
+    border-radius 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-ba-property-header="1"] .ba-microsite-badge {
+    height: 70px;
+  }
+}
+html[data-ba-v2="1"] [data-ba-property-header="1"] .ba-microsite-badge-sub {
+  display: none;
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-property-header="1"] .ba-microsite-badge {
+  height: 68px;
+  background-color: #163822;
+  border-radius: 0 0 10px 10px;
+  border-bottom: 3px solid #c9a227;
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.54);
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-property-header="1"] .ba-microsite-badge {
+    height: 88px;
+    border-radius: 0 0 12px 12px;
+    border-bottom: 3px solid #c9a227;
+    box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.58);
+  }
+  html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-property-header="1"] .ba-microsite-badge-sub {
+    display: block;
+    margin-top: 5px;
+  }
+}
+html[data-ba-v2="1"] [data-ba-property-header="1"] .ba-microsite-navlink::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  height: 2px;
+  background-color: #c9a227;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-ba-property-header="1"] .ba-microsite-navlink:hover::after,
+  html[data-ba-v2="1"] [data-ba-property-header="1"] .ba-microsite-navlink:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+html[data-ba-v2="1"] .ba-btn-adventure-hdr {
+  background-color: #c9a227;
+  color: #132a1a;
+  border-radius: 10px 2px 10px 2px;
+  box-shadow: 0 4px 0 #8f6f12;
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] .ba-btn-adventure-hdr:hover {
+    background-color: #dcb83a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #8f6f12;
+  }
+}
+html[data-ba-v2="1"] .ba-btn-adventure-hdr:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #8f6f12;
+}
+html[data-ba-v2="1"] .ba-topo-surface {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-40 60C80 15 180 105 320 65C450 28 540 90 680 48'/%3E%3Cpath d='M-40 140C100 95 210 190 360 145C490 105 565 165 680 128'/%3E%3Cpath d='M-40 235C110 185 240 285 390 235C520 195 585 255 680 220'/%3E%3Cpath d='M-40 320C125 275 265 355 415 315C535 282 595 335 680 305'/%3E%3C/svg%3E");
+  background-size: 640px 360px;
+}
+/* Ensure every property microsite page clears the 2-tier header + hanging badge tab */
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lakeside] [data-lk-hero-section] {
+  padding-top: 122px;
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lakeside] [data-lk-hero-section] {
+    padding-top: 148px;
+  }
+}
+
 /* Architectural v2 design tokens (Delaware North grammar in BA forest palette).
    Scoped strictly to html[data-ba-v2="1"] so ?v=1 stays untouched. */
 html[data-ba-v2="1"] {
   --font-dn-sans: 'Montserrat', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ba-park-display: 'Bree Serif', Georgia, serif;
   --font-lake-serif: var(--font-dn-sans);
   --font-lake-sans: var(--font-dn-sans);
   --font-serif: var(--font-dn-sans);

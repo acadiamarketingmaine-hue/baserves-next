@@ -8,6 +8,8 @@ import { ReaderButton } from '@/components/reader'
 import { listedNewForests } from '@/data/new-forests'
 import { locationsByState, searchIndex, secondaryNavLinks, topNavLinks } from '@/components/Navigation'
 import { COLLECTION_LOGO } from './collection-data'
+import { getPropertyMicrosite } from '@/data/property-microsites'
+import PropertyMicrositeHeader from './PropertyMicrositeHeader'
 
 /**
  * The BA Services (parent) header for the collection design preview: the
@@ -78,17 +80,36 @@ function filterSearchIndex(rawQuery: string) {
 
 type MobileAccordion = 'services' | 'locations' | 'quick' | null
 
-export default function ParentHeader({
-  ctaLabel = 'Log In',
-  ctaHref = 'https://escape.baserves.com/customer/login',
-  phoneHref = 'tel:+12073077903',
-  phoneDisplay = '+1 207 307-7903',
-}: {
+export interface ParentHeaderProps {
   ctaLabel?: string
   ctaHref?: string
   phoneHref?: string
   phoneDisplay?: string
-}) {
+}
+
+export default function ParentHeader(props: ParentHeaderProps) {
+  const pathname = usePathname()
+  const microsite = getPropertyMicrosite(pathname)
+  if (microsite) {
+    return (
+      <PropertyMicrositeHeader
+        config={microsite}
+        ctaLabel={props.ctaLabel}
+        ctaHref={props.ctaHref}
+        phoneHref={props.phoneHref}
+        phoneDisplay={props.phoneDisplay}
+      />
+    )
+  }
+  return <CorporateParentHeader {...props} />
+}
+
+function CorporateParentHeader({
+  ctaLabel = 'Log In',
+  ctaHref = 'https://escape.baserves.com/customer/login',
+  phoneHref = 'tel:+12073077903',
+  phoneDisplay = '+1 207 307-7903',
+}: ParentHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSection, setMobileSection] = useState<MobileAccordion>(null)
   const [mobileQuery, setMobileQuery] = useState('')
