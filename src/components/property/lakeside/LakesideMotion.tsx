@@ -219,15 +219,16 @@ export default function LakesideMotion() {
         // Wipes: photos inside a card ride along with the card in reduced mode.
         const wipes = q('[data-reveal="wipe"]').filter(belowFold)
         if (motion) {
+          const wipeRadius = document.documentElement.getAttribute('data-ba-v2') === '1' ? '0px' : '6px'
           wipes.forEach((el) => {
-            gsap.set(el, { clipPath: 'inset(100% 0% 0% 0% round 6px)' })
+            gsap.set(el, { clipPath: `inset(100% 0% 0% 0% round ${wipeRadius})` })
             ScrollTrigger.create({
               trigger: el,
               start: 'top 92%',
               once: true,
               onEnter: () =>
                 gsap.to(el, {
-                  clipPath: 'inset(0% 0% 0% 0% round 6px)',
+                  clipPath: `inset(0% 0% 0% 0% round ${wipeRadius})`,
                   duration: 1.2,
                   ease: 'expo.out',
                   delay: el.closest('[data-reveal="card"]') ? 0.08 : 0,

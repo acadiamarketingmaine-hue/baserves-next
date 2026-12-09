@@ -39,6 +39,12 @@ function resolvePdfTitle(anchor: HTMLAnchorElement, pathname: string): { title: 
   const explicit = anchor.getAttribute('data-pdf-title')?.trim()
   if (explicit) return { title: explicit, filename }
 
+  const headingEl = anchor.querySelector('h1, h2, h3, h4, [data-lk-ruled-title]')
+  const headingText = (headingEl?.textContent || '').replace(/\s+/g, ' ').trim()
+  if (headingText && !GENERIC_LINK_LABELS.has(headingText.toLowerCase())) {
+    return { title: headingText, filename }
+  }
+
   const rawText = (anchor.textContent || '').replace(/\s+/g, ' ').trim()
   if (rawText && !GENERIC_LINK_LABELS.has(rawText.toLowerCase())) {
     return { title: rawText, filename }

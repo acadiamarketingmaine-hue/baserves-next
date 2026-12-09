@@ -4316,7 +4316,10 @@ html[data-ba-v2="1"] [data-ba-allegheny-page] #pass figure img:first-child {
 }
 
 /* NewForestPage shared tokens (Ozark, White Rock, Shores Lake, Rogue River) */
-html[data-ba-v2="1"] [data-ba-new-forest-page] .lk-zoom.rounded-md {
+html[data-ba-v2="1"] [data-ba-new-forest-page] .lk-zoom.rounded-md,
+html[data-ba-v2="1"] [data-lakeside] .lk-zoom.rounded-md,
+html[data-ba-v2="1"] [data-lakeside] .lk-zoom a.rounded-md,
+html[data-ba-v2="1"] [data-lakeside] section:not([data-lk-hero-section]) .relative.overflow-hidden.rounded-md {
   border-radius: 0;
 }
 html[data-ba-v2="1"] [data-ba-new-forest-page] [data-block] > div[class*="rounded-xl"] {
@@ -4324,6 +4327,10 @@ html[data-ba-v2="1"] [data-ba-new-forest-page] [data-block] > div[class*="rounde
   border: 1px solid #d7ddd9;
   border-top: 2px solid #163822;
   background-color: #ffffff;
+}
+/* Ensure primary hero CTA always precedes Listen utility button in [data-ba-hero-cta-group] */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] [data-ba-hero-cta-group] button[data-reader-skip] {
+  order: 3;
 }
 
 /* ------------------------------------------------------------------
