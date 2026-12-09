@@ -3,11 +3,19 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import { ReaderButton } from '@/components/reader'
 import { listedNewForests, withNewForestStates } from '@/data/new-forests'
+import { useBaV2 } from '@/lib/ba-preview'
 
-const topNavLinks = [
+// The collection design preview (?v=2): loaded only when the switch is on.
+const ParentHeader = dynamic(() => import('@/components/collection/ParentHeader'), {
+  ssr: false,
+  loading: () => <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-[56px] bg-lake-ink xl:h-[80px]" />,
+})
+
+export const topNavLinks = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Services', href: '/services' },
@@ -15,7 +23,7 @@ const topNavLinks = [
   { name: 'Contact Us', href: '/contact' },
 ]
 
-const secondaryNavLinks = [
+export const secondaryNavLinks = [
   { name: 'Book', href: '/experiences' },
   { name: 'Pricing', href: '/pricing' },
   { name: 'My Reservations', href: 'https://escape.baserves.com/customer/login', external: true },
@@ -103,13 +111,13 @@ const currentLocationsByState: { state: string; icon: string; locations: Locatio
 ]
 
 // The new forests join the menu when NEW_FORESTS_PUBLIC is switched on.
-const locationsByState = withNewForestStates(currentLocationsByState, (f) => ({
+export const locationsByState = withNewForestStates(currentLocationsByState, (f) => ({
   state: f.state,
   icon: f.icon,
   locations: [{ name: f.name, href: f.href, image: f.image, blurb: f.blurb, children: f.children }],
 }))
 
-interface SearchItem {
+export interface SearchItem {
   title: string
   description: string
   href: string
@@ -117,7 +125,7 @@ interface SearchItem {
   keywords: string[]
 }
 
-const searchIndex: SearchItem[] = [
+export const searchIndex: SearchItem[] = [
   ...listedNewForests().map((f) => ({ title: f.name, description: f.description, href: f.href, category: 'Locations', keywords: [f.state.toLowerCase(), 'national forest', 'camping', ...(f.children?.map((c) => c.name.toLowerCase()) ?? [])] })),
   // Pages
   { title: 'Home', description: 'BA Services homepage — outdoor recreation management', href: '/', category: 'Pages', keywords: ['home', 'main', 'recreation', 'outdoor'] },
@@ -197,6 +205,7 @@ export default function Navigation({
   const mobileMenuCloseRef = useRef<HTMLButtonElement>(null)
   const mobileMenuDrawerRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
+  const v2 = useBaV2()
 
   const results = useMemo(() => {
     if (!query.trim()) return []
@@ -292,8 +301,10 @@ export default function Navigation({
     Booking: 'bg-purple-100 text-purple-700',
   }
 
+  if (v2) return <ParentHeader ctaLabel={ctaLabel} ctaHref={ctaHref} phoneHref={phoneHref} phoneDisplay={phoneDisplay} />
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
+    <header data-ba-legacy="" className="fixed top-0 left-0 right-0 z-50">
       {/* Top Bar - White */}
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto">

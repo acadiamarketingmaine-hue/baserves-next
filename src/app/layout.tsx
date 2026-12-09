@@ -6,6 +6,7 @@ import { A11Y_PREPAINT_SCRIPT } from '@/components/a11y'
 import ProSiteWidgets from '@/components/ProSiteWidgets'
 import PdfViewerModal from '@/components/PdfViewerModal'
 import Analytics from '@/components/Analytics'
+import { BA_V2_PREPAINT } from '@/lib/ba-preview-script'
 
 export const metadata: Metadata = {
   title: {
@@ -62,6 +63,8 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap"
         />
+        {/* Collection design preview switch (?v=2 on, ?v=1 off). See src/lib/ba-preview-script.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: BA_V2_PREPAINT }} />
         <script dangerouslySetInnerHTML={{ __html: "if(!location.hash){try{history.scrollRestoration='manual';window.scrollTo(0,0)}catch(e){}}" }} />
         {/* Google tag (gtag.js) — GA4 pageviews and the phone-call conversion.
             Ids live in fly.toml [build.args]; see src/lib/analytics.ts. */}

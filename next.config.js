@@ -67,6 +67,17 @@ const nextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
+        // Collection design preview (?v=2, then the ba_v=2 cookie): never indexed.
+        source: '/:path*',
+        has: [{ type: 'query', key: 'v', value: '2' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'cookie', key: 'ba_v', value: '2' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
         // Park maps, forest facts and activity guides are downloads, not landing
         // pages: they stay served inline and stay linked from their park pages,
         // but they carry no <title>/description, so they are kept out of the

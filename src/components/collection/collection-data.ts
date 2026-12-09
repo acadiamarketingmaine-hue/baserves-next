@@ -14,6 +14,8 @@ export const COLLECTION_LOGO = { src: '/images/logo.png', alt: 'BA Services', wi
 export interface SisterProperty {
   name: string
   href: string
+  /** Recreation areas and campgrounds that sit under this property (shown in the parent footer only). */
+  children?: { name: string; href: string }[]
 }
 
 export interface SisterGroup {
@@ -26,9 +28,35 @@ const GROUPS: SisterGroup[] = [
     title: 'National Forests',
     properties: [
       { name: 'Allegheny National Forest', href: '/allegheny-national-forest' },
-      { name: 'Bankhead National Forest', href: '/bankhead-national-forest' },
-      { name: 'Hoosier National Forest', href: '/hoosier-national-forest' },
-      { name: 'Monongahela National Forest', href: '/monongahela-national-forest' },
+      {
+        name: 'Bankhead National Forest',
+        href: '/bankhead-national-forest',
+        children: [
+          { name: 'Clear Creek Recreation Area', href: '/experiences/clear-creek-recreation-area' },
+          { name: 'Corinth Recreation Area', href: '/experiences/corinth-recreation-area' },
+        ],
+      },
+      {
+        name: 'Hoosier National Forest',
+        href: '/hoosier-national-forest',
+        children: [
+          { name: 'Hardin Ridge Recreation Area', href: '/hardin-ridge-recreation-area' },
+          { name: 'Indian-Celina Lakes Recreation Area', href: '/indian-celina-lakes-recreation-area' },
+          { name: 'Tipsaw Lake Recreation Area', href: '/tipsaw-lake-recreation-area' },
+        ],
+      },
+      {
+        name: 'Monongahela National Forest',
+        href: '/monongahela-national-forest',
+        children: [
+          { name: 'Big Bend Campground', href: '/monongahela-national-forest/big-bend-campground' },
+          { name: 'Gatewood Group Campground', href: '/monongahela-national-forest/gatewood-group-campground' },
+          { name: 'Jess Judy Group Campground', href: '/monongahela-national-forest/jess-judy-group-campground' },
+          { name: 'Seneca Shadows Campground', href: '/monongahela-national-forest/seneca-shadows-campground' },
+          { name: 'Spruce Knob Lake Campground', href: '/monongahela-national-forest/spruce-knob-lake-campground' },
+          { name: 'Stuart Recreation Area', href: '/monongahela-national-forest/stuart-recreation-area' },
+        ],
+      },
     ],
   },
   {

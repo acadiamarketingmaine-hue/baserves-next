@@ -655,3 +655,41 @@ a[href^="tel:"] {
   align-items: center;
   min-height: 44px;
 }
+
+/* ------------------------------------------------------------------
+   Collection design preview (?v=2, see src/lib/ba-preview-script.ts).
+   Nothing below applies unless <html data-ba-v2="1"> is set, so the
+   default design is untouched. The current header and footer are hidden
+   until the collection header and footer replace them after hydration.
+   ------------------------------------------------------------------ */
+html[data-ba-v2="1"] [data-ba-legacy] {
+  display: none !important;
+}
+
+/* Buttons follow the collection's block style: square, uppercase, accent
+   gold with ink text (6.6:1). Applies to the pill buttons the pages already
+   use; the floating widgets sit outside [data-a11y-scale-root] and keep
+   their own look. Outlined buttons keep their outline and lose the pill. */
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["] {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+  font-weight: 700;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["]:is([class*="bg-lake-spruce"], [class*="bg-lake-paper"]) {
+  background-color: #c9a227;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["]:is([class*="bg-lake-spruce"], [class*="bg-lake-paper"]):hover {
+  background-color: #dcb83a;
+  color: #1c2520;
+}
+@media (max-width: 640px) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"][class*="min-h-["] {
+    letter-spacing: 0.05em;
+    font-size: 12.5px;
+    padding-inline: 1rem;
+    text-align: center;
+  }
+}
