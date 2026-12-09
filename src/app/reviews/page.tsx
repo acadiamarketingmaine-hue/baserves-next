@@ -159,7 +159,7 @@ export default function ReviewsPage() {
 
       <LakesideShell>
         {/* Band 1 — Hook */}
-        <section className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
             src="/images/Corinth-Camp-2048x1365.jpg"
             alt=""

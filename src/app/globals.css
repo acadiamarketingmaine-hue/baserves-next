@@ -666,6 +666,40 @@ html[data-ba-v2="1"] [data-ba-legacy] {
   display: none !important;
 }
 
+/* Collection header. Solid ink by default. At the top of a page that opens
+   with a hero it sits on the photograph, with a soft scrim so the white menu
+   stays readable on a bright sky; once the page scrolls it turns solid again.
+   <html data-ba-scrolled> is kept by the pre-paint script, and browsers
+   without :has() simply keep the solid bar. */
+html[data-ba-v2="1"] [data-ba-parent-header] {
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+html[data-ba-v2="1"] [data-ba-parent-header]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 175%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.14) 80%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header] {
+  background-color: transparent;
+  box-shadow: none;
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header]::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-ba-v2="1"] [data-ba-parent-header],
+  html[data-ba-v2="1"] [data-ba-parent-header]::before {
+    transition: none;
+  }
+}
+
 /* Buttons follow the collection's block style: square, uppercase, accent
    gold with ink text (6.6:1). Applies to the pill buttons the pages already
    use; the floating widgets sit outside [data-a11y-scale-root] and keep

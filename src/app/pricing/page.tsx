@@ -220,7 +220,7 @@ export default function PricingPage() {
 
       <LakesideShell>
         {/* Band 1 — Hook */}
-        <section className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
             src="/images/meramec-state-park/cabin-2-hero.jpg"
             alt=""

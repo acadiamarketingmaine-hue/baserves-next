@@ -139,7 +139,7 @@ export default function SmallBusinessConnectionPage() {
 
       <LakesideShell>
         {/* Band 1: Hook — Clean Above-the-Fold Hero */}
-        <section className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
             src="/images/long-lake/fall-foliage.jpg"
             alt=""

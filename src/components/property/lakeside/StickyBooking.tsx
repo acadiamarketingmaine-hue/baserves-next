@@ -70,6 +70,13 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
       syncPhone()
     }
 
+    // The collection preview hides the current header and mounts its own after
+    // hydration, so look the header up each time rather than once.
+    const measure = () => {
+      const header = document.querySelector('[data-ba-parent-header]') ?? document.querySelector('header')
+      setTop(Math.round((header?.getBoundingClientRect().bottom ?? 72) + 16))
+    }
+
     // Desktop pill: after the hero, never over the closing band.
     let pastHero = false
     let atClosing = false
@@ -79,6 +86,7 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
     if (hero) {
       heroIo = new IntersectionObserver(([e]) => {
         pastHero = !e.isIntersecting && e.boundingClientRect.top < 0
+        measure()
         syncDesktop()
       })
       heroIo.observe(hero)
@@ -92,8 +100,6 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
       closingIo.observe(closing)
     }
 
-    const header = document.querySelector('header')
-    const measure = () => setTop(Math.round((header?.getBoundingClientRect().bottom ?? 72) + 16))
     measure()
     window.addEventListener('resize', measure, { passive: true })
 

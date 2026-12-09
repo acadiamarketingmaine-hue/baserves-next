@@ -122,7 +122,7 @@ export default function IowaDotPage() {
 
       <LakesideShell>
         {/* Hero */}
-        <section className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <div className="absolute inset-0">
             <Image src="/images/iowa-dot-collage-web.jpg" alt="Iowa DOT Rest Areas" fill sizes="100vw" priority className="object-cover opacity-30" />
           </div>

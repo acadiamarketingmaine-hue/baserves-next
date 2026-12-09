@@ -181,7 +181,7 @@ export default function ParentHeader({
   ]
 
   return (
-    <header data-ba-parent-header="" className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-black/75 via-black/40 to-transparent text-white">
+    <header data-ba-parent-header="" className="fixed inset-x-0 top-0 z-50 bg-lake-ink text-white shadow-[0_1px_0_rgba(255,255,255,0.08)]">
       <div className="relative flex h-[56px] items-stretch xl:h-[80px]">
         {/* Wordmark, top left */}
         <Link href="/" aria-label="BA Services home" className="flex shrink-0 items-center bg-white px-3 xl:px-7">

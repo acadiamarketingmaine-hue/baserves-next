@@ -319,7 +319,7 @@ export default function CampgroundParkMaintenancePage() {
 
       <LakesideShell>
         {/* Band 1 — Hook */}
-        <section className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <div className="absolute inset-0">
             <Image
               src="/images/DSC_0001-2048x1365.jpg"

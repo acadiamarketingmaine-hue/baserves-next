@@ -283,7 +283,7 @@ export default function PreventiveMaintenanceRepairsPage() {
 
       <LakesideShell>
         {/* Band 1 — Hero */}
-        <section className="relative overflow-hidden bg-lake-spruce pt-32 pb-20">
+        <section data-ba-hero="" className="relative overflow-hidden bg-lake-spruce pt-32 pb-20">
           <div className="absolute inset-0">
             <Image
               src="/images/Burlingame1-2048x1365.jpg"
