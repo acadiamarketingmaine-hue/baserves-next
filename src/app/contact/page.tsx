@@ -111,7 +111,7 @@ export default function ContactPage() {
 
       <LakesideShell>
         {/* Band 1: Hook */}
-        <section data-lk-hero-section="" className="relative pt-32 pb-16 bg-lake-spruce overflow-hidden">
+        <section data-lk-hero-section="" data-ba-inner-hero="utility" className="relative pt-32 pb-16 bg-lake-spruce overflow-hidden">
           {/* CSS background keeps the lakeside wash without a priority fill Image as LCP */}
           <Image
             src="/images/long-lake/lake.jpg"
@@ -123,35 +123,37 @@ export default function ContactPage() {
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <h1 className="font-lake-serif headline-xl text-white mb-4">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-4">
                 Speak Directly With BA Services
               </h1>
-              <h2 className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
+              <h2 data-ba-hero-subhead="" className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
                 Agency RFP partnerships, campground reservations support, and careers across nine states.
               </h2>
-              <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
+              <p data-ba-hero-subline="" className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
                 Connect directly with our Bangor, Maine headquarters for federal, state, and municipal management proposals or visitor assistance.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a href="#inquiry-form" className={pillLight}>
-                  Request Proposal / RFP
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-                <Link href="/experiences" className={pillGhostLight}>
-                  Browse Campgrounds
-                </Link>
-                <a href="tel:+12073077903" className={pillGhostLight}>
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  Call +1 207 307-7903
-                </a>
-              </div>
-              <div className="mt-6">
-                <ListenButton variant="light" />
+              <div data-ba-hero-cta-group="">
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <a href="#inquiry-form" className={pillLight}>
+                    Request Proposal / RFP
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </a>
+                  <Link href="/experiences" className={pillGhostLight}>
+                    Browse Campgrounds
+                  </Link>
+                  <a href="tel:+12073077903" className={pillGhostLight}>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    Call +1 207 307-7903
+                  </a>
+                </div>
+                <div className="mt-6">
+                  <ListenButton variant="light" />
+                </div>
               </div>
             </div>
           </div>

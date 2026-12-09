@@ -220,7 +220,7 @@ export default function PricingPage() {
 
       <LakesideShell>
         {/* Band 1 — Hook */}
-        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-ba-hero="" data-ba-inner-hero="photo" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
             src="/images/meramec-state-park/cabin-2-hero.jpg"
             alt=""
@@ -231,29 +231,31 @@ export default function PricingPage() {
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <h1 className="font-lake-serif headline-xl text-white mb-4">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-4">
                 Know the Price Before You Pack.
               </h1>
-              <h2 className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
+              <h2 data-ba-hero-subhead="" className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
                 Every published rate for the parks BA Services manages.
               </h2>
-              <p className="text-base md:text-lg text-white/90 leading-relaxed max-w-xl">
+              <p data-ba-hero-subline="" className="text-base md:text-lg text-white/90 leading-relaxed max-w-xl">
                 Cabins, watercraft, range passes, shelters, and wedding weekends — printed, not quoted.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link href="/experiences#all-recreation-areas" className={pillLight}>
-                  Reserve / Check Availability
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-                <a href="tel:+12073077903" className={pillGhostLight}>
-                  Call +1 207 307-7903
-                </a>
-              </div>
-              <div className="mt-6">
-                <ListenButton variant="light" />
+              <div data-ba-hero-cta-group="">
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link href="/experiences#all-recreation-areas" className={pillLight}>
+                    Reserve / Check Availability
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </Link>
+                  <a href="tel:+12073077903" className={pillGhostLight}>
+                    Call +1 207 307-7903
+                  </a>
+                </div>
+                <div className="mt-6">
+                  <ListenButton variant="light" />
+                </div>
               </div>
             </div>
           </div>

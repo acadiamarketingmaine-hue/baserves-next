@@ -19,21 +19,22 @@ export default function BookingCard({ title, text, cta, phone, availabilityCue, 
 
   return (
     <div
+      data-lk-booking-card=""
       className={`w-[380px] rounded-2xl bg-lake-paper p-8 text-lake-ink shadow-[0_20px_60px_-20px_rgba(0,0,0,0.45)] ${className}`}
     >
       {cue && (
-        <p className="mb-3 inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] text-lake-spruce">
+        <p data-lk-booking-cue="" className="mb-3 inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.04em] text-lake-spruce">
           <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
           <span>{cue}</span>
         </p>
       )}
-      <p className="font-lake-serif text-[32px] leading-[1.1]">{title}</p>
-      {text && <p className="mt-4 text-[15px] leading-[1.6] text-lake-mute">{text}</p>}
-      <a href={cta.url} {...externalProps(cta.url)} className={`${pillPrimary} mt-6 w-full`}>
+      <p data-lk-booking-title="" className="font-lake-serif text-[32px] leading-[1.1]">{title}</p>
+      {text && <p data-lk-booking-text="" className="mt-4 text-[15px] leading-[1.6] text-lake-mute">{text}</p>}
+      <a data-lk-booking-cta="" href={cta.url} {...externalProps(cta.url)} className={`${pillPrimary} mt-6 w-full`}>
         {cta.label}
       </a>
       {phone && (
-        <p className="mt-3 text-sm text-lake-mute">
+        <p data-lk-booking-phone="" className="mt-3 text-sm text-lake-mute">
           or call{' '}
           <a
             href={telHref(phone)}

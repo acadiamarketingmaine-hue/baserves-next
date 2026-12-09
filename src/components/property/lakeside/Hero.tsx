@@ -59,6 +59,7 @@ export default function Hero({
   return (
     <section
       data-lk-hero-section=""
+      data-lk-shared-hero=""
       className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-lake-spruce pt-24 md:min-h-[880px] md:pt-32"
     >
       <div data-lk-hero-img="" className="absolute inset-0 -z-10">
@@ -67,19 +68,24 @@ export default function Hero({
       {/* Shade: dark at the bottom where the words sit, light at the top. */}
       <div
         aria-hidden="true"
+        data-lk-hero-scrim="bottom"
         className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/35 to-black/10"
       />
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 -z-10 w-2/3 bg-gradient-to-r from-black/35 to-transparent" />
+      <div
+        aria-hidden="true"
+        data-lk-hero-scrim="left"
+        className="absolute inset-y-0 left-0 -z-10 w-2/3 bg-gradient-to-r from-black/35 to-transparent"
+      />
 
-      <div className={`${frame} flex items-end justify-between gap-12 pb-8 md:pb-10 lg:!px-14`}>
-        <div className="max-w-[760px] text-white">
+      <div data-lk-hero-frame="" className={`${frame} flex items-end justify-between gap-12 pb-8 md:pb-10 lg:!px-14`}>
+        <div data-lk-hero-copy="" className="max-w-[760px] text-white">
           {breadcrumb && (
-            <div data-lk-hero="" className="mb-4">
+            <div data-lk-hero="" data-lk-hero-crumb="" className="mb-4">
               {breadcrumb}
             </div>
           )}
           {eyebrow && (
-            <p data-lk-hero="" className={`${eyebrowClass} text-white/90`}>
+            <p data-lk-hero="" data-lk-hero-eyebrow="" className={`${eyebrowClass} text-white/90`}>
               {eyebrow}
             </p>
           )}
@@ -96,13 +102,14 @@ export default function Hero({
           {subhead && (
             <h2
               data-lk-hero=""
+              data-lk-hero-subhead=""
               className="mt-5 max-w-[620px] font-lake-serif text-[22px] leading-[1.25] text-white [text-wrap:balance] md:mt-6 md:text-[30px]"
             >
               {subhead}
             </h2>
           )}
           {subline && (
-            <p data-lk-hero="" className="mt-3 max-w-[540px] text-[16px] leading-[1.55] text-white/90 md:mt-4 md:text-[18px]">
+            <p data-lk-hero="" data-lk-hero-subline="" className="mt-3 max-w-[540px] text-[16px] leading-[1.55] text-white/90 md:mt-4 md:text-[18px]">
               {subline}
             </p>
           )}
@@ -110,18 +117,19 @@ export default function Hero({
           {(booking.availabilityCue || booking.cta.kind === 'booking') && (
             <p
               data-lk-hero=""
+              data-lk-hero-cue=""
               className="mt-4 inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.02em] text-white/95 lg:hidden"
             >
               <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
               <span>{booking.availabilityCue ?? 'Live online dates — instant confirmation'}</span>
             </p>
           )}
-          <div data-lk-hero="" className="mt-6 flex flex-wrap items-center gap-3">
-            <a href={booking.cta.url} {...externalProps(booking.cta.url)} className={`${pillLight} w-full sm:w-auto`}>
+          <div data-lk-hero="" data-lk-hero-actions="" className="mt-6 flex flex-wrap items-center gap-3">
+            <a data-lk-hero-primary="" href={booking.cta.url} {...externalProps(booking.cta.url)} className={`${pillLight} w-full sm:w-auto`}>
               {booking.cta.label}
             </a>
             {booking.phone && (
-              <a href={telHref(booking.phone)} className={`${pillGhostLight} w-full sm:w-auto lg:hidden`}>
+              <a data-lk-hero-phone="" href={telHref(booking.phone)} className={`${pillGhostLight} w-full sm:w-auto lg:hidden`}>
                 Call {booking.phone}
               </a>
             )}
@@ -129,7 +137,7 @@ export default function Hero({
           </div>
         </div>
         {/* lg:mb-28 keeps the booking card, its CTA and its phone line clear of the fixed assistant dock. */}
-        <div data-lk-hero="" className="hidden shrink-0 lg:mb-28 lg:block">
+        <div data-lk-hero="" data-lk-hero-card-wrap="" className="hidden shrink-0 lg:mb-28 lg:block">
           <BookingCard {...booking} />
         </div>
       </div>

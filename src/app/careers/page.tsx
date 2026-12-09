@@ -142,8 +142,8 @@ export default function CareersPage() {
 
       <LakesideShell>
         {/* Band 1 — Hook */}
-        <section data-lk-hero-section="" className="relative pt-32 pb-20">
-          <div className="absolute inset-0">
+        <section data-lk-hero-section="" data-ba-inner-hero="photo" className="relative pt-32 pb-20">
+          <div data-ba-hero-media="" className="absolute inset-0">
             <Image
               src="/images/long-lake/fall-aerial.jpg"
               alt="Aerial view of autumn foliage at Long Lake Outdoor Center, a BA Services property"
@@ -152,40 +152,42 @@ export default function CareersPage() {
               priority
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-black/60" />
+            <div data-ba-hero-scrim="" className="absolute inset-0 bg-black/60" />
           </div>
-          <div className={`relative ${frame}`}>
-            <div className="max-w-3xl">
-              <span className="badge bg-white/10 text-white mb-4">Careers Across 9 States</span>
-              <h1 className="font-lake-serif headline-xl text-white mb-5">
+          <div className={`relative z-10 ${frame}`}>
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <span data-ba-hero-eyebrow="" className="badge bg-white/10 text-white mb-4">Careers Across 9 States</span>
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-5">
                 Build Your Career Outdoors
               </h1>
-              <h2 className="font-lake-serif text-[24px] leading-snug text-white md:text-[30px]">
+              <h2 data-ba-hero-subhead="" className="font-lake-serif text-[24px] leading-snug text-white md:text-[30px]">
                 Seasonal and full-time jobs at campgrounds, parks, and rest areas.
               </h2>
-              <p className="mt-4 max-w-xl text-[16px] leading-[1.6] text-white/90 md:text-[18px]">
+              <p data-ba-hero-subline="" className="mt-4 max-w-xl text-[16px] leading-[1.6] text-white/90 md:text-[18px]">
                 Campground hosts, maintenance techs, and recreation coordinators, hired locally and trained on site.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a href="#apply" className={pillLight}>
-                  Apply Online Now
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                  </svg>
-                </a>
-                <a href="tel:+12073077903" className={pillGhostLight}>
-                  Call (207) 307-7903
-                </a>
-                <a
-                  href="/employment-application.pdf"
-                  data-pdf-title="BA Services — Employment Application"
-                  className={pillGhostLight}
-                >
-                  Download PDF Application
-                </a>
-              </div>
-              <div className="mt-6">
-                <ListenButton variant="light" />
+              <div data-ba-hero-cta-group="">
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <a href="#apply" className={pillLight}>
+                    Apply Online Now
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
+                  </a>
+                  <a href="tel:+12073077903" className={pillGhostLight}>
+                    Call (207) 307-7903
+                  </a>
+                  <a
+                    href="/employment-application.pdf"
+                    data-pdf-title="BA Services — Employment Application"
+                    className={pillGhostLight}
+                  >
+                    Download PDF Application
+                  </a>
+                </div>
+                <div className="mt-6">
+                  <ListenButton variant="light" />
+                </div>
               </div>
             </div>
           </div>

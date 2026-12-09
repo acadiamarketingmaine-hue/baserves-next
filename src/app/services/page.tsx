@@ -145,7 +145,7 @@ export default function ServicesPage() {
 
       <LakesideShell>
         {/* Band 1: Hook — Clean Above-the-Fold Hero */}
-        <section data-lk-hero-section="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-lk-hero-section="" data-ba-inner-hero="photo" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
             src="/images/services-hero.jpg"
             alt=""
@@ -156,17 +156,17 @@ export default function ServicesPage() {
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <h1 className="font-lake-serif headline-xl text-white mb-4">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-4">
                 Recreation Facility &amp; Campground Management
               </h1>
-              <h2 className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
+              <h2 data-ba-hero-subhead="" className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
                 Full-service operations for federal forests, state parks, and interstate rest areas.
               </h2>
-              <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
+              <p data-ba-hero-subline="" className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
                 BA Services staffs, maintains, and protects public recreation and transportation facilities nationwide with dedicated on-site crews.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div data-ba-hero-actions="" className="mt-8 flex flex-wrap items-center gap-4">
                 <Link href="/contact?topic=partnership" className={pillLight}>
                   Request Proposal / RFP
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -177,7 +177,7 @@ export default function ServicesPage() {
                   Call +1 207 307-7903
                 </a>
               </div>
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <div data-ba-hero-subactions="" className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <Link
                   href="/experiences"
                   className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-white/95 underline decoration-white/40 decoration-1 underline-offset-[6px] hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

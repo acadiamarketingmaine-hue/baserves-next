@@ -143,8 +143,8 @@ export default function AboutPage() {
 
       <LakesideShell>
         {/* Band 1: Hook */}
-        <section data-lk-hero-section="" className="relative pt-24 pb-16 md:pt-32 md:pb-20">
-          <div className="absolute inset-0">
+        <section data-lk-hero-section="" data-ba-inner-hero="photo" className="relative pt-24 pb-16 md:pt-32 md:pb-20">
+          <div data-ba-hero-media="" className="absolute inset-0">
             <Image
               src="/images/monongahela/spruce-knob-panorama.jpg"
               alt="Spruce Knob panorama in Monongahela National Forest managed by BA Services"
@@ -154,38 +154,40 @@ export default function AboutPage() {
               unoptimized
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-black/60" />
+            <div data-ba-hero-scrim="" className="absolute inset-0 bg-black/60" />
           </div>
-          <div className={`relative ${frame}`}>
-            <div className="max-w-3xl">
-              <span className="badge bg-white/10 text-white mb-4">About BA Services</span>
-              <h1 className="font-lake-serif headline-xl text-white mb-5">
+          <div className={`relative z-10 ${frame}`}>
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <span data-ba-hero-eyebrow="" className="badge bg-white/10 text-white mb-4">About BA Services</span>
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-5">
                 Connecting People with Nature Across America&apos;s Public Lands
               </h1>
-              <h2 className="font-lake-serif text-[22px] leading-snug text-white md:text-[28px]">
+              <h2 data-ba-hero-subhead="" className="font-lake-serif text-[22px] leading-snug text-white md:text-[28px]">
                 15+ campgrounds, national forests, state parks, and DOT rest areas across 9 states.
               </h2>
-              <p className="mt-4 max-w-2xl text-[17px] text-white/90 leading-relaxed">
+              <p data-ba-hero-subline="" className="mt-4 max-w-2xl text-[17px] text-white/90 leading-relaxed">
                 From the rockbound coast of Maine to the high ridges of West Virginia and the
                 scenic corridors of Utah, our on-site teams keep public recreation areas clean,
                 stocked, and ready for effortless <Link href="/" className="underline hover:text-white transition-colors">outdoor stays</Link>.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link href="/experiences" className={pillLight}>
-                  Explore Campgrounds &amp; Parks
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-                <a href="tel:+12073077903" className={pillGhostLight}>
-                  Call (207) 307-7903
-                </a>
-                <Link href="/contact?topic=partnership" className={pillGhostLight}>
-                  Partner With Us
-                </Link>
-              </div>
-              <div className="mt-6">
-                <ListenButton variant="light" />
+              <div data-ba-hero-cta-group="">
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link href="/experiences" className={pillLight}>
+                    Explore Campgrounds &amp; Parks
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </Link>
+                  <a href="tel:+12073077903" className={pillGhostLight}>
+                    Call (207) 307-7903
+                  </a>
+                  <Link href="/contact?topic=partnership" className={pillGhostLight}>
+                    Partner With Us
+                  </Link>
+                </div>
+                <div className="mt-6">
+                  <ListenButton variant="light" />
+                </div>
               </div>
             </div>
           </div>
