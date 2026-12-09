@@ -25,6 +25,7 @@ import {
 
 const contactPaths = [
   {
+    eyebrow: 'Visitor Reservations',
     title: 'Campground & Cabin Reservations',
     description:
       'Reserve campsites, lakeside cabins, pavilions, and watercraft directly online across our managed parks.',
@@ -36,6 +37,7 @@ const contactPaths = [
     ],
   },
   {
+    eyebrow: 'Public Agencies',
     title: 'Agency & Municipal Partnerships',
     description:
       'Federal, state, and DOT leaders can request a concession, campground, or rest area management proposal.',
@@ -46,6 +48,7 @@ const contactPaths = [
     ],
   },
   {
+    eyebrow: 'Team & Feedback',
     title: 'Careers & Rest Area Feedback',
     description:
       'Apply for seasonal or year-round site roles across nine states, or send feedback directly to a facility manager.',
@@ -155,27 +158,30 @@ export default function ContactPage() {
         </section>
 
         {/* Band 2: Direct Park Reservation & Agency Paths */}
-        <section className={`py-14 md:py-20 ${bandTint}`}>
+        <section data-ba-contact-routing="" className={`py-14 md:py-20 ${bandTint}`}>
           <div className={frame}>
-            <div className="max-w-3xl mb-10">
+            <div data-ba-contact-routing-head="" className="max-w-3xl mb-10">
               <Eyebrow label="Fast Routing" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>Choose the Fastest Path for Your Request</h2>
-              <p className={bodyClass}>
+              <p data-ba-contact-lead="" className={bodyClass}>
                 Whether you are reserving a weekend campsite, evaluating a public-land management
                 partner, or joining our field crew, start directly with the right team.
               </p>
             </div>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div data-ba-contact-routing-grid="" className="grid gap-6 md:grid-cols-3">
               {contactPaths.map((path) => (
-                <div key={path.title} className="lk-card flex flex-col justify-between rounded-md border border-lake-line bg-white p-6">
+                <div key={path.title} data-ba-contact-routing-row="" className="lk-card flex flex-col justify-between rounded-md border border-lake-line bg-white p-6">
                   <div>
+                    <p data-ba-contact-routing-eyebrow="" className="hidden">
+                      {path.eyebrow}
+                    </p>
                     <h3 className="font-lake-serif text-[22px] leading-snug text-lake-ink mb-3">
                       {path.title}
                     </h3>
                     <p className="text-[15px] leading-[1.6] text-lake-mute mb-5">
                       {path.description}
                     </p>
-                    <ul className="space-y-2 mb-6">
+                    <ul data-ba-contact-routing-links="" className="space-y-2 mb-6">
                       {path.links.map((item) => (
                         <li key={item.href}>
                           <Link
@@ -190,6 +196,7 @@ export default function ContactPage() {
                   </div>
                   <Link
                     href={path.primary.href}
+                    data-ba-contact-routing-primary=""
                     className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-lake-spruce px-6 text-sm font-medium text-lake-paper hover:bg-lake-spruce-dark transition-colors"
                   >
                     {path.primary.label}
@@ -201,18 +208,18 @@ export default function ContactPage() {
         </section>
 
         {/* Band 3: Peak Interest & Frictionless Inquiry Form */}
-        <section id="inquiry-form" className="scroll-mt-28 py-14 md:py-24 lg:py-[112px]">
-          <div className={`${frame} max-w-4xl`}>
+        <section id="inquiry-form" data-ba-contact-form-band="" className="scroll-mt-28 py-14 md:py-24 lg:py-[112px]">
+          <div data-ba-contact-form-inner="" className={`${frame} max-w-4xl`}>
             <Suspense fallback={<div className="text-center py-8 text-lake-mute">Loading...</div>}>
               <ContactForm />
             </Suspense>
 
             {/* Business address and contact details — Bar Harbor Bank card-brand review */}
-            <div data-lk-closing="" className="mt-16 pt-12 border-t border-lake-line">
+            <div data-lk-closing="" data-ba-contact-hq="" className="mt-16 pt-12 border-t border-lake-line">
               <Eyebrow label="Direct Channels" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-6`}>Headquarters &amp; Office Hours</h2>
-              <div className="grid sm:grid-cols-3 gap-6">
-                <div className="rounded-md border border-lake-line bg-white p-6">
+              <div data-ba-contact-hq-grid="" className="grid sm:grid-cols-3 gap-6">
+                <div data-ba-contact-hq-item="" className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[18px] text-lake-ink">Mailing Address</h3>
                   <p className="text-lake-mute mt-1 text-sm leading-relaxed">
                     BA Services, Inc.<br />
@@ -220,14 +227,14 @@ export default function ContactPage() {
                     Bangor, ME 04401
                   </p>
                 </div>
-                <div className="rounded-md border border-lake-line bg-white p-6">
+                <div data-ba-contact-hq-item="" className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[18px] text-lake-ink">Phone</h3>
                   <p className="text-lake-mute mt-1 text-sm">
                     <a href="tel:+12073077903" className="inline-flex items-center min-h-[44px] text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">+1 207 307-7903</a>
                   </p>
                   <p className="text-lake-mute mt-2 text-xs">Monday to Friday, 9:00 AM to 5:00 PM ET</p>
                 </div>
-                <div className="rounded-md border border-lake-line bg-white p-6">
+                <div data-ba-contact-hq-item="" className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[18px] text-lake-ink">Email</h3>
                   <p className="text-lake-mute mt-1 text-sm break-words">
                     <a href="mailto:andrew@baserves.com" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">andrew@baserves.com</a>
@@ -248,15 +255,15 @@ export default function ContactPage() {
         </section>
 
         {/* Band 4: Authority & Common Questions */}
-        <section className={`py-14 md:py-20 ${bandTint}`}>
+        <section data-ba-contact-faqs="" className={`py-14 md:py-20 ${bandTint}`}>
           <div className={frame}>
             <div className="max-w-3xl">
               <Eyebrow label="Common Questions" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Contact Questions</h2>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div data-ba-contact-faqs-grid="" className="grid gap-6 md:grid-cols-2">
               {contactFaqs.map((item) => (
-                <div key={item.q} className="rounded-md border border-lake-line bg-white p-6">
+                <div key={item.q} data-ba-contact-faq-item="" className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2">{item.q}</h3>
                   <p className="text-[15px] leading-[1.6] text-lake-mute">{item.a}</p>
                 </div>

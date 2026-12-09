@@ -192,7 +192,7 @@ export default function CareersPage() {
         </section>
 
         {/* Band 2 — Visual awe: the properties these crews work at */}
-        <section className="py-14 md:py-24">
+        <section data-ba-careers-mosaic="" className="py-14 md:py-24">
           <div className="mx-auto mb-8 w-full max-w-[1440px] px-5 md:mb-12 md:px-12 lg:px-24">
             <div className="max-w-2xl">
               <Eyebrow label="Where You'd Work" rule className="mb-4" />
@@ -210,13 +210,13 @@ export default function CareersPage() {
         </section>
 
         {/* Band 2 — Why Work With Us */}
-        <section className="py-16 bg-lake-spruce">
+        <section data-ba-careers-benefits="" className="py-16 bg-lake-spruce">
           <div className={frame}>
             <h2 className="font-lake-serif text-[32px] md:text-[40px] text-white text-center mb-12">Why Work With Us</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
               {benefits.map((benefit) => (
-                <div key={benefit.title} className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
+                <div key={benefit.title} data-ba-careers-benefit-item="" className="text-center">
+                  <div data-ba-careers-benefit-icon="" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
                     <svg className="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
@@ -230,7 +230,7 @@ export default function CareersPage() {
         </section>
 
         {/* Band 3 — Open Positions & Hiring Process */}
-        <section className="py-14 md:py-24">
+        <section data-ba-careers-positions="" className="py-14 md:py-24">
           <div className={frame}>
             <div className="text-center mb-12">
               <Eyebrow label="Open Positions" rule className="mb-4 flex flex-col items-center" />
@@ -272,7 +272,7 @@ export default function CareersPage() {
         </section>
 
         {/* Hiring Process */}
-        <section className={`py-14 md:py-20 ${bandWhite} border-t border-b border-lake-line`}>
+        <section data-ba-careers-steps="" className={`py-14 md:py-20 ${bandWhite} border-t border-b border-lake-line`}>
           <div className={frame}>
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Hiring Process" rule className="mb-4" />
@@ -281,7 +281,7 @@ export default function CareersPage() {
             <p className="mb-8 max-w-2xl text-lake-mute">Explore the <Link href="/states" className="underline underline-offset-4">nine states where we work</Link>, then name the property and season that fit your plans.</p>
             <div className="grid md:grid-cols-3 gap-6">
               {hiringSteps.map((item) => (
-                <div key={item.step} className="rounded-md border border-lake-line bg-lake-paper/40 p-6">
+                <div key={item.step} data-ba-careers-step-card="" className="rounded-md border border-lake-line bg-lake-paper/40 p-6">
                   <span className="text-xs font-semibold tracking-widest uppercase text-lake-spruce">{item.step}</span>
                   <h3 className="font-lake-serif text-[21px] text-lake-ink mt-2 mb-2">{item.title}</h3>
                   <p className="text-lake-mute text-sm leading-relaxed">{item.description}</p>
@@ -292,7 +292,7 @@ export default function CareersPage() {
         </section>
 
         {/* Band 4 — FAQ */}
-        <section className="py-14 md:py-20">
+        <section data-ba-careers-faq="" className="py-14 md:py-20">
           <div className={`${frame} max-w-3xl`}>
             <div className="text-center mb-10">
               <Eyebrow label="Applicant Questions" rule className="mb-4 flex flex-col items-center" />
@@ -311,23 +311,23 @@ export default function CareersPage() {
         </section>
 
         {/* Band 5 — Online Application Form + Paper Download */}
-        <section id="apply" className={`py-16 ${bandTint} scroll-mt-28`}>
+        <section id="apply" data-ba-careers-apply="" className={`py-16 ${bandTint} scroll-mt-28`}>
           <div className={frame}>
-            <div className="max-w-3xl mx-auto">
+            <div data-ba-careers-apply-inner="" className="max-w-3xl mx-auto">
               <div className="text-center mb-8">
                 <Eyebrow label="Apply Online" rule className="mb-4 flex flex-col items-center" />
                 <h2 className={`${h2Class} text-lake-ink mb-4`}>Employment Application</h2>
-                <p className="text-lake-mute text-sm italic">
+                <p data-ba-careers-eeo="" className="text-lake-mute text-sm italic">
                   It is the policy of BA Services, Inc. to provide equal employment opportunities to all applicants and
                   employees without regard to any legally protected status such as race, color, religion, gender,
                   national origin, age, disability, or veteran status.
                 </p>
               </div>
-              <div className="rounded-md border border-lake-line bg-white p-6 md:p-8">
+              <div data-ba-careers-apply-card="" className="rounded-md border border-lake-line bg-white p-6 md:p-8">
                 <EmploymentApplicationForm />
               </div>
 
-              <div className="mt-8 rounded-md border border-lake-spruce/20 bg-white p-6 text-center">
+              <div data-ba-careers-paper-box="" className="mt-8 rounded-md border border-lake-spruce/20 bg-white p-6 text-center">
                 <h3 className="font-lake-serif text-[21px] text-lake-ink mb-2">Prefer a Paper Application?</h3>
                 <p className="text-lake-mute text-sm mb-5">
                   Download the PDF and email it to{' '}
@@ -337,6 +337,7 @@ export default function CareersPage() {
                 <a
                   href="/employment-application.pdf"
                   data-pdf-title="BA Services — Employment Application"
+                  data-ba-careers-pdf-cta=""
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-lake-spruce px-7 text-sm font-medium text-lake-paper hover:bg-lake-spruce-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

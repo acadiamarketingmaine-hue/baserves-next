@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import TurnstileWidget from '@/components/TurnstileWidget'
 import { RECREATION_SITES } from '@/data/managers'
+import { useBaV2 } from '@/lib/ba-preview'
 
 interface Employer {
   employerName: string
@@ -34,6 +35,7 @@ const emptyReference: Reference = {
 }
 
 export default function EmploymentApplicationForm() {
+  const v2 = useBaV2()
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
@@ -202,34 +204,80 @@ export default function EmploymentApplicationForm() {
 
   if (submitted) {
     return (
-      <div className="text-center py-12">
-        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-          <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className={v2 ? 'py-12 text-center' : 'text-center py-12'}>
+        <div
+          className={
+            v2
+              ? 'mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-none border border-[#163822] bg-[#f5f6f5]'
+              : 'w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4'
+          }
+        >
+          <svg
+            className={v2 ? 'h-7 w-7 text-[#163822]' : 'w-8 h-8 text-green-600'}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="text-2xl font-semibold text-gray-900 mb-2">Application Submitted</h3>
-        <p className="text-gray-600">
+        <h3
+          className={
+            v2
+              ? 'font-lake-serif text-[28px] font-normal text-[#163822] mb-2'
+              : 'text-2xl font-semibold text-gray-900 mb-2'
+          }
+        >
+          Application Submitted
+        </h3>
+        <p className={v2 ? 'text-[16px] leading-[1.6] text-[#4a544e]' : 'text-gray-600'}>
           Thank you for your interest in BA Services. We will review your application and be in touch.
         </p>
       </div>
     )
   }
 
-  const inputClass = 'w-full px-3 py-2.5 border border-lake-line rounded-lg focus:ring-2 focus:ring-lake-spruce focus:border-lake-spruce text-base md:text-sm'
-  const labelClass = 'block text-sm font-medium text-lake-ink mb-1'
-  const sectionClass = 'border-t-2 border-lake-line pt-6 mt-8'
+  const inputClass = v2
+    ? 'w-full min-h-[48px] px-4 py-3 border border-[#cbd5d1] rounded-none bg-white text-[16px] leading-[1.5] text-[#1c2520] placeholder:text-[#6b756f] transition-colors focus:outline-none focus:border-[#163822] focus:shadow-[inset_0_0_0_1px_#163822]'
+    : 'w-full px-3 py-2.5 border border-lake-line rounded-lg focus:ring-2 focus:ring-lake-spruce focus:border-lake-spruce text-base md:text-sm'
+  const labelClass = v2
+    ? 'block text-[13px] font-medium uppercase tracking-[0.06em] text-[#163822] mb-2'
+    : 'block text-sm font-medium text-lake-ink mb-1'
+  const firstSectionClass = v2 ? 'border-t border-[#1c2520] pt-6' : ''
+  const sectionClass = v2 ? 'border-t border-[#1c2520] pt-8 mt-10' : 'border-t-2 border-lake-line pt-6 mt-8'
+  const sectionHeadingClass = v2
+    ? 'font-lake-serif text-[24px] md:text-[28px] font-normal leading-[1.2] text-[#163822] mb-2'
+    : 'text-xl font-bold text-gray-900 mb-1'
+  const sectionHeadingTightClass = v2
+    ? 'font-lake-serif text-[24px] md:text-[28px] font-normal leading-[1.2] text-[#163822] mb-5'
+    : 'text-xl font-bold text-gray-900 mb-4'
+  const sectionSubClass = v2 ? 'text-[15px] leading-[1.6] text-[#4a544e] mb-6' : 'text-sm text-gray-500 mb-4'
+  const gridClass = v2 ? 'grid grid-cols-1 md:grid-cols-2 gap-5' : 'grid grid-cols-1 md:grid-cols-2 gap-4'
+  const subGroupDividerClass = v2 ? 'mt-8 pt-7 border-t border-[#d7ddd9]' : 'mt-6 pt-6 border-t border-gray-200'
+  const subGroupHeadingClass = v2
+    ? 'border-l-2 border-[#163822] pl-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-[#1c2520] mb-5'
+    : 'font-semibold text-gray-700 mb-3'
+  const checkboxLabelClass = v2
+    ? 'flex items-start gap-3.5 min-h-[44px] py-1.5 text-[15px] leading-[1.6] text-[#1c2520] cursor-pointer'
+    : 'flex items-start gap-2 text-sm text-gray-700'
+  const checkboxInputClass = v2
+    ? 'mt-1 h-5 w-5 shrink-0 rounded-none border border-[#cbd5d1] accent-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
+    : 'mt-1 rounded-lg border-gray-300'
+
+  const clearMiss = (e: React.FormEvent<HTMLFormElement>) => {
+    const el = e.target as HTMLElement
+    el.classList.remove('field-miss')
+    el.removeAttribute('aria-invalid')
+  }
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      onInput={(e) => {
-        const el = e.target as HTMLElement
-        el.classList.remove('field-miss')
-        el.removeAttribute('aria-invalid')
-      }}
-      className="space-y-8"
+      data-ba-v2-form={v2 ? '1' : undefined}
+      onInput={clearMiss}
+      onChange={clearMiss}
+      className={v2 ? 'space-y-9' : 'space-y-8'}
     >
       {/* Honeypot: hidden from people and from screen readers; bots fill it. */}
       <div aria-hidden="true" className="absolute left-[-9999px] top-auto w-px h-px overflow-hidden">
@@ -237,11 +285,11 @@ export default function EmploymentApplicationForm() {
         <input id="app-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e => setHoneypot(e.target.value)} />
       </div>
       {/* Applicant Information */}
-      <div>
-        <h3 className="text-xl font-bold text-gray-900 mb-4">Applicant Information</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className={firstSectionClass}>
+        <h3 className={sectionHeadingTightClass}>Applicant Information</h3>
+        <div className={gridClass}>
           <div className="md:col-span-2">
-            <label htmlFor="app-f1" className={labelClass}>Full Name <span className="text-red-500">*</span></label>
+            <label htmlFor="app-f1" className={labelClass}>Full Name <span className="text-red-600">*</span></label>
             <input id="app-f1" autoComplete="name" type="text" required value={fullName} onChange={e => setFullName(e.target.value)} className={inputClass} />
           </div>
           <div className="md:col-span-2">
@@ -257,11 +305,11 @@ export default function EmploymentApplicationForm() {
             <input id="app-f4" type="text" value={yearsAtAddress} onChange={e => setYearsAtAddress(e.target.value)} className={inputClass} />
           </div>
           <div>
-            <label htmlFor="app-f5" className={labelClass}>Mobile Phone <span className="text-red-500">*</span></label>
+            <label htmlFor="app-f5" className={labelClass}>Mobile Phone <span className="text-red-600">*</span></label>
             <input id="app-f5" autoComplete="tel" type="tel" required value={mobilePhone} onChange={e => setMobilePhone(e.target.value)} className={inputClass} />
           </div>
           <div>
-            <label htmlFor="app-f6" className={labelClass}>Email Address <span className="text-red-500">*</span></label>
+            <label htmlFor="app-f6" className={labelClass}>Email Address <span className="text-red-600">*</span></label>
             <input id="app-f6" autoComplete="email" type="email" required value={emailAddress} onChange={e => setEmailAddress(e.target.value)} className={inputClass} />
           </div>
           <div>
@@ -273,12 +321,12 @@ export default function EmploymentApplicationForm() {
             <input id="app-f8" type="text" value={driversLicense} onChange={e => setDriversLicense(e.target.value)} className={inputClass} />
           </div>
           <div className="md:col-span-2">
-            <label className="flex items-start gap-2 text-sm text-gray-700">
+            <label className={checkboxLabelClass}>
               <input
                 type="checkbox"
                 checked={drivingRecordConsent}
                 onChange={e => setDrivingRecordConsent(e.target.checked)}
-                className="mt-1 rounded-lg border-gray-300"
+                className={checkboxInputClass}
               />
               <span>
                 If part of your job will include driving on company business (in your vehicle or a company owned vehicle),
@@ -304,9 +352,9 @@ export default function EmploymentApplicationForm() {
 
       {/* Emergency Contact */}
       <div className={sectionClass}>
-        <h3 className="text-xl font-bold text-gray-900 mb-1">Emergency Contact</h3>
-        <p className="text-sm text-gray-500 mb-4">Whom should be contacted in the event of an emergency?</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <h3 className={sectionHeadingClass}>Emergency Contact</h3>
+        <p className={sectionSubClass}>Whom should be contacted in the event of an emergency?</p>
+        <div className={gridClass}>
           <div className="md:col-span-2">
             <label htmlFor="app-f12" className={labelClass}>Full Name</label>
             <input id="app-f12" autoComplete="off" type="text" value={emergencyFullName} onChange={e => setEmergencyFullName(e.target.value)} className={inputClass} />
@@ -336,8 +384,8 @@ export default function EmploymentApplicationForm() {
 
       {/* Job / Position Information */}
       <div className={sectionClass}>
-        <h3 className="text-xl font-bold text-gray-900 mb-4">Job / Position Information</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <h3 className={sectionHeadingTightClass}>Job / Position Information</h3>
+        <div className={gridClass}>
           <div className="md:col-span-2">
             <label htmlFor="app-f18" className={labelClass}>Location Applying To</label>
             <select id="app-f18" value={siteApplyingTo} onChange={e => setSiteApplyingTo(e.target.value)} className={inputClass}>
@@ -365,10 +413,10 @@ export default function EmploymentApplicationForm() {
             <label htmlFor="app-salary" className={labelClass}>Salary Desired</label>
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">$</span>
-                <input id="app-salary" type="text" value={salaryDesired} onChange={e => setSalaryDesired(e.target.value)} className={`${inputClass} pl-7`} />
+                <span className={v2 ? 'absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4a544e] text-base' : 'absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm'}>$</span>
+                <input id="app-salary" type="text" value={salaryDesired} onChange={e => setSalaryDesired(e.target.value)} className={v2 ? `${inputClass} pl-8` : `${inputClass} pl-7`} />
               </div>
-              <select aria-label="Salary period" value={salaryPer} onChange={e => setSalaryPer(e.target.value)} className={`${inputClass} w-28`}>
+              <select aria-label="Salary period" value={salaryPer} onChange={e => setSalaryPer(e.target.value)} className={v2 ? `${inputClass} w-32 sm:w-36 shrink-0` : `${inputClass} w-28`}>
                 <option value="Hour">Per Hour</option>
                 <option value="Week">Per Week</option>
                 <option value="Month">Per Month</option>
@@ -412,7 +460,7 @@ export default function EmploymentApplicationForm() {
               <option value="Yes">Yes</option>
               <option value="No">No</option>
             </select>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className={v2 ? 'text-[13px] leading-[1.5] text-[#4a544e] mt-2' : 'text-xs text-gray-500 mt-1'}>
               * The existence of a criminal record does not constitute an automatic bar to employment unless relevant to the type of employment.
             </p>
           </div>
@@ -437,15 +485,15 @@ export default function EmploymentApplicationForm() {
 
       {/* Employment History */}
       <div className={sectionClass}>
-        <h3 className="text-xl font-bold text-gray-900 mb-1">Employment History</h3>
-        <p className="text-sm text-gray-500 mb-4">
+        <h3 className={sectionHeadingClass}>Employment History</h3>
+        <p className={sectionSubClass}>
           List your current or most recent employment first. Please list all jobs (including self-employment and military service)
           which you have held, beginning with the most recent, and list and explain any gaps in employment.
         </p>
         {employers.map((emp, index) => (
-          <div key={index} className={`${index > 0 ? 'mt-6 pt-6 border-t border-gray-200' : ''}`}>
-            <h4 className="font-semibold text-gray-700 mb-3">Employer {index + 1}</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div key={index} className={index > 0 ? subGroupDividerClass : ''}>
+            <h4 className={subGroupHeadingClass}>Employer {index + 1}</h4>
+            <div className={gridClass}>
               <div>
                 <label htmlFor={`app-f30-${index}`} className={labelClass}>Employer Name</label>
                 <input id={`app-f30-${index}`} autoComplete="off" type="text" value={emp.employerName} onChange={e => updateEmployer(index, 'employerName', e.target.value)} className={inputClass} />
@@ -485,14 +533,14 @@ export default function EmploymentApplicationForm() {
 
       {/* References */}
       <div className={sectionClass}>
-        <h3 className="text-xl font-bold text-gray-900 mb-1">References</h3>
-        <p className="text-sm text-gray-500 mb-4">
+        <h3 className={sectionHeadingClass}>References</h3>
+        <p className={sectionSubClass}>
           List any two non-relatives who would be willing to provide a reference for you.
         </p>
         {references.map((ref, index) => (
-          <div key={index} className={`${index > 0 ? 'mt-6 pt-6 border-t border-gray-200' : ''}`}>
-            <h4 className="font-semibold text-gray-700 mb-3">Reference {index + 1}</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div key={index} className={index > 0 ? subGroupDividerClass : ''}>
+            <h4 className={subGroupHeadingClass}>Reference {index + 1}</h4>
+            <div className={gridClass}>
               <div>
                 <label htmlFor={`app-f38-${index}`} className={labelClass}>Name</label>
                 <input id={`app-f38-${index}`} autoComplete="off" type="text" value={ref.name} onChange={e => updateReference(index, 'name', e.target.value)} className={inputClass} />
@@ -524,8 +572,8 @@ export default function EmploymentApplicationForm() {
 
       {/* Additional Information */}
       <div className={sectionClass}>
-        <h3 className="text-xl font-bold text-gray-900 mb-1">Additional Information</h3>
-        <p className="text-sm text-gray-500 mb-4">
+        <h3 className={sectionHeadingClass}>Additional Information</h3>
+        <p className={sectionSubClass}>
           Please provide any other information that you believe should be considered, including whether you are bound by any agreement with any current employer.
         </p>
         <textarea
@@ -539,8 +587,14 @@ export default function EmploymentApplicationForm() {
 
       {/* Certification */}
       <div className={sectionClass}>
-        <h3 className="text-xl font-bold text-gray-900 mb-4">Certification</h3>
-        <div className="bg-gray-50 rounded-lg p-4 mb-4 text-sm text-gray-700 space-y-3">
+        <h3 className={sectionHeadingTightClass}>Certification</h3>
+        <div
+          className={
+            v2
+              ? 'bg-[#f5f6f5] border border-[#d7ddd9] border-l-2 border-l-[#163822] rounded-none p-5 md:p-6 mb-6 text-[14px] leading-[1.65] text-[#1c2520] space-y-3'
+              : 'bg-gray-50 rounded-lg p-4 mb-4 text-sm text-gray-700 space-y-3'
+          }
+        >
           <p>
             I certify that the information provided on this application is truthful and accurate. I understand that
             providing false or misleading information will be the basis for rejection of my application, or if
@@ -561,26 +615,26 @@ export default function EmploymentApplicationForm() {
             without cause.
           </p>
         </div>
-        <div className="space-y-4">
-          <label className="flex items-start gap-2 text-sm text-gray-700">
+        <div className={v2 ? 'space-y-5' : 'space-y-4'}>
+          <label className={checkboxLabelClass}>
             <input
               type="checkbox"
               required
               checked={certificationAgreed}
               onChange={e => setCertificationAgreed(e.target.checked)}
-              className="mt-1 rounded-lg border-gray-300"
+              className={checkboxInputClass}
             />
             <span className="font-semibold">
-              I have carefully read the above certification and understand and agree to its terms. <span className="text-red-500">*</span>
+              I have carefully read the above certification and understand and agree to its terms. <span className="text-red-600">*</span>
             </span>
           </label>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className={gridClass}>
             <div>
-              <label htmlFor="app-f44" className={labelClass}>Signature (Type Your Full Name) <span className="text-red-500">*</span></label>
+              <label htmlFor="app-f44" className={labelClass}>Signature (Type Your Full Name) <span className="text-red-600">*</span></label>
               <input id="app-f44" autoComplete="name" type="text" required value={signatureName} onChange={e => setSignatureName(e.target.value)} className={`${inputClass} italic`} />
             </div>
             <div>
-              <label htmlFor="app-f45" className={labelClass}>Date <span className="text-red-500">*</span></label>
+              <label htmlFor="app-f45" className={labelClass}>Date <span className="text-red-600">*</span></label>
               <input id="app-f45" type="date" required value={signatureDate} onChange={e => setSignatureDate(e.target.value)} className={inputClass} />
             </div>
           </div>
@@ -588,7 +642,14 @@ export default function EmploymentApplicationForm() {
       </div>
 
       {error && (
-        <div role="alert" className="flex items-start gap-3 bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 text-sm">
+        <div
+          role="alert"
+          className={
+            v2
+              ? 'flex items-start gap-3 bg-[#fef2f2] border border-[#dc2626]/30 border-l-2 border-l-[#dc2626] text-[#991b1b] rounded-none p-4 text-[14px] leading-[1.5]'
+              : 'flex items-start gap-3 bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 text-sm'
+          }
+        >
           <span
             aria-hidden="true"
             className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-600 text-white"
@@ -601,12 +662,16 @@ export default function EmploymentApplicationForm() {
         </div>
       )}
 
-      <div className="pt-4 space-y-4">
+      <div className="pt-4 space-y-5">
         <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
         <button
           type="submit"
           disabled={submitting}
-          className="w-full md:w-auto min-h-[56px] px-8 py-3 rounded-full bg-lake-spruce text-lake-paper hover:bg-lake-spruce-dark disabled:bg-gray-400 font-semibold text-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+          className={
+            v2
+              ? 'w-full sm:w-auto inline-flex min-h-[52px] items-center justify-center rounded-none bg-[#163822] px-10 py-3.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#0f2918] disabled:bg-[#6b756f] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
+              : 'w-full md:w-auto min-h-[56px] px-8 py-3 rounded-full bg-lake-spruce text-lake-paper hover:bg-lake-spruce-dark disabled:bg-gray-400 font-semibold text-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce'
+          }
         >
           {submitting ? 'Submitting...' : 'Submit Application'}
         </button>

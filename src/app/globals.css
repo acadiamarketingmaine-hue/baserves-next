@@ -1327,3 +1327,520 @@ html[data-ba-v2="1"] .lk-lightbox > div:first-child > p {
 html[data-ba-v2="1"]:has([aria-label='Mobile menu'][aria-modal='true'], input[aria-label='Search the site']) :is([data-assistant-dock], .psw-trigger-wrap) {
   visibility: hidden;
 }
+
+/* ------------------------------------------------------------------
+   Architectural Form System & Contact / Careers Layouts (v2 only)
+   Delaware North architectural restraint mapped to BA forest green (#163822),
+   0px corners, 1px hairline rules, 16px controls, and clean scannable rhythm.
+   ------------------------------------------------------------------ */
+html[data-ba-v2="1"] [data-a11y-scale-root] main form :is(
+  input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='submit']):not([tabindex='-1']),
+  select,
+  textarea
+) {
+  border-radius: 0;
+  min-height: 48px;
+  border: 1px solid #cbd5d1;
+  background-color: #ffffff;
+  color: #1c2520;
+  font-size: 16px;
+  line-height: 1.5;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form :is(
+  input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='submit']):not([tabindex='-1']),
+  select,
+  textarea
+):focus {
+  outline: none;
+  border-color: #163822;
+  box-shadow: inset 0 0 0 1px #163822;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form :is(
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea
+):is(.field-miss, [aria-invalid='true']) {
+  border-color: #dc2626;
+  box-shadow: inset 0 0 0 1px #dc2626;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form input:is([type='checkbox'], [type='radio']) {
+  border-radius: 0;
+  accent-color: #163822;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23163822' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form select.field-miss {
+  padding-right: 62px !important;
+  background-image:
+    url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23dc2626'/%3E%3Cpath d='M12 6v7.2' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.6' r='1.5' fill='%23fff'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23dc2626' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5'/%3E%3C/svg%3E");
+  background-position: right 36px center, right 14px center;
+  background-size: 20px 20px, 16px 16px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form label:not(:has(input[type='checkbox'])):not(:has(input[type='radio'])):not([for='website']):not([for='app-website']) {
+  font-size: 13px;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form[class*="rounded-"] {
+  border-radius: 0;
+  border-color: #d7ddd9;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form button[type='submit'],
+html[data-ba-v2="1"] [data-a11y-scale-root] main form button[type='submit'][class*="rounded-full"][class*="min-h-["] {
+  border-radius: 0;
+  min-height: 52px;
+  background-color: #163822;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form button[type='submit']:disabled,
+html[data-ba-v2="1"] [data-a11y-scale-root] main form button[type='submit'][class*="rounded-full"][class*="min-h-["]:disabled {
+  background-color: #6b756f;
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] main form button[type='submit']:hover:not(:disabled),
+  html[data-ba-v2="1"] [data-a11y-scale-root] main form button[type='submit'][class*="rounded-full"][class*="min-h-["]:hover:not(:disabled) {
+    background-color: #0f2918;
+    color: #ffffff;
+  }
+}
+
+/* Shared architectural section eyebrows & headings on /contact and /careers */
+html[data-ba-v2="1"] :is(
+  [data-ba-contact-routing],
+  [data-ba-contact-hq],
+  [data-ba-contact-faqs],
+  [data-ba-careers-mosaic],
+  [data-ba-careers-positions],
+  [data-ba-careers-steps],
+  [data-ba-careers-faq],
+  [data-ba-careers-apply]
+) span.bg-lake-ember {
+  display: none;
+}
+html[data-ba-v2="1"] :is(
+  [data-ba-contact-routing],
+  [data-ba-contact-hq],
+  [data-ba-contact-faqs],
+  [data-ba-careers-mosaic],
+  [data-ba-careers-positions],
+  [data-ba-careers-steps],
+  [data-ba-careers-faq],
+  [data-ba-careers-apply]
+) p.text-lake-ember {
+  color: #163822;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+html[data-ba-v2="1"] :is(
+  [data-ba-contact-routing],
+  [data-ba-contact-hq],
+  [data-ba-contact-faqs],
+  [data-ba-careers-mosaic],
+  [data-ba-careers-positions],
+  [data-ba-careers-steps],
+  [data-ba-careers-faq],
+  [data-ba-careers-apply]
+) h2.font-lake-serif {
+  font-size: clamp(32px, 4.2vw, 45px);
+  line-height: 1.12;
+  font-weight: 400;
+  color: #163822;
+  letter-spacing: -0.01em;
+}
+
+/* Primary & secondary SectionActions on /contact and /careers (never yellow) */
+html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-ba-contact-form-band], [data-ba-careers-positions]) a[class*="rounded-full"][class*="min-h-["][class*="bg-lake-spruce"] {
+  border-radius: 0;
+  min-height: 52px;
+  background-color: #163822;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-ba-contact-form-band], [data-ba-careers-positions]) a[class*="rounded-full"][class*="min-h-["][class*="border-lake-ink"] {
+  border-radius: 0;
+  min-height: 52px;
+  background-color: #ffffff;
+  border-color: #163822;
+  color: #163822;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-ba-contact-form-band], [data-ba-careers-positions]) a[class*="rounded-full"][class*="min-h-["][class*="bg-lake-spruce"]:hover {
+    background-color: #0f2918;
+    color: #ffffff;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-ba-contact-form-band], [data-ba-careers-positions]) a[class*="rounded-full"][class*="min-h-["][class*="border-lake-ink"]:hover {
+    background-color: #163822;
+    color: #ffffff;
+  }
+}
+
+/* /contact — Band 2: Delaware North architectural hairline routing rows */
+html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-routing],
+html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-routing].bg-lake-tint {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-contact-lead] {
+  border-left: 2px solid #163822;
+  padding-left: 20px;
+  color: #1c2520;
+  font-size: 18px;
+  line-height: 1.6;
+}
+html[data-ba-v2="1"] [data-ba-contact-routing-grid] {
+  gap: 0;
+  border-top: 1px solid #1c2520;
+  border-bottom: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-contact-routing-row] {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #d7ddd9;
+  background-color: transparent;
+  padding: 28px 0;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-ba-contact-routing-row]:last-child {
+  border-bottom: 0;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-ba-contact-routing-row] {
+    border-bottom: 0;
+    border-right: 1px solid #d7ddd9;
+    padding: 32px 32px 36px 32px;
+  }
+  html[data-ba-v2="1"] [data-ba-contact-routing-row]:first-child {
+    padding-left: 0;
+  }
+  html[data-ba-v2="1"] [data-ba-contact-routing-row]:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+}
+html[data-ba-v2="1"] [data-ba-contact-routing-eyebrow] {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #163822;
+  margin-bottom: 10px;
+}
+html[data-ba-v2="1"] [data-ba-contact-routing-row] h3 {
+  font-size: 25px;
+  line-height: 1.22;
+  font-weight: 400;
+  color: #163822;
+  margin-bottom: 12px;
+}
+html[data-ba-v2="1"] [data-ba-contact-routing-row] > div > p:not([data-ba-contact-routing-eyebrow]) {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4a544e;
+  margin-bottom: 20px;
+}
+html[data-ba-v2="1"] [data-ba-contact-routing-links] {
+  margin-bottom: 24px;
+}
+html[data-ba-v2="1"] [data-ba-contact-routing-links] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1c2520;
+  text-decoration-color: #cbd5d1;
+  text-underline-offset: 5px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] a[data-ba-contact-routing-primary][class*="rounded-full"][class*="min-h-["].bg-lake-spruce {
+  width: fit-content;
+  min-height: 44px;
+  padding: 0 0 4px 0;
+  justify-content: flex-start;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 2px solid #163822;
+  background-color: transparent;
+  color: #163822;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] a[data-ba-contact-routing-primary][class*="rounded-full"][class*="min-h-["].bg-lake-spruce::after {
+  content: '\2192';
+  margin-left: 0.45em;
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-ba-contact-routing-links] a:hover {
+    color: #163822;
+    text-decoration-color: #163822;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] a[data-ba-contact-routing-primary][class*="rounded-full"][class*="min-h-["].bg-lake-spruce:not(:disabled):hover {
+    background-color: transparent;
+    color: #0f2918;
+    border-bottom-color: #1c2520;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] a[data-ba-contact-routing-primary][class*="rounded-full"][class*="min-h-["].bg-lake-spruce:not(:disabled):hover::after {
+    transform: translateX(3px);
+  }
+}
+
+/* /contact — Band 3: Inquiry Form & Headquarters direct channels */
+html[data-ba-v2="1"] [data-ba-contact-form-band] {
+  background-color: #f5f6f5;
+  border-bottom: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-contact-form-inner] {
+  max-width: 960px;
+}
+html[data-ba-v2="1"] [data-ba-contact-hq] {
+  border-top: 1px solid #1c2520;
+  padding-top: 48px;
+  margin-top: 64px;
+}
+html[data-ba-v2="1"] [data-ba-contact-hq-grid] {
+  gap: 0;
+  border-top: 1px solid #d7ddd9;
+  border-bottom: 1px solid #d7ddd9;
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-contact-hq-item] {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #d7ddd9;
+  background-color: transparent;
+  padding: 24px 20px;
+}
+html[data-ba-v2="1"] [data-ba-contact-hq-item]:last-child {
+  border-bottom: 0;
+}
+@media (min-width: 640px) {
+  html[data-ba-v2="1"] [data-ba-contact-hq-item] {
+    border-bottom: 0;
+    border-right: 1px solid #d7ddd9;
+    padding: 28px;
+  }
+  html[data-ba-v2="1"] [data-ba-contact-hq-item]:last-child {
+    border-right: 0;
+  }
+}
+html[data-ba-v2="1"] [data-ba-contact-hq-item] h3 {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #163822;
+  margin-bottom: 8px;
+}
+html[data-ba-v2="1"] [data-ba-contact-hq-item] p {
+  color: #4a544e;
+  font-size: 15px;
+  line-height: 1.6;
+}
+html[data-ba-v2="1"] [data-ba-contact-hq-item] a {
+  color: #163822;
+  font-weight: 500;
+  text-decoration-color: #163822;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+/* /contact — Band 4: 2-column Delaware North editorial FAQs */
+html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-faqs],
+html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-faqs].bg-lake-tint {
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-contact-faqs-grid] {
+  gap: 32px 48px;
+}
+html[data-ba-v2="1"] [data-ba-contact-faq-item] {
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid #d7ddd9;
+  background-color: transparent;
+  padding: 24px 0 0 0;
+}
+html[data-ba-v2="1"] [data-ba-contact-faq-item] h3 {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: #163822;
+  margin-bottom: 10px;
+}
+html[data-ba-v2="1"] [data-ba-contact-faq-item] p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4a544e;
+}
+
+/* /careers — Architectural sections, application container & PDF CTA */
+html[data-ba-v2="1"] [data-ba-careers-mosaic] {
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-careers-mosaic] [class*="rounded-"] {
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-ba-careers-benefits] {
+  background-color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-careers-benefits] h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 400;
+}
+html[data-ba-v2="1"] [data-ba-careers-benefit-icon] {
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+html[data-ba-v2="1"] [data-ba-careers-benefit-icon] svg {
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-careers-positions] {
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-careers-positions] ul.border-t {
+  border-top-color: #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-careers-positions] ul li.border-b {
+  border-bottom-color: #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-careers-positions] ul h3 {
+  color: #163822;
+  font-weight: 400;
+}
+html[data-ba-v2="1"] [data-lakeside] [data-ba-careers-steps],
+html[data-ba-v2="1"] [data-lakeside] [data-ba-careers-steps].bg-white {
+  background-color: #f5f6f5;
+  border-color: #d7ddd9;
+}
+html[data-ba-v2="1"] [data-lakeside] div[data-ba-careers-step-card] {
+  border-radius: 0;
+  background-color: #ffffff;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  padding: 28px;
+}
+html[data-ba-v2="1"] [data-ba-careers-step-card] span {
+  color: #163822;
+  letter-spacing: 0.14em;
+}
+html[data-ba-v2="1"] [data-ba-careers-step-card] h3 {
+  color: #163822;
+  font-size: 22px;
+  font-weight: 400;
+}
+html[data-ba-v2="1"] [data-ba-careers-step-card] p {
+  color: #4a544e;
+  font-size: 15px;
+  line-height: 1.6;
+}
+html[data-ba-v2="1"] [data-ba-careers-faq] {
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-careers-faq] .divide-y {
+  border-top-color: #1c2520;
+  border-bottom-color: #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-careers-faq] h3 {
+  color: #163822;
+  font-size: 21px;
+  font-weight: 400;
+}
+html[data-ba-v2="1"] [data-ba-careers-faq] p {
+  color: #4a544e;
+  font-size: 16px;
+  line-height: 1.65;
+}
+html[data-ba-v2="1"] [data-ba-careers-apply] {
+  background-color: #f5f6f5;
+  border-top: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-careers-apply-inner] {
+  max-width: 860px;
+}
+html[data-ba-v2="1"] [data-ba-careers-eeo] {
+  color: #4a544e;
+  font-size: 15px;
+  line-height: 1.65;
+  font-style: normal;
+}
+html[data-ba-v2="1"] [data-ba-careers-apply-card] {
+  border-radius: 0;
+  background-color: #ffffff;
+  border: 1px solid #d7ddd9;
+  border-top: 3px solid #163822;
+  padding: 24px 20px;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-ba-careers-apply-card] {
+    padding: 44px 48px;
+  }
+}
+html[data-ba-v2="1"] [data-ba-careers-paper-box] {
+  border-radius: 0;
+  background-color: #ffffff;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  padding: 32px 24px;
+}
+html[data-ba-v2="1"] [data-ba-careers-paper-box] h3 {
+  color: #163822;
+  font-size: 24px;
+  font-weight: 400;
+}
+html[data-ba-v2="1"] [data-ba-careers-paper-box] p {
+  color: #4a544e;
+  font-size: 15px;
+  line-height: 1.6;
+}
+html[data-ba-v2="1"] [data-ba-careers-paper-box] p a {
+  color: #163822;
+  font-weight: 500;
+  text-decoration-color: #163822;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] a[data-ba-careers-pdf-cta][class*="rounded-full"][class*="min-h-["] {
+  border-radius: 0;
+  min-height: 52px;
+  padding-inline: 28px;
+  background-color: #163822;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] a[data-ba-careers-pdf-cta][class*="rounded-full"][class*="min-h-["]:hover {
+    background-color: #0f2918;
+    color: #ffffff;
+  }
+}
