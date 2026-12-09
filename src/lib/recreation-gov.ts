@@ -486,14 +486,38 @@ export function enumerateStayNights(checkIn: string, checkOut: string): string[]
 }
 
 /** Formats a raw Recreation.gov loop string into a crisp pill label (e.g. "Fox" -> "Fox Loop"). */
-export function formatLoopLabel(rawLoop: string): string {
+export function formatLoopLabel(rawLoop: string, isGroupOnly = false): string {
   const trimmed = rawLoop.replace(/\s+/g, ' ').trim()
   if (!trimmed) return 'Main Area'
   if (/\b(loop|area|camp|cabin|cabins|section|shelter|group|hill|ridge|point|bay|shore|north|south|east|west)\b/i.test(trimmed)) {
     return trimmed
   }
+  if (isGroupOnly) return `${trimmed} Group`
   // Keep compact title-cased loop suffix for named camping loops (Fox -> Fox Loop, Fawn -> Fawn Loop)
   return `${trimmed} Loop`
+}
+
+/** Formats a campsite number/name cleanly ("01" -> "Site 01", "Acorn Camp" -> "Acorn Camp"). */
+export function formatSiteDisplayName(rawSite: string): string {
+  const clean = rawSite.replace(/\s+/g, ' ').trim()
+  if (!clean) return 'Campsite'
+  if (/\b(site|camp|cabin|shelter|pavilion|group|area|lodge|cottage|yurt|bunkhouse)\b/i.test(clean)) {
+    return clean
+  }
+  return `Site ${clean}`
+}
+
+/** Formats the combined card/header label without echoing loop names on named group camps. */
+export function formatSiteHeading(site: Pick<RecGovCampsite, 'site' | 'loop' | 'loopLabel'>): string {
+  const name = formatSiteDisplayName(site.site)
+  const loopClean = site.loopLabel.trim()
+  if (!loopClean) return name
+  const nameLower = name.toLowerCase()
+  const rawLoopLower = site.loop.trim().toLowerCase()
+  if (nameLower === loopClean.toLowerCase() || (rawLoopLower.length >= 3 && nameLower.startsWith(rawLoopLower))) {
+    return name
+  }
+  return `${name} · ${loopClean}`
 }
 
 /** Matches a campsite against BA's 5 Whitewater equipment/site-type filters. */

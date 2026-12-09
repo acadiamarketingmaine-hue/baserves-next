@@ -7,6 +7,8 @@ import {
   enumerateStayNights,
   formatLoopLabel,
   formatRecGovDateParam,
+  formatSiteDisplayName,
+  formatSiteHeading,
   matchesRecGovEquipment,
   parseRecGovDateParam,
   type RecGovCampsite,
@@ -91,7 +93,12 @@ test('date formatters, loop labels, campsite URL, and equipment matchers work cl
   assert.equal(formatRecGovDateParam('2027-05-10'), '05/10/2027')
   assert.equal(parseRecGovDateParam('05/10/2027'), '2027-05-10')
   assert.equal(formatLoopLabel('Fox'), 'Fox Loop')
+  assert.equal(formatLoopLabel('Acorn', true), 'Acorn Group')
   assert.equal(formatLoopLabel('Bent Twig Loop'), 'Bent Twig Loop')
+  assert.equal(formatSiteDisplayName('01'), 'Site 01')
+  assert.equal(formatSiteDisplayName('Acorn Camp'), 'Acorn Camp')
+  assert.equal(formatSiteHeading({ site: '01', loop: 'Fox', loopLabel: 'Fox Loop' }), 'Site 01 · Fox Loop')
+  assert.equal(formatSiteHeading({ site: 'Acorn Camp', loop: 'Acorn', loopLabel: 'Acorn Group' }), 'Acorn Camp')
   assert.equal(
     buildRecreationGovCampsiteUrl('10046171'),
     'https://www.recreation.gov/camping/campsites/10046171',

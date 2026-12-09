@@ -240,15 +240,17 @@ function normalizeCampsite(raw: RawSearchCampsite): RecGovCampsite | null {
       : null
 
   const { minFee, feeUnit } = extractMinFee(raw)
+  const rawType = (raw.type || 'Standard Campsite').replace(/\s+/g, ' ').trim()
+  const isGroupType = rawType.toUpperCase().includes('GROUP')
   const rawLoop = (raw.loop || '').replace(/\s+/g, ' ').trim() || 'Main Area'
-  const loopLabel = formatLoopLabel(rawLoop)
+  const loopLabel = formatLoopLabel(rawLoop, isGroupType)
 
   return {
     campsiteId,
     site: (raw.name || campsiteId).trim(),
     loop: rawLoop,
     loopLabel,
-    type: (raw.type || 'Standard Campsite').replace(/\s+/g, ' ').trim(),
+    type: rawType,
     typeOfUse: (raw.type_of_use || 'Overnight').trim(),
     reservable: raw.reservable !== false,
     status: (raw.campsite_status || 'Open').trim(),
@@ -275,36 +277,60 @@ function buildDescriptionParagraphs(
   location: string,
 ): { description: string; descriptionParagraphs: string[] } {
   const overview = stripHtml(descMap?.Overview)
-  const facilities = stripHtml(descMap?.Facilities)
+
+  const normalizeCopy = (s: string) =>
+    s
+      .replace(/\bALlabama\b/g, 'Alabama')
+      .replace(/\s+/g, ' ')
+      .trim()
 
   const paragraphs: string[] = []
-  const pushFromText = (txt: string) => {
-    for (const part of txt.split('\n')) {
-      const clean = part.replace(/\s+/g, ' ').trim()
-      if (clean.length < 35) continue
-      if (/dontmovefirewood|dropbox\.com|know before you go/i.test(clean)) continue
-      // Trim overly long paragraphs cleanly at sentence boundary
-      const bounded =
-        clean.length > 260
-          ? `${clean.slice(0, 255).replace(/\s+\S*$/, '').replace(/[,;:\s]+$/, '')}.`
-          : clean
-      paragraphs.push(bounded)
-      if (paragraphs.length >= 2) return
+  if (overview) {
+    const firstBlock = overview
+      .split('\n')
+      .map(normalizeCopy)
+      .find(
+        (p) =>
+          p.length >= 35 &&
+          !/dontmovefirewood|dropbox\.com|know before you go|check-?out time|check-?in time/i.test(p),
+      )
+
+    if (firstBlock) {
+      const sentences = firstBlock
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 20)
+
+      let summary = ''
+      for (const sentence of sentences) {
+        const next = summary ? `${summary} ${sentence}` : sentence
+        if (next.length <= 220) {
+          summary = next
+        } else if (!summary) {
+          // Single very long sentence: stop cleanly before trailing conjunctions
+          summary = `${sentence
+            .slice(0, 210)
+            .replace(/\s+\S*$/, '')
+            .replace(/\s+\b(and|or|but|with|for|of|in|to|at|the|a|an)\b$/i, '')
+            .replace(/[,;:\s]+$/, '')}.`
+          break
+        } else {
+          break
+        }
+      }
+      if (summary) paragraphs.push(summary)
     }
   }
 
-  if (overview) pushFromText(overview)
-  if (paragraphs.length < 2 && facilities) pushFromText(facilities)
-
   if (paragraphs.length === 0) {
     paragraphs.push(
-      `Check live Recreation.gov availability and campsite hookup details for ${fallbackName}${location ? ` in ${location}` : ''}, then jump straight into Recreation.gov with your dates pre-filled.`,
+      `Check live Recreation.gov availability and campsite hookup details for ${fallbackName}${location ? ` in ${location}` : ''}, then complete your reservation with your dates pre-filled.`,
     )
   }
 
   return {
     description: paragraphs[0],
-    descriptionParagraphs: paragraphs.slice(0, 2),
+    descriptionParagraphs: paragraphs.slice(0, 1),
   }
 }
 
@@ -399,24 +425,16 @@ export async function GET(request: NextRequest) {
 
       const { phone, phoneHref } = sanitizePhone(cg?.facility_phone, known)
 
-      const campsites = (sitesJson.campsites ?? [])
+      const normalizedSites = (sitesJson.campsites ?? [])
         .map(normalizeCampsite)
         .filter((s): s is RecGovCampsite => Boolean(s))
         .filter((s) => s.status.toLowerCase() !== 'not available')
-        .sort((a, b) => {
-          const dayA = a.typeOfUse.toLowerCase() === 'day' ? 1 : 0
-          const dayB = b.typeOfUse.toLowerCase() === 'day' ? 1 : 0
-          if (dayA !== dayB) return dayA - dayB
-          const loopCmp = a.loopLabel.localeCompare(b.loopLabel, undefined, { numeric: true })
-          if (loopCmp !== 0) return loopCmp
-          return a.site.localeCompare(b.site, undefined, { numeric: true })
-        })
 
       // Collect unique overnight loops first (so picnic-shelter-only loops don't clutter camping loop pills)
-      const overnightSites = campsites.filter(
+      const overnightSites = normalizedSites.filter(
         (s) => s.typeOfUse.toLowerCase() !== 'day' && !s.type.toUpperCase().includes('PICNIC'),
       )
-      const loopSource = overnightSites.length > 0 ? overnightSites : campsites
+      const loopSource = overnightSites.length > 0 ? overnightSites : normalizedSites
       const loopCountMap = new Map<string, number>()
       for (const s of loopSource) {
         loopCountMap.set(s.loopLabel, (loopCountMap.get(s.loopLabel) ?? 0) + 1)
@@ -424,6 +442,22 @@ export async function GET(request: NextRequest) {
       const loops = Array.from(loopCountMap.entries())
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
         .map(([label]) => label)
+
+      // Sort standard individual overnight campsites first (Site 01, 02D, ...) ahead of group & day-use areas
+      const loopRank = new Map(loops.map((l, idx) => [l, idx]))
+      const campsites = [...normalizedSites].sort((a, b) => {
+        const tierOf = (s: RecGovCampsite) => {
+          const t = s.type.toUpperCase()
+          if (s.typeOfUse.toLowerCase() === 'day' || t.includes('PICNIC')) return 2
+          if (t.includes('GROUP')) return 1
+          return 0
+        }
+        const tierDiff = tierOf(a) - tierOf(b)
+        if (tierDiff !== 0) return tierDiff
+        const siteCmp = a.site.localeCompare(b.site, undefined, { numeric: true })
+        if (siteCmp !== 0) return siteCmp
+        return (loopRank.get(a.loopLabel) ?? 99) - (loopRank.get(b.loopLabel) ?? 99)
+      })
 
       const firstOvernight = overnightSites[0] ?? campsites[0]
       const checkInTime = firstOvernight?.checkInTime ?? null

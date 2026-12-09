@@ -10,6 +10,8 @@ import {
   buildRecreationGovPrefillUrl,
   enumerateStayNights,
   formatRecGovDateParam,
+  formatSiteDisplayName,
+  formatSiteHeading,
   getDefaultRecGovDates,
   matchesRecGovEquipment,
   type RecGovAvailabilityResponse,
@@ -386,6 +388,18 @@ export default function RecreationGovModalView({
     return filteredAvailableSites.find((s) => s.campsiteId === selectedSiteId) ?? null
   }, [step, filteredAvailableSites, selectedSiteId])
 
+  // Pre-warm the first 6 visible site photos when entering Step 2 so clicking sites swaps images instantly
+  useEffect(() => {
+    if (step !== 2 || typeof window === 'undefined') return
+    for (const s of filteredAvailableSites.slice(0, 6)) {
+      if (s.photo) {
+        const img = new window.Image()
+        img.decoding = 'async'
+        img.src = s.photo
+      }
+    }
+  }, [step, filteredAvailableSites])
+
   // Loop site counts for the All Loops ▾ popover
   const loopCounts = useMemo(() => {
     const source = step === 2 && availability ? openAcrossAllNights : allCampsites
@@ -470,7 +484,7 @@ export default function RecreationGovModalView({
     if (catalogStats.hasElectric) b.push('Electric Hookups')
     if (catalogStats.hasWater) b.push('Water Hookups')
     if (catalogStats.hasSewer) b.push('Sewer Hookups')
-    if (catalogStats.maxRv > 0) b.push(`Max RV up to ${catalogStats.maxRv} ft`)
+    if (catalogStats.maxRv > 0) b.push(`Pads up to ${catalogStats.maxRv} ft`)
     return b
   }, [selectedSite, overnightCatalogCount, loops.length, catalogStats])
 
@@ -607,7 +621,7 @@ export default function RecreationGovModalView({
             data-fh-direct="true"
             aria-label="Manage Recreation.gov reservations"
             title="My Recreation.gov Reservations"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#1c2520] transition-colors hover:bg-[#f3f4f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#163822]"
+            className="hidden h-10 w-10 items-center justify-center rounded-full text-[#1c2520] transition-colors hover:bg-[#f3f4f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#163822] sm:inline-flex"
           >
             <svg className="h-[19px] w-[19px]" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
@@ -823,6 +837,17 @@ export default function RecreationGovModalView({
                 <span>Open directly on Recreation.gov</span>
                 <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
               </a>
+              <a
+                href="https://www.recreation.gov/myaccount"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-booking-direct="true"
+                data-fh-direct="true"
+                className="inline-flex items-center gap-1.5 text-[#374151] underline decoration-[#d1d5db] underline-offset-4 hover:text-[#163822] sm:hidden"
+              >
+                <span>My Recreation.gov Reservations</span>
+                <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+              </a>
             </div>
           </div>
         )}
@@ -852,7 +877,7 @@ export default function RecreationGovModalView({
                 <p className="border-t border-[#f3f4f6] pt-2">
                   Selected Site:{' '}
                   <strong className="text-[#163822]">
-                    Site {selectedSite.site} · {selectedSite.loopLabel}
+                    {formatSiteHeading(selectedSite)}
                   </strong>
                   {selectedSite.minFee !== null && (
                     <span className="block text-[13px] font-semibold text-[#163822]">
@@ -889,7 +914,7 @@ export default function RecreationGovModalView({
             <div className="min-w-0 flex-1">
               <p className="truncate text-[14px] font-semibold text-[#1c2520]">
                 {selectedSite
-                  ? `Site ${selectedSite.site} · ${selectedSite.loopLabel}`
+                  ? formatSiteHeading(selectedSite)
                   : displayName}
               </p>
               <p className="truncate text-[12.5px] font-medium text-[#163822]">
@@ -905,14 +930,15 @@ export default function RecreationGovModalView({
           <div className="relative aspect-[16/10] max-h-[195px] w-full overflow-hidden rounded-[12px] border border-[#e5e7eb]/80 bg-[#f3f4f6] lg:max-h-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              key={displayPhoto}
               src={displayPhoto}
-              alt={selectedSite ? `Campsite ${selectedSite.site} at ${displayName}` : displayName}
+              alt={selectedSite ? `${formatSiteDisplayName(selectedSite.site)} at ${displayName}` : displayName}
               onError={() => setPhotoErrorUrl(displayPhoto)}
               className="h-full w-full object-cover"
             />
             {selectedSite && (
               <span className="absolute bottom-2.5 left-2.5 rounded-[6px] bg-[#163822]/90 px-2.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
-                Site {selectedSite.site} · {selectedSite.loopLabel}
+                {formatSiteHeading(selectedSite)}
               </span>
             )}
           </div>
@@ -923,7 +949,7 @@ export default function RecreationGovModalView({
                 {displayName}
               </p>
               <h2 className="mt-0.5 text-[19px] font-semibold leading-snug text-[#1c2520] md:text-[20px]">
-                Site {selectedSite.site} · {selectedSite.loopLabel}
+                {formatSiteHeading(selectedSite)}
               </h2>
             </>
           ) : (
@@ -1367,7 +1393,7 @@ export default function RecreationGovModalView({
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <p className="text-[15px] font-semibold leading-snug text-[#1c2520]">
-                                Site {site.site} · {site.loopLabel}
+                                {formatSiteHeading(site)}
                               </p>
                               <span className="inline-flex items-center rounded-full bg-[#e6f4ea] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#14532d]">
                                 Available all {nightsCount} {nightsCount === 1 ? 'night' : 'nights'}
@@ -1463,7 +1489,7 @@ export default function RecreationGovModalView({
                       onClick={() => handleCopyStaySummary(selectedSite)}
                       className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-[8px] border border-[#163822] bg-[#f7faf8] px-4 py-2 text-center text-[13.5px] font-semibold text-[#163822] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#163822] sm:flex-initial"
                     >
-                      <span>Jump Straight to Site {selectedSite.site} on Recreation.gov</span>
+                      <span>Jump Straight to {formatSiteDisplayName(selectedSite.site)} on Recreation.gov</span>
                       <ExternalLinkIcon className="h-4 w-4 shrink-0" />
                     </a>
                   )}
