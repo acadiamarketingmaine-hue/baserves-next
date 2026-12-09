@@ -130,14 +130,14 @@ export default function FareHarborEmbed({
           {/* BA forest green architectural header bar */}
           <div
             data-fh-embed-header=""
-            className="flex flex-wrap items-center justify-between gap-3 bg-[#163822] px-4 py-4 text-white sm:px-6 sm:py-5"
+            className="flex flex-col items-start gap-3.5 bg-[#163822] px-4 py-4 text-white sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-5"
           >
-            <div className="min-w-0 flex-1">
-              <p className="mb-1 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e2c25a]">
+            <div className="w-full min-w-0 sm:w-auto sm:flex-1">
+              <p className="mb-1 flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#e2c25a] sm:text-[11px] sm:tracking-[0.16em]">
                 <span data-fh-dot="" aria-hidden="true" className="h-2 w-2 shrink-0 bg-emerald-400" />
                 <span>Live Availability — Instant Confirmation</span>
               </p>
-              <p className="truncate text-[17px] font-medium leading-snug text-white sm:text-[20px]">
+              <p className="text-[17px] font-medium leading-snug text-white sm:truncate sm:text-[20px]">
                 {parkName} — {activeTab.label}
               </p>
             </div>
