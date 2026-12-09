@@ -205,7 +205,7 @@ export default function ContactForm() {
           onClick={() => { setSubmitted(false); setTopic('partnership') }}
           className={
             v2
-              ? 'inline-flex min-h-[52px] items-center justify-center rounded-none border border-[#163822] bg-white px-8 text-[14px] font-semibold uppercase tracking-[0.08em] text-[#163822] transition-colors hover:bg-[#163822] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
+              ? 'inline-flex min-h-[52px] items-center justify-center rounded-[5px] border border-[#163822] bg-white px-8 text-[14px] font-semibold uppercase tracking-[0.08em] text-[#163822] transition-colors hover:bg-[#163822] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
               : 'inline-flex min-h-[56px] items-center justify-center rounded-full border border-lake-ink/40 px-8 text-base font-medium text-lake-ink hover:bg-lake-ink/5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce'
           }
         >
@@ -362,7 +362,7 @@ export default function ContactForm() {
             href="/careers"
             className={
               v2
-                ? 'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-none bg-[#163822] px-8 py-3 text-[14px] font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#0f2918] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
+                ? 'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-8 py-3 text-[14px] font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#0f2918] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
                 : 'inline-flex min-h-[56px] items-center gap-2 rounded-full bg-lake-spruce px-8 text-base font-medium text-lake-paper hover:bg-lake-spruce-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce'
             }
           >
@@ -469,7 +469,7 @@ export default function ContactForm() {
             disabled={submitting}
             className={
               v2
-                ? 'inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center rounded-none bg-[#163822] px-9 py-3.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#0f2918] disabled:bg-[#6b756f] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
+                ? 'inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center rounded-[5px] bg-[#163822] px-9 py-3.5 text-[14px] font-semibold uppercase tracking-[0.08em] text-white hover:bg-[#0f2918] disabled:bg-[#6b756f] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
                 : 'inline-flex min-h-[56px] items-center justify-center rounded-full bg-lake-spruce px-8 text-base font-medium text-lake-paper hover:bg-lake-spruce-dark transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce'
             }
           >

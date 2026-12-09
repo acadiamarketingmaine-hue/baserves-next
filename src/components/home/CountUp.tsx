@@ -43,8 +43,9 @@ export default function CountUp({ value, durationMs = 1100 }: { value: number; d
       return
     }
 
-    const effectiveDuration = v2 ? Math.min(durationMs, 400) : durationMs
-    setShown(0)
+    const effectiveDuration = v2 ? Math.min(durationMs, 320) : durationMs
+    const floorValue = v2 && value > 0 ? Math.max(1, Math.round(value * 0.4)) : 0
+    setShown(floorValue)
     let raf = 0
     let failsafe = 0
     let started = false
@@ -55,7 +56,8 @@ export default function CountUp({ value, durationMs = 1100 }: { value: number; d
       const t0 = performance.now()
       const tick = (now: number) => {
         const p = Math.min((now - t0) / effectiveDuration, 1)
-        setShown(p >= 1 ? value : Math.round(value * (1 - Math.pow(1 - p, 3))))
+        const eased = 1 - Math.pow(1 - p, 3)
+        setShown(p >= 1 ? value : Math.round(floorValue + (value - floorValue) * eased))
         if (p < 1) {
           raf = requestAnimationFrame(tick)
         }
@@ -82,7 +84,7 @@ export default function CountUp({ value, durationMs = 1100 }: { value: number; d
           setShown(value)
         }
       },
-      { threshold: v2 ? 0.05 : 0.4 },
+      v2 ? { threshold: 0, rootMargin: '0px 0px 140px 0px' } : { threshold: 0.4 },
     )
     io.observe(el)
     return () => {

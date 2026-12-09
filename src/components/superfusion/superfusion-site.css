@@ -503,3 +503,54 @@ html[data-ba-v2="1"].a11y-reduce-motion [data-a11y-scale-root] [data-lakeside] s
 html[data-ba-v2="1"].a11y-reduce-motion [data-a11y-scale-root] [data-lakeside] :is(.ba-sf-cta, [data-lk-actions] a[data-lk-action-link]):is(:hover, :focus-visible) [data-action-kind] svg {
   transform: none;
 }
+
+/* ==========================================================================
+   3. v2 Form Submit CTA Radius, 404 Topographic Polish & Mobile Floater Clearance
+   ========================================================================== */
+
+/* 5px primary action button radius across v2 forms & 404 return CTA */
+html[data-ba-v2="1"] form[data-ba-v2-form="1"] button[type="submit"] {
+  border-radius: 5px;
+}
+
+html[data-ba-v2="1"] [data-ba-404-body] {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200' viewBox='0 0 1600 1200' fill='none' stroke='%23163822' stroke-opacity='0.125' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M-80 180C110 80 260 220 460 150C660 80 790 260 1020 190C1250 120 1420 260 1680 180'/%3E%3Cpath d='M-80 265C130 165 290 315 510 240C720 168 850 340 1085 268C1310 198 1455 340 1680 265'/%3E%3Cpath d='M-80 370C155 275 335 425 560 345C785 265 920 435 1155 362C1365 295 1480 430 1680 370'/%3E%3Cpath d='M-80 610C140 505 315 675 555 585C795 495 965 685 1215 595C1410 525 1510 660 1680 610'/%3E%3Cpath d='M130 95C210 38 355 48 410 112C462 172 395 258 295 272C190 286 78 232 76 168C74 128 96 118 130 95Z'/%3E%3Cpath d='M1040 415C1145 348 1315 362 1380 442C1442 518 1365 628 1235 646C1095 666 962 595 966 508C969 456 998 442 1040 415Z'/%3E%3C/svg%3E");
+  background-size: 1440px 1080px;
+  background-repeat: repeat;
+}
+
+html[data-ba-v2="1"] a[data-ba-404-home-cta] {
+  gap: 8px;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 var(--ba-sf-forest-lip, #0a1f12);
+}
+
+html[data-ba-v2="1"] a[data-ba-404-home-cta]::after {
+  content: "\2192";
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] a[data-ba-404-home-cta]:hover::after {
+    transform: translateX(4px);
+  }
+}
+
+/* Mobile 390x844 floater clearance on 404 ledger & home hero secondary links */
+@media (max-width: 639px) {
+  html[data-ba-v2="1"] [data-ba-404-hero] {
+    padding-top: 98px;
+    padding-bottom: 34px;
+  }
+
+  html[data-ba-v2="1"] [data-ba-404-body] {
+    padding-top: 26px;
+  }
+
+  html[data-ba-v2="1"] [data-lakeside] section[data-ba-v2-section="hero"] > div.relative.z-10 {
+    padding-top: 86px;
+  }
+}
