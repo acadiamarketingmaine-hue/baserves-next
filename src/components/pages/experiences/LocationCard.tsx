@@ -26,30 +26,32 @@ export interface LocationCardProps {
  */
 export default function LocationCard({ photo, title, meta, body, exploreHref, book, sizes }: LocationCardProps) {
   return (
-    <li className="lk-card flex flex-col">
+    <li data-ba-location-card="" className="lk-card flex flex-col">
       <Link
         href={exploreHref}
+        data-ba-location-media=""
         className="lk-zoom relative block aspect-[3/2] overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
       >
         <Image src={photo.src} alt={photo.alt} fill loading="eager" sizes={sizes} className="object-cover" />
       </Link>
-      {meta && <p className={`${eyebrowClass} mt-6 text-lake-moss`}>{meta}</p>}
-      <h3 className={`${h3} ${meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>
+      {meta && <p data-ba-location-meta="" className={`${eyebrowClass} mt-6 text-lake-moss`}>{meta}</p>}
+      <h3 data-ba-location-title="" className={`${h3} ${meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>
         <Link href={exploreHref} className="hover:underline hover:decoration-lake-line hover:underline-offset-4">
           {title}
         </Link>
       </h3>
-      {body && <p className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{body}</p>}
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      {body && <p data-ba-location-body="" className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{body}</p>}
+      <div data-ba-location-actions="" className="mt-4 flex flex-wrap items-center gap-3">
         <a
           href={book.url}
           {...externalProps(book.url)}
+          data-ba-location-reserve=""
           className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
         >
           Reserve
           <Arrow className="h-3.5 w-3.5" />
         </a>
-        <Link href={exploreHref} className={`${textLink} min-h-[44px]`}>
+        <Link href={exploreHref} data-ba-location-explore="" className={`${textLink} min-h-[44px]`}>
           Explore
           <Arrow className="h-4 w-4" />
         </Link>

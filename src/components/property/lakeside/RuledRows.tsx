@@ -41,20 +41,20 @@ export interface RuledRowsProps {
  * list. */
 export default function RuledRows({ rows, twoUp = true, as: Title = 'h3', showBridge = true }: RuledRowsProps) {
   return (
-    <ul className={`grid border-t border-lake-line ${twoUp ? 'md:grid-cols-2 md:gap-x-12' : ''}`}>
+    <ul data-lk-ruled-rows="" data-lk-ruled-layout={twoUp ? 'two-up' : 'single'} className={`grid border-t border-lake-line ${twoUp ? 'md:grid-cols-2 md:gap-x-12' : ''}`}>
       {rows.map((row) => {
         const bridge =
           showBridge && Title === 'h3' && row.title && (row.body?.length ?? 0) >= 180 ? <SectionBridge heading={row.title} /> : null
         const text = (
           <>
-            <div className="flex items-baseline justify-between gap-4">
-              {row.title && <Title className="font-lake-serif text-[26px] leading-tight text-lake-ink">{row.title}</Title>}
-              {row.meta && <span className={`${eyebrowClass} shrink-0 text-lake-moss`}>{row.meta}</span>}
+            <div data-lk-ruled-head="" className="flex items-baseline justify-between gap-4">
+              {row.title && <Title data-lk-ruled-title="" className="font-lake-serif text-[26px] leading-tight text-lake-ink">{row.title}</Title>}
+              {row.meta && <span data-lk-ruled-meta="" className={`${eyebrowClass} shrink-0 text-lake-moss`}>{row.meta}</span>}
             </div>
-            {row.body && <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute md:text-base">{row.body}</p>}
-            {row.badge && <p className={`${eyebrowClass} mt-3 text-lake-ember`}>{row.badge}</p>}
+            {row.body && <p data-lk-ruled-body="" className="mt-2 text-[15px] leading-[1.6] text-lake-mute md:text-base">{row.body}</p>}
+            {row.badge && <p data-lk-ruled-badge="" className={`${eyebrowClass} mt-3 text-lake-ember`}>{row.badge}</p>}
             {row.href && row.linkLabel && (
-              <span className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-lake-ink group-hover:underline group-hover:underline-offset-4">
+              <span data-lk-ruled-link="" className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-lake-ink group-hover:underline group-hover:underline-offset-4">
                 {row.linkLabel}
                 <Arrow className="lk-nudge h-4 w-4" />
               </span>
@@ -65,6 +65,7 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3', showBr
           <div className="flex items-start gap-4 md:gap-5">
             <div
               data-reveal="wipe"
+              data-lk-ruled-media=""
               className="lk-zoom relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl md:h-[104px] md:w-[104px] lg:h-[120px] lg:w-[120px]"
             >
               <Image
@@ -82,7 +83,7 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3', showBr
           text
         )
         return (
-          <li key={row.key} className="border-b border-lake-line">
+          <li key={row.key} data-lk-ruled-item="" className="border-b border-lake-line">
             {row.href ? (
               <div className="py-6">
                 <a

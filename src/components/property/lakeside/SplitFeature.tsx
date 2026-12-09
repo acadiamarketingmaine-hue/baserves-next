@@ -28,9 +28,9 @@ export default function SplitFeature({
   children,
 }: SplitFeatureProps) {
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <div data-lk-split="" className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
       {photo && (
-        <div data-reveal="fade" className={`relative aspect-[4/3] overflow-hidden rounded-md ${reverse ? 'lg:order-2' : ''}`}>
+        <div data-reveal="fade" data-lk-split-photo="" className={`relative aspect-[4/3] overflow-hidden rounded-md ${reverse ? 'lg:order-2' : ''}`}>
           <Image
             src={photo.src}
             alt={photo.alt}
@@ -41,11 +41,16 @@ export default function SplitFeature({
           />
         </div>
       )}
-      <div data-reveal="up">
+      <div data-reveal="up" data-lk-split-copy="">
         {eyebrow && <Eyebrow label={eyebrow} rule={eyebrowRule} className="mb-4" />}
-        <h2 className={`${h2} text-lake-ink`}>{heading}</h2>
-        {paragraphs.map((p) => (
-          <p key={p} className={`${body} mt-5`}>
+        <h2 data-lk-split-heading="" className={`${h2} text-lake-ink`}>{heading}</h2>
+        {paragraphs.map((p, idx) => (
+          <p
+            key={p}
+            data-lk-split-lead={idx === 0 ? '' : undefined}
+            data-lk-split-body={idx > 0 ? '' : undefined}
+            className={`${body} mt-5`}
+          >
             {p}
           </p>
         ))}

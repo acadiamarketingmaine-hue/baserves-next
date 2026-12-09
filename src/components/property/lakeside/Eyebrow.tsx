@@ -20,9 +20,9 @@ export default function Eyebrow({ label, tone = 'ember', rule = false, className
   const color = tone === 'ember' ? 'text-lake-ember' : 'text-lake-ember-light'
   const ruleColor = tone === 'ember' ? 'bg-lake-ember' : 'bg-lake-ember-light'
   return (
-    <div className={className}>
-      {rule && <span aria-hidden="true" className={`mb-3 block h-[2px] w-8 ${ruleColor}`} />}
-      <p className={`${eyebrowClass} ${color}`}>{label}</p>
+    <div data-lk-eyebrow="" data-lk-eyebrow-tone={tone} className={className}>
+      {rule && <span data-lk-eyebrow-rule="" aria-hidden="true" className={`mb-3 block h-[2px] w-8 ${ruleColor}`} />}
+      <p data-lk-eyebrow-label="" className={`${eyebrowClass} ${color}`}>{label}</p>
     </div>
   )
 }

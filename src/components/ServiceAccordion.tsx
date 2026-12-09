@@ -176,22 +176,24 @@ export default function ServiceAccordion({
 
   if (architectural) {
     return (
-      <div className="border-t border-lake-line">
+      <div data-ba-svc-acc="architectural" className="border-t border-lake-line">
         {contractGroups.map((group) => (
-          <div key={group.id} className="border-b border-lake-line bg-white">
+          <div key={group.id} data-ba-svc-group="" data-open={openGroup === group.id ? 'true' : 'false'} className="border-b border-lake-line bg-white">
             {/* Group header */}
             <button
               onClick={() => setOpenGroup(openGroup === group.id ? null : group.id)}
               aria-expanded={openGroup === group.id}
+              data-ba-svc-group-btn=""
               className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:bg-[#f7f5f0]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
             >
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#163822] sm:w-[175px] sm:shrink-0">
+              <div data-ba-svc-group-meta="" className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-5">
+                <span data-ba-svc-badge="" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#163822] sm:w-[175px] sm:shrink-0">
                   {group.badge}
                 </span>
-                <span className="font-lake-serif text-[20px] leading-snug text-lake-ink">{group.label}</span>
+                <span data-ba-svc-label="" className="font-lake-serif text-[20px] leading-snug text-lake-ink">{group.label}</span>
               </div>
               <svg
+                data-ba-svc-chevron=""
                 className={`h-5 w-5 shrink-0 text-[#163822] transition-transform duration-300 ${openGroup === group.id ? 'rotate-180' : ''}`}
                 fill="none"
                 stroke="currentColor"
@@ -203,28 +205,31 @@ export default function ServiceAccordion({
 
             {/* Group content */}
             <div className={`transition-all duration-500 ease-in-out ${openGroup === group.id ? 'max-h-[4000px] opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
-              <div className="pb-6 pt-1 space-y-3">
+              <div data-ba-svc-group-body="" className="pb-6 pt-1 space-y-3">
                 {group.contracts.map((contract) => (
-                  <div key={contract.name} className="border border-lake-line bg-white">
+                  <div key={contract.name} data-ba-svc-contract="" data-open={openContract === contract.name ? 'true' : 'false'} className="border border-lake-line bg-white">
                     {/* Contract header */}
                     <button
                       onClick={() => setOpenContract(openContract === contract.name ? null : contract.name)}
                       aria-expanded={openContract === contract.name}
+                      data-ba-svc-contract-btn=""
                       className="flex min-h-[52px] w-full items-center justify-between gap-4 bg-[#f7f5f0]/70 px-5 py-3.5 text-left transition-colors hover:bg-[#f7f5f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
                     >
                       <div className="text-left">
-                        <div className="text-[15px] font-semibold text-lake-ink">{contract.name}</div>
-                        <div className="text-xs text-lake-mute">{contract.location} — {contract.stats}</div>
+                        <div data-ba-svc-contract-name="" className="text-[15px] font-semibold text-lake-ink">{contract.name}</div>
+                        <div data-ba-svc-contract-meta="" className="text-xs text-lake-mute">{contract.location} — {contract.stats}</div>
                       </div>
                       <div className="flex items-center gap-3 shrink-0">
                         <Link
                           href={contract.href}
                           onClick={(e) => e.stopPropagation()}
+                          data-ba-svc-view-link=""
                           className="hidden text-xs font-semibold uppercase tracking-[0.08em] text-[#163822] hover:underline sm:block"
                         >
                           View Page
                         </Link>
                         <svg
+                          data-ba-svc-chevron=""
                           className={`h-4 w-4 text-[#163822] transition-transform duration-300 ${openContract === contract.name ? 'rotate-180' : ''}`}
                           fill="none"
                           stroke="currentColor"
@@ -237,13 +242,13 @@ export default function ServiceAccordion({
 
                     {/* Contract scope */}
                     <div className={`transition-all duration-400 ease-in-out ${openContract === contract.name ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
-                      <div className={`grid gap-5 border-t border-lake-line p-5 ${compact ? 'grid-cols-1 sm:grid-cols-2' : 'sm:grid-cols-2'}`}>
+                      <div data-ba-svc-scope="" className={`grid gap-5 border-t border-lake-line p-5 ${compact ? 'grid-cols-1 sm:grid-cols-2' : 'sm:grid-cols-2'}`}>
                         {contract.scope.map((cat) => (
                           <div key={cat.title}>
-                            <h3 className="mb-2 text-sm font-semibold text-lake-ink">{cat.title}</h3>
+                            <h3 data-ba-svc-scope-title="" className="mb-2 text-sm font-semibold text-lake-ink">{cat.title}</h3>
                             <ul className="space-y-1.5">
                               {cat.items.map((item, itemIndex) => (
-                                <li key={`${cat.title}-${itemIndex}`} className="flex items-start text-xs leading-relaxed text-lake-mute">
+                                <li key={`${cat.title}-${itemIndex}`} data-ba-svc-scope-item="" className="flex items-start text-xs leading-relaxed text-lake-mute">
                                   <svg className="mr-1.5 mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#163822]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                   </svg>
@@ -270,48 +275,51 @@ export default function ServiceAccordion({
   }
 
   return (
-    <div className="space-y-3">
+    <div data-ba-svc-acc="default" className="space-y-3">
       {contractGroups.map((group) => (
-        <div key={group.id} className={`border rounded-2xl overflow-hidden bg-white ${lake ? 'border-lake-line' : 'border-gray-200'}`}>
+        <div key={group.id} data-ba-svc-group="" data-open={openGroup === group.id ? 'true' : 'false'} className={`border rounded-2xl overflow-hidden bg-white ${lake ? 'border-lake-line' : 'border-gray-200'}`}>
           {/* Group header */}
           <button
             onClick={() => setOpenGroup(openGroup === group.id ? null : group.id)}
             aria-expanded={openGroup === group.id}
+            data-ba-svc-group-btn=""
             className={`w-full flex items-center justify-between px-6 py-4 transition-colors ${lake ? 'hover:bg-lake-paper' : 'hover:bg-gray-50'}`}
           >
-            <div className="flex items-center gap-3">
-              <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${lake ? 'border border-lake-line bg-lake-tint text-lake-ink' : group.badgeColor}`}>{group.badge}</span>
-              <span className={`text-left ${lake ? 'font-lake-serif text-[18px] text-lake-ink' : 'font-bold text-gray-900'}`}>{group.label}</span>
+            <div data-ba-svc-group-meta="" className="flex items-center gap-3">
+              <span data-ba-svc-badge="" className={`text-xs font-bold px-2.5 py-1 rounded-full ${lake ? 'border border-lake-line bg-lake-tint text-lake-ink' : group.badgeColor}`}>{group.badge}</span>
+              <span data-ba-svc-label="" className={`text-left ${lake ? 'font-lake-serif text-[18px] text-lake-ink' : 'font-bold text-gray-900'}`}>{group.label}</span>
             </div>
-            <svg className={`w-5 h-5 transition-transform duration-300 ${openGroup === group.id ? 'rotate-180' : ''} ${lake ? 'text-lake-moss' : 'text-gray-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg data-ba-svc-chevron="" className={`w-5 h-5 transition-transform duration-300 ${openGroup === group.id ? 'rotate-180' : ''} ${lake ? 'text-lake-moss' : 'text-gray-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>
 
           {/* Group content */}
           <div className={`transition-all duration-500 ease-in-out ${openGroup === group.id ? 'max-h-[4000px] opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
-            <div className="px-6 pb-6 space-y-4">
+            <div data-ba-svc-group-body="" className="px-6 pb-6 space-y-4">
               {group.contracts.map((contract) => (
-                <div key={contract.name} className={`border rounded-xl overflow-hidden ${lake ? 'border-lake-line' : 'border-gray-100'}`}>
+                <div key={contract.name} data-ba-svc-contract="" data-open={openContract === contract.name ? 'true' : 'false'} className={`border rounded-xl overflow-hidden ${lake ? 'border-lake-line' : 'border-gray-100'}`}>
                   {/* Contract header */}
                   <button
                     onClick={() => setOpenContract(openContract === contract.name ? null : contract.name)}
                     aria-expanded={openContract === contract.name}
+                    data-ba-svc-contract-btn=""
                     className={`w-full flex items-center justify-between px-5 py-3.5 transition-colors ${lake ? 'bg-lake-paper hover:bg-lake-tint' : 'bg-gray-50 hover:bg-gray-100'}`}
                   >
                     <div className="text-left">
-                      <div className={`font-semibold text-sm ${lake ? 'text-lake-ink' : 'text-gray-900'}`}>{contract.name}</div>
-                      <div className={`text-xs ${lake ? 'text-lake-mute' : 'text-gray-500'}`}>{contract.location} — {contract.stats}</div>
+                      <div data-ba-svc-contract-name="" className={`font-semibold text-sm ${lake ? 'text-lake-ink' : 'text-gray-900'}`}>{contract.name}</div>
+                      <div data-ba-svc-contract-meta="" className={`text-xs ${lake ? 'text-lake-mute' : 'text-gray-500'}`}>{contract.location} — {contract.stats}</div>
                     </div>
                     <div className="flex items-center gap-2">
                       <Link
                         href={contract.href}
                         onClick={(e) => e.stopPropagation()}
+                        data-ba-svc-view-link=""
                         className={`text-xs font-semibold hover:underline hidden sm:block ${lake ? 'text-lake-spruce' : 'text-forest-DEFAULT'}`}
                       >
                         View Page
                       </Link>
-                      <svg className={`w-4 h-4 transition-transform duration-300 ${openContract === contract.name ? 'rotate-180' : ''} ${lake ? 'text-lake-moss' : 'text-gray-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg data-ba-svc-chevron="" className={`w-4 h-4 transition-transform duration-300 ${openContract === contract.name ? 'rotate-180' : ''} ${lake ? 'text-lake-moss' : 'text-gray-500'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
                     </div>
@@ -319,13 +327,13 @@ export default function ServiceAccordion({
 
                   {/* Contract scope */}
                   <div className={`transition-all duration-400 ease-in-out ${openContract === contract.name ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
-                    <div className={`p-5 grid gap-4 ${compact ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
+                    <div data-ba-svc-scope="" className={`p-5 grid gap-4 ${compact ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
                       {contract.scope.map((cat) => (
                         <div key={cat.title}>
-                          <h3 className={`font-semibold text-sm mb-2 ${lake ? 'text-lake-ink' : 'text-gray-900'}`}>{cat.title}</h3>
+                          <h3 data-ba-svc-scope-title="" className={`font-semibold text-sm mb-2 ${lake ? 'text-lake-ink' : 'text-gray-900'}`}>{cat.title}</h3>
                           <ul className="space-y-1.5">
                             {cat.items.map((item, itemIndex) => (
-                              <li key={`${cat.title}-${itemIndex}`} className={`flex items-start text-xs ${lake ? 'text-lake-mute' : 'text-gray-600'}`}>
+                              <li key={`${cat.title}-${itemIndex}`} data-ba-svc-scope-item="" className={`flex items-start text-xs ${lake ? 'text-lake-mute' : 'text-gray-600'}`}>
                                 <svg className={`w-3.5 h-3.5 mr-1.5 mt-0.5 flex-shrink-0 ${lake ? 'text-lake-spruce' : 'text-green-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                 </svg>

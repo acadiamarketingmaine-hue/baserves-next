@@ -41,27 +41,29 @@ const sizes = {
 /** A row of photo cards: photo, serif title, one sentence, "Learn more". */
 export default function CardRow({ items, columns = 3, shape = 'tall', showBridge = true }: CardRowProps) {
   return (
-    <ul className={`grid gap-x-6 gap-y-12 ${cols[columns]}`}>
+    <ul data-lk-card-row="" data-lk-card-cols={String(columns)} className={`grid gap-x-6 gap-y-12 ${cols[columns]}`}>
       {items.map((item) => (
-        <li key={item.key} data-reveal="card" className="lk-card flex flex-col">
+        <li key={item.key} data-reveal="card" data-lk-card-item={item.photo ? 'photo' : 'text'} className="lk-card flex flex-col">
           {item.photo && (
             <div
               data-reveal="wipe"
+              data-lk-card-media=""
               className={`lk-zoom relative overflow-hidden rounded-md ${shape === 'tall' ? 'aspect-[350/240] md:aspect-[4/5]' : 'aspect-[3/2]'}`}
             >
               <Image src={item.photo.src} alt={item.photo.alt} fill loading="eager" sizes={sizes[columns]} className="object-cover" />
             </div>
           )}
-          {item.meta && <p className={`${eyebrowClass} mt-6 text-lake-moss`}>{item.meta}</p>}
+          {item.meta && <p data-lk-card-meta="" className={`${eyebrowClass} mt-6 text-lake-moss`}>{item.meta}</p>}
           {item.title && (
-            <h3 className={`${h3} ${item.meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>{item.title}</h3>
+            <h3 data-lk-card-title="" className={`${h3} ${item.meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>{item.title}</h3>
           )}
-          {item.body && <p className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{item.body}</p>}
+          {item.body && <p data-lk-card-body="" className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{item.body}</p>}
           {showBridge && item.title && typeof item.body === 'string' && item.body.length >= 180 ? <SectionBridge heading={item.title} /> : null}
           {item.href && (
             <a
               href={item.href}
               {...externalProps(item.href)}
+              data-lk-card-link=""
               className="mt-3 inline-flex min-h-[44px] w-fit items-center gap-1.5 text-[15px] font-medium text-lake-ink hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
             >
               {item.linkLabel ?? 'Learn more'}

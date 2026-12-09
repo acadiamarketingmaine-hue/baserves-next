@@ -31,14 +31,15 @@ export default function SectionHeader({
     <>
       <div
         data-reveal="up"
+        data-lk-section-header={split ? 'split' : 'stack'}
         className={`${split ? 'lg:flex lg:items-end lg:justify-between lg:gap-16' : ''} mb-8 md:mb-12 ${className}`}
       >
-        <div>
+        <div data-lk-section-title-group="">
           {eyebrow && <Eyebrow label={eyebrow} rule={eyebrowRule} className="mb-4" />}
-          <h2 className={`${h2} text-lake-ink`}>{heading}</h2>
+          <h2 data-lk-section-heading="" className={`${h2} text-lake-ink`}>{heading}</h2>
         </div>
         {intro && (
-          <p className={`${body} mt-4 ${split ? 'max-w-[440px] lg:mt-0 lg:pb-2' : 'max-w-[720px] md:mt-6'}`}>{intro}</p>
+          <p data-lk-section-intro="" className={`${body} mt-4 ${split ? 'max-w-[440px] lg:mt-0 lg:pb-2' : 'max-w-[720px] md:mt-6'}`}>{intro}</p>
         )}
       </div>
       {showBridge && needsBridge ? <SectionBridge heading={heading} /> : null}
