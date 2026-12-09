@@ -976,3 +976,159 @@ html[data-ba-v2="1"] .psw-grid > .psw-tile:nth-child(2) > span:first-child {
   letter-spacing: 0.04em;
   font-size: 12px !important;
 }
+
+/* Chat assistant (AssistantChat.tsx / AssistantPanel.tsx), collection design
+   only: the dialog family's ink header with the gold rule, square panel,
+   square bubbles, input and send, a square ink launcher. Same text and
+   controls. */
+html[data-ba-v2="1"] [data-chat='launcher'] {
+  border-radius: 0;
+  width: 52px;
+  height: 52px;
+  background: #1c2520;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+html[data-ba-v2="1"] [data-chat='launcher']:hover {
+  border-color: #c9a227;
+}
+html[data-ba-v2="1"] [data-chat='launcher']:focus-visible {
+  outline-color: #c9a227;
+}
+html[data-ba-v2="1"] [data-chat='hint'] {
+  border-radius: 0;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+html[data-ba-v2="1"] [data-chat='panel'] {
+  border-radius: 0;
+  border: 0;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+}
+html[data-ba-v2="1"] [data-chat='head'] {
+  background: #1c2520;
+  border-bottom: 3px solid #c9a227;
+  padding: 14px 12px 14px 18px;
+}
+html[data-ba-v2="1"] [data-chat='head'] #assistant-panel-title {
+  font-family: var(--font-lake-serif, Georgia), Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: #fff;
+}
+html[data-ba-v2="1"] [data-chat='head'] #assistant-panel-title + p {
+  color: #e2c25a;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+html[data-ba-v2="1"] [data-chat='close'] {
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  width: 40px;
+  height: 40px;
+  margin-right: 0;
+  color: #fff;
+}
+html[data-ba-v2="1"] [data-chat='close']:hover {
+  background: #fff;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-chat='note'] {
+  background: #f4f1ea;
+  border-color: #d8d1c2;
+  color: #5a625b;
+  padding: 10px 18px;
+}
+html[data-ba-v2="1"] [data-chat='bot'],
+html[data-ba-v2="1"] [data-chat='user'] {
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 10px 12px;
+}
+html[data-ba-v2="1"] [data-chat='bot'] {
+  background: #f4f1ea;
+  color: #1c2520;
+  border-left: 2px solid #c9a227;
+}
+html[data-ba-v2="1"] [data-chat='user'] {
+  background: #1c2520;
+  color: #fff;
+}
+html[data-ba-v2="1"] [data-chat='input'] {
+  border-radius: 0;
+  border-color: #d8d1c2;
+}
+html[data-ba-v2="1"] [data-chat='input']:focus {
+  border-color: #1c2520;
+}
+html[data-ba-v2="1"] [data-chat='send'] {
+  border-radius: 0;
+  background: #c9a227;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-chat='send']:hover {
+  background: #dcb83a;
+}
+html[data-ba-v2="1"] [data-chat='tour-card'] {
+  border-radius: 0;
+  border-top: 3px solid #c9a227;
+}
+html[data-ba-v2="1"] [data-chat='tour-mark'] {
+  border-radius: 0;
+  background: #1c2520;
+  color: #e2c25a;
+}
+html[data-ba-v2="1"] [data-chat='tour-card'] h3 {
+  font-family: var(--font-lake-serif, Georgia), Georgia, serif;
+  font-weight: 400;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-chat='primary'],
+html[data-ba-v2="1"] [data-chat='secondary'] {
+  border-radius: 0;
+  min-height: 48px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+html[data-ba-v2="1"] [data-chat='primary'] {
+  background: #c9a227;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-chat='primary']:hover {
+  background: #dcb83a;
+}
+html[data-ba-v2="1"] [data-chat='secondary'] {
+  background: transparent;
+  border: 1px solid #1c2520;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-chat='tour-bar'] {
+  background: #1c2520;
+  color: #fff;
+  border-bottom: 3px solid #c9a227;
+}
+html[data-ba-v2="1"] [data-chat='tour-bar'] span {
+  color: #fff;
+}
+html[data-ba-v2="1"] [data-chat='tour-bar'] > div:first-child > span:first-child {
+  color: #e2c25a;
+}
+html[data-ba-v2="1"] [data-chat='tour-bar'] button {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+html[data-ba-v2="1"] [data-chat='tour-bar'] button:hover {
+  border-color: #fff;
+  background: transparent;
+}

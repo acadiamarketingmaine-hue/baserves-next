@@ -51,7 +51,7 @@ export default function AssistantChat() {
 
       <div className="flex items-center gap-3">
         {!open && (
-          <span className="hidden rounded-full bg-white/95 px-4 py-2 text-sm font-medium text-lake-ink shadow-sm md:inline-flex">
+          <span data-chat="hint" className="hidden rounded-full bg-white/95 px-4 py-2 text-sm font-medium text-lake-ink shadow-sm md:inline-flex">
             Questions? Ask us
           </span>
         )}
@@ -61,6 +61,7 @@ export default function AssistantChat() {
           aria-label={open ? 'Close chat' : 'Open chat'}
           aria-haspopup="dialog"
           aria-expanded={open}
+          data-chat="launcher"
           className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-lake-spruce text-lake-paper shadow-[0_10px_24px_-8px_rgba(20,30,24,0.55)] transition-[box-shadow,transform] duration-200 [@media(hover:hover)]:hover:shadow-[0_14px_28px_-8px_rgba(20,30,24,0.6)] motion-safe:[@media(hover:hover)]:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
         >
           <ChatBubbleIcon className="h-6 w-6" />

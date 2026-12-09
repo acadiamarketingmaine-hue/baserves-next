@@ -269,17 +269,17 @@ export default function AssistantPanel({
       {/* Sound choice overlay — shown before tour starts */}
       {tourChoosing && (
         <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="animate-assistant-fade mx-4 max-w-sm rounded-2xl bg-white p-8 text-center shadow-2xl">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-lake-spruce text-lake-paper">
+          <div data-chat="tour-card" className="animate-assistant-fade mx-4 max-w-sm rounded-2xl bg-white p-8 text-center shadow-2xl">
+            <div data-chat="tour-mark" className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-lake-spruce text-lake-paper">
               <PinIcon className="h-7 w-7" />
             </div>
             <h3 className="mb-2 text-xl font-bold text-gray-900">Ready for the tour</h3>
             <p className="mb-6 text-sm text-gray-600">How would you like to experience it?</p>
             <div className="flex flex-col gap-3">
-              <button onClick={() => beginTourLoop(true)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-lake-spruce px-6 py-3 font-semibold text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce">
+              <button data-chat="primary" onClick={() => beginTourLoop(true)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-lake-spruce px-6 py-3 font-semibold text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce">
                 <SpeakerOnIcon className="h-5 w-5" /> Tour with sound
               </button>
-              <button onClick={() => beginTourLoop(false)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gray-100 px-6 py-3 font-semibold text-gray-900 transition-colors hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce">
+              <button data-chat="secondary" onClick={() => beginTourLoop(false)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gray-100 px-6 py-3 font-semibold text-gray-900 transition-colors hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce">
                 <SpeakerOffIcon className="h-5 w-5" /> Tour without sound
               </button>
               <button onClick={() => { setTourChoosing(false); closeTourMap(); setTouring(false) }} className="mt-1 min-h-[44px] text-sm text-gray-500 hover:text-gray-600">
@@ -292,7 +292,7 @@ export default function AssistantPanel({
 
       {/* Tour controls bar — shown during tour */}
       {touring && !tourChoosing && (
-        <div className="animate-assistant-fade fixed left-0 right-0 top-0 z-[10000] flex items-center justify-between bg-white/95 px-3 py-2 text-gray-900 shadow-md backdrop-blur-sm md:px-6 md:py-3">
+        <div data-chat="tour-bar" className="animate-assistant-fade fixed left-0 right-0 top-0 z-[10000] flex items-center justify-between bg-white/95 px-3 py-2 text-gray-900 shadow-md backdrop-blur-sm md:px-6 md:py-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="whitespace-nowrap text-sm font-bold text-lake-spruce md:text-base">{tourIndex + 1}/{tourStops.length}</span>
             <span className="truncate text-xs text-gray-600 md:text-sm">{tourStops[tourIndex]?.name}</span>
@@ -317,25 +317,26 @@ export default function AssistantPanel({
         role="dialog"
         aria-modal="true"
         aria-labelledby="assistant-panel-title"
+        data-chat="panel"
         className={`animate-assistant-fade mb-2 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl ${touring ? 'w-72 sm:w-80' : 'w-80 sm:w-96'}`}
       >
-        <div className="flex items-center justify-between bg-lake-spruce px-4 py-3">
+        <div data-chat="head" className="flex items-center justify-between bg-lake-spruce px-4 py-3">
           <div>
             <p id="assistant-panel-title" className="text-sm font-semibold text-lake-paper">BA Services</p>
             <p className="text-xs text-lake-paper/70">Trip planning assistant</p>
           </div>
-          <button ref={closeBtnRef} onClick={onClose} aria-label="Close chat" className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-lake-paper/80 transition-colors hover:text-lake-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <button ref={closeBtnRef} data-chat="close" onClick={onClose} aria-label="Close chat" className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-lake-paper/80 transition-colors hover:text-lake-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             <CloseIcon className="h-5 w-5" />
           </button>
         </div>
-        <p className="border-b border-gray-100 bg-gray-50 px-4 py-2 text-xs text-gray-500">
+        <p data-chat="note" className="border-b border-gray-100 bg-gray-50 px-4 py-2 text-xs text-gray-500">
           Automated assistant. For bookings or anything urgent, call{' '}
           <a href="tel:+12073077903" className="font-medium underline hover:text-gray-700">(207) 307-7903</a>.
         </p>
         <div className={`space-y-3 overflow-y-auto p-4 ${touring ? 'max-h-40 md:max-h-56' : 'max-h-72'}`} id="assistant-messages">
           {messages.map((msg, i) => (
             <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${msg.role === 'user' ? 'rounded-br-md bg-lake-spruce text-lake-paper' : 'rounded-bl-md bg-gray-100 text-gray-800'}`}>
+              <div data-chat={msg.role === 'user' ? 'user' : 'bot'} className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${msg.role === 'user' ? 'rounded-br-md bg-lake-spruce text-lake-paper' : 'rounded-bl-md bg-gray-100 text-gray-800'}`}>
                 {i === 0 && msg.role === 'assistant' ? (
                   <span>{GREETING} Would you like to <button onClick={startTour} className="font-semibold text-lake-spruce underline hover:text-lake-spruce-dark">tour our properties</button>?</span>
                 ) : linkify(msg.text)}
@@ -344,7 +345,7 @@ export default function AssistantPanel({
           ))}
           {isTyping && (
             <div className="flex justify-start">
-              <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-gray-100 px-3 py-2">
+              <div data-chat="bot" className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-gray-100 px-3 py-2">
                 <span className="h-2 w-2 animate-bounce rounded-full bg-gray-400" style={{ animationDelay: '0ms' }} />
                 <span className="h-2 w-2 animate-bounce rounded-full bg-gray-400" style={{ animationDelay: '150ms' }} />
                 <span className="h-2 w-2 animate-bounce rounded-full bg-gray-400" style={{ animationDelay: '300ms' }} />
@@ -355,8 +356,8 @@ export default function AssistantPanel({
         <div className="border-t border-gray-100 p-3">
           <form onSubmit={async (e) => { e.preventDefault(); if (!input.trim() || isTyping) return; await sendMessage(input) }}>
             <div className="flex gap-2">
-              <input ref={inputRef} type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type a message..." aria-label="Message" className="min-h-[44px] flex-1 rounded-full border border-gray-200 px-3 py-2 text-sm focus:border-lake-spruce focus:outline-none focus:ring-2 focus:ring-lake-spruce/30" />
-              <button type="submit" disabled={isTyping} aria-label="Send message" className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-lake-spruce text-lake-paper transition-colors hover:bg-lake-spruce-dark disabled:opacity-50">
+              <input ref={inputRef} type="text" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type a message..." aria-label="Message" data-chat="input" className="min-h-[44px] flex-1 rounded-full border border-gray-200 px-3 py-2 text-sm focus:border-lake-spruce focus:outline-none focus:ring-2 focus:ring-lake-spruce/30" />
+              <button type="submit" disabled={isTyping} aria-label="Send message" data-chat="send" className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-lake-spruce text-lake-paper transition-colors hover:bg-lake-spruce-dark disabled:opacity-50">
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
               </button>
             </div>
