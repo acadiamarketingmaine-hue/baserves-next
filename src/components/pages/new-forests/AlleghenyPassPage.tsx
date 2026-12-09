@@ -5,9 +5,10 @@ import CollectionBand from '@/components/collection/CollectionBand'
 import UtilityLinks from '@/components/collection/UtilityLinks'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { alleghenyDayUsePass as pass, PASS_PATH } from '@/content/defaults/allegheny-day-use-pass'
+import { PHOTO_CREDITS } from '@/content/defaults/allegheny-photos'
 import { LakesideShell, externalProps, pillPrimary } from '@/components/property/lakeside'
 import { ALLEGHENY_BRAND, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
-import { WidgetTapTargets, CenterHero, CenterIntro, PhotoMosaic } from './model-layout'
+import { PhotoCreditLine, WidgetTapTargets, CenterHero, CenterIntro, PhotoMosaic } from './model-layout'
 
 const HUB = '/allegheny-national-forest'
 
@@ -82,6 +83,7 @@ export default function AlleghenyPassPage() {
         </CenterIntro>
 
         <PhotoMosaic photos={pass.mosaic} />
+        <PhotoCreditLine credits={PHOTO_CREDITS} />
       </LakesideShell>
 
       <UtilityLinks />

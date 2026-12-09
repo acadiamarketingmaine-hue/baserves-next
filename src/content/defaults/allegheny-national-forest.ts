@@ -1,4 +1,5 @@
 import type { PropertyContent } from '../types'
+import { PHOTOS } from './allegheny-photos'
 
 /**
  * Allegheny National Forest hub, Pennsylvania.
@@ -28,10 +29,7 @@ export const alleghenyNationalForest: PropertyContent = {
     description:
       'Campgrounds, cabins, and boat launches in the Allegheny National Forest, Pennsylvania. BA Services begins concession operations January 1, 2027.',
   },
-  hero: {
-    src: '/images/allegheny/willow-bay-boats.jpg',
-    alt: 'Fishing boats on the water at Willow Bay under a sky of scattered clouds',
-  },
+  hero: PHOTOS.hero,
   gallery: [],
   paragraphs: [
     'The Allegheny National Forest is in the northwest corner of Pennsylvania. It was established in 1923, covers more than half a million acres, and carries the Forest Service motto "Land of Many Uses."',
@@ -124,7 +122,7 @@ export const alleghenyNationalForest: PropertyContent = {
           meta: 'Kinzua Bay',
           body: 'On the western shore of Kinzua Bay, with electric, full-hookup and tent sites, flush toilets, hot showers, a dump station, a swimming beach and picnic area, and a concrete boat launch.',
           href: 'https://www.recreation.gov/camping/campgrounds/232065',
-          photo: { src: '/images/allegheny/kiasutha-beach.jpg', alt: 'A stone-walled path under trees leading toward the beach at Kiasutha Recreation Area' },
+          photo: PHOTOS.kiasutha,
         },
         {
           key: 'loleta',
@@ -132,7 +130,7 @@ export const alleghenyNationalForest: PropertyContent = {
           meta: 'Near Marienville',
           body: 'About six miles south of Marienville, built around an old mill pond with swimming beaches. There are two camping loops, two group areas that must be reserved, and a beach bathhouse with flush toilets and hot showers. Millstone Creek has trout fishing, and the Clarion River is about four miles south.',
           href: 'https://www.recreation.gov/camping/campgrounds/232005',
-          photo: { src: '/images/allegheny/loleta-pavilion.jpg', alt: 'A shingled picnic pavilion with tables at Loleta Recreation Area' },
+          photo: PHOTOS.loleta,
         },
         {
           key: 'red-bridge',
@@ -148,7 +146,7 @@ export const alleghenyNationalForest: PropertyContent = {
           meta: 'Ridge top',
           body: 'A tree-shaded ridge-top campground about three miles east of the Allegheny Reservoir, with hand-pumped water and vault toilets. The Tracy Ridge Hiking Trail System links to the North Country National Scenic Trail and makes an 8.7-mile loop possible. Part of the season is reservable.',
           href: 'https://www.recreation.gov/camping/campgrounds/232126',
-          photo: { src: '/images/allegheny/tracy-ridge-entrance.jpg', alt: 'The Tracy Ridge Recreation Area entrance sign beside a forest road' },
+          photo: PHOTOS.tracy,
         },
         {
           key: 'willow-bay',
@@ -156,7 +154,7 @@ export const alleghenyNationalForest: PropertyContent = {
           meta: 'Allegheny Reservoir',
           body: 'On the south shore of Willow Bay, about 15 miles west of Bradford, with electric sites, hot showers, flush and vault toilets, a dump station, a concrete boat launch with a courtesy dock, and 13 rustic cabins.',
           href: 'https://www.recreation.gov/camping/campgrounds/232127',
-          photo: { src: '/images/allegheny/willow-bay-cabin.jpg', alt: 'A log cabin with a covered porch and picnic table under fall leaves at Willow Bay' },
+          photo: PHOTOS.willow,
         },
       ],
     },

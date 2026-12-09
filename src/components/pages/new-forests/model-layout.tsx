@@ -15,6 +15,31 @@ import { externalProps, frame, pillLight, pillPrimary } from '@/components/prope
 const h2c = 'font-lake-serif text-[34px] leading-[1.08] tracking-[-0.01em] text-lake-ink md:text-[48px]'
 const copy = 'text-[16px] leading-[1.7] text-lake-mute md:text-[17px]'
 
+/**
+ * A photo that fills its (relative) parent. Photos served from this site's own
+ * files carry a srcSet, so the browser picks the width that is sharp at its
+ * size and pixel density; any other photo goes through next/image.
+ */
+function Pic({ photo, sizes, priority = false, className = 'object-cover' }: { photo: Photo; sizes: string; priority?: boolean; className?: string }) {
+  if (photo.srcSet) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={photo.src}
+        srcSet={photo.srcSet}
+        sizes={sizes}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        className={`absolute inset-0 h-full w-full ${className}`}
+      />
+    )
+  }
+  return <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className={className} />
+}
+
 function Button({ cta, light = false, className = '' }: { cta: Cta; light?: boolean; className?: string }) {
   const isHash = cta.url.startsWith('#')
   return (
@@ -34,7 +59,7 @@ export function CenterHero({ photo, title, cta, compact = false }: { photo: Phot
       }`}
     >
       <div data-lk-hero-img="" className="absolute inset-0 -z-10">
-        <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="object-cover" />
+        <Pic photo={photo} sizes="100vw" priority />
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/45" />
       <div className="mx-auto max-w-[920px]">
@@ -119,9 +144,12 @@ export function TileGrid({ id, heading, tiles }: { id?: string; heading: string;
             <article key={t.key} data-reveal="card" className="flex flex-col overflow-hidden rounded-md bg-white shadow-[0_10px_40px_-24px_rgba(0,0,0,0.35)]">
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-lake-paper">
                 {t.own ? (
-                  <Image src={t.photo.src} alt={t.photo.alt} fill unoptimized sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
+                  // The pass art is only 480px wide, so it is shown no larger than that.
+                  <div className="relative mx-auto h-full w-full max-w-[480px]">
+                    <Image src={t.photo.src} alt={t.photo.alt} fill unoptimized sizes="480px" className="object-contain" />
+                  </div>
                 ) : (
-                  <Image src={t.photo.src} alt={t.photo.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                  <Pic photo={t.photo} sizes="(min-width: 768px) 50vw, 100vw" />
                 )}
               </div>
               <div className="flex flex-1 flex-col items-center px-6 py-8 text-center md:px-10">
@@ -160,7 +188,7 @@ export function AnglePanel({ heading, text, items, cta, photo }: { heading: stri
         </div>
       </div>
       <div className="relative aspect-[4/3] w-full lg:aspect-auto lg:[clip-path:polygon(12%_0,100%_0,100%_100%,0_100%)]">
-        <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+        <Pic photo={photo} sizes="(min-width: 1024px) 55vw, 100vw" />
       </div>
     </section>
   )
@@ -170,7 +198,7 @@ export function AnglePanel({ heading, text, items, cta, photo }: { heading: stri
 export function FullImage({ photo }: { photo: Photo }) {
   return (
     <div data-reveal="fade" className="relative aspect-[3/2] w-full md:aspect-[16/7]">
-      <Image src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-cover" />
+      <Pic photo={photo} sizes="100vw" />
     </div>
   )
 }
@@ -180,7 +208,7 @@ export function CardOnPhoto({ heading, text, cta, photo }: { heading: string; te
   return (
     <section className="relative isolate md:flex md:min-h-[560px] md:items-center md:justify-end md:px-12 lg:px-24">
       <div className="relative aspect-[3/2] w-full md:absolute md:inset-0 md:-z-10 md:aspect-auto">
-        <Image src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-cover" />
+        <Pic photo={photo} sizes="100vw" />
       </div>
       <div data-reveal="up" className="bg-lake-tint px-5 py-12 md:my-16 md:max-w-[520px] md:rounded-md md:px-12 md:py-14 md:shadow-[0_20px_60px_-24px_rgba(0,0,0,0.5)]">
         <h2 className="font-lake-serif text-[32px] leading-[1.1] text-lake-ink md:text-[40px]">{heading}</h2>
@@ -237,7 +265,7 @@ export function RowSection({ id, heading, intro, rows, tinted = false }: { id: s
             <article key={r.key} data-reveal="card" className={`grid items-center gap-6 md:gap-10 ${r.photo ? 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]' : 'mx-auto max-w-[760px]'}`}>
               {r.photo && (
                 <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md">
-                  <Image src={r.photo.src} alt={r.photo.alt} fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
+                  <Pic photo={r.photo} sizes="(min-width: 768px) 42vw, 100vw" />
                 </div>
               )}
               <div>
@@ -264,7 +292,7 @@ export function PhotoMosaic({ photos }: { photos: Photo[] }) {
     <section aria-label="Photos of the Allegheny National Forest" className="grid grid-cols-2 gap-1 md:grid-cols-3">
       {photos.map((p, i) => (
         <div key={p.src} className={`relative overflow-hidden ${i % 3 === 2 ? 'col-span-2 aspect-[3/2] md:col-span-1 md:aspect-[4/3]' : 'aspect-[4/3]'}`}>
-          <Image src={p.src} alt={p.alt} fill sizes={i % 3 === 2 ? '100vw' : '50vw'} className="object-cover" />
+          <Pic photo={p} sizes={i % 3 === 2 ? '(min-width: 768px) 34vw, 100vw' : '(min-width: 768px) 34vw, 50vw'} />
         </div>
       ))}
     </section>
@@ -280,7 +308,33 @@ export function WidgetTapTargets() {
   return (
     <style>{`
       .psw-cookie .psw-ui { min-height: 44px; }
-      .psw-cookie a { display: inline-block; padding: 13px 2px; margin: -13px 0; }
+      .psw-cookie a { display: inline-block; padding: 14px 2px; margin: -14px 0; }
     `}</style>
+  )
+}
+
+/**
+ * The credit line for the real photographs on a page: who made each one, the
+ * license, and where it came from. It is part of the page, not hidden.
+ */
+export function PhotoCreditLine({ credits }: { credits: { what: string; by: string; license: string; source: string }[] }) {
+  return (
+    <section aria-label="Photo credits" className="bg-white py-8">
+      <div className={frame}>
+        <p className="mx-auto max-w-[920px] text-center text-[12px] leading-[1.7] text-lake-mute">
+          <span className="font-medium text-lake-ink">Photo credits.</span>{' '}
+          {credits.map((c, i) => (
+            <span key={c.source}>
+              {i > 0 && ' '}
+              <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-lake-ink">
+                {c.what}
+              </a>
+              : {c.by}, {c.license}.
+            </span>
+          ))}{' '}
+          Photos from Wikimedia Commons.
+        </p>
+      </div>
+    </section>
   )
 }

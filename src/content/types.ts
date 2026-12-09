@@ -17,6 +17,8 @@ export interface Photo {
   alt: string
   width?: number
   height?: number
+  /** Responsive file list ("url 800w, url 1600w") for photos served from this site's own files. */
+  srcSet?: string
 }
 
 /** A button or link: its words, its destination, and what kind of thing it is. */

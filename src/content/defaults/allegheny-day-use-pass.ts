@@ -1,4 +1,5 @@
 import type { Cta, Photo } from '../types'
+import { PHOTOS } from './allegheny-photos'
 
 /**
  * The 2027 Day Use Pass for the Allegheny National Forest.
@@ -47,10 +48,7 @@ export const alleghenyDayUsePass: {
     description:
       'Buy the 2027 Day Use Pass for the Allegheny National Forest online. $65 per pass, one vehicle, paid by card at checkout.',
   },
-  hero: {
-    src: '/images/allegheny/willow-bay-boats.jpg',
-    alt: 'Fishing boats on the water at Willow Bay under a sky of scattered clouds',
-  },
+  hero: PHOTOS.hero,
   art: {
     src: '/images/allegheny/allegheny-2027-day-use-pass.jpg',
     alt: 'The Allegheny Recreation Services 2027 Day Use Pass for the Allegheny National Forest',
@@ -77,10 +75,10 @@ export const alleghenyDayUsePass: {
   ],
   mosaic: [
     { src: '/images/allegheny/hearts-content-campsite.jpg', alt: 'A campsite with a picnic table among tall trees at Hearts Content Recreation Area' },
-    { src: '/images/allegheny/kiasutha-beach.jpg', alt: 'A stone-walled path under trees leading toward the beach at Kiasutha Recreation Area' },
+    PHOTOS.kiasutha,
     { src: '/images/allegheny/dewdrop-run.jpg', alt: 'Dewdrop Run flowing over rocks through woods at Dewdrop Recreation Area' },
-    { src: '/images/allegheny/loleta-pavilion.jpg', alt: 'A shingled picnic pavilion with tables at Loleta Recreation Area' },
-    { src: '/images/allegheny/tracy-ridge-entrance.jpg', alt: 'The Tracy Ridge Recreation Area entrance sign beside a forest road' },
+    PHOTOS.loleta,
+    PHOTOS.tracy,
     { src: '/images/allegheny/buckaloons-boat-launch.jpg', alt: 'A path leading down to the boat launch at Buckaloons Recreation Area' },
   ],
   buy: { label: 'Buy the 2027 Day Use Pass', url: PASS_CHECKOUT_URL, kind: 'external' },

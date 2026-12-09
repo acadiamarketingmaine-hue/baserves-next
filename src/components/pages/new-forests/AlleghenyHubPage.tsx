@@ -6,9 +6,10 @@ import { PageSchema } from '@/components/SchemaMarkup'
 import { recreationArea } from '@/lib/schema'
 import { alleghenyNationalForest as content } from '@/content/defaults/allegheny-national-forest'
 import { alleghenyDayUsePass as pass, PASS_PATH } from '@/content/defaults/allegheny-day-use-pass'
+import { PHOTOS, PHOTO_CREDITS } from '@/content/defaults/allegheny-photos'
 import { LakesideShell, SectionActions, frame, h3 } from '@/components/property/lakeside'
 import { ALLEGHENY_BRAND, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
-import { WidgetTapTargets, AnglePanel, CardOnPhoto, CenterHero, CenterIntro, FullImage, RowSection, SubNav, TileGrid, type Row, type Tile } from './model-layout'
+import { PhotoCreditLine, WidgetTapTargets, AnglePanel, CardOnPhoto, CenterHero, CenterIntro, FullImage, RowSection, SubNav, TileGrid, type Row, type Tile } from './model-layout'
 
 export const HUB_PATH = '/allegheny-national-forest'
 
@@ -95,16 +96,16 @@ export default function AlleghenyHubPage() {
           text={p1}
           items={content.features}
           cta={{ label: 'See the campgrounds', url: '#campgrounds', kind: 'internal' }}
-          photo={photoOf('kiasutha', 'areas')!}
+          photo={PHOTOS.angle}
         />
 
-        <FullImage photo={photoOf('red-bridge', 'areas')!} />
+        <FullImage photo={PHOTOS.full} />
 
         <CardOnPhoto
           heading={s.closingCta.heading!}
           text={`${p2} ${s.closingCta.intro}`}
           cta={recGov}
-          photo={photoOf('loleta', 'areas')!}
+          photo={PHOTOS.band}
         />
 
         <SubNav
@@ -143,6 +144,7 @@ export default function AlleghenyHubPage() {
             <SectionActions className="mt-8 md:mt-10" align="center" primary={content.ctas.forestService} />
           </div>
         </section>
+        <PhotoCreditLine credits={PHOTO_CREDITS} />
       </LakesideShell>
 
       <UtilityLinks />
