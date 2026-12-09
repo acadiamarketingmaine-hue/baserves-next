@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { locationsByState, searchIndex } from '@/components/Navigation'
@@ -25,6 +25,11 @@ for (const g of locationsByState) {
     placeByHref.set(l.href, { image: l.image, state: g.state })
     for (const c of l.children ?? []) placeByHref.set(c.href, { image: c.image, state: g.state })
   }
+}
+
+/** High-resolution full-bleed showcase overrides where the menu thumbnail is sub-HD (700px). */
+const SHOWCASE_IMAGE_OVERRIDE: Record<string, string> = {
+  '/hoosier-national-forest': '/images/indian-celina/fishing-pier.jpg',
 }
 
 function Arrow({ dir }: { dir: 'prev' | 'next' }) {
@@ -73,7 +78,7 @@ export function PropertySpotlights() {
           groupIndex,
           groupTitle: g.title,
           state: place?.state ?? '',
-          image: place?.image ?? '',
+          image: SHOWCASE_IMAGE_OVERRIDE[p.href] ?? place?.image ?? '',
           desc,
         })
       })
@@ -83,64 +88,49 @@ export function PropertySpotlights() {
   }, [])
 
   const [activeIndex, setActiveIndex] = useState(0)
-  const activeIndexRef = useRef(0)
-  const trackRef = useRef<HTMLUListElement>(null)
-  const programmaticUntilRef = useRef(0)
-
-  useEffect(() => {
-    activeIndexRef.current = activeIndex
-  }, [activeIndex])
-
-  useEffect(() => {
-    const onResize = () => {
-      const el = trackRef.current
-      if (!el) return
-      el.scrollTo({ left: activeIndexRef.current * el.clientWidth, behavior: 'auto' })
-    }
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
+  const touchStartXRef = useRef<number | null>(null)
+  const touchDeltaXRef = useRef(0)
 
   const goTo = useCallback(
     (index: number) => {
       if (!slides.length) return
       const target = ((index % slides.length) + slides.length) % slides.length
       setActiveIndex(target)
-      activeIndexRef.current = target
-      const el = trackRef.current
-      if (!el) return
-      programmaticUntilRef.current = Date.now() + 650
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      el.scrollTo({
-        left: target * el.clientWidth,
-        behavior: reduced ? 'auto' : 'smooth',
-      })
     },
     [slides.length],
   )
 
-  const handleScroll = useCallback(() => {
-    if (Date.now() < programmaticUntilRef.current) return
-    const el = trackRef.current
-    if (!el || !el.clientWidth) return
-    const nextIdx = Math.round(el.scrollLeft / el.clientWidth)
-    if (nextIdx >= 0 && nextIdx < slides.length && nextIdx !== activeIndexRef.current) {
-      activeIndexRef.current = nextIdx
-      setActiveIndex(nextIdx)
-    }
-  }, [slides.length])
+  const handleTouchStart = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = e.touches[0]?.clientX ?? null
+    touchDeltaXRef.current = 0
+  }, [])
+
+  const handleTouchMove = useCallback((e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current === null) return
+    const x = e.touches[0]?.clientX
+    if (typeof x === 'number') touchDeltaXRef.current = x - touchStartXRef.current
+  }, [])
+
+  const handleTouchEnd = useCallback(() => {
+    if (touchStartXRef.current === null) return
+    const delta = touchDeltaXRef.current
+    touchStartXRef.current = null
+    touchDeltaXRef.current = 0
+    if (delta < -48) goTo(activeIndex + 1)
+    else if (delta > 48) goTo(activeIndex - 1)
+  }, [activeIndex, goTo])
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLElement>) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault()
-        goTo(activeIndexRef.current + 1)
+        goTo(activeIndex + 1)
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault()
-        goTo(activeIndexRef.current - 1)
+        goTo(activeIndex - 1)
       }
     },
-    [goTo],
+    [activeIndex, goTo],
   )
 
   if (!slides.length) return null
@@ -156,20 +146,30 @@ export function PropertySpotlights() {
       onKeyDown={handleKeyDown}
       className="relative overflow-hidden bg-lake-ink text-white"
     >
-      {/* Top Bar: left-aligned H2 + uppercase underlined category tabs */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 pt-7 sm:pt-9 md:pt-12 lg:pt-14">
+      {/* Top Bar: left-aligned H2 + Interactive Map link (clear of StickyBooking and bottom Chat) + category tabs */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 pt-7 sm:pt-9 md:pt-11 xl:pt-14">
         <div className="mx-auto max-w-[1290px] px-6">
-          <h2
-            id="ba-v2-properties"
-            className="font-lake-serif text-[40px] font-normal leading-[42px] tracking-[-0.01em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] md:text-[45px] md:leading-[50px]"
-          >
-            Our Properties
-          </h2>
+          <div className="flex flex-wrap items-baseline gap-x-7 gap-y-1">
+            <h2
+              id="ba-v2-properties"
+              className="font-lake-serif text-[40px] font-normal leading-[42px] tracking-[-0.01em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] md:text-[45px] md:leading-[50px]"
+            >
+              Our Properties
+            </h2>
+            <a
+              href="#property-map-section"
+              className="pointer-events-auto group inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.1em] text-white/90 transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px]"
+            >
+              <span className="border-b-2 border-white/75 pb-1 transition-colors [@media(hover:hover)]:group-hover:border-[#c9a227]">
+                Interactive Map
+              </span>
+            </a>
+          </div>
 
           <div
             role="tablist"
             aria-label="Property categories"
-            className="pointer-events-auto mt-3 flex flex-wrap items-center gap-x-5 gap-y-0 sm:gap-x-7 md:mt-5 md:w-fit md:gap-x-9 md:border-b md:border-white/25"
+            className="pointer-events-auto mt-2 flex flex-wrap items-center gap-x-5 gap-y-0 sm:gap-x-7 md:mt-4 md:w-fit md:gap-x-9 md:border-b md:border-white/25"
           >
             {groupTabs.map((g, gi) => {
               const isActive = activeSlide.groupIndex === gi
@@ -183,7 +183,7 @@ export function PropertySpotlights() {
                   className={`inline-flex min-h-[44px] items-center rounded-none text-left text-[12px] font-medium uppercase tracking-[0.12em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[13px] md:-mb-px md:border-b-2 md:text-[14px] md:tracking-[0.14em] ${
                     isActive
                       ? 'text-white md:border-white'
-                      : 'text-white/80 hover:text-white md:border-transparent md:hover:border-white/50'
+                      : 'text-white/80 [@media(hover:hover)]:hover:text-white md:border-transparent [@media(hover:hover)]:md:hover:border-white/50'
                   }`}
                 >
                   <span
@@ -200,85 +200,85 @@ export function PropertySpotlights() {
         </div>
       </div>
 
-      {/* Full-bleed horizontal slide track (all slides & links stay mounted in the DOM) */}
-      <ul
-        ref={trackRef}
-        onScroll={handleScroll}
-        onPointerDown={() => {
-          programmaticUntilRef.current = 0
-        }}
-        onTouchStart={() => {
-          programmaticUntilRef.current = 0
-        }}
-        className="flex w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      {/* Full-bleed horizontal slide track (transform-driven for exact pixel alignment; all slides stay mounted in DOM) */}
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        className="w-full overflow-hidden"
       >
-        {slides.map((slide, i) => (
-          <li
-            key={slide.href}
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${slides.length}: ${slide.name}`}
-            className="relative min-h-[620px] w-full shrink-0 snap-start sm:min-h-[660px] md:min-h-[760px] lg:min-h-[800px]"
-          >
-            {slide.image && (
-              <Image
-                src={slide.image}
-                alt={`${slide.name}${slide.state ? `, ${slide.state}` : ''}`}
-                fill
-                sizes="100vw"
-                className="object-cover"
+        <ul
+          style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
+          className="flex w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+        >
+          {slides.map((slide, i) => (
+            <li
+              key={slide.href}
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${slides.length}: ${slide.name}`}
+              className="relative min-h-[600px] w-full shrink-0 md:min-h-[650px] xl:min-h-[740px]"
+            >
+              {slide.image && (
+                <Image
+                  src={slide.image}
+                  alt={`${slide.name}${slide.state ? `, ${slide.state}` : ''}`}
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              )}
+              {/* Directional scrims ensure high contrast across bright skies and shadowed forests */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,18,13,0.76)_0%,rgba(10,18,13,0.24)_36%,rgba(10,18,13,0.22)_54%,rgba(10,18,13,0.88)_100%)]"
               />
-            )}
-            {/* Directional scrims ensure high contrast across bright skies and shadowed forests */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,18,13,0.74)_0%,rgba(10,18,13,0.24)_34%,rgba(10,18,13,0.22)_54%,rgba(10,18,13,0.88)_100%)]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,18,13,0.80)_0%,rgba(10,18,13,0.46)_48%,rgba(10,18,13,0.08)_100%)]"
-            />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,18,13,0.80)_0%,rgba(10,18,13,0.46)_48%,rgba(10,18,13,0.08)_100%)]"
+              />
 
-            <div className="relative z-10 mx-auto flex min-h-[620px] w-full max-w-[1290px] flex-col justify-end px-6 pb-[104px] pt-[186px] sm:min-h-[660px] sm:pb-[112px] sm:pt-[196px] md:min-h-[760px] md:pb-[124px] md:pt-[210px] lg:min-h-[800px]">
-              <div className="max-w-[620px]">
-                {slide.state && (
-                  <p className="text-[14px] font-medium uppercase leading-[18px] tracking-[0.16em] text-white/90">
-                    {slide.state}
-                  </p>
-                )}
-                <h3 className="mt-2 font-lake-serif text-[25px] font-medium leading-[34px] text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.35)] md:text-[30px] md:leading-[36px]">
-                  {slide.name}
-                </h3>
-                {slide.desc && (
-                  <p className="mt-3 max-w-[560px] text-[16px] leading-[25px] text-white/90 md:text-[18px] md:leading-[28px]">
-                    {slide.desc}
-                  </p>
-                )}
-                <div className="mt-5 md:mt-6">
-                  <Link
-                    href={slide.href}
-                    className="group inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-[16px]"
-                  >
-                    <span className="inline-block border-b-2 border-white pb-1 leading-snug transition-colors group-hover:border-[#c9a227]">
-                      Visit {slide.name}
-                    </span>
-                  </Link>
+              <div className="relative z-10 mx-auto flex min-h-[600px] w-full max-w-[1290px] flex-col justify-end px-6 pb-[100px] pt-[215px] sm:pt-[196px] md:min-h-[650px] md:pb-[108px] md:pt-[196px] xl:min-h-[740px] xl:pb-[116px] xl:pt-[210px]">
+                <div className="max-w-[620px]">
+                  {slide.state && (
+                    <p className="text-[14px] font-medium uppercase leading-[18px] tracking-[0.16em] text-white/90">
+                      {slide.state}
+                    </p>
+                  )}
+                  <h3 className="mt-2 font-lake-serif text-[25px] font-medium leading-[34px] text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.35)] md:text-[30px] md:leading-[36px]">
+                    {slide.name}
+                  </h3>
+                  {slide.desc && (
+                    <p className="mt-3 max-w-[560px] text-[16px] leading-[25px] text-white/90 md:text-[18px] md:leading-[28px]">
+                      {slide.desc}
+                    </p>
+                  )}
+                  <div className="mt-5 md:mt-6">
+                    <Link
+                      href={slide.href}
+                      className="group inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-[16px]"
+                    >
+                      <span className="inline-block border-b-2 border-white pb-1 leading-snug transition-colors [@media(hover:hover)]:group-hover:border-[#c9a227]">
+                        Visit {slide.name}
+                      </span>
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      {/* Bottom architectural control bar: 44x44 hairline arrows, counter, group label, and map link */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-6 md:pb-8">
+      {/* Bottom architectural control bar: 44x44 hairline arrows, counter, and active group label */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-6 md:pb-7">
         <div className="mx-auto max-w-[1290px] px-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-4 md:pt-5">
+          <div className="flex items-center justify-between gap-4 border-t border-white/25 pt-4 md:pt-5">
             <div className="pointer-events-auto flex items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 aria-label="Previous property"
                 onClick={() => goTo(activeIndex - 1)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/45 bg-black/30 text-white backdrop-blur-[2px] transition-colors hover:border-white hover:bg-white hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/45 bg-black/30 text-white backdrop-blur-[2px] transition-colors [@media(hover:hover)]:hover:border-white [@media(hover:hover)]:hover:bg-white [@media(hover:hover)]:hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <Arrow dir="prev" />
               </button>
@@ -286,7 +286,7 @@ export function PropertySpotlights() {
                 type="button"
                 aria-label="Next property"
                 onClick={() => goTo(activeIndex + 1)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/45 bg-black/30 text-white backdrop-blur-[2px] transition-colors hover:border-white hover:bg-white hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/45 bg-black/30 text-white backdrop-blur-[2px] transition-colors [@media(hover:hover)]:hover:border-white [@media(hover:hover)]:hover:bg-white [@media(hover:hover)]:hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <Arrow dir="next" />
               </button>
@@ -301,15 +301,6 @@ export function PropertySpotlights() {
                 {activeSlide.groupTitle}
               </span>
             </div>
-
-            <a
-              href="#property-map-section"
-              className="pointer-events-auto group inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px]"
-            >
-              <span className="border-b-2 border-white/75 pb-1 transition-colors group-hover:border-[#c9a227]">
-                Interactive Map
-              </span>
-            </a>
           </div>
         </div>
       </div>
