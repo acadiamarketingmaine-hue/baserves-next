@@ -412,11 +412,11 @@ export default function EmploymentApplicationForm() {
           <div>
             <label htmlFor="app-salary" className={labelClass}>Salary Desired</label>
             <div className="flex gap-2">
-              <div className="relative flex-1">
+              <div className="relative min-w-0 flex-1">
                 <span className={v2 ? 'absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4a544e] text-base' : 'absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm'}>$</span>
                 <input id="app-salary" type="text" value={salaryDesired} onChange={e => setSalaryDesired(e.target.value)} className={v2 ? `${inputClass} pl-8` : `${inputClass} pl-7`} />
               </div>
-              <select aria-label="Salary period" value={salaryPer} onChange={e => setSalaryPer(e.target.value)} className={v2 ? `${inputClass} w-32 sm:w-36 shrink-0` : `${inputClass} w-28`}>
+              <select aria-label="Salary period" value={salaryPer} onChange={e => setSalaryPer(e.target.value)} className={v2 ? `${inputClass.replace(/^w-full\s+/, '')} w-32 sm:w-36 shrink-0` : `${inputClass} w-28`}>
                 <option value="Hour">Per Hour</option>
                 <option value="Week">Per Week</option>
                 <option value="Month">Per Month</option>
