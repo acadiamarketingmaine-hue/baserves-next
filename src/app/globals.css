@@ -3169,3 +3169,17 @@ html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):no
   font-weight: 500;
   color: #1c2520;
 }
+
+/* Company Shell Polish (v2 only): explicit overlay attributes hide floaters,
+   keyboard focus-visible rings on mobile accordion sub-links, and 0px footer mini-map. */
+html[data-ba-v2="1"]:has([data-ba-menu-open='true'], [data-ba-search-open='true']) :is([data-assistant-dock], .psw-trigger-wrap) {
+  visibility: hidden;
+}
+html[data-ba-v2="1"] [data-ba-parent-header] [id^="mobile-nav-"] a:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}
+html[data-ba-v2="1"] [data-ba-parent-footer] .leaflet-container {
+  border-radius: 0 !important;
+  font-family: var(--font-dn-sans);
+}

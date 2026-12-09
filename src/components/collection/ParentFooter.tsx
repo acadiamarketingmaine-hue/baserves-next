@@ -24,13 +24,13 @@ const COMPANY_AND_SERVICE_LINKS = [
 ]
 
 const sectionHeadingClass =
-  'border-b border-white/60 pb-3 text-[18px] font-medium uppercase tracking-[0.06em] text-white lg:text-[20px]'
+  'border-b border-white/65 pb-3.5 text-[18px] font-medium uppercase tracking-[0.06em] text-white lg:text-[20px]'
 const upperLinkClass =
-  'inline-flex min-h-[44px] items-center text-[13px] font-medium uppercase leading-[1.35] tracking-[0.05em] text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:min-h-0 lg:py-1.5 lg:text-[14px]'
+  'inline-flex min-h-[44px] items-center text-[13px] font-medium uppercase leading-[1.4] tracking-[0.05em] text-white/90 underline-offset-4 transition-colors hover:text-[#e0be4c] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:min-h-0 lg:py-1 lg:text-[14px]'
 const locationLinkClass =
-  'inline-flex min-h-[44px] items-center text-[14px] font-medium leading-[1.35] text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:min-h-0 lg:py-1'
+  'inline-flex min-h-[44px] items-center text-[14px] font-medium leading-[1.35] text-white/95 underline-offset-4 transition-colors hover:text-[#e0be4c] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:min-h-0 lg:py-1'
 const locationChildClass =
-  'inline-flex min-h-[44px] items-center pl-3.5 text-[13px] leading-[1.35] text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:min-h-0 lg:py-0.5'
+  'inline-flex min-h-[44px] items-center text-[13px] leading-[1.35] text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:min-h-0 lg:py-0.5'
 
 /**
  * Unified BA Services company footer (v2) modeled on Delaware North's
@@ -109,8 +109,20 @@ export default function ParentFooter({
                 </p>
               </div>
 
-              <div className="mt-6 aspect-[4/3] w-full max-w-[240px] overflow-hidden opacity-85">
-                <PropertyMap />
+              <div className="mt-6 w-full max-w-[248px]">
+                <div className="aspect-[16/11] w-full overflow-hidden border border-white/25 bg-[#0f2918]">
+                  <PropertyMap compact />
+                </div>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] tracking-[0.03em] text-white/80">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span aria-hidden="true" className="inline-block h-2 w-2 border border-white/70 bg-[#1B5E20]" />
+                    Recreation Areas
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span aria-hidden="true" className="inline-block h-2 w-2 border border-white/70 bg-[#1565C0]" />
+                    DOT Rest Areas
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -120,7 +132,7 @@ export default function ParentFooter({
               <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
                 <div>
                   <h2 className={sectionHeadingClass}>Company</h2>
-                  <ul className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                  <ul className="mt-4 grid grid-cols-1 gap-x-6 lg:gap-y-1.5 sm:grid-cols-2">
                     {COMPANY_AND_SERVICE_LINKS.map((l) => (
                       <li key={l.href}>
                         <Link href={l.href} className={upperLinkClass}>
@@ -134,7 +146,7 @@ export default function ParentFooter({
                 <div className="space-y-10">
                   <div>
                     <h2 className={sectionHeadingClass}>Experiences</h2>
-                    <ul className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                    <ul className="mt-4 grid grid-cols-1 gap-x-6 lg:gap-y-1.5 sm:grid-cols-2">
                       {footerLinks.experiences.map((l) => (
                         <li key={l.href}>
                           <Link href={l.href} className={upperLinkClass}>
@@ -147,7 +159,7 @@ export default function ParentFooter({
 
                   <div>
                     <h2 className={sectionHeadingClass}>Legal</h2>
-                    <ul className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                    <ul className="mt-4 grid grid-cols-1 gap-x-6 lg:gap-y-1.5 sm:grid-cols-2">
                       {footerLinks.legal.map((l) => (
                         <li key={l.href}>
                           <Link href={l.href} className={upperLinkClass}>
@@ -166,17 +178,17 @@ export default function ParentFooter({
                 <div className="mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                   {groups.map((g) => (
                     <div key={g.title}>
-                      <h3 className="text-[12px] font-semibold uppercase tracking-[0.1em] text-white/70">
+                      <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#e0be4c]">
                         {g.title}
                       </h3>
-                      <ul className="mt-2.5">
+                      <ul className="mt-2.5 lg:space-y-1">
                         {g.properties.map((p) => (
                           <li key={p.href}>
                             <Link href={p.href} className={locationLinkClass}>
                               {p.name}
                             </Link>
                             {p.children && (
-                              <ul className="mb-1.5">
+                              <ul className="mb-1.5 ml-0.5 mt-0.5 border-l border-white/20 pl-3 lg:space-y-0.5">
                                 {p.children.map((c) => (
                                   <li key={c.href}>
                                     <Link href={c.href} className={locationChildClass}>

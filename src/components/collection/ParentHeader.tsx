@@ -8,7 +8,6 @@ import { ReaderButton } from '@/components/reader'
 import { listedNewForests } from '@/data/new-forests'
 import { locationsByState, searchIndex, secondaryNavLinks, topNavLinks } from '@/components/Navigation'
 import { COLLECTION_LOGO } from './collection-data'
-import { lakeSerif } from '@/components/property/lakeside/fonts'
 
 /**
  * The BA Services (parent) header for the collection design preview: the
@@ -47,10 +46,10 @@ const accentBlock =
 type DesktopMenu = 'services' | 'locations' | 'book' | null
 
 const navLink =
-  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline-none xl:text-[14px] 2xl:text-[15px]'
+  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#c9a227] xl:text-[14px] 2xl:text-[15px]'
 
-const navLinkActive = (isOpen: boolean) =>
-  isOpen ? `${navLink} !border-[#c9a227] !text-[#e0be4c]` : navLink
+const navLinkActive = (isHighlighted: boolean) =>
+  isHighlighted ? `${navLink} !border-[#c9a227] !text-[#e0be4c]` : navLink
 
 /** Full-width dark translucent mega-bar docked flush beneath the 96px header; stays out of tab/pointer order while closed. */
 const megaBarClasses = (isOpen: boolean) =>
@@ -100,8 +99,33 @@ export default function ParentHeader({
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const menuCloseRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
+  const mobileSectionRefs = useRef<Record<'services' | 'locations' | 'quick', HTMLDivElement | null>>({
+    services: null,
+    locations: null,
+    quick: null,
+  })
   const router = useRouter()
   const pathname = usePathname()
+
+  const isRouteActive = useCallback(
+    (href: string) => {
+      if (!pathname) return false
+      if (href === '/') return false
+      return pathname === href || pathname.startsWith(`${href}/`)
+    },
+    [pathname],
+  )
+
+  useEffect(() => {
+    if (!mobileSection) return
+    const target = mobileSectionRefs.current[mobileSection]
+    if (!target) return
+    const id = requestAnimationFrame(() => {
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' })
+    })
+    return () => cancelAnimationFrame(id)
+  }, [mobileSection])
 
   const closeDesktopMenu = useCallback(() => {
     setOpenMenu(null)
@@ -223,7 +247,11 @@ export default function ParentHeader({
               .filter((l) => l.name === 'Home' || l.name === 'About')
               .map((l) => (
                 <li key={l.href} className="relative flex h-full items-stretch">
-                  <Link href={l.href} className={navLink}>
+                  <Link
+                    href={l.href}
+                    aria-current={pathname === l.href ? 'page' : undefined}
+                    className={navLinkActive(openMenu === null && isRouteActive(l.href))}
+                  >
                     {l.name}
                   </Link>
                 </li>
@@ -245,9 +273,10 @@ export default function ParentHeader({
             >
               <Link
                 href="/services"
+                aria-current={pathname === '/services' ? 'page' : undefined}
                 aria-expanded={openMenu === 'services'}
                 onClick={closeDesktopMenu}
-                className={navLinkActive(openMenu === 'services')}
+                className={navLinkActive(openMenu === 'services' || (openMenu === null && isRouteActive('/services')))}
               >
                 Services
               </Link>
@@ -355,9 +384,10 @@ export default function ParentHeader({
             >
               <Link
                 href="/experiences"
+                aria-current={pathname === '/experiences' ? 'page' : undefined}
                 aria-expanded={openMenu === 'locations'}
                 onClick={closeDesktopMenu}
-                className={navLinkActive(openMenu === 'locations')}
+                className={navLinkActive(openMenu === 'locations' || (openMenu === null && isRouteActive('/experiences')))}
               >
                 Locations
               </Link>
@@ -432,7 +462,11 @@ export default function ParentHeader({
             </li>
 
             <li className="relative flex h-full items-stretch">
-              <Link href="/pricing" className={navLink}>
+              <Link
+                href="/pricing"
+                aria-current={pathname === '/pricing' ? 'page' : undefined}
+                className={navLinkActive(openMenu === null && isRouteActive('/pricing'))}
+              >
                 Pricing
               </Link>
             </li>
@@ -440,7 +474,11 @@ export default function ParentHeader({
               .filter((l) => l.name === 'Careers' || l.name === 'Contact Us')
               .map((l) => (
                 <li key={l.href} className="relative flex h-full items-stretch">
-                  <Link href={l.href} className={navLink}>
+                  <Link
+                    href={l.href}
+                    aria-current={pathname === l.href ? 'page' : undefined}
+                    className={navLinkActive(openMenu === null && isRouteActive(l.href))}
+                  >
                     {l.name}
                   </Link>
                 </li>
@@ -469,7 +507,7 @@ export default function ParentHeader({
               href={ctaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:inline-flex xl:px-3 xl:text-[14px]"
+              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] lg:inline-flex xl:px-3 xl:text-[14px]"
             >
               {ctaLabel}
             </a>
@@ -513,7 +551,7 @@ export default function ParentHeader({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={closeDesktopMenu}
-                        className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:bg-white/5 hover:text-[#e0be4c] focus-visible:bg-white/5 focus-visible:text-[#e0be4c] focus-visible:outline-none"
+                        className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:bg-white/5 hover:text-[#e0be4c] focus-visible:bg-white/5 focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
                       >
                         {l.name}
                       </a>
@@ -521,7 +559,7 @@ export default function ParentHeader({
                       <Link
                         href={l.href}
                         onClick={closeDesktopMenu}
-                        className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:bg-white/5 hover:text-[#e0be4c] focus-visible:bg-white/5 focus-visible:text-[#e0be4c] focus-visible:outline-none"
+                        className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:bg-white/5 hover:text-[#e0be4c] focus-visible:bg-white/5 focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
                       >
                         {l.name}
                       </Link>
@@ -561,6 +599,7 @@ export default function ParentHeader({
         aria-modal={menuOpen}
         aria-label="Mobile menu"
         aria-hidden={!menuOpen}
+        data-ba-menu-open={menuOpen ? 'true' : undefined}
         {...((!menuOpen ? { inert: '' } : {}) as Record<string, unknown>)}
         className={`fixed inset-0 z-[70] flex flex-col bg-[#0d1310] text-white transition-opacity duration-200 lg:hidden ${
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
@@ -641,7 +680,7 @@ export default function ParentHeader({
                       key={item.href}
                       type="button"
                       onClick={() => handleResultClick(item.href)}
-                      className="flex min-h-[56px] w-full items-center justify-between gap-3 py-3.5 text-left transition-colors hover:bg-white/5 focus-visible:bg-white/5 focus-visible:outline-none"
+                      className="flex min-h-[56px] w-full items-center justify-between gap-3 py-3.5 text-left transition-colors hover:bg-white/5 focus-visible:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
                     >
                       <div className="min-w-0 flex-1">
                         <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#c9a227]">
@@ -663,10 +702,11 @@ export default function ParentHeader({
               )}
             </div>
           ) : (
-            <nav aria-label="Mobile navigation" className="divide-y divide-white/15 border-t border-white/15 px-5 pb-6">
+            <nav aria-label="Mobile navigation" className="divide-y divide-white/15 border-t border-white/15 px-5 pb-10">
               {/* HOME */}
               <Link
                 href="/"
+                aria-current={pathname === '/' ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
                   pathname === '/' ? 'text-[#e0be4c]' : 'text-white'
@@ -678,6 +718,7 @@ export default function ParentHeader({
               {/* ABOUT */}
               <Link
                 href="/about"
+                aria-current={pathname === '/about' ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
                   pathname === '/about' ? 'text-[#e0be4c]' : 'text-white'
@@ -687,7 +728,7 @@ export default function ParentHeader({
               </Link>
 
               {/* SERVICES accordion */}
-              <div>
+              <div ref={(el) => { mobileSectionRefs.current.services = el }}>
                 <div className="flex min-h-[60px] items-center justify-between gap-2">
                   <Link
                     href="/services"
@@ -772,7 +813,7 @@ export default function ParentHeader({
               </div>
 
               {/* LOCATIONS accordion */}
-              <div>
+              <div ref={(el) => { mobileSectionRefs.current.locations = el }}>
                 <div className="flex min-h-[60px] items-center justify-between gap-2">
                   <Link
                     href="/experiences"
@@ -851,6 +892,7 @@ export default function ParentHeader({
               {/* PRICING */}
               <Link
                 href="/pricing"
+                aria-current={pathname === '/pricing' ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
                   pathname === '/pricing' ? 'text-[#e0be4c]' : 'text-white'
@@ -862,6 +904,7 @@ export default function ParentHeader({
               {/* CAREERS */}
               <Link
                 href="/careers"
+                aria-current={pathname === '/careers' ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
                   pathname === '/careers' ? 'text-[#e0be4c]' : 'text-white'
@@ -873,6 +916,7 @@ export default function ParentHeader({
               {/* CONTACT US */}
               <Link
                 href="/contact"
+                aria-current={pathname === '/contact' ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
                   pathname === '/contact' ? 'text-[#e0be4c]' : 'text-white'
@@ -882,7 +926,7 @@ export default function ParentHeader({
               </Link>
 
               {/* QUICK LINKS accordion */}
-              <div>
+              <div ref={(el) => { mobileSectionRefs.current.quick = el }}>
                 <button
                   type="button"
                   aria-expanded={mobileSection === 'quick'}
@@ -945,7 +989,7 @@ export default function ParentHeader({
           </a>
           <a
             href={phoneHref}
-            className="flex min-h-[44px] items-center justify-center gap-2 text-[14px] text-white/85 transition-colors hover:text-white"
+            className="flex min-h-[44px] items-center justify-center gap-2 text-[14px] text-white/85 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227]"
           >
             <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -957,27 +1001,27 @@ export default function ParentHeader({
 
       {/* Full-width top search bar (Delaware North pattern) */}
       {searchOpen && (
-        <div className={`${lakeSerif.variable} fixed inset-0 z-[100]`} onClick={() => setSearchOpen(false)}>
+        <div data-ba-search-open="true" className="fixed inset-0 z-[100]" onClick={() => setSearchOpen(false)}>
           <div className="absolute inset-0 bg-black/45" />
-          <div className="fixed inset-x-0 top-0 z-[101] bg-white text-lake-ink shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center gap-4 px-5 lg:px-10 xl:px-14">
-              <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-lake-mute" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="fixed inset-x-0 top-0 z-[101] bg-white text-[#1c2520] shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center gap-3 px-5 sm:gap-4 lg:px-10 xl:px-14">
+              <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-[#5a625b]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
               </svg>
               <input
                 ref={searchInputRef}
                 type="text"
                 aria-label="Search the site"
-                placeholder="Search locations, services, experiences..."
+                placeholder="Search locations & services..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="h-full min-w-0 flex-1 bg-transparent text-[18px] text-lake-ink placeholder:text-lake-mute/75 focus:outline-none"
+                className="h-full min-w-0 flex-1 bg-transparent text-[15.5px] text-[#1c2520] placeholder:text-[#5a625b]/80 focus:outline-none sm:text-[18px]"
               />
               <button
                 type="button"
                 aria-label="Close search"
                 onClick={() => setSearchOpen(false)}
-                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-lake-ink transition-colors hover:text-lake-spruce focus-visible:outline focus-visible:outline-2 focus-visible:outline-lake-ink"
+                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#163822]"
               >
                 <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
@@ -985,25 +1029,25 @@ export default function ParentHeader({
               </button>
             </div>
             {query.trim() && (
-              <div className="border-t border-lake-line bg-white shadow-2xl">
+              <div className="border-t border-[#d7ddd9] bg-white shadow-2xl">
                 <div className="mx-auto max-h-[calc(100vh-88px)] max-w-4xl overflow-y-auto overscroll-contain px-5 lg:px-10">
                   {results.length === 0 ? (
-                    <div className="py-10 text-center text-[15px] text-lake-mute">No results for &ldquo;{query}&rdquo;</div>
+                    <div className="py-10 text-center text-[15px] text-[#5a625b]">No results for &ldquo;{query}&rdquo;</div>
                   ) : (
-                    <div className="divide-y divide-lake-line">
+                    <div className="divide-y divide-[#d7ddd9]">
                       {results.map((item) => (
                         <button
                           key={item.href}
                           type="button"
                           onClick={() => handleResultClick(item.href)}
-                          className="group flex w-full items-center gap-4 py-4 text-left transition-colors hover:bg-lake-paper focus-visible:bg-lake-paper focus-visible:outline-none sm:px-3"
+                          className="group flex w-full items-center gap-4 py-4 text-left transition-colors hover:bg-[#f5f6f5] focus-visible:bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822] sm:px-3"
                         >
                           <div className="min-w-0 flex-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-lake-ember">{item.category}</span>
-                            <div className="mt-0.5 font-lake-serif text-[18px] font-medium leading-snug text-lake-ink">{item.title}</div>
-                            <p className="mt-0.5 truncate text-[13px] text-lake-mute">{item.description}</p>
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#163822]">{item.category}</span>
+                            <div className="mt-0.5 text-[17px] font-medium leading-snug text-[#1c2520]">{item.title}</div>
+                            <p className="mt-0.5 truncate text-[13px] text-[#5a625b]">{item.description}</p>
                           </div>
-                          <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-lake-mute transition-transform group-hover:translate-x-0.5 group-hover:text-lake-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-[#5a625b] transition-transform group-hover:translate-x-0.5 group-hover:text-[#163822]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="square" strokeWidth={2} d="M5 12h14m-5-5l5 5-5 5" />
                           </svg>
                         </button>

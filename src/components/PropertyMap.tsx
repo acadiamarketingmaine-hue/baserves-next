@@ -54,6 +54,31 @@ const dotPinIcon = new L.DivIcon({
   popupAnchor: [0, -30],
 })
 
+const compactPinIcon = new L.DivIcon({
+  className: '',
+  html: `<svg width="13" height="19" viewBox="0 0 28 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.268 21.732 0 14 0z" fill="#163822" stroke="white" stroke-width="2"/>
+    <circle cx="14" cy="14" r="5.5" fill="white"/>
+  </svg>`,
+  iconSize: [13, 19],
+  iconAnchor: [6.5, 19],
+})
+
+const compactDotPinIcon = new L.DivIcon({
+  className: '',
+  html: `<svg width="10" height="15" viewBox="0 0 28 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 26 14 26s14-15.5 14-26C28 6.268 21.732 0 14 0z" fill="#1565C0" stroke="white" stroke-width="2"/>
+    <circle cx="14" cy="14" r="5.5" fill="white"/>
+  </svg>`,
+  iconSize: [10, 15],
+  iconAnchor: [5, 15],
+})
+
+const COMPACT_US_BOUNDS: L.LatLngBoundsExpression = [
+  [31.5, -115.0],
+  [46.0, -68.5],
+]
+
 const allRestAreas = [
   ...utahRestAreas.map(ra => ({ ...ra, state: 'Utah' })),
   ...iowaRestAreas.map(ra => ({ ...ra, state: 'Iowa' })),
@@ -308,7 +333,7 @@ function ScrollZoomHandler({ onScrollAttempt }: { onScrollAttempt: () => void })
   return null
 }
 
-export default function PropertyMap() {
+export default function PropertyMap({ compact = false }: { compact?: boolean } = {}) {
   const [showScrollMsg, setShowScrollMsg] = useState(false)
   const [tourMode, setTourMode] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -322,6 +347,7 @@ export default function PropertyMap() {
 
   // Listen for tour start/end to expand map
   useEffect(() => {
+    if (compact) return
     const onStart = () => setTourMode(true)
     const onEnd = () => setTourMode(false)
     window.addEventListener('assistant-tour-start', onStart)
@@ -330,7 +356,52 @@ export default function PropertyMap() {
       window.removeEventListener('assistant-tour-start', onStart)
       window.removeEventListener('assistant-tour-end', onEnd)
     }
-  }, [])
+  }, [compact])
+
+  if (compact) {
+    return (
+      <div className="relative z-10 h-full min-h-0 w-full">
+        <MapContainer
+          bounds={COMPACT_US_BOUNDS}
+          boundsOptions={{ padding: [8, 8] }}
+          zoomControl={false}
+          attributionControl={false}
+          scrollWheelZoom={false}
+          dragging={false}
+          doubleClickZoom={false}
+          touchZoom={false}
+          boxZoom={false}
+          keyboard={false}
+          style={{ height: '100%', width: '100%', minHeight: '100%', borderRadius: 0, boxShadow: 'none' }}
+        >
+          <TileLayer
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            detectRetina={true}
+          />
+          {properties.map((property) => (
+            <Marker
+              key={property.slug}
+              position={[property.lat, property.lng]}
+              icon={compactPinIcon}
+              interactive={false}
+              keyboard={false}
+              alt={property.name}
+            />
+          ))}
+          {allRestAreas.map((ra) => (
+            <Marker
+              key={`${ra.name}-${ra.direction}`}
+              position={[ra.lat, ra.lng]}
+              icon={compactDotPinIcon}
+              interactive={false}
+              keyboard={false}
+              alt={`${ra.name} rest area`}
+            />
+          ))}
+        </MapContainer>
+      </div>
+    )
+  }
 
   return (
     <div className={`relative z-10 w-full transition-all duration-700 ${tourMode ? 'min-h-[85vh]' : 'h-full min-h-[400px]'}`}>
