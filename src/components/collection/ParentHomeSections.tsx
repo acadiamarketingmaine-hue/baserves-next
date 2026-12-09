@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { locationsByState, searchIndex } from '@/components/Navigation'
@@ -8,11 +8,11 @@ import { frame } from '@/components/property/lakeside'
 import { sisterGroups } from './collection-data'
 
 /**
- * Home page sections for the collection design preview (?v=2). They follow
- * the way a parent travel collection presents itself: each property is
- * spotlighted in its own group with a photo, a card and one button; guide
- * tiles sit under the properties; a three-column banner closes the page. Every
- * name, line, link and photo here is already on baserves.com.
+ * Home page sections for the collection design (v2 live default).
+ * PropertySpotlights follows Delaware North's Block 2 full-bleed showcase
+ * carousel while keeping every property group, title, state, description,
+ * photo, and link mounted in the DOM. Every name, line, link and photo here
+ * is already on baserves.com.
  */
 
 const gold =
@@ -29,82 +29,289 @@ for (const g of locationsByState) {
 
 function Arrow({ dir }: { dir: 'prev' | 'next' }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter">
       <path d={dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
     </svg>
   )
 }
 
-/** One group of properties as a row of full-width spotlights with arrows. */
-function Spotlight({ title, items }: { title: string; items: { name: string; href: string }[] }) {
-  const track = useRef<HTMLUListElement>(null)
-  const go = (dir: 1 | -1) => {
-    const el = track.current
-    if (el) el.scrollBy({ left: dir * el.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  }
-  const arrow =
-    'absolute top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-lake-ink shadow-md hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-ink'
-  return (
-    <div className="mt-14 first:mt-0">
-      <h3 className="mb-5 text-[13px] font-semibold uppercase tracking-[0.18em] text-lake-mute">{title}</h3>
-      <div className="relative" role="region" aria-roledescription="carousel" aria-label={title}>
-        <ul ref={track} className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {items.map((p, i) => {
-            const info = infoByHref.get(p.href)
-            const place = placeByHref.get(p.href)
-            // The kicker already names the state, so a description that opens with it starts at the facts.
-            const desc = info?.description.replace(/^([^—]+) — /, (m, lead: string) => (place && lead.includes(place.state) ? '' : m))
-            return (
-              <li key={p.href} aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${p.name}`} className="w-full shrink-0 snap-start">
-                <div className="relative">
-                  <div className="relative aspect-[4/3] w-full bg-lake-tint sm:aspect-[16/9] md:aspect-[2/1] lg:ml-[18%] lg:w-[82%]">
-                    {place && <Image src={place.image} alt={`${p.name}${place.state ? `, ${place.state}` : ''}`} fill sizes="(min-width: 1024px) 80vw, 100vw" className="object-cover" />}
-                  </div>
-                  <div className="relative z-[1] mx-4 -mt-10 bg-white/95 p-6 shadow-lg sm:mx-8 md:absolute md:left-[4%] md:top-1/2 md:mx-0 md:mt-0 md:w-[400px] md:-translate-y-1/2 md:p-8 lg:left-[3%]">
-                    {place && <p className="mb-3 text-[12px] font-medium uppercase tracking-[0.16em] text-lake-ember">{place.state}</p>}
-                    <h4 className="border-l-2 border-lake-ink pl-4 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{p.name}</h4>
-                    {desc && <p className="mt-4 text-[15px] leading-[1.6] text-lake-mute">{desc.charAt(0).toUpperCase() + desc.slice(1)}</p>}
-                    <Link href={p.href} className={`${gold} mt-6`}>
-                      Visit {p.name}
-                    </Link>
-                  </div>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-        {items.length > 1 && (
-          <>
-            <button type="button" aria-label={`Previous ${title} property`} onClick={() => go(-1)} className={`${arrow} right-[68px]`}>
-              <Arrow dir="prev" />
-            </button>
-            <button type="button" aria-label={`Next ${title} property`} onClick={() => go(1)} className={`${arrow} right-4`}>
-              <Arrow dir="next" />
-            </button>
-          </>
-        )}
-      </div>
-    </div>
-  )
+interface ShowcaseSlide {
+  href: string
+  name: string
+  groupIndex: number
+  groupTitle: string
+  state: string
+  image: string
+  desc: string
 }
 
-/** The properties of the collection, spotlighted group by group, with a button down to the map. */
+/**
+ * Unified Delaware North Block 2 full-bleed showcase carousel covering all
+ * sisterGroups() properties with category tabs that jump straight to each
+ * group while keeping every slide, photo, and link mounted in the DOM.
+ */
 export function PropertySpotlights() {
-  const groups = sisterGroups()
+  const { slides, groupTabs } = useMemo(() => {
+    const groups = sisterGroups()
+    const flat: ShowcaseSlide[] = []
+    const tabs: { title: string; startIndex: number; count: number }[] = []
+
+    groups.forEach((g, groupIndex) => {
+      tabs.push({ title: g.title, startIndex: flat.length, count: g.properties.length })
+      g.properties.forEach((p) => {
+        const info = infoByHref.get(p.href)
+        const place = placeByHref.get(p.href)
+        // The eyebrow already names the state, so a description that opens with it starts at the facts.
+        const rawDesc =
+          info?.description.replace(/^([^—]+) — /, (m, lead: string) =>
+            place && lead.includes(place.state) ? '' : m,
+          ) ?? ''
+        const desc = rawDesc ? rawDesc.charAt(0).toUpperCase() + rawDesc.slice(1) : ''
+        flat.push({
+          href: p.href,
+          name: p.name,
+          groupIndex,
+          groupTitle: g.title,
+          state: place?.state ?? '',
+          image: place?.image ?? '',
+          desc,
+        })
+      })
+    })
+
+    return { slides: flat, groupTabs: tabs }
+  }, [])
+
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activeIndexRef = useRef(0)
+  const trackRef = useRef<HTMLUListElement>(null)
+  const programmaticUntilRef = useRef(0)
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex
+  }, [activeIndex])
+
+  useEffect(() => {
+    const onResize = () => {
+      const el = trackRef.current
+      if (!el) return
+      el.scrollTo({ left: activeIndexRef.current * el.clientWidth, behavior: 'auto' })
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const goTo = useCallback(
+    (index: number) => {
+      if (!slides.length) return
+      const target = ((index % slides.length) + slides.length) % slides.length
+      setActiveIndex(target)
+      activeIndexRef.current = target
+      const el = trackRef.current
+      if (!el) return
+      programmaticUntilRef.current = Date.now() + 650
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      el.scrollTo({
+        left: target * el.clientWidth,
+        behavior: reduced ? 'auto' : 'smooth',
+      })
+    },
+    [slides.length],
+  )
+
+  const handleScroll = useCallback(() => {
+    if (Date.now() < programmaticUntilRef.current) return
+    const el = trackRef.current
+    if (!el || !el.clientWidth) return
+    const nextIdx = Math.round(el.scrollLeft / el.clientWidth)
+    if (nextIdx >= 0 && nextIdx < slides.length && nextIdx !== activeIndexRef.current) {
+      activeIndexRef.current = nextIdx
+      setActiveIndex(nextIdx)
+    }
+  }, [slides.length])
+
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLElement>) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        goTo(activeIndexRef.current + 1)
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        goTo(activeIndexRef.current - 1)
+      }
+    },
+    [goTo],
+  )
+
+  if (!slides.length) return null
+
+  const activeSlide = slides[activeIndex] ?? slides[0]
+  const counterLabel = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`
+
   return (
-    <section data-ba-v2-section="properties" aria-labelledby="ba-v2-properties" className="bg-lake-paper py-16 md:py-24">
-      <div className={frame}>
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="ba-v2-properties" className="font-lake-serif text-[34px] leading-[1.1] text-lake-ink md:text-[44px]">
+    <section
+      data-ba-v2-section="properties"
+      aria-labelledby="ba-v2-properties"
+      aria-roledescription="carousel"
+      onKeyDown={handleKeyDown}
+      className="relative overflow-hidden bg-lake-ink text-white"
+    >
+      {/* Top Bar: left-aligned H2 + uppercase underlined category tabs */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 pt-7 sm:pt-9 md:pt-12 lg:pt-14">
+        <div className="mx-auto max-w-[1290px] px-6">
+          <h2
+            id="ba-v2-properties"
+            className="font-lake-serif text-[40px] font-normal leading-[42px] tracking-[-0.01em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] md:text-[45px] md:leading-[50px]"
+          >
             Our Properties
           </h2>
-          <a href="#property-map-section" className={gold}>
-            Interactive Map
-          </a>
+
+          <div
+            role="tablist"
+            aria-label="Property categories"
+            className="pointer-events-auto mt-3 flex flex-wrap items-center gap-x-5 gap-y-0 sm:gap-x-7 md:mt-5 md:w-fit md:gap-x-9 md:border-b md:border-white/25"
+          >
+            {groupTabs.map((g, gi) => {
+              const isActive = activeSlide.groupIndex === gi
+              return (
+                <button
+                  key={g.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => goTo(g.startIndex)}
+                  className={`inline-flex min-h-[44px] items-center rounded-none text-left text-[12px] font-medium uppercase tracking-[0.12em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[13px] md:-mb-px md:border-b-2 md:text-[14px] md:tracking-[0.14em] ${
+                    isActive
+                      ? 'text-white md:border-white'
+                      : 'text-white/80 hover:text-white md:border-transparent md:hover:border-white/50'
+                  }`}
+                >
+                  <span
+                    className={`border-b-2 pb-1 md:border-b-0 md:pb-0 ${
+                      isActive ? 'border-white' : 'border-transparent'
+                    }`}
+                  >
+                    {g.title}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
         </div>
-        {groups.map((g) => (
-          <Spotlight key={g.title} title={g.title} items={g.properties.map(({ name, href }) => ({ name, href }))} />
+      </div>
+
+      {/* Full-bleed horizontal slide track (all slides & links stay mounted in the DOM) */}
+      <ul
+        ref={trackRef}
+        onScroll={handleScroll}
+        onPointerDown={() => {
+          programmaticUntilRef.current = 0
+        }}
+        onTouchStart={() => {
+          programmaticUntilRef.current = 0
+        }}
+        className="flex w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {slides.map((slide, i) => (
+          <li
+            key={slide.href}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${slides.length}: ${slide.name}`}
+            className="relative min-h-[620px] w-full shrink-0 snap-start sm:min-h-[660px] md:min-h-[760px] lg:min-h-[800px]"
+          >
+            {slide.image && (
+              <Image
+                src={slide.image}
+                alt={`${slide.name}${slide.state ? `, ${slide.state}` : ''}`}
+                fill
+                sizes="100vw"
+                className="object-cover"
+              />
+            )}
+            {/* Directional scrims ensure high contrast across bright skies and shadowed forests */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,18,13,0.74)_0%,rgba(10,18,13,0.24)_34%,rgba(10,18,13,0.22)_54%,rgba(10,18,13,0.88)_100%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,18,13,0.80)_0%,rgba(10,18,13,0.46)_48%,rgba(10,18,13,0.08)_100%)]"
+            />
+
+            <div className="relative z-10 mx-auto flex min-h-[620px] w-full max-w-[1290px] flex-col justify-end px-6 pb-[104px] pt-[186px] sm:min-h-[660px] sm:pb-[112px] sm:pt-[196px] md:min-h-[760px] md:pb-[124px] md:pt-[210px] lg:min-h-[800px]">
+              <div className="max-w-[620px]">
+                {slide.state && (
+                  <p className="text-[14px] font-medium uppercase leading-[18px] tracking-[0.16em] text-white/90">
+                    {slide.state}
+                  </p>
+                )}
+                <h3 className="mt-2 font-lake-serif text-[25px] font-medium leading-[34px] text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.35)] md:text-[30px] md:leading-[36px]">
+                  {slide.name}
+                </h3>
+                {slide.desc && (
+                  <p className="mt-3 max-w-[560px] text-[16px] leading-[25px] text-white/90 md:text-[18px] md:leading-[28px]">
+                    {slide.desc}
+                  </p>
+                )}
+                <div className="mt-5 md:mt-6">
+                  <Link
+                    href={slide.href}
+                    className="group inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-[16px]"
+                  >
+                    <span className="inline-block border-b-2 border-white pb-1 leading-snug transition-colors group-hover:border-[#c9a227]">
+                      Visit {slide.name}
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </li>
         ))}
+      </ul>
+
+      {/* Bottom architectural control bar: 44x44 hairline arrows, counter, group label, and map link */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-6 md:pb-8">
+        <div className="mx-auto max-w-[1290px] px-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-4 md:pt-5">
+            <div className="pointer-events-auto flex items-center gap-3 sm:gap-4">
+              <button
+                type="button"
+                aria-label="Previous property"
+                onClick={() => goTo(activeIndex - 1)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/45 bg-black/30 text-white backdrop-blur-[2px] transition-colors hover:border-white hover:bg-white hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <Arrow dir="prev" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next property"
+                onClick={() => goTo(activeIndex + 1)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/45 bg-black/30 text-white backdrop-blur-[2px] transition-colors hover:border-white hover:bg-white hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <Arrow dir="next" />
+              </button>
+              <span
+                aria-live="polite"
+                className="ml-1 text-[14px] font-medium tabular-nums tracking-[0.14em] text-white/95"
+              >
+                {counterLabel}
+              </span>
+              <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/30 sm:inline-block" />
+              <span className="hidden text-[12px] font-medium uppercase tracking-[0.14em] text-white/80 sm:inline">
+                {activeSlide.groupTitle}
+              </span>
+            </div>
+
+            <a
+              href="#property-map-section"
+              className="pointer-events-auto group inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px]"
+            >
+              <span className="border-b-2 border-white/75 pb-1 transition-colors group-hover:border-[#c9a227]">
+                Interactive Map
+              </span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )
