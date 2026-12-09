@@ -113,6 +113,12 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
           meta: 'Nine sites',
           body: 'Eight family sites and one group site, with tent pads, fire rings, grills and picnic tables. Sites have no electric or water hookups.',
         },
+        {
+          key: 'trails',
+          title: 'Rim Trail and Day Use',
+          meta: 'Sunrise to sunset',
+          body: 'An easy rim trail of about 2 miles passes four CCC shelters, and the overlook is open to day visitors, with picnic sites and parking.',
+        },
       ],
     },
     shoresLake: {
@@ -146,6 +152,12 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
           title: 'Pavilion and Picnic Area',
           meta: 'By reservation',
           body: 'A fully accessible pavilion for group picnics, reserved in advance, and 28 family picnic units.',
+        },
+        {
+          key: 'piers',
+          title: 'Fishing Piers',
+          meta: 'Accessible',
+          body: 'Piers designed with wheelchair use in mind, with underwater structures built to attract fish.',
         },
       ],
     },
