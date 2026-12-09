@@ -763,10 +763,15 @@ html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-b
 }
 @media (min-width: 1024px) {
   html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-property-header="1"] .ba-microsite-badge {
-    height: 88px;
+    height: 80px;
     border-radius: 0 0 12px 12px;
     border-bottom: 3px solid #c9a227;
     box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.58);
+  }
+}
+@media (min-width: 1280px) {
+  html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-property-header="1"] .ba-microsite-badge {
+    height: 88px;
   }
   html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-property-header="1"] .ba-microsite-badge-sub {
     display: block;

@@ -21,9 +21,9 @@ html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-sh
   flex-direction: column;
   justify-content: flex-end;
   align-items: stretch;
-  padding-top: 132px;
+  padding-top: 116px;
   padding-bottom: 0;
-  min-height: 700px;
+  min-height: 640px;
 }
 @media (min-width: 768px) {
   html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] {
@@ -78,8 +78,9 @@ html[data-ba-v2="1"] [data-lakeside][data-ba-property-microsite="1"] [data-lk-sh
   }
 }
 
-/* Scenic section H2 headings wear 'Bree Serif' while prose/FAQs/specs stay Montserrat */
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section:not([data-lk-hero-section]):not([data-lk-disclosure]) h2.font-lake-serif,
+/* Scenic section H2 headings wear 'Bree Serif' while prose/FAQs/specs stay Montserrat.
+   Specificity cleanly exceeds lakeside.css's v2 Montserrat H2 rule without !important. */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-v2-section]):not([data-lk-closing]):not([data-ba-legal-page]):not([data-lk-disclosure]) h2[data-lk-section-heading].font-lake-serif:not([data-ba-state-heading]),
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] h2.font-lake-serif,
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .ba-microsite-heading {
   font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
@@ -116,11 +117,12 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-mic
   font-size: 26px;
 }
 
-/* Playful Tactile Pressed Adventure CTAs inside property microsites */
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] a[data-lk-hero-primary][class*="rounded-full"],
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-booking-card] a[class*="rounded-full"],
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-actions] a.bg-lake-spruce[class*="rounded-full"],
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] section[data-lk-closing] a[data-lk-closing-primary][class*="rounded-full"] {
+/* Playful Tactile Pressed Adventure CTAs inside property microsites:
+   - Warm Gold pressed CTA on dark hero & closing photo banners
+   - Deep Forest pressed CTA on light sandstone / white cards & actions
+   Specificity cleanly beats globals.css hero/booking button rules without !important. */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] a[data-lk-hero-primary][class*="rounded-full"].bg-lake-paper,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] a[data-lk-closing-primary][class*="rounded-full"] {
   border-radius: 10px 2px 10px 2px;
   background-color: #c9a227;
   border: 0;
@@ -134,33 +136,71 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] sec
     background-color 0.16s ease,
     box-shadow 0.16s ease;
 }
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-booking-card] a[data-lk-booking-cta][class*="rounded-full"].bg-lake-spruce,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-actions] a[class*="rounded-full"].bg-lake-spruce,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-availability] :is(button, a)[class*="rounded-full"] {
+  border-radius: 10px 2px 10px 2px;
+  background-color: #163822;
+  border: 0;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 #0a1f12;
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
 @media (hover: hover) and (pointer: fine) {
-  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] a[data-lk-hero-primary][class*="rounded-full"]:hover,
-  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-booking-card] a[class*="rounded-full"]:hover,
-  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-actions] a.bg-lake-spruce[class*="rounded-full"]:hover,
-  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] section[data-lk-closing] a[data-lk-closing-primary][class*="rounded-full"]:hover {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] a[data-lk-hero-primary][class*="rounded-full"].bg-lake-paper:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] a[data-lk-closing-primary][class*="rounded-full"]:hover {
     background-color: #dcb83a;
     color: #132a1a;
     transform: translateY(-2px);
     box-shadow: 0 6px 0 #8f6f12;
   }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-booking-card] a[data-lk-booking-cta][class*="rounded-full"].bg-lake-spruce:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-actions] a[class*="rounded-full"].bg-lake-spruce:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-availability] :is(button, a)[class*="rounded-full"]:hover {
+    background-color: #1f4d2f;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #0a1f12;
+  }
 }
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] a[data-lk-hero-primary][class*="rounded-full"]:active,
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-booking-card] a[class*="rounded-full"]:active,
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-actions] a.bg-lake-spruce[class*="rounded-full"]:active,
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] section[data-lk-closing] a[data-lk-closing-primary][class*="rounded-full"]:active {
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-shared-hero] a[data-lk-hero-primary][class*="rounded-full"].bg-lake-paper:active,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] a[data-lk-closing-primary][class*="rounded-full"]:active {
   transform: translateY(2px);
   box-shadow: 0 2px 0 #8f6f12;
 }
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-booking-card] a[data-lk-booking-cta][class*="rounded-full"].bg-lake-spruce:active,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-actions] a[class*="rounded-full"].bg-lake-spruce:active,
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-availability] :is(button, a)[class*="rounded-full"]:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0a1f12;
+}
 
 /* Secondary trail-sign outlined button silhouette */
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-property-microsite="1"] [data-lk-actions] a.border[class*="rounded-full"] {
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-actions] a[class*="rounded-full"].border {
   border-radius: 10px 2px 10px 2px;
   border: 1.5px solid #163822;
+  background-color: #ffffff;
   color: #163822;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] [data-lk-actions] a[class*="rounded-full"].border:hover {
+    background-color: #163822;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
 }
 
 /* Yosemite Asymmetric Breakout Photography Frames (28px single organic corner) */
@@ -323,23 +363,26 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-mic
   position: relative;
   z-index: 1;
 }
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] [data-lk-closing-availability] > :is(form, div) {
+  border-radius: 20px 2px 12px 2px;
+  background-color: rgba(250, 247, 240, 0.97);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-top: 4px solid #c9a227;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-lk-closing] [data-lk-closing-availability] legend {
+  font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
+  font-weight: 400;
+}
 
-/* StickyBooking on property microsite wears warm gold accent & tactile button */
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .lk-sticky--top {
-  border-radius: 14px 2px 14px 2px;
-  border-top: 3px solid #c9a227;
-  background-color: #faf7f0;
+/* Subtle custom topographic contour pattern on property microsite footer (opacity: 0.08) */
+html[data-ba-v2="1"]:has([data-ba-property-microsite="1"]) [data-ba-parent-footer] footer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.1'%3E%3Cpath d='M-40 60C80 15 180 105 320 65C450 28 540 90 680 48'/%3E%3Cpath d='M-40 150C100 105 210 200 360 155C490 115 565 175 680 138'/%3E%3Cpath d='M-40 245C110 195 240 295 390 245C520 205 585 265 680 230'/%3E%3Cpath d='M-40 325C125 280 265 360 415 320C535 288 595 340 680 310'/%3E%3C/svg%3E");
+  background-size: 640px 360px;
 }
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .lk-sticky--top [data-lk-sticky-cta] {
-  border-radius: 8px 2px 8px 2px;
-  background-color: #c9a227;
-  color: #132a1a;
-  font-weight: 700;
-  box-shadow: 0 3px 0 #8f6f12;
-}
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .lk-sticky--top [data-lk-sticky-cta]:hover {
-  background-color: #dcb83a;
-  color: #132a1a;
+
+/* Mobile bottom StickyBooking CTA wears the playful trail-badge shape */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] .lk-sticky--bar [data-lk-sticky-cta] {
+  border-radius: 10px 2px 10px 2px;
 }
 
 /* FareHarborEmbed native card polish inside property microsite */
@@ -364,8 +407,10 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-mic
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs] [data-lk-eyebrow-label] {
   color: #e2c25a;
 }
-html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs] [data-lk-section-heading] {
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs]:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-v2-section]):not([data-lk-closing]):not([data-ba-legal-page]) h2[data-lk-section-heading].font-lake-serif.text-lake-ink {
   color: #ffffff;
+  font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
+  font-weight: 400;
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside][data-ba-property-microsite="1"] section[data-ba-wash-petroglyphs] [data-lk-section-intro] {
   color: rgba(255, 255, 255, 0.9);

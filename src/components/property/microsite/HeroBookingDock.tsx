@@ -70,14 +70,14 @@ export default function HeroBookingDock({
       data-ba-hero-dock=""
       className="ba-topo-surface relative z-20 mt-8 w-full border-t-[3px] border-t-[#c9a227] bg-[#132b1d]/96 text-white shadow-[0_-16px_40px_-18px_rgba(0,0,0,0.65)] backdrop-blur-md lg:mt-12"
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-5 py-5 md:px-10 lg:flex-row lg:items-end lg:gap-5 lg:px-14 lg:py-5">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-5 py-5 md:px-10 lg:flex-row lg:items-end lg:gap-5 lg:px-10 xl:px-14 lg:py-5">
         {/* Heading lockup */}
-        <div className="shrink-0 lg:w-[248px] xl:w-[276px]">
-          <p className="ba-park-display text-[20px] uppercase leading-[1.1] tracking-[0.02em] text-white sm:text-[22px]">
+        <div className="shrink-0 lg:w-[220px] xl:w-[292px]">
+          <p className="ba-park-display text-[19px] uppercase leading-[1.12] tracking-[0.02em] text-white [text-wrap:balance] sm:text-[21px] xl:text-[22px]">
             {heading}
           </p>
           {subline && (
-            <p className="mt-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#e2c25a]">
+            <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#e2c25a] xl:text-[11.5px]">
               {subline}
             </p>
           )}

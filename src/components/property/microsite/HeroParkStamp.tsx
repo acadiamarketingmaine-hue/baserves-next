@@ -15,13 +15,13 @@ export default function HeroParkStamp({ coords, facts }: HeroParkStampProps) {
     <div
       data-ba-v2-only=""
       data-lk-hero=""
-      className="ba-park-stamp mt-4 inline-flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1.5 border border-[#e2c25a]/55 bg-[#102418]/82 px-3.5 py-2 text-white backdrop-blur-sm"
+      className="ba-park-stamp mt-3 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 border border-[#e2c25a]/55 bg-[#102418]/82 px-2.5 py-1.5 text-white backdrop-blur-sm sm:mt-4 sm:gap-x-2.5 sm:gap-y-1.5 sm:px-3.5 sm:py-2"
     >
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e2c25a]">
+      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#e2c25a] sm:text-[11px] sm:tracking-[0.14em]">
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
-          className="h-4 w-4 shrink-0 text-[#c9a227]"
+          className="h-3.5 w-3.5 shrink-0 text-[#c9a227] sm:h-4 sm:w-4"
           fill="none"
           stroke="currentColor"
           strokeWidth={1.75}
@@ -35,7 +35,7 @@ export default function HeroParkStamp({ coords, facts }: HeroParkStampProps) {
       {facts.map((fact) => (
         <span
           key={fact}
-          className="inline-flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/90 sm:text-[11px]"
+          className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/90 sm:gap-2.5 sm:text-[11px] sm:tracking-[0.12em]"
         >
           <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#c9a227]" />
           <span>{fact}</span>

@@ -22,6 +22,7 @@ export interface SectionActionsProps {
 export default function SectionActions({ primary, secondary = [], align = 'left', className = '' }: SectionActionsProps) {
   return (
     <div
+      data-lk-actions=""
       className={`flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:flex-wrap ${
         align === 'center' ? 'justify-center text-center sm:justify-center' : ''
       } ${className}`}

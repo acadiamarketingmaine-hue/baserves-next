@@ -56,9 +56,13 @@ export interface PropertyMicrositeHeaderProps {
 export default function PropertyMicrositeHeader({
   config,
   ctaHref = 'https://escape.baserves.com/customer/login',
-  phoneHref = 'tel:+12073077903',
-  phoneDisplay = '+1 207 307-7903',
 }: PropertyMicrositeHeaderProps) {
+  // Never fall back to BA Services' Bangor corporate phone (207-307-7903) on park pages.
+  const localPhoneHref =
+    config.phoneHref && !config.phoneHref.replace(/\D/g, '').endsWith('2073077903')
+      ? config.phoneHref
+      : undefined
+  const localPhoneDisplay = localPhoneHref ? config.phoneDisplay : undefined
   const [parksOpen, setParksOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileParksOpen, setMobileParksOpen] = useState(false)
@@ -190,7 +194,7 @@ export default function PropertyMicrositeHeader({
     >
       {/* TIER 1: Thin 32px Top Collection Bar ("← Back to Main Site" + All BA Parks switcher + utilities) */}
       <div className="ba-microsite-topbar relative z-20 h-[32px] border-b border-white/12 bg-[#0c1b12]/90">
-        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5 lg:px-10">
+        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5 lg:px-4 xl:px-8 2xl:px-10">
           {/* Left: Back to Main Site + All BA Parks switcher */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
@@ -336,9 +340,8 @@ export default function PropertyMicrositeHeader({
 
             <span aria-hidden="true" className="hidden h-3 w-px bg-white/20 md:inline-block" />
 
-            <div className="hidden items-center sm:flex [&_button]:!min-h-[30px] [&_button]:!h-[30px] [&_button]:!px-1.5 [&_button]:!py-0 [&_button]:!text-[11px]">
+            <div className="hidden h-[32px] items-center sm:flex [&_button]:!inline-flex [&_button]:!h-[30px] [&_button]:!min-h-[30px] [&_button]:!items-center [&_button]:!gap-1 [&_button]:!border-0 [&_button]:!bg-transparent [&_button]:!px-1 [&_button]:!py-0 [&_button]:!text-[11px] [&_button]:!font-semibold [&_button]:!uppercase [&_button]:!tracking-[0.08em] [&_svg]:!h-3.5 [&_svg]:!w-3.5">
               <ReaderButton
-                compact
                 className="!text-white/90 hover:!text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
               />
             </div>
@@ -372,13 +375,13 @@ export default function PropertyMicrositeHeader({
 
       {/* TIER 2: Distinct Playful Property Destination Header (70px desktop / 58px mobile) */}
       <div className="relative z-10 h-[58px] lg:h-[70px]">
-        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5 lg:px-10">
+        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5 lg:gap-3 lg:px-4 xl:px-8 2xl:px-10">
           {/* Left: Yosemite Off-Key Hanging Property Badge Tab (+18px overhang at y=0, tucks flush on scroll) */}
           <div className="relative flex h-full shrink-0 items-start">
             <Link
               href={config.href}
               aria-label={`${config.name} home`}
-              className="ba-microsite-badge group relative flex flex-col justify-center overflow-hidden bg-[#163822] px-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] sm:px-4 lg:px-5"
+              className="ba-microsite-badge group relative flex flex-col justify-center overflow-hidden bg-[#163822] px-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] sm:px-3.5 xl:px-5"
             >
               {/* Subtle topographic watermark lines inside badge */}
               <svg
@@ -394,18 +397,18 @@ export default function PropertyMicrositeHeader({
                 <path d="M-10 48 C48 30, 108 62, 165 42 C192 34, 210 40, 230 38" />
                 <path d="M-10 74 C55 58, 120 84, 180 68 C202 62, 215 68, 230 66" />
               </svg>
-              <div className="relative z-10 flex items-center gap-2 sm:gap-2.5">
-                <CrestMark className="h-6 w-6 shrink-0 lg:h-7 lg:w-7" />
+              <div className="relative z-10 flex items-center gap-2 xl:gap-2.5">
+                <CrestMark className="h-6 w-6 shrink-0 xl:h-7 xl:w-7" />
                 <div className="min-w-0 leading-none">
-                  <span className="ba-park-display block whitespace-nowrap text-[14px] font-normal uppercase tracking-[0.03em] text-white transition-colors group-hover:text-[#f6e3a1] sm:text-[15.5px] lg:text-[17px]">
+                  <span className="ba-park-display block whitespace-nowrap text-[13.5px] font-normal uppercase tracking-[0.03em] text-white transition-colors group-hover:text-[#f6e3a1] sm:text-[15px] lg:text-[14.5px] xl:text-[17px]">
                     {config.badgeLine1}
                   </span>
-                  <span className="mt-0.5 block whitespace-nowrap text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#e2c25a] sm:text-[10px]">
+                  <span className="mt-0.5 block whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.14em] text-[#e2c25a] sm:text-[9.5px] xl:text-[10px] xl:tracking-[0.16em]">
                     {config.badgeLine2}
                   </span>
                 </div>
               </div>
-              <span className="ba-microsite-badge-sub relative z-10 hidden whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[0.14em] text-white/75 lg:block">
+              <span className="ba-microsite-badge-sub relative z-10 hidden whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[0.14em] text-white/75 xl:block">
                 {config.subline}
               </span>
             </Link>
@@ -414,24 +417,32 @@ export default function PropertyMicrositeHeader({
           {/* Center: Property-Specific Destination Nav (desktop >=1024px) */}
           <nav
             aria-label={`${config.name} navigation`}
-            className="hidden min-w-0 flex-1 items-center justify-center px-2 lg:flex xl:px-4"
+            className="hidden min-w-0 flex-1 items-center justify-center overflow-hidden px-1 lg:flex xl:px-4"
           >
-            <ul className="flex items-center gap-1 lg:gap-1.5 xl:gap-4 2xl:gap-6">
+            <ul className="flex items-center gap-0.5 lg:gap-1 xl:gap-3.5 2xl:gap-5">
               {config.navItems.map((item) => {
                 const isAnchor = item.href.startsWith('#')
                 const isActive = !isAnchor && pathname === item.href
-                const cls = `ba-microsite-navlink relative inline-flex h-[44px] items-center whitespace-nowrap px-2 text-[12px] font-semibold uppercase tracking-[0.07em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] xl:px-2.5 xl:text-[13px] ${
+                const cls = `ba-microsite-navlink relative inline-flex h-[44px] items-center whitespace-nowrap px-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] xl:px-2.5 xl:text-[13px] xl:tracking-[0.07em] ${
                   isActive ? 'text-[#e2c25a]' : 'text-white/95 hover:text-[#e2c25a]'
                 }`
+                const labelNode = item.shortLabel ? (
+                  <>
+                    <span className="xl:hidden">{item.shortLabel}</span>
+                    <span className="hidden xl:inline">{item.label}</span>
+                  </>
+                ) : (
+                  item.label
+                )
                 return (
                   <li key={item.href + item.label} className="shrink-0">
                     {isAnchor ? (
                       <a href={item.href} className={cls}>
-                        {item.label}
+                        {labelNode}
                       </a>
                     ) : (
                       <Link href={item.href} className={cls}>
-                        {item.label}
+                        {labelNode}
                       </Link>
                     )}
                   </li>
@@ -447,10 +458,13 @@ export default function PropertyMicrositeHeader({
                 href={config.bookHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ba-btn-adventure-hdr group inline-flex h-[38px] items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] sm:px-4 lg:h-[44px] lg:px-5 lg:text-[12.5px]"
+                className="ba-btn-adventure-hdr group inline-flex h-[38px] items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[11.5px] font-bold uppercase tracking-[0.07em] sm:px-4 lg:h-[42px] lg:px-3.5 lg:text-[11.5px] xl:h-[44px] xl:px-5 xl:text-[12.5px] xl:tracking-[0.08em]"
               >
                 <span className="sm:hidden">{config.bookLabelMobile ?? 'Book'}</span>
-                <span className="hidden sm:inline">{config.bookLabel}</span>
+                <span className="hidden lg:inline xl:hidden">
+                  {config.bookLabelLg ?? config.bookLabelMobile ?? config.bookLabel}
+                </span>
+                <span className="hidden sm:inline lg:hidden xl:inline">{config.bookLabel}</span>
                 <span
                   aria-hidden="true"
                   className="inline-block transition-transform duration-200 group-hover:translate-x-1"
@@ -461,10 +475,13 @@ export default function PropertyMicrositeHeader({
             ) : (
               <Link
                 href={config.bookHref}
-                className="ba-btn-adventure-hdr group inline-flex h-[38px] items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] sm:px-4 lg:h-[44px] lg:px-5 lg:text-[12.5px]"
+                className="ba-btn-adventure-hdr group inline-flex h-[38px] items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[11.5px] font-bold uppercase tracking-[0.07em] sm:px-4 lg:h-[42px] lg:px-3.5 lg:text-[11.5px] xl:h-[44px] xl:px-5 xl:text-[12.5px] xl:tracking-[0.08em]"
               >
                 <span className="sm:hidden">{config.bookLabelMobile ?? 'Book'}</span>
-                <span className="hidden sm:inline">{config.bookLabel}</span>
+                <span className="hidden lg:inline xl:hidden">
+                  {config.bookLabelLg ?? config.bookLabelMobile ?? config.bookLabel}
+                </span>
+                <span className="hidden sm:inline lg:hidden xl:inline">{config.bookLabel}</span>
                 <span
                   aria-hidden="true"
                   className="inline-block transition-transform duration-200 group-hover:translate-x-1"
@@ -712,12 +729,14 @@ export default function PropertyMicrositeHeader({
             >
               My Reservations
             </a>
-            <a
-              href={phoneHref}
-              className="inline-flex min-h-[44px] items-center text-white/80 hover:text-white"
-            >
-              {phoneDisplay}
-            </a>
+            {localPhoneHref && localPhoneDisplay && (
+              <a
+                href={localPhoneHref}
+                className="inline-flex min-h-[44px] items-center text-white/80 hover:text-white"
+              >
+                {localPhoneDisplay}
+              </a>
+            )}
           </div>
           <Link
             href="/"

@@ -3,6 +3,8 @@ import { PASS_CHECKOUT_URL, PASS_PATH } from '@/content/defaults/allegheny-day-u
 
 export interface PropertyMicrositeNavItem {
   label: string
+  /** Optional shorter label for 1024–1279px desktop widths so nav never crowds the hanging badge or Book CTA. */
+  shortLabel?: string
   href: string
 }
 
@@ -24,12 +26,17 @@ export interface PropertyMicrositeConfig {
   regionLabel: string
   /** Property-specific section anchors or subpage links. */
   navItems: readonly PropertyMicrositeNavItem[]
-  /** Playful tactile booking CTA label in Tier 2 header. */
+  /** Playful tactile booking CTA label in Tier 2 header (>=1280px). */
   bookLabel: string
-  /** Compact mobile booking CTA label. */
+  /** Compact CTA label for 1024–1279px desktop widths (falls back to bookLabelMobile). */
+  bookLabelLg?: string
+  /** Compact mobile booking CTA label (<640px). */
   bookLabelMobile?: string
   /** Direct booking URL (FareHarbor / escape.baserves.com / Recreation.gov / internal anchor). */
   bookHref: string
+  /** Verified property-specific local phone (NEVER BA Services' corporate Bangor line). */
+  phoneDisplay?: string
+  phoneHref?: string
   /** Warm outdoor accent color tuned to this destination (defaults to BA gold #c9a227). */
   accentColor: string
 }
@@ -45,15 +52,18 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
     regionLabel: 'De Soto, Missouri · Big River',
     navItems: [
       { label: 'Overview', href: '#overview' },
-      { label: 'Cabins & Lodging', href: '#lodging' },
+      { label: 'Cabins & Lodging', shortLabel: 'Cabins', href: '#lodging' },
       { label: 'Petroglyphs', href: '#petroglyphs' },
-      { label: 'Recreation & Pool', href: '#recreation' },
-      { label: 'Fish Guides', href: '#fish-guides' },
-      { label: 'FAQ & Map', href: '#faq-map' },
+      { label: 'Recreation & Pool', shortLabel: 'Recreation', href: '#recreation' },
+      { label: 'Fish Guides', shortLabel: 'Fishing', href: '#fish-guides' },
+      { label: 'FAQ & Map', shortLabel: 'FAQ', href: '#faq-map' },
     ],
     bookLabel: 'Book Washington',
+    bookLabelLg: 'Book Stay',
     bookLabelMobile: 'Book Stay',
     bookHref: FAREHARBOR.washingtonstateparkmo.all,
+    phoneDisplay: '(636) 586-2995',
+    phoneHref: 'tel:+16365862995',
     accentColor: '#c9a227',
   },
   {
@@ -71,8 +81,11 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
       { label: 'Missouri Parks', href: '/states/missouri' },
     ],
     bookLabel: 'Book Meramec',
+    bookLabelLg: 'Book Stay',
     bookLabelMobile: 'Book Stay',
     bookHref: FAREHARBOR.meramecpark.all,
+    phoneDisplay: '(573) 468-6519',
+    phoneHref: 'tel:+15734686519',
     accentColor: '#c9a227',
   },
   {
@@ -90,8 +103,11 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
       { label: 'Rhode Island', href: '/states/rhode-island' },
     ],
     bookLabel: 'Reserve Camping',
+    bookLabelLg: 'Reserve',
     bookLabelMobile: 'Reserve',
     bookHref: 'https://www.reserveamerica.com/explore/burlingame-state-park/RI/252711/overview',
+    phoneDisplay: '(401) 322-7337',
+    phoneHref: 'tel:+14013227337',
     accentColor: '#c9a227',
   },
   {
@@ -109,8 +125,11 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
       { label: 'Pricing & Rates', href: '/pricing' },
     ],
     bookLabel: 'Book Canal Bridge',
+    bookLabelLg: 'Book Site',
     bookLabelMobile: 'Book Site',
     bookHref: FAREHARBOR.canalbridgeme.campsites,
+    phoneDisplay: '(207) 935-2286',
+    phoneHref: 'tel:+12079352286',
     accentColor: '#c9a227',
   },
   {
@@ -125,12 +144,15 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
       { label: 'Campgrounds', href: '#campgrounds' },
       { label: 'Clear Creek', href: '/experiences/clear-creek-recreation-area' },
       { label: 'Corinth', href: '/experiences/corinth-recreation-area' },
-      { label: 'Sipsey Wilderness', href: '#sipsey-wilderness' },
+      { label: 'Sipsey Wilderness', shortLabel: 'Sipsey', href: '#sipsey-wilderness' },
       { label: 'Birding', href: '#birding' },
     ],
     bookLabel: 'Book Bankhead',
+    bookLabelLg: 'Reserve',
     bookLabelMobile: 'Reserve',
     bookHref: 'https://www.recreation.gov/camping/campgrounds/231990',
+    phoneDisplay: '(205) 489-5111',
+    phoneHref: 'tel:+12054895111',
     accentColor: '#c9a227',
   },
   {
@@ -148,8 +170,11 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
       { label: 'Alabama Parks', href: '/states/alabama' },
     ],
     bookLabel: 'Reserve Clear Creek',
+    bookLabelLg: 'Reserve',
     bookLabelMobile: 'Reserve',
     bookHref: 'https://www.recreation.gov/camping/campgrounds/231990',
+    phoneDisplay: '(205) 300-1463',
+    phoneHref: 'tel:+12053001463',
     accentColor: '#c9a227',
   },
   {
@@ -167,8 +192,11 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
       { label: 'Alabama Parks', href: '/states/alabama' },
     ],
     bookLabel: 'Reserve Corinth',
+    bookLabelLg: 'Reserve',
     bookLabelMobile: 'Reserve',
     bookHref: 'https://www.recreation.gov/camping/campgrounds/232423',
+    phoneDisplay: '(205) 300-1463',
+    phoneHref: 'tel:+12053001463',
     accentColor: '#c9a227',
   },
   {
@@ -181,14 +209,17 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
     regionLabel: 'Yankee Springs, Michigan',
     navItems: [
       { label: 'Overview', href: '/long-lake-outdoor-center' },
-      { label: 'Cabins & Lodging', href: '/long-lake-outdoor-center#lodging' },
-      { label: 'Main Lodge', href: '/long-lake-outdoor-center#lodge' },
+      { label: 'Cabins & Lodging', shortLabel: 'Cabins', href: '/long-lake-outdoor-center#lodging' },
+      { label: 'Main Lodge', shortLabel: 'Lodge', href: '/long-lake-outdoor-center#lodge' },
       { label: 'Weddings', href: '/long-lake-outdoor-center/weddings' },
       { label: 'Chief Noonday', href: '/chief-noonday-outdoor-center' },
     ],
     bookLabel: 'Book Long Lake',
+    bookLabelLg: 'Book Stay',
     bookLabelMobile: 'Book Stay',
     bookHref: 'https://escape.baserves.com/long-lake-outdoor-center',
+    phoneDisplay: '(616) 644-9459',
+    phoneHref: 'tel:+16166449459',
     accentColor: '#c9a227',
   },
   {
@@ -206,8 +237,11 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
       { label: 'Michigan Parks', href: '/states/michigan' },
     ],
     bookLabel: 'Book Chief Noonday',
+    bookLabelLg: 'Book Stay',
     bookLabelMobile: 'Book Stay',
     bookHref: 'https://escape.baserves.com/chief-noonday-outdoor-center',
+    phoneDisplay: '(616) 644-9459',
+    phoneHref: 'tel:+16166449459',
     accentColor: '#c9a227',
   },
   {
@@ -219,15 +253,18 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
     subline: 'GUN LAKE · 30+ MILES OF TRAILS',
     regionLabel: 'Barry County, Michigan',
     navItems: [
-      { label: 'Outdoor Centers', href: '#properties' },
+      { label: 'Outdoor Centers', shortLabel: 'Centers', href: '#properties' },
       { label: 'Lodging', href: '#lodging' },
       { label: 'Long Lake', href: '/long-lake-outdoor-center' },
       { label: 'Chief Noonday', href: '/chief-noonday-outdoor-center' },
       { label: 'Weddings', href: '/long-lake-outdoor-center/weddings' },
     ],
     bookLabel: 'Book Yankee Springs',
+    bookLabelLg: 'Book Stay',
     bookLabelMobile: 'Book Stay',
     bookHref: 'https://escape.baserves.com/long-lake-outdoor-center',
+    phoneDisplay: '(616) 644-9459',
+    phoneHref: 'tel:+16166449459',
     accentColor: '#c9a227',
   },
   {
@@ -316,13 +353,14 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
     subline: 'SPRUCE KNOB · 6 CAMPGROUNDS',
     regionLabel: 'Eastern West Virginia · Alleghenies',
     navItems: [
-      { label: 'Forest Hub', href: '/monongahela-national-forest' },
-      { label: 'Seneca Shadows', href: '/monongahela-national-forest/seneca-shadows-campground' },
-      { label: 'Spruce Knob Lake', href: '/monongahela-national-forest/spruce-knob-lake-campground' },
+      { label: 'Forest Hub', shortLabel: 'Hub', href: '/monongahela-national-forest' },
+      { label: 'Seneca Shadows', shortLabel: 'Seneca', href: '/monongahela-national-forest/seneca-shadows-campground' },
+      { label: 'Spruce Knob Lake', shortLabel: 'Spruce Knob', href: '/monongahela-national-forest/spruce-knob-lake-campground' },
       { label: 'Big Bend', href: '/monongahela-national-forest/big-bend-campground' },
-      { label: 'Stuart Rec Area', href: '/monongahela-national-forest/stuart-recreation-area' },
+      { label: 'Stuart Rec Area', shortLabel: 'Stuart', href: '/monongahela-national-forest/stuart-recreation-area' },
     ],
     bookLabel: 'Reserve Camping',
+    bookLabelLg: 'Reserve',
     bookLabelMobile: 'Reserve',
     bookHref: 'https://www.recreation.gov/camping/campgrounds/232095',
     accentColor: '#c9a227',
@@ -342,8 +380,11 @@ const PROPERTY_MICROSITES: readonly PropertyMicrositeConfig[] = [
       { label: 'Good to Know', href: '/allegheny-national-forest#good-to-know' },
     ],
     bookLabel: 'Buy 2027 Pass',
+    bookLabelLg: 'Buy Pass',
     bookLabelMobile: 'Buy Pass',
     bookHref: PASS_CHECKOUT_URL,
+    phoneDisplay: '(814) 512-2934',
+    phoneHref: 'tel:+18145122934',
     accentColor: '#c9a227',
   },
   {

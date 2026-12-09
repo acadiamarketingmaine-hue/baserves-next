@@ -556,6 +556,7 @@ export default async function WashingtonStateParkPage() {
           intro={content.sections.scopeOfServices.intro}
           groups={scopeOfWork.map((c) => ({ key: c.key, title: c.title ?? '', body: c.body, items: c.items ?? [] }))}
         />
+        <TerrainDivider variant="ozark-ridge" fill="#163822" bg="#ECE7DC" />
         <StickyBooking name={content.name} cta={content.ctas.hero} />
       </LakesideShell>
 
