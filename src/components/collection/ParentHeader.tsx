@@ -40,24 +40,19 @@ const MANAGED = [
   { name: 'Yankee Springs Recreation Area', href: '/yankee-springs-recreation-area', image: '/images/yankee-springs/hill-cabins.jpg', sub: 'Michigan — 200+ sites, 30+ miles of trails' },
 ]
 
-/** The accent for the booking block (BA's existing gold, ink text on it is 6.6:1). */
+/** The accent for the booking CTA (BA's existing gold, ink text on it is 6.6:1). */
 const accentBlock =
-  'bg-[#c9a227] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-lake-ink'
+  'bg-[#c9a227] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
 const navLink =
-  'inline-flex min-h-[44px] items-center px-3 text-[13px] font-medium uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white 2xl:px-4'
+  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent text-[14px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline-none xl:text-[15px] 2xl:text-[16px]'
+
+const navLinkGroup =
+  `${navLink} group-hover:border-[#c9a227] group-hover:text-[#e0be4c] group-focus-within:border-[#c9a227] group-focus-within:text-[#e0be4c]`
 
 /** Dropdown panels open on hover and on keyboard focus, and stay out of the tab order and the reading order while closed. */
 const panelShell =
   'invisible absolute top-full z-50 pt-0 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100'
-
-function Chevron() {
-  return (
-    <svg aria-hidden="true" className="ml-1 h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
-    </svg>
-  )
-}
 
 function Thumb({ src, alt, size = 40 }: { src: string; alt: string; size?: number }) {
   return (
@@ -174,30 +169,29 @@ export default function ParentHeader({
   ]
 
   return (
-    <header data-ba-parent-header="" className="fixed inset-x-0 top-0 z-50 bg-lake-ink text-white shadow-[0_1px_0_rgba(255,255,255,0.08)]">
-      <div className="relative flex h-[56px] items-stretch xl:h-[80px]">
-        {/* Wordmark, top left */}
-        <Link href="/" aria-label="BA Services home" className="flex shrink-0 items-center bg-white px-3 xl:px-7">
-          <Image src={COLLECTION_LOGO.src} alt="BA Services" width={140} height={47} className="h-9 w-auto xl:h-[54px]" priority />
+    <header data-ba-parent-header="" className="fixed inset-x-0 top-0 z-50 bg-lake-ink text-white shadow-[0_1px_0_rgba(255,255,255,0.1)]">
+      <div className="relative flex h-[72px] items-stretch lg:h-[96px]">
+        {/* Wordmark, top left — pure white directly on dark bar, no white box */}
+        <Link href="/" aria-label="BA Services home" className="flex shrink-0 items-center pl-4 pr-3 lg:pl-6 xl:pl-10 min-[1400px]:pl-14 2xl:pl-20">
+          <Image src={COLLECTION_LOGO.src} alt="BA Services" width={180} height={60} className="h-[40px] w-auto brightness-0 invert lg:h-[44px] xl:h-[50px] min-[1400px]:h-[54px]" priority />
         </Link>
 
-        {/* Uppercase nav with pipes */}
-        <nav aria-label="Main" className="hidden flex-1 items-center justify-end pr-2 xl:flex">
-          <ul className="flex items-center">
+        {/* Primary uppercase nav — full 96px hit height, 4px gold bottom border on hover/focus/open, zero pipes or chevrons */}
+        <nav aria-label="Main" className="hidden flex-1 items-stretch justify-center px-3 lg:flex xl:px-6">
+          <ul className="flex h-full items-stretch gap-4 xl:gap-6 min-[1400px]:gap-8 2xl:gap-10">
             {topNavLinks
               .filter((l) => l.name === 'Home' || l.name === 'About')
-              .map((l, i) => (
-                <li key={l.href} className={`relative ${i > 0 ? 'before:absolute before:left-0 before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-white/45' : ''}`}>
+              .map((l) => (
+                <li key={l.href} className="relative flex h-full items-stretch">
                   <Link href={l.href} className={navLink}>
                     {l.name}
                   </Link>
                 </li>
               ))}
 
-            <li data-ba-panel-host="" className="group relative before:absolute before:left-0 before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-white/45">
-              <Link href="/services" className={`${navLink} !pr-3`}>
+            <li data-ba-panel-host="" className="group relative flex h-full items-stretch">
+              <Link href="/services" className={navLinkGroup}>
                 Services
-                <Chevron />
               </Link>
               <div className={`${panelShell} left-1/2 -translate-x-1/3`}>
                 <div className="w-[700px] max-w-[calc(100vw-2rem)] border-t-[3px] border-[#c9a227] bg-white p-7 text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
@@ -251,10 +245,9 @@ export default function ParentHeader({
               </div>
             </li>
 
-            <li data-ba-panel-host="" className="group relative before:absolute before:left-0 before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-white/45">
-              <Link href="/experiences" className={`${navLink} !pr-3`}>
+            <li data-ba-panel-host="" className="group relative flex h-full items-stretch">
+              <Link href="/experiences" className={navLinkGroup}>
                 Locations
-                <Chevron />
               </Link>
               <div className={`${panelShell} right-0`}>
                 <div className="w-[680px] max-w-[calc(100vw-2rem)] border-t-[3px] border-[#c9a227] bg-white p-6 text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
@@ -304,7 +297,7 @@ export default function ParentHeader({
               </div>
             </li>
 
-            <li className="relative before:absolute before:left-0 before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-white/45">
+            <li className="relative flex h-full items-stretch">
               <Link href="/pricing" className={navLink}>
                 Pricing
               </Link>
@@ -312,7 +305,7 @@ export default function ParentHeader({
             {topNavLinks
               .filter((l) => l.name === 'Careers' || l.name === 'Contact Us')
               .map((l) => (
-                <li key={l.href} className="relative before:absolute before:left-0 before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-white/45">
+                <li key={l.href} className="relative flex h-full items-stretch">
                   <Link href={l.href} className={navLink}>
                     {l.name}
                   </Link>
@@ -321,30 +314,40 @@ export default function ParentHeader({
           </ul>
         </nav>
 
-        {/* Right side: tools, then the booking block */}
-        <div className="ml-auto flex items-stretch xl:ml-0">
-          <div className="flex items-center xl:pl-2">
-            <ReaderButton compact className="!text-white hover:!text-white/80" />
-            <button type="button" aria-label="Search" onClick={() => setSearchOpen(true)} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-white hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-              <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        {/* Right side: Listen, Search, Log In, refined vertically centered Book CTA */}
+        <div className="ml-auto flex shrink-0 items-stretch gap-1 pr-2 lg:ml-0 lg:gap-2 lg:pr-6 xl:pr-10 min-[1400px]:pr-12">
+          <div className="flex items-center gap-0.5 lg:gap-1">
+            <ReaderButton compact className="!text-white hover:!text-[#e0be4c]" />
+            <button
+              type="button"
+              aria-label="Search"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
               </svg>
             </button>
-            <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="hidden min-h-[44px] items-center px-3 text-[13px] font-medium uppercase tracking-[0.1em] text-white/95 hover:text-white xl:inline-flex">
+            <a
+              href={ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[14px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:inline-flex xl:px-3"
+            >
               {ctaLabel}
             </a>
           </div>
 
-          <div data-ba-panel-host="" className="group relative flex items-stretch">
-            <Link href="/experiences" aria-label="Book your adventure" className={`${accentBlock} flex items-center justify-center px-4 text-[13px] font-extrabold uppercase leading-[1.15] tracking-[0.12em] xl:min-w-[150px] xl:px-7 xl:text-[15px]`}>
+          <div data-ba-panel-host="" className="group relative flex h-full items-center">
+            <Link
+              href="/experiences"
+              aria-label="Book your adventure"
+              className={`${accentBlock} inline-flex h-[44px] items-center justify-center whitespace-nowrap px-4 text-[13px] font-bold uppercase leading-none tracking-[0.08em] xl:px-5`}
+            >
               <span className="xl:hidden">Book</span>
-              <span className="hidden text-center xl:block">
-                Book Your
-                <br />
-                Adventure
-              </span>
+              <span className="hidden xl:inline">Book Your Adventure</span>
             </Link>
-            <div className={`${panelShell} right-0 hidden xl:block`}>
+            <div className={`${panelShell} right-0 hidden lg:block`}>
               <ul className="w-[240px] border-t-[3px] border-[#c9a227] bg-white py-2 text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
                 {bookLinks.map((l) => (
                   <li key={l.name}>
@@ -368,7 +371,7 @@ export default function ParentHeader({
             type="button"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="inline-flex min-h-[44px] min-w-[52px] items-center justify-center text-white xl:hidden"
+            className="inline-flex min-h-[44px] min-w-[48px] items-center justify-center text-white lg:hidden"
           >
             <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
@@ -380,7 +383,7 @@ export default function ParentHeader({
 
       {/* Drawer */}
       <div
-        className={`fixed inset-0 z-50 xl:hidden ${menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300`}
+        className={`fixed inset-0 z-50 lg:hidden ${menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300`}
         aria-hidden={!menuOpen}
         {...((!menuOpen ? { inert: '' } : {}) as Record<string, unknown>)}
       >
@@ -495,49 +498,64 @@ export default function ParentHeader({
         </div>
       </div>
 
-      {/* Search */}
+      {/* Full-width top search bar (Delaware North pattern) */}
       {searchOpen && (
         <div className={`${lakeSerif.variable} fixed inset-0 z-[100]`} onClick={() => setSearchOpen(false)}>
-          <div className="absolute inset-0 bg-lake-ink/75" />
-          <div className="relative mx-auto mt-16 max-w-2xl px-4 sm:mt-24" onClick={(e) => e.stopPropagation()}>
-            <div className="overflow-hidden bg-white text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] motion-safe:animate-[baDialogRise_220ms_ease-out]">
-              <div className="flex items-center gap-3 border-b-[3px] border-[#c9a227] bg-lake-ink px-5 py-4 sm:px-6 sm:py-5">
-                <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-[#e2c25a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="square" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          <div className="absolute inset-0 bg-black/45" />
+          <div className="fixed inset-x-0 top-0 z-[101] bg-white text-lake-ink shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center gap-4 px-5 lg:px-10 xl:px-14">
+              <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-lake-mute" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+              </svg>
+              <input
+                ref={searchInputRef}
+                type="text"
+                aria-label="Search the site"
+                placeholder="Search locations, services, experiences..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="h-full min-w-0 flex-1 bg-transparent text-[18px] text-lake-ink placeholder:text-lake-mute/75 focus:outline-none"
+              />
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={() => setSearchOpen(false)}
+                className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-lake-ink transition-colors hover:text-lake-spruce focus-visible:outline focus-visible:outline-2 focus-visible:outline-lake-ink"
+              >
+                <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
                 </svg>
-                <input
-                  ref={searchInputRef}
-                  type="text"
-                  aria-label="Search the site"
-                  placeholder="Search locations, services, experiences..."
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  className="min-w-0 flex-1 bg-transparent text-[17px] text-white placeholder-white/55 outline-none sm:text-lg"
-                />
-                <button onClick={() => setSearchOpen(false)} className="inline-flex min-h-[36px] items-center border border-white/30 px-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                  ESC
-                </button>
-              </div>
-              <div className="max-h-[60vh] overflow-y-auto overscroll-contain">
-                {query.trim() && results.length === 0 && <div className="px-6 py-10 text-center text-[15px] text-lake-mute">No results for &ldquo;{query}&rdquo;</div>}
-                {results.length > 0 && (
-                  <div className="divide-y divide-lake-line">
-                    {results.map((item) => (
-                      <button key={item.href} onClick={() => handleResultClick(item.href)} className="group flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-lake-paper focus-visible:bg-lake-paper focus-visible:outline-none sm:px-6">
-                        <div className="min-w-0 flex-1">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-lake-ember">{item.category}</span>
-                          <div className="mt-0.5 font-lake-serif text-[18px] leading-snug text-lake-ink">{item.title}</div>
-                          <p className="mt-0.5 truncate text-[13px] text-lake-mute">{item.description}</p>
-                        </div>
-                        <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-lake-mute transition-transform group-hover:translate-x-0.5 group-hover:text-lake-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="square" strokeWidth={2} d="M5 12h14m-5-5l5 5-5 5" />
-                        </svg>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+              </button>
             </div>
+            {query.trim() && (
+              <div className="border-t border-lake-line bg-white shadow-2xl">
+                <div className="mx-auto max-h-[calc(100vh-88px)] max-w-4xl overflow-y-auto overscroll-contain px-5 lg:px-10">
+                  {results.length === 0 ? (
+                    <div className="py-10 text-center text-[15px] text-lake-mute">No results for &ldquo;{query}&rdquo;</div>
+                  ) : (
+                    <div className="divide-y divide-lake-line">
+                      {results.map((item) => (
+                        <button
+                          key={item.href}
+                          type="button"
+                          onClick={() => handleResultClick(item.href)}
+                          className="group flex w-full items-center gap-4 py-4 text-left transition-colors hover:bg-lake-paper focus-visible:bg-lake-paper focus-visible:outline-none sm:px-3"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-lake-ember">{item.category}</span>
+                            <div className="mt-0.5 font-lake-serif text-[18px] leading-snug text-lake-ink">{item.title}</div>
+                            <p className="mt-0.5 truncate text-[13px] text-lake-mute">{item.description}</p>
+                          </div>
+                          <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-lake-mute transition-transform group-hover:translate-x-0.5 group-hover:text-lake-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="square" strokeWidth={2} d="M5 12h14m-5-5l5 5-5 5" />
+                          </svg>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
