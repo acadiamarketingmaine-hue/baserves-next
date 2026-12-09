@@ -1,0 +1,163 @@
+/* ------------------------------------------------------------------
+   FareHarbor Booking Modal & Inline Embeds (baserves.com)
+   Supports both ?v=1 (Lakeside defaults) and v2 (html[data-ba-v2="1"],
+   Delaware North architectural 0px corners, #1c2520 ink / #163822 BA
+   forest green, #c9a227 gold rule, Montserrat geometric sans).
+   ------------------------------------------------------------------ */
+
+@keyframes fhModalFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fhModalRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hide all floating widgets while the FareHarbor booking dialog is open
+   (matches [data-pdf-modal="open"] and overlay rules across v1 & v2). */
+html:has([data-fh-modal="open"]) :is(
+  [data-assistant-dock],
+  .psw-trigger-wrap,
+  [data-pro-cookie],
+  .psw-cookie,
+  [data-reader-pill],
+  .lk-sticky
+),
+html[data-fh-modal-open="true"] :is(
+  [data-assistant-dock],
+  .psw-trigger-wrap,
+  [data-pro-cookie],
+  .psw-cookie,
+  [data-reader-pill],
+  .lk-sticky
+) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Subtle BA-authored topographic contour linework on dark booking headers */
+[data-fh-modal-header],
+[data-fh-embed-header] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120' viewBox='0 0 360 120' fill='none'%3E%3Cpath d='M-20 96C48 64 110 112 184 74C258 36 312 88 380 54' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1.1'/%3E%3Cpath d='M-20 62C58 28 124 78 202 42C276 8 326 52 380 24' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1'/%3E%3Cpath d='M-20 28C66 2 134 40 218 14C286 -8 332 22 380 2' stroke='%23c9a227' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: right center;
+  background-size: 360px 120px;
+}
+
+/* Modal animation (respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-fh-modal="open"] {
+    animation: fhModalFade 180ms ease-out both;
+  }
+  [data-fh-modal-panel] {
+    animation: fhModalRise 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* v2 architectural modal overrides: square ink header (#1c2520), gold top rule (#c9a227),
+   0px corners, Montserrat typography without !important so Reader Assist still wins. */
+html[data-ba-v2="1"] [data-fh-modal] {
+  z-index: 10001;
+  background: rgba(28, 37, 32, 0.78);
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+}
+
+html[data-ba-v2="1"] [data-fh-modal-panel] {
+  border-radius: 0;
+  border-top: 3px solid var(--lake-gold, #c9a227);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+html[data-ba-v2="1"] [data-fh-modal-header] {
+  background-color: #1c2520;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-ba-v2="1"] [data-fh-modal-title] {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: -0.01em;
+}
+
+html[data-ba-v2="1"] [data-fh-modal] :is(a, button) {
+  border-radius: 0;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+}
+
+/* v2 inline #book-online embed overrides: Delaware North 0px corners, BA forest #163822,
+   gold top accent bar, crisp hairline border, touch-safe hover states. */
+html[data-ba-v2="1"] [data-fh-embed-section] {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+}
+
+html[data-ba-v2="1"] [data-fh-embed-frame] {
+  border-radius: 0;
+  border-color: #d7ddd9;
+  border-top: 3px solid var(--lake-gold, #c9a227);
+}
+
+html[data-ba-v2="1"] [data-fh-embed-header] {
+  background-color: #163822;
+}
+
+html[data-ba-v2="1"] [data-fh-embed-frame] :is(a, button) {
+  border-radius: 0;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+}
+
+html[data-ba-v2="1"] [data-fh-embed-tabs] {
+  background-color: #f5f6f5;
+  border-bottom: 1px solid #d7ddd9;
+}
+
+html[data-ba-v2="1"] [data-fh-embed-tab][aria-selected="true"] {
+  background-color: #ffffff;
+  color: #163822;
+  border-bottom-color: var(--lake-gold, #c9a227);
+}
+
+/* Hide horizontal scrollbar on tab strip while keeping touch scroll smooth */
+[data-fh-embed-tabs] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+[data-fh-embed-tabs]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keep spinner & live dot circular even inside Lakeside's 0px v2 rules */
+[data-fh-dot],
+[data-fh-spinner] {
+  border-radius: 9999px !important;
+}
+
+/* Hover transitions strictly guarded for fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  [data-fh-direct-btn]:hover {
+    background-color: #ffffff;
+    color: #1c2520;
+    border-color: #ffffff;
+  }
+  [data-fh-close-btn]:hover {
+    background-color: #ffffff;
+    color: #1c2520;
+    border-color: #ffffff;
+  }
+  [data-fh-embed-tab][aria-selected="false"]:hover {
+    color: #163822;
+    background-color: #eef1ef;
+  }
+}

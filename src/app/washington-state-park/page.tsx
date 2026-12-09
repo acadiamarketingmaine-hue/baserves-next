@@ -30,6 +30,8 @@ import {
   ParkFaqBand,
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import FareHarborEmbed from '@/components/FareHarborEmbed'
+import { FAREHARBOR } from '@/data/fareharbor'
 import { siblingsFor } from '@/data/experience-links'
 
 const SLUG = 'washington-state-park'
@@ -168,6 +170,17 @@ export default async function WashingtonStateParkPage() {
             <SectionActions className="mt-10" primary={content.ctas.sidebar} />
           </div>
         </section>
+
+        <FareHarborEmbed
+          parkName="Washington State Park"
+          heading="Book Washington State Park Online"
+          intro="Check live cabin availability, seasonal offerings, and instant FareHarbor confirmation right on this page."
+          band="tint"
+          tabs={[
+            { id: 'all', label: 'All Offerings', url: FAREHARBOR.washingtonstateparkmo.all },
+            { id: 'cabins', label: 'Cabins', url: FAREHARBOR.washingtonstateparkmo.cabins },
+          ]}
+        />
 
         {/* Recreation */}
         <section className="py-14 md:py-24 lg:py-[120px]">

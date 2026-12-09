@@ -31,6 +31,7 @@ import {
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import FareHarborEmbed from '@/components/FareHarborEmbed'
 
 export const metadata: Metadata = {
   title: { absolute: 'Canal Bridge Campground in Fryeburg, Maine | BA Services' },
@@ -197,6 +198,22 @@ export default function CanalBridgePage() {
           />
           <p className="mt-4 text-sm text-lake-mute">Reserve your campsite at Canal Bridge Campground on the Saco River.</p>
         </IntroFacts>
+
+        <FareHarborEmbed
+          parkName="Canal Bridge Campground"
+          heading="Book Canal Bridge Campground Online"
+          intro="Select your Saco River campsite dates and book directly online with instant FareHarbor confirmation."
+          band="tint"
+          phone={PHONE}
+          tabs={[
+            {
+              id: 'campsites',
+              label: 'Campsites',
+              url: FAREHARBOR.canalbridgeme.campsites,
+              description: '36 numbered campsites on the Saco River in Fryeburg, Maine.',
+            },
+          ]}
+        />
 
         {/* River & Beach Access */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>

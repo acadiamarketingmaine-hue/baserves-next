@@ -30,7 +30,9 @@ import {
   ParkFaqBand,
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
+import { FAREHARBOR } from '@/data/fareharbor'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import FareHarborEmbed from '@/components/FareHarborEmbed'
 
 const SLUG = 'meramec-state-park'
 
@@ -145,6 +147,20 @@ export default async function MeramecStateParkPage() {
             secondary={[{ label: 'Get directions', url: mapsUrl(COORDS.lat, COORDS.lng), kind: 'external' }]}
           />
         </IntroFacts>
+
+        <FareHarborEmbed
+          parkName="Meramec State Park"
+          heading="Book Meramec State Park Online"
+          intro="Browse live availability, rates, and instant confirmation for cabins, Hickory Ridge Motel rooms, and Meramec River float trips directly below."
+          band="tint"
+          tabs={[
+            { id: 'all', label: 'All Offerings', url: FAREHARBOR.meramecpark.all },
+            { id: 'lodging', label: 'Lodging & Cabins', url: FAREHARBOR.meramecpark.lodging },
+            { id: 'cabins', label: 'Cabins', url: FAREHARBOR.meramecpark.cabins },
+            { id: 'motel', label: 'Hickory Ridge Motel', url: FAREHARBOR.meramecpark.motel },
+            { id: 'river-floating', label: 'River Floating', url: FAREHARBOR.meramecpark.riverFloating },
+          ]}
+        />
 
         {/* Civilian Conservation Corps Legacy: real park history, restored per
             review (was dropped from the first Lakeside pass). */}

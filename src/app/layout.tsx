@@ -5,6 +5,7 @@ import { ReaderProvider, ReaderPill } from '@/components/reader'
 import { A11Y_PREPAINT_SCRIPT } from '@/components/a11y'
 import ProSiteWidgets from '@/components/ProSiteWidgets'
 import PdfViewerModal from '@/components/PdfViewerModal'
+import FareHarborModal from '@/components/FareHarborModal'
 import Analytics from '@/components/Analytics'
 import { BA_V2_PREPAINT } from '@/lib/ba-preview-script'
 
@@ -80,6 +81,7 @@ export default function RootLayout({
             <AssistantChat />
             <ReaderPill />
             <PdfViewerModal />
+            <FareHarborModal />
             <ProSiteWidgets accentColor="#1a472a" privacyHref="/privacy" mobileBottomOffset={12} />
         </ReaderProvider>
       </body>
