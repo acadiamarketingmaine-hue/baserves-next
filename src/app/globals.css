@@ -740,3 +740,9 @@ html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"
     text-align: center;
   }
 }
+
+/* Home hero: the photograph carries the page, with a lighter shade than the
+   default so the header can sit over it (white text stays well above 4.5:1). */
+html[data-ba-v2="1"] section[data-lk-hero-section] div[class*="bg-gradient-to-r"][class*="from-black/80"] {
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.06));
+}

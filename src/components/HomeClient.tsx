@@ -18,6 +18,9 @@ import SocialFeedSection from '@/components/SocialFeedSection'
 import CampsiteFinder from '@/components/home/CampsiteFinder'
 import ContractPortfolio from '@/components/home/ContractPortfolio'
 import type { SocialFeedPost } from '@/lib/social-feed'
+import { useBaV2 } from '@/lib/ba-preview'
+// Parent-style home sections of the collection design (shown unless the browser asked for ?v=1).
+import { PropertySpotlights, PlanAndGuides, BannerTrio } from '@/components/collection/ParentHomeSections'
 
 // All featured destinations — 3 shown at a time, auto-advancing every 6
 // seconds through the carousel below (see `next()`). The order rendered is
@@ -1079,6 +1082,7 @@ interface HomeClientProps {
 }
 
 export default function HomeClient({ featuredDateKey, socialPosts = [], restAreas }: HomeClientProps) {
+  const v2 = useBaV2()
   const [statsVisible, setStatsVisible] = useState(false)
   const statsRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -1303,6 +1307,8 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
           </p>
         </div>
       </section>
+
+      {v2 && <PropertySpotlights />}
 
       {/* Featured Properties Booking Widgets */}
       <BookingWidgets />
@@ -1547,6 +1553,8 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
         </div>
       </section>
 
+      {v2 && <PlanAndGuides />}
+
       {/* Contract portfolio: the ten contracts the accordion below folds away */}
       <ContractPortfolio states={statesData} restAreas={restAreas} />
 
@@ -1655,6 +1663,8 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
       {/* Recent Social Feed */}
       <SocialFeedSection posts={socialPosts} />
+
+      {v2 && <BannerTrio />}
 
       {/* CTA Section */}
       <section data-lk-closing="" className="relative py-32 overflow-hidden">
