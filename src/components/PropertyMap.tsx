@@ -89,6 +89,30 @@ const allRestAreas = [
 
 function HoverMarker({ property, v2 }: { property: typeof properties[number]; v2: boolean }) {
   const markerRef = useRef<L.Marker>(null)
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pinnedRef = useRef(false)
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current)
+      closeTimerRef.current = null
+    }
+  }
+
+  const scheduleClose = () => {
+    if (pinnedRef.current) return
+    clearCloseTimer()
+    closeTimerRef.current = setTimeout(() => {
+      const marker = markerRef.current
+      if (!marker || pinnedRef.current) return
+      const popupEl = marker.getPopup()?.getElement()
+      const markerEl = marker.getElement()
+      if ((popupEl && popupEl.matches(':hover')) || (markerEl && markerEl.matches(':hover'))) return
+      marker.closePopup()
+    }, v2 ? 320 : 0)
+  }
+
+  useEffect(() => () => clearCloseTimer(), [])
 
   return (
     <Marker
@@ -98,30 +122,39 @@ function HoverMarker({ property, v2 }: { property: typeof properties[number]; v2
       title={property.name}
       alt={property.name}
       eventHandlers={{
-        mouseover: () => markerRef.current?.openPopup(),
-        mouseout: () => {
-          const popup = markerRef.current?.getPopup()
-          if (popup) {
-            const popupEl = popup.getElement()
-            if (popupEl && popupEl.matches(':hover')) return
-            markerRef.current?.closePopup()
-          }
+        click: () => {
+          pinnedRef.current = true
+          clearCloseTimer()
+          markerRef.current?.openPopup()
+        },
+        mouseover: () => {
+          clearCloseTimer()
+          markerRef.current?.openPopup()
+        },
+        mouseout: scheduleClose,
+        popupclose: () => {
+          pinnedRef.current = false
+          clearCloseTimer()
         },
       }}
     >
       <Popup
         className="property-card-popup"
-        closeButton={false}
-        autoPan={false}
+        closeButton={v2}
+        autoPan={v2}
+        autoPanPaddingTopLeft={[16, 16]}
+        autoPanPaddingBottomRight={[16, 16]}
         eventHandlers={{
-          mouseout: () => markerRef.current?.closePopup(),
+          mouseout: scheduleClose,
         }}
       >
         {v2 ? (
           <div
             data-ba-map-popup=""
+            onMouseEnter={clearCloseTimer}
+            onMouseLeave={scheduleClose}
             style={{
-              width: 272,
+              width: 268,
               overflow: 'hidden',
               borderRadius: 0,
               margin: -14,
@@ -134,13 +167,13 @@ function HoverMarker({ property, v2 }: { property: typeof properties[number]; v2
             <img
               src={property.image}
               alt={property.name}
-              style={{ width: '100%', height: 144, objectFit: 'cover', display: 'block' }}
+              style={{ width: '100%', height: 120, objectFit: 'cover', display: 'block' }}
             />
-            <div style={{ padding: '14px 16px 16px' }}>
-              <div style={{ fontWeight: 600, fontSize: 15, color: '#163822', marginBottom: 6, lineHeight: 1.3 }}>
+            <div style={{ padding: '12px 14px 14px' }}>
+              <div style={{ fontWeight: 600, fontSize: 15, color: '#163822', marginBottom: 4, lineHeight: 1.3 }}>
                 {property.name}
               </div>
-              <div style={{ fontSize: 12.5, color: '#323234', lineHeight: 1.55, marginBottom: 14 }}>
+              <div style={{ fontSize: 12.5, color: '#323234', lineHeight: 1.5, marginBottom: 12 }}>
                 {property.excerpt}
               </div>
               <Link
@@ -207,7 +240,31 @@ function HoverMarker({ property, v2 }: { property: typeof properties[number]; v2
 
 function RestAreaMarker({ restArea, v2 }: { restArea: typeof allRestAreas[number]; v2: boolean }) {
   const markerRef = useRef<L.Marker>(null)
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pinnedRef = useRef(false)
   const dotPage = restArea.state === 'Iowa' ? '/services/iowa-dot' : '/services/utah-dot'
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current)
+      closeTimerRef.current = null
+    }
+  }
+
+  const scheduleClose = () => {
+    if (pinnedRef.current) return
+    clearCloseTimer()
+    closeTimerRef.current = setTimeout(() => {
+      const marker = markerRef.current
+      if (!marker || pinnedRef.current) return
+      const popupEl = marker.getPopup()?.getElement()
+      const markerEl = marker.getElement()
+      if ((popupEl && popupEl.matches(':hover')) || (markerEl && markerEl.matches(':hover'))) return
+      marker.closePopup()
+    }, v2 ? 320 : 0)
+  }
+
+  useEffect(() => () => clearCloseTimer(), [])
 
   return (
     <Marker
@@ -217,24 +274,37 @@ function RestAreaMarker({ restArea, v2 }: { restArea: typeof allRestAreas[number
       title={`${restArea.name} rest area${restArea.direction ? ` (${restArea.direction})` : ''}`}
       alt={`${restArea.name} rest area`}
       eventHandlers={{
-        mouseover: () => markerRef.current?.openPopup(),
-        mouseout: () => {
-          const popup = markerRef.current?.getPopup()
-          if (popup) {
-            const popupEl = popup.getElement()
-            if (popupEl && popupEl.matches(':hover')) return
-            markerRef.current?.closePopup()
-          }
+        click: () => {
+          pinnedRef.current = true
+          clearCloseTimer()
+          markerRef.current?.openPopup()
+        },
+        mouseover: () => {
+          clearCloseTimer()
+          markerRef.current?.openPopup()
+        },
+        mouseout: scheduleClose,
+        popupclose: () => {
+          pinnedRef.current = false
+          clearCloseTimer()
         },
       }}
     >
-      <Popup className="property-card-popup" closeButton={false} autoPan={false}
-        eventHandlers={{ mouseout: () => markerRef.current?.closePopup() }}>
+      <Popup
+        className="property-card-popup"
+        closeButton={v2}
+        autoPan={v2}
+        autoPanPaddingTopLeft={[16, 16]}
+        autoPanPaddingBottomRight={[16, 16]}
+        eventHandlers={{ mouseout: scheduleClose }}
+      >
         {v2 ? (
           <div
             data-ba-map-popup=""
+            onMouseEnter={clearCloseTimer}
+            onMouseLeave={scheduleClose}
             style={{
-              width: 248,
+              width: 268,
               overflow: 'hidden',
               borderRadius: 0,
               margin: -14,
@@ -268,7 +338,7 @@ function RestAreaMarker({ restArea, v2 }: { restArea: typeof allRestAreas[number
               <div style={{ fontSize: 12, color: '#323234', lineHeight: 1.5, marginBottom: 12 }}>
                 {restArea.route}{restArea.direction ? ` ${restArea.direction}` : ''} &middot; {restArea.city}
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
                 <Link
                   href={dotPage}
                   data-ba-map-popup-cta=""
@@ -277,18 +347,19 @@ function RestAreaMarker({ restArea, v2 }: { restArea: typeof allRestAreas[number
                     alignItems: 'center',
                     justifyContent: 'center',
                     minHeight: 44,
-                    padding: '8px 12px',
+                    padding: '8px 8px',
                     backgroundColor: '#163822',
                     color: '#ffffff',
-                    fontSize: 11.5,
+                    fontSize: 11,
                     fontWeight: 600,
-                    letterSpacing: '0.08em',
+                    letterSpacing: '0.06em',
                     textTransform: 'uppercase',
                     borderRadius: 0,
                     textDecoration: 'none',
+                    textAlign: 'center',
                   }}
                 >
-                  View Contract &rarr;
+                  View Contract
                 </Link>
                 <a
                   href={restArea.googleMapsLink}
@@ -300,16 +371,17 @@ function RestAreaMarker({ restArea, v2 }: { restArea: typeof allRestAreas[number
                     alignItems: 'center',
                     justifyContent: 'center',
                     minHeight: 44,
-                    padding: '8px 12px',
+                    padding: '8px 8px',
                     backgroundColor: '#ffffff',
                     border: '1px solid #d7ddd9',
                     color: '#163822',
-                    fontSize: 11.5,
+                    fontSize: 11,
                     fontWeight: 600,
-                    letterSpacing: '0.08em',
+                    letterSpacing: '0.06em',
                     textTransform: 'uppercase',
                     borderRadius: 0,
                     textDecoration: 'none',
+                    textAlign: 'center',
                   }}
                 >
                   Directions &rarr;
