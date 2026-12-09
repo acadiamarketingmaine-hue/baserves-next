@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { locationsByState, searchIndex } from '@/components/Navigation'
-import { frame } from '@/components/property/lakeside'
+import type { SocialFeedPost } from '@/lib/social-feed'
 import { sisterGroups } from './collection-data'
 
 /**
@@ -14,9 +14,6 @@ import { sisterGroups } from './collection-data'
  * photo, and link mounted in the DOM. Every name, line, link and photo here
  * is already on baserves.com.
  */
-
-const gold =
-  'inline-flex min-h-[44px] items-center justify-center bg-[#c9a227] px-6 text-[13px] font-bold uppercase tracking-[0.1em] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-ink'
 
 const infoByHref = new Map(searchIndex.map((s) => [s.href, s]))
 const placeByHref = new Map<string, { image: string; state: string }>()
@@ -400,30 +397,318 @@ export function PlanAndGuides() {
   )
 }
 
-const TRIO = [
+const SOCIAL_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const
+
+/** UTC calendar date, built from parts to stay identical on server and browser. */
+function formatUpdateDate(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return `${SOCIAL_MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`
+}
+
+function SocialPlatformIcon({ platform }: { platform: 'facebook' | 'instagram' }) {
+  if (platform === 'instagram') {
+    return (
+      <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+  return (
+    <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z" />
+    </svg>
+  )
+}
+
+/**
+ * Delaware North Block 5 (news-grid-container) park updates grid for the v2
+ * parent home page: crisp white canvas, 1290px container, 0px-radius cards,
+ * edge-to-edge photos, full untruncated H3 titles in #163822, and inline
+ * underlined action links.
+ */
+export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
+  if (!posts || posts.length === 0) return null
+
+  return (
+    <section
+      data-ba-v2-section="updates"
+      aria-labelledby="social-feed-heading"
+      className="border-t border-[#d7ddd9] bg-white py-16 md:py-20"
+    >
+      <div className="mx-auto max-w-[1290px] px-6">
+        <div className="mb-9 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-10">
+          <div>
+            <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+              Live From the Field
+            </p>
+            <h2
+              id="social-feed-heading"
+              className="font-lake-serif text-[36px] font-light leading-[40px] tracking-[-0.02em] text-[#163822] sm:text-[40px] sm:leading-[44px] md:text-[45px] md:leading-[50px]"
+            >
+              Updates From Our Parks &amp; Campgrounds
+            </h2>
+          </div>
+          <a
+            href="https://www.facebook.com/canalbridgecampground"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex min-h-[44px] shrink-0 items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
+          >
+            <span className="inline-flex items-center gap-2 border-b-2 border-[#163822] pb-1.5 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
+              Follow Our Parks
+              <svg
+                className="h-4 w-4 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+          {posts.map((post) => (
+            <article
+              key={post.id}
+              className="group flex flex-col rounded-none bg-white transition-transform duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              <a
+                href={post.permalink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View post from ${post.accountName}`}
+                className="block aspect-[4/3] w-full overflow-hidden rounded-none border border-[#d7ddd9] bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+              >
+                <img
+                  src={post.image}
+                  alt={post.accountName}
+                  width={post.width}
+                  height={post.height}
+                  loading="eager"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+              </a>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[13px] leading-[18px] text-[#4a544e]">
+                {post.timestamp && (
+                  <time dateTime={post.timestamp} className="font-medium tabular-nums tracking-[0.02em] text-[#4a544e]">
+                    {formatUpdateDate(post.timestamp)}
+                  </time>
+                )}
+                <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#163822]">
+                  <SocialPlatformIcon platform={post.platform} />
+                  <span>{post.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>
+                </span>
+              </div>
+
+              <h3 className="mt-2.5 font-lake-serif text-[19px] font-medium leading-[26px] tracking-[-0.01em] text-[#163822] xl:text-[21px] xl:leading-[28px]">
+                <a
+                  href={post.permalink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                >
+                  {post.accountName}
+                  <span className="sr-only"> update</span>
+                </a>
+              </h3>
+
+              <p className="mt-2.5 flex-1 text-[15px] leading-[24px] text-[#323234] line-clamp-3">
+                {post.caption}
+              </p>
+
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#d7ddd9] pt-2.5">
+                <a
+                  href={post.permalink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium leading-[24px] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                >
+                  <span className="inline-flex items-center gap-1.5 border-b border-[#163822] pb-0.5 leading-snug transition-colors [@media(hover:hover)]:group-hover/link:border-[#0f2918]">
+                    View Post
+                    <svg
+                      className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover/link:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover/link:translate-x-0"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </a>
+                <a
+                  href={post.profileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-medium uppercase tracking-[0.08em] text-[#4a544e] transition-colors [@media(hover:hover)]:hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                >
+                  Follow
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const CLOSING_TRIO = [
   { kicker: 'Stay With Us', title: 'Reserve Online', sub: 'Browse every location and book your dates', href: '/experiences', label: 'Book Your Adventure' },
   { kicker: 'Work With Us', title: 'Join Our Team', sub: 'Seasonal and full-time jobs at campgrounds, parks, and rest areas', href: '/careers', label: 'View Careers' },
   { kicker: 'Partner With Us', title: 'Partnership Inquiries', sub: 'Agency RFP partnerships and park management proposals', href: '/contact?topic=partnership', label: 'Contact Us' },
 ]
 
-/** Three calls to action over one photograph, ahead of the collection band. */
-export function BannerTrio() {
+/**
+ * Unified Delaware North Block 4 (full-screen-container) closing photo banner
+ * for the v2 parent home page: combines the closing adventure CTA and the
+ * 3-column Stay / Work / Partner action strip into one architectural band over
+ * Long Lake's autumn aerial, eliminating stacked dark banners.
+ */
+export function UnifiedClosingBanner() {
   return (
-    <section data-ba-v2-section="trio" aria-label="Reserve, careers and partnerships" className="relative isolate overflow-hidden bg-lake-ink text-white">
-      <Image src="/images/hardin-ridge/aerial.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover" />
-      <div className="absolute inset-0 -z-10 bg-black/55" />
-      <ul className={`${frame} grid gap-12 py-16 text-center md:grid-cols-3 md:gap-8 md:py-24`}>
-        {TRIO.map((t) => (
-          <li key={t.title} className="flex flex-col items-center">
-            <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-white/85">{t.kicker}</p>
-            <h2 className="mt-3 font-lake-serif text-[30px] font-light leading-[1.15] tracking-[-0.015em] md:text-[36px]">{t.title}</h2>
-            <p className="mt-3 max-w-xs text-[15px] leading-[1.55] text-white/90">{t.sub}</p>
-            <Link href={t.href} className={`${gold} mt-6`}>
-              {t.label}
+    <section
+      data-lk-closing=""
+      data-ba-v2-section="closing"
+      aria-labelledby="ba-v2-closing-heading"
+      className="relative isolate overflow-hidden bg-[#121c16] text-white"
+    >
+      {/* Full-bleed autumn aerial with clean dark gradient scrims and subtle BA topographic contour texture */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/images/long-lake/fall-aerial.jpg"
+          alt="Autumn canopy above Long Lake"
+          fill
+          sizes="100vw"
+          loading="eager"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/25"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 720"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full text-white opacity-[0.06]"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+        >
+          <path d="M-80 140C160 80 340 210 580 155C820 100 980 24 1220 90C1360 128 1440 80 1520 110" />
+          <path d="M-80 235C190 170 390 305 650 245C910 185 1070 115 1300 180C1400 208 1465 170 1520 190" />
+          <path d="M-80 345C220 285 430 415 710 350C980 288 1140 225 1360 285C1440 308 1480 280 1520 296" />
+          <path d="M-80 465C240 410 470 530 760 470C1030 412 1190 355 1410 410C1470 426 1495 408 1520 420" />
+          <path d="M-80 585C260 535 510 645 810 590C1080 538 1240 490 1460 540" />
+        </svg>
+      </div>
+
+      {/* Left-aligned architectural container matching 1290px site grid */}
+      <div className="relative z-10 mx-auto w-full max-w-[1290px] px-6">
+        {/* Upper lockup */}
+        <div className="max-w-[720px]">
+          <h2
+            id="ba-v2-closing-heading"
+            className="font-lake-serif text-[36px] font-light leading-[40px] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-[40px] sm:leading-[44px] lg:text-[45px] lg:leading-[50px]"
+          >
+            Ready for Your Next Adventure?
+          </h2>
+          <p className="mt-5 max-w-[640px] text-[17px] leading-[27px] text-white/90 md:text-[18px] md:leading-[28px]">
+            Book your stay at one of our pristine recreation areas and create memories that last a lifetime.{' '}
+            <Link
+              href="/contact"
+              className="font-medium text-white underline decoration-white/75 decoration-1 underline-offset-4 transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] [@media(hover:hover)]:hover:decoration-[#c9a227] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Contact us
+            </Link>{' '}
+            to plan your trip.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link
+              href="/experiences"
+              className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-none border-b-4 border-[#967617] bg-[#c9a227] px-7 text-[14px] font-semibold uppercase tracking-[0.1em] text-[#1c2520] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-[#dcb83a] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            >
+              Book Now
+              <svg
+                className="h-4 w-4 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </Link>
-          </li>
-        ))}
-      </ul>
+            <a
+              href="tel:+12073077903"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-none text-[15px] font-medium uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-[16px]"
+            >
+              <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span className="border-b-2 border-white pb-1 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#c9a227]">
+                Call Us
+              </span>
+            </a>
+          </div>
+        </div>
+
+        {/* Lower 3-column architectural action strip */}
+        <ul
+          aria-label="Reserve, careers and partnerships"
+          className="mt-12 grid grid-cols-1 gap-8 border-t border-white/25 pt-9 md:mt-14 md:grid-cols-3 md:gap-8 md:pt-10"
+        >
+          {CLOSING_TRIO.map((item) => (
+            <li
+              key={item.title}
+              className="flex flex-col items-start border-b border-white/15 pb-7 text-left last:border-b-0 last:pb-0 md:border-b-0 md:border-l md:border-white/20 md:pb-0 md:pl-8 md:first:border-l-0 md:first:pl-0"
+            >
+              <p className="text-[12px] font-medium uppercase leading-[18px] tracking-[0.16em] text-[#e2c25a]">
+                {item.kicker}
+              </p>
+              <h3 className="mt-2 font-lake-serif text-[24px] font-medium leading-[30px] tracking-[-0.01em] text-white md:text-[26px] md:leading-[32px]">
+                {item.title}
+              </h3>
+              <p className="mt-2.5 max-w-[340px] flex-1 text-[15px] leading-[24px] text-white/85">
+                {item.sub}
+              </p>
+              <Link
+                href={item.href}
+                className="group mt-5 inline-flex min-h-[44px] items-center rounded-none text-[14px] font-medium uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span className="inline-flex items-center gap-2 border-b-2 border-white/90 pb-1 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#c9a227]">
+                  {item.label}
+                  <svg
+                    className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }
+
+export { UnifiedClosingBanner as BannerTrio }

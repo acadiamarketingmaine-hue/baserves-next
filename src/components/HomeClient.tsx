@@ -22,7 +22,7 @@ import type { SocialFeedPost } from '@/lib/social-feed'
 import { useBaV2 } from '@/lib/ba-preview'
 import { COLLECTION_TAGLINE } from '@/components/collection/collection-data'
 // Parent-style home sections of the collection design (shown unless the browser asked for ?v=1).
-import { PropertySpotlights, PlanAndGuides, BannerTrio } from '@/components/collection/ParentHomeSections'
+import { PropertySpotlights, PlanAndGuides, ParkUpdatesGrid, UnifiedClosingBanner } from '@/components/collection/ParentHomeSections'
 
 // All featured destinations — 3 shown at a time, auto-advancing every 6
 // seconds through the carousel below (see `next()`). The order rendered is
@@ -2542,48 +2542,50 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
       <PartnershipJourney />
 
       {/* Recent Social Feed */}
-      <SocialFeedSection posts={socialPosts} />
-
-      {v2 && <BannerTrio />}
+      {v2 ? <ParkUpdatesGrid posts={socialPosts} /> : <SocialFeedSection posts={socialPosts} />}
 
       {/* CTA Section */}
-      <section data-lk-closing="" className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/long-lake/fall-aerial.jpg"
-            alt="Autumn canopy above Long Lake"
-            fill
-            sizes="100vw"
-            loading="eager"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-black/60" />
-          <div className="absolute inset-0 bg-lake-spruce/70" />
-        </div>
-
-        <div className="relative z-10 container-custom px-6 text-center">
-          <h2 className="font-lake-serif headline-lg text-white mb-6">
-            Ready for Your Next Adventure?
-          </h2>
-          <p className="text-xl text-white/90 max-w-2xl mx-auto mb-10">
-            Book your stay at one of our pristine recreation areas and create memories that last a lifetime. <Link href="/contact" className="underline hover:text-white transition-colors">Contact us</Link> to plan your trip.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a href="/experiences" className={pillLight}>
-              Book Now
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-            <a href="tel:+12073077903" className={pillGhostLight}>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              Call Us
-            </a>
+      {v2 ? (
+        <UnifiedClosingBanner />
+      ) : (
+        <section data-lk-closing="" className="relative py-32 overflow-hidden">
+          <div className="absolute inset-0">
+            <Image
+              src="/images/long-lake/fall-aerial.jpg"
+              alt="Autumn canopy above Long Lake"
+              fill
+              sizes="100vw"
+              loading="eager"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-black/60" />
+            <div className="absolute inset-0 bg-lake-spruce/70" />
           </div>
-        </div>
-      </section>
+
+          <div className="relative z-10 container-custom px-6 text-center">
+            <h2 className="font-lake-serif headline-lg text-white mb-6">
+              Ready for Your Next Adventure?
+            </h2>
+            <p className="text-xl text-white/90 max-w-2xl mx-auto mb-10">
+              Book your stay at one of our pristine recreation areas and create memories that last a lifetime. <Link href="/contact" className="underline hover:text-white transition-colors">Contact us</Link> to plan your trip.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a href="/experiences" className={pillLight}>
+                Book Now
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="tel:+12073077903" className={pillGhostLight}>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                Call Us
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
         {/* Sticky booking CTA (funnel velocity): appears once the hero scrolls
             away, steps aside at the closing band. Property pages already ship
             it; the three funnel pages get the same bar. */}
