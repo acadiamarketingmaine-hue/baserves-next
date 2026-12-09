@@ -146,14 +146,129 @@ export default function ProSiteWidgets({
   }, [enableCookieConsent]);
 
   // Apply reader-assist preferences to <html> & <video> elements
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const srRef = useRef<HTMLDivElement>(null);
+  const prevOpenRef = useRef<boolean>(false);
+  const origInlineMapRef = useRef<WeakMap<HTMLElement, { fs: string; fsP: string; lh: string; lhP: string }>>(new WeakMap());
+  const isScalingRef = useRef<boolean>(false);
+  const speechStateRef = useRef<{ chunks: { text: string; el: HTMLElement | null }[]; idx: number; activeEl: HTMLElement | null; runId: number }>({
+    chunks: [],
+    idx: 0,
+    activeEl: null,
+    runId: 0,
+  });
+  const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+
+  const announce = (msg: string) => {
+    const el = srRef.current;
+    if (!el) return;
+    el.textContent = '';
+    window.setTimeout(() => {
+      if (srRef.current) srRef.current.textContent = msg;
+    }, 20);
+  };
+
+  const clearInlineScale = () => {
+    const nodes = document.querySelectorAll<HTMLElement>('[data-psw-scaled="1"]');
+    nodes.forEach((el) => {
+      const orig = origInlineMapRef.current.get(el);
+      if (orig) {
+        if (orig.fs) el.style.setProperty('font-size', orig.fs, orig.fsP || '');
+        else el.style.removeProperty('font-size');
+        if (orig.lh) el.style.setProperty('line-height', orig.lh, orig.lhP || '');
+        else el.style.removeProperty('line-height');
+        origInlineMapRef.current.delete(el);
+      } else {
+        el.style.removeProperty('font-size');
+        el.style.removeProperty('line-height');
+      }
+      el.removeAttribute('data-psw-scaled');
+    });
+  };
+
+  const syncTextScale = (scale: 0 | 1 | 2) => {
+    const root = document.documentElement;
+    if (!document.body) {
+      root.dataset.proScale = String(scale);
+      return;
+    }
+    if (scale <= 0) {
+      isScalingRef.current = true;
+      root.dataset.proScale = '0';
+      clearInlineScale();
+      isScalingRef.current = false;
+      return;
+    }
+    const factor = scale === 1 ? 1.12 : 1.25;
+    isScalingRef.current = true;
+    try {
+      clearInlineScale();
+      root.dataset.proScale = '0';
+      const candidates: [HTMLElement, number, number][] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
+      let node = walker.nextNode();
+      while (node) {
+        const el = node as HTMLElement;
+        node = walker.nextNode();
+        if (el.closest('[data-pro-widgets],[data-pro-cookie],svg,math,canvas,video,audio,iframe,script,style,noscript,template')) continue;
+        const tag = el.tagName;
+        let hasText = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON';
+        if (!hasText) {
+          for (let child = el.firstChild; child; child = child.nextSibling) {
+            if (child.nodeType === 3 && child.nodeValue && child.nodeValue.trim().length > 0) {
+              hasText = true;
+              break;
+            }
+          }
+        }
+        if (!hasText) continue;
+        const cs = window.getComputedStyle(el);
+        const baseFs = parseFloat(cs.fontSize);
+        if (!baseFs || Number.isNaN(baseFs) || baseFs <= 0) continue;
+        const baseLh = parseFloat(cs.lineHeight);
+        candidates.push([el, baseFs, baseLh]);
+      }
+      root.dataset.proScale = String(scale);
+      const writes: [HTMLElement, number, number | null][] = [];
+      for (let i = 0; i < candidates.length; i++) {
+        const [el, baseFs, baseLh] = candidates[i];
+        const cs2 = window.getComputedStyle(el);
+        const newFs = parseFloat(cs2.fontSize);
+        const newLh = parseFloat(cs2.lineHeight);
+        if (newFs < baseFs * factor - 0.5) {
+          const targetLh = !Number.isNaN(baseLh) && (Number.isNaN(newLh) || newLh < baseLh * factor - 0.5) ? baseLh * factor : null;
+          writes.push([el, baseFs * factor, targetLh]);
+        }
+      }
+      for (let j = 0; j < writes.length; j++) {
+        const [target, targetFs, targetLh] = writes[j];
+        if (!origInlineMapRef.current.has(target)) {
+          origInlineMapRef.current.set(target, {
+            fs: target.style.getPropertyValue('font-size'),
+            fsP: target.style.getPropertyPriority('font-size'),
+            lh: target.style.getPropertyValue('line-height'),
+            lhP: target.style.getPropertyPriority('line-height'),
+          });
+        }
+        target.setAttribute('data-psw-scaled', '1');
+        target.style.setProperty('font-size', `${targetFs.toFixed(2)}px`, 'important');
+        if (targetLh !== null) {
+          target.style.setProperty('line-height', `${targetLh.toFixed(2)}px`, 'important');
+        }
+      }
+    } finally {
+      isScalingRef.current = false;
+    }
+  };
+
   useEffect(() => {
     if (!mounted) return;
     const root = document.documentElement;
-    root.dataset.proScale = String(prefs.scale);
     root.classList.toggle('pro-a11y-readable', prefs.readableFont);
     root.classList.toggle('pro-a11y-contrast', prefs.highContrast);
     root.classList.toggle('pro-a11y-links', prefs.highlightLinks);
     root.classList.toggle('pro-a11y-pause', prefs.pauseMotion);
+    syncTextScale(prefs.scale);
 
     try {
       localStorage.setItem(A11Y_KEY, JSON.stringify(prefs));
@@ -163,38 +278,107 @@ export default function ProSiteWidgets({
       document.querySelectorAll('video').forEach((v) => {
         try { v.pause(); } catch {}
       });
+      root.dataset.proWasPaused = '1';
     } else if (root.dataset.proWasPaused === '1') {
       delete root.dataset.proWasPaused;
       document.querySelectorAll('video[autoplay]').forEach((v) => {
         try { (v as HTMLVideoElement).play().catch(() => {}); } catch {}
       });
     }
-    if (prefs.pauseMotion) root.dataset.proWasPaused = '1';
+    try {
+      window.dispatchEvent(new CustomEvent('a11y:reduce-motion-change', { detail: { reduceMotion: prefs.pauseMotion } }));
+    } catch {}
   }, [prefs, mounted]);
 
-  // Reading guide pointer tracker
+  // Keep text scaling synced on route changes, resize, and dynamic DOM mounts while scale > 0
+  useEffect(() => {
+    if (!mounted || prefs.scale <= 0) return;
+    let resizeTimer: number | null = null;
+    let rafId: number | null = null;
+    const schedule = () => {
+      if (isScalingRef.current) return;
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        if (!isScalingRef.current) syncTextScale(prefs.scale);
+      });
+    };
+    schedule();
+    const onResize = () => {
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => syncTextScale(prefs.scale), 150);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    let observer: MutationObserver | null = null;
+    if (typeof MutationObserver === 'function' && document.body) {
+      observer = new MutationObserver((mutations) => {
+        if (isScalingRef.current) return;
+        for (let i = 0; i < mutations.length; i++) {
+          const t = mutations[i].target;
+          if (t && t.nodeType === 1 && !(t as Element).closest('[data-pro-widgets],[data-pro-cookie]')) {
+            schedule();
+            break;
+          }
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+    return () => {
+      window.removeEventListener('resize', onResize);
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (observer) observer.disconnect();
+    };
+  }, [mounted, prefs.scale, pathname]);
+
+  // Capture-phase video play blocker while Pause Motion is active
+  useEffect(() => {
+    if (!mounted || !prefs.pauseMotion) return;
+    const onPlay = (e: Event) => {
+      const t = e.target as HTMLVideoElement | null;
+      if (t && t.tagName === 'VIDEO' && !t.controls) {
+        try { t.pause(); } catch {}
+      }
+    };
+    document.addEventListener('play', onPlay, true);
+    return () => document.removeEventListener('play', onPlay, true);
+  }, [mounted, prefs.pauseMotion]);
+
+  // Reading guide pointer + touch + keyboard focus tracker
   useEffect(() => {
     if (!prefs.readingGuide) return;
     const onMove = (e: MouseEvent) => setGuideY(e.clientY);
     const onTouch = (e: TouchEvent) => {
       if (e.touches[0]) setGuideY(e.touches[0].clientY);
     };
+    const onFocusIn = (e: FocusEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (!t || typeof t.getBoundingClientRect !== 'function') return;
+      if (t.closest('[data-pro-widgets],[data-pro-cookie]')) return;
+      const r = t.getBoundingClientRect();
+      if (r.height > 0) setGuideY(r.top + r.height / 2);
+    };
     window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('touchstart', onTouch, { passive: true });
     window.addEventListener('touchmove', onTouch, { passive: true });
+    document.addEventListener('focusin', onFocusIn);
     return () => {
       window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('touchstart', onTouch);
       window.removeEventListener('touchmove', onTouch);
+      document.removeEventListener('focusin', onFocusIn);
     };
   }, [prefs.readingGuide]);
 
-  // Keyboard shortcuts (Alt+A toggles Reader Assist, Escape closes)
+  // Keyboard shortcuts (Alt+A / Mac Option+A toggles Reader Assist, Escape closes) + focus management
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey && e.key.toLowerCase() === 'a') {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyA' || (e.key && e.key.toLowerCase() === 'a'))) {
         e.preventDefault();
         setOpen((v) => !v);
       } else if (e.key === 'Escape' && open) {
         setOpen(false);
+        triggerRef.current?.focus();
       }
     };
     const onClickOutside = (e: MouseEvent) => {
@@ -210,55 +394,188 @@ export default function ProSiteWidgets({
     };
   }, [open]);
 
-  // Cleanup speech on unmount
+  useEffect(() => {
+    if (open && !prevOpenRef.current) {
+      const firstBtn = panelRef.current?.querySelector<HTMLButtonElement>('.psw-panel button');
+      if (firstBtn) {
+        try { firstBtn.focus(); } catch {}
+      }
+    }
+    prevOpenRef.current = open;
+  }, [open]);
+
+  const clearReadingHighlight = () => {
+    const st = speechStateRef.current;
+    if (st.activeEl) {
+      st.activeEl.removeAttribute('data-psw-reading');
+      st.activeEl = null;
+    }
+    document.querySelectorAll('[data-psw-reading="true"]').forEach((el) => {
+      el.removeAttribute('data-psw-reading');
+    });
+  };
+
+  const stopSpeech = () => {
+    speechStateRef.current.runId += 1;
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    clearReadingHighlight();
+    speechStateRef.current.chunks = [];
+    speechStateRef.current.idx = 0;
+    setSpeaking('idle');
+  };
+
+  // Cleanup speech on unmount, route change, or hidden tab
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden && speaking !== 'idle') stopSpeech();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [speaking]);
+
   useEffect(() => {
     return () => {
+      speechStateRef.current.runId += 1;
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
+      clearReadingHighlight();
     };
-  }, []);
+  }, [pathname]);
+
+  const splitSpeechChunks = (text: string, el: HTMLElement | null): { text: string; el: HTMLElement | null }[] => {
+    const clean = text.replace(/\s+/g, ' ').trim();
+    if (!clean) return [];
+    const parts = clean.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [clean];
+    const out: { text: string; el: HTMLElement | null }[] = [];
+    let buf = '';
+    for (let i = 0; i < parts.length; i++) {
+      const seg = parts[i].trim();
+      if (!seg) continue;
+      if (seg.length > 220) {
+        if (buf) { out.push({ text: buf.trim(), el }); buf = ''; }
+        const words = seg.split(/\s+/);
+        let line = '';
+        for (let w = 0; w < words.length; w++) {
+          if ((`${line} ${words[w]}`).trim().length > 220) {
+            if (line) out.push({ text: line.trim(), el });
+            line = words[w];
+          } else {
+            line = line ? `${line} ${words[w]}` : words[w];
+          }
+        }
+        if (line) out.push({ text: line.trim(), el });
+      } else if ((`${buf} ${seg}`).trim().length > 220) {
+        if (buf) out.push({ text: buf.trim(), el });
+        buf = seg;
+      } else {
+        buf = buf ? `${buf} ${seg}` : seg;
+      }
+    }
+    if (buf) out.push({ text: buf.trim(), el });
+    return out;
+  };
+
+  const speakNextChunk = (runId: number) => {
+    const st = speechStateRef.current;
+    if (!speechSupported || runId !== st.runId) return;
+    if (st.idx >= st.chunks.length) {
+      clearReadingHighlight();
+      setSpeaking('idle');
+      announce('Finished reading page');
+      return;
+    }
+    const item = st.chunks[st.idx];
+    clearReadingHighlight();
+    if (item.el) {
+      st.activeEl = item.el;
+      item.el.setAttribute('data-psw-reading', 'true');
+      try {
+        const r = item.el.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) {
+          item.el.scrollIntoView({ block: 'nearest', behavior: prefs.pauseMotion ? 'auto' : 'smooth' });
+        }
+      } catch {}
+    }
+    const utter = new SpeechSynthesisUtterance(item.text);
+    utter.rate = 1.0;
+    utter.onend = () => {
+      if (runId !== speechStateRef.current.runId) return;
+      speechStateRef.current.idx += 1;
+      speakNextChunk(runId);
+    };
+    utter.onerror = (ev) => {
+      if (runId !== speechStateRef.current.runId) return;
+      if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+      clearReadingHighlight();
+      setSpeaking('idle');
+    };
+    window.speechSynthesis.speak(utter);
+  };
 
   const toggleSpeech = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (!speechSupported) return;
     const synth = window.speechSynthesis;
     if (speaking === 'playing') {
       synth.pause();
       setSpeaking('paused');
+      announce('Reading paused');
       return;
     }
     if (speaking === 'paused') {
-      synth.resume();
       setSpeaking('playing');
+      if (synth.paused) {
+        synth.resume();
+      } else {
+        speechStateRef.current.runId += 1;
+        synth.cancel();
+        speakNextChunk(speechStateRef.current.runId);
+      }
+      announce('Reading resumed');
       return;
     }
     synth.cancel();
-    const container = document.querySelector('main, article, [role="main"]') || document.body;
-    const blocks = Array.from(container.querySelectorAll('h1, h2, h3, p, li'))
-      .filter((el) => !el.closest('[data-pro-widgets]'))
-      .map((el) => (el.textContent || '').replace(/\s+/g, ' ').trim())
-      .filter((t) => t.length > 2)
-      .slice(0, 80);
-    const text = blocks.join('. ').slice(0, 9000);
-    if (!text) return;
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.rate = 1.0;
-    utter.onend = () => setSpeaking('idle');
-    utter.onerror = () => setSpeaking('idle');
-    synth.speak(utter);
-    setSpeaking('playing');
-  };
-
-  const stopSpeech = () => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+    const sel = window.getSelection ? window.getSelection()?.toString().trim() || '' : '';
+    let chunks: { text: string; el: HTMLElement | null }[] = [];
+    if (sel.length > 2) {
+      chunks = splitSpeechChunks(sel, null);
+    } else {
+      const container = document.querySelector('main, article, [role="main"]') || document.body;
+      const selector = 'h1, h2, h3, h4, p, li, blockquote, figcaption';
+      const raw = Array.from(container.querySelectorAll<HTMLElement>(selector));
+      for (let i = 0; i < raw.length; i++) {
+        const el = raw[i];
+        if (el.closest('[data-pro-widgets],[data-pro-cookie],[data-cookie-banner],nav,[aria-hidden="true"],[hidden],script,style')) continue;
+        if (el.hidden || el.getAttribute('aria-hidden') === 'true') continue;
+        const cs = window.getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0 || el.getClientRects().length === 0) continue;
+        if (el.querySelector(selector)) continue;
+        const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (txt.length <= 2) continue;
+        chunks.push(...splitSpeechChunks(txt, el));
+        if (chunks.length >= 250) break;
+      }
     }
-    setSpeaking('idle');
+    if (!chunks.length) {
+      announce('No readable text found');
+      return;
+    }
+    speechStateRef.current.chunks = chunks;
+    speechStateRef.current.idx = 0;
+    speechStateRef.current.runId += 1;
+    setSpeaking('playing');
+    announce('Reading page aloud');
+    speakNextChunk(speechStateRef.current.runId);
   };
 
   const resetAll = () => {
     setPrefs(DEFAULT_A11Y);
     stopSpeech();
+    announce('Reader Assist preferences reset');
   };
 
   const saveConsent = (mode: 'all' | 'essential' | 'custom') => {
@@ -299,32 +616,109 @@ export default function ProSiteWidgets({
       <style>{`
         html[data-pro-scale="1"] { font-size: 112% !important; }
         html[data-pro-scale="2"] { font-size: 125% !important; }
+        html[data-pro-scale="1"] body,
+        html[data-pro-scale="2"] body { overflow-x: clip !important; }
+        html[data-pro-scale="1"] :is(h1,h2,h3,h4,p,li,a,blockquote,td,th),
+        html[data-pro-scale="2"] :is(h1,h2,h3,h4,p,li,a,blockquote,td,th) { overflow-wrap: break-word; }
         html.pro-a11y-readable body,
-        html.pro-a11y-readable p,
-        html.pro-a11y-readable li,
-        html.pro-a11y-readable a,
-        html.pro-a11y-readable span {
+        html.pro-a11y-readable :is(h1,h2,h3,h4,h5,h6,p,li,a,span,div,button,label,input,textarea,select,td,th,blockquote,figcaption,dt,dd,summary,cite,small,strong,em,b,i,time,address):not([data-pro-widgets]):not([data-pro-widgets] *):not([data-pro-cookie]):not([data-pro-cookie] *):not(svg):not(svg *):not([class*="fa-"]):not([class*="icon"]) {
           font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
-          letter-spacing: 0.03em !important;
+          font-style: normal !important;
+          letter-spacing: 0.025em !important;
           word-spacing: 0.08em !important;
+        }
+        html.pro-a11y-readable :is(p,li,blockquote,dd,figcaption,td,th):not([data-pro-widgets] *):not([data-pro-cookie] *) {
           line-height: 1.72 !important;
         }
-        html.pro-a11y-contrast { filter: contrast(1.22) saturate(1.08); }
-        html.pro-a11y-links a[href],
-        html.pro-a11y-links button:not(.psw-ui) {
+        html.pro-a11y-readable :is(h1,h2,h3,h4,h5,h6):not([data-pro-widgets] *):not([data-pro-cookie] *) {
+          line-height: 1.25 !important;
+        }
+        html.pro-a11y-contrast body::before,
+        html.pro-a11y-contrast body::after { background-image: none !important; }
+        html.pro-a11y-contrast body,
+        html.pro-a11y-contrast :is(main,section,article,header,footer,nav,aside,form,fieldset,table,thead,tbody,tr,td,th,blockquote,details,dialog):not([data-pro-widgets]):not([data-pro-widgets] *):not([data-pro-cookie]):not([data-pro-cookie] *) {
+          background-color: #0a0e17 !important;
+          background-image: none !important;
+          color: #ffffff !important;
+          border-color: rgba(255,255,255,0.45) !important;
+        }
+        html.pro-a11y-contrast :is(h1,h2,h3,h4,h5,h6,p,li,span,div,label,td,th,blockquote,figcaption,dt,dd,summary,cite,small,strong,em,b,i,time,address):not([data-pro-widgets]):not([data-pro-widgets] *):not([data-pro-cookie]):not([data-pro-cookie] *):not(a):not(a *):not(button):not(button *) {
+          color: #ffffff !important;
+          opacity: 1 !important;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.85) !important;
+        }
+        html.pro-a11y-contrast a[href]:not([data-pro-widgets] *):not([data-pro-cookie] *),
+        html.pro-a11y-contrast a[href]:not([data-pro-widgets] *):not([data-pro-cookie] *) * {
+          color: #fde047 !important;
+          background-color: #0a0e17 !important;
+          background-image: none !important;
+          border-color: #fde047 !important;
           text-decoration: underline !important;
           text-decoration-thickness: 2px !important;
           text-underline-offset: 3px !important;
-          outline: 2px solid var(--psw-accent, #111827) !important;
+          opacity: 1 !important;
+        }
+        html.pro-a11y-contrast :is(button,input[type="submit"],input[type="button"]):not(.psw-ui):not([data-pro-widgets] *):not([data-pro-cookie] *) {
+          background-color: #fde047 !important;
+          background-image: none !important;
+          color: #0a0e17 !important;
+          border: 2px solid #ffffff !important;
+          text-shadow: none !important;
+          font-weight: 700 !important;
+          opacity: 1 !important;
+        }
+        html.pro-a11y-contrast :is(button,input[type="submit"],input[type="button"]):not(.psw-ui):not([data-pro-widgets] *):not([data-pro-cookie] *) * {
+          color: #0a0e17 !important;
+          background-color: transparent !important;
+          text-shadow: none !important;
+        }
+        html.pro-a11y-contrast :is(input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),textarea,select):not([data-pro-widgets] *):not([data-pro-cookie] *) {
+          background-color: #111827 !important;
+          color: #ffffff !important;
+          border: 2px solid #ffffff !important;
+        }
+        html.pro-a11y-contrast :is(section,header,[class*="hero"]) > :is(img,video,picture),
+        html.pro-a11y-contrast [class*="hero"] :is(img,video) {
+          filter: brightness(0.42) contrast(1.1) !important;
+        }
+        html.pro-a11y-links :is(a[href],button:not(.psw-ui)):not([data-pro-widgets] *):not([data-pro-cookie] *) {
+          text-decoration: underline !important;
+          text-decoration-thickness: 2.5px !important;
+          text-underline-offset: 3px !important;
+          outline: 2px solid #facc15 !important;
           outline-offset: 2px !important;
+          box-shadow: 0 0 0 4px rgba(15,23,42,0.92) !important;
+          border-radius: 3px;
         }
         html.pro-a11y-pause *,
         html.pro-a11y-pause *::before,
         html.pro-a11y-pause *::after {
           animation-duration: 0.001ms !important;
           animation-iteration-count: 1 !important;
+          animation-play-state: paused !important;
           transition-duration: 0.001ms !important;
           scroll-behavior: auto !important;
+        }
+        html.pro-a11y-pause :is(.reveal,[data-reveal],[class*="reveal"]) {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        [data-psw-reading="true"] {
+          background-color: rgba(250, 204, 21, 0.22) !important;
+          outline: 2px solid #facc15 !important;
+          outline-offset: 4px !important;
+          border-radius: 4px;
+        }
+        .psw-sr {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
         }
         .psw-trigger-wrap {
           position: fixed;
@@ -409,7 +803,7 @@ export default function ProSiteWidgets({
         .psw-tile[aria-pressed="true"] {
           background: var(--psw-accent, #2563eb);
           border-color: rgba(255,255,255,0.35);
-          color: #ffffff;
+          color: var(--psw-on-accent, #ffffff);
         }
         .psw-cookie {
           position: fixed;
@@ -465,18 +859,22 @@ export default function ProSiteWidgets({
         }
       `}</style>
 
+      <div ref={srRef} className="psw-sr" aria-live="polite" aria-atomic="true" />
+
       {prefs.readingGuide && (
         <div
           aria-hidden="true"
+          data-psw-guide="true"
           style={{
             position: 'fixed',
             left: 0,
             right: 0,
-            top: Math.max(0, guideY - 18),
-            height: 36,
-            borderTop: `2px solid ${accentColor}`,
-            borderBottom: `2px solid ${accentColor}`,
+            top: Math.max(0, Math.round(guideY - 20)),
+            height: 40,
+            borderTop: '2px solid #facc15',
+            borderBottom: '2px solid #facc15',
             background: 'rgba(250, 204, 21, 0.10)',
+            boxShadow: '0 0 0 9999px rgba(15, 23, 42, 0.24)',
             pointerEvents: 'none',
             zIndex: 9988,
           }}
@@ -500,43 +898,52 @@ export default function ProSiteWidgets({
                 <button
                   type="button"
                   className="psw-ui psw-btn-ghost"
-                  style={{ padding: '4px 8px', minHeight: 28, fontSize: 12 }}
+                  style={{ padding: '4px 8px', minHeight: 28, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
                   aria-label="Close Reader Assist"
-                  onClick={() => setOpen(false)}
+                  onClick={() => { setOpen(false); triggerRef.current?.focus(); }}
                 >
-                  ✕
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
                 </button>
               </div>
             </div>
 
             {/* Read Aloud bar */}
-            <div style={{ marginTop: 10, display: 'flex', gap: 6 }}>
-              <button
-                type="button"
-                className="psw-ui psw-btn-primary"
-                style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
-                onClick={toggleSpeech}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                </svg>
-                {speaking === 'playing' ? 'Pause Reading' : speaking === 'paused' ? 'Resume Reading' : 'Read Page Aloud'}
-              </button>
-              {speaking !== 'idle' && (
-                <button type="button" className="psw-ui psw-btn-ghost" onClick={stopSpeech} aria-label="Stop Reading">
-                  Stop
+            {speechSupported && (
+              <div style={{ marginTop: 10, display: 'flex', gap: 6 }}>
+                <button
+                  type="button"
+                  className="psw-ui psw-btn-primary"
+                  style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
+                  onClick={toggleSpeech}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  {speaking === 'playing' ? 'Pause Reading' : speaking === 'paused' ? 'Resume Reading' : 'Read Page Aloud'}
                 </button>
-              )}
-            </div>
+                {speaking !== 'idle' && (
+                  <button type="button" className="psw-ui psw-btn-ghost" onClick={() => { stopSpeech(); announce('Reading stopped'); }} aria-label="Stop Reading">
+                    Stop
+                  </button>
+                )}
+              </div>
+            )}
 
             <div className="psw-grid">
               <button
                 type="button"
                 className="psw-ui psw-tile"
                 aria-pressed={prefs.scale > 0}
-                onClick={() => setPrefs((p) => ({ ...p, scale: ((p.scale + 1) % 3) as 0 | 1 | 2 }))}
+                onClick={() => setPrefs((p) => {
+                  const next = ((p.scale + 1) % 3) as 0 | 1 | 2;
+                  announce(`Text size ${next === 0 ? '100%' : next === 1 ? '112%' : '125%'}`);
+                  return { ...p, scale: next };
+                })}
               >
                 <span style={{ fontSize: 11, opacity: 0.8 }}>{prefs.scale === 0 ? '100%' : prefs.scale === 1 ? '112%' : '125%'}</span>
                 <span>Text Size</span>
@@ -546,7 +953,11 @@ export default function ProSiteWidgets({
                 type="button"
                 className="psw-ui psw-tile"
                 aria-pressed={prefs.readableFont}
-                onClick={() => setPrefs((p) => ({ ...p, readableFont: !p.readableFont }))}
+                onClick={() => setPrefs((p) => {
+                  const next = !p.readableFont;
+                  announce(`Readable font ${next ? 'enabled' : 'disabled'}`);
+                  return { ...p, readableFont: next };
+                })}
               >
                 <span style={{ fontSize: 11, opacity: 0.8 }}>Aa</span>
                 <span>Readable Font</span>
@@ -556,7 +967,11 @@ export default function ProSiteWidgets({
                 type="button"
                 className="psw-ui psw-tile"
                 aria-pressed={prefs.highContrast}
-                onClick={() => setPrefs((p) => ({ ...p, highContrast: !p.highContrast }))}
+                onClick={() => setPrefs((p) => {
+                  const next = !p.highContrast;
+                  announce(`High contrast ${next ? 'enabled' : 'disabled'}`);
+                  return { ...p, highContrast: next };
+                })}
               >
                 <span style={{ fontSize: 11, opacity: 0.8 }}>AAA</span>
                 <span>High Contrast</span>
@@ -566,7 +981,11 @@ export default function ProSiteWidgets({
                 type="button"
                 className="psw-ui psw-tile"
                 aria-pressed={prefs.highlightLinks}
-                onClick={() => setPrefs((p) => ({ ...p, highlightLinks: !p.highlightLinks }))}
+                onClick={() => setPrefs((p) => {
+                  const next = !p.highlightLinks;
+                  announce(`Highlight links ${next ? 'enabled' : 'disabled'}`);
+                  return { ...p, highlightLinks: next };
+                })}
               >
                 <span style={{ fontSize: 11, opacity: 0.8 }}>Links</span>
                 <span>Highlight Links</span>
@@ -576,7 +995,11 @@ export default function ProSiteWidgets({
                 type="button"
                 className="psw-ui psw-tile"
                 aria-pressed={prefs.readingGuide}
-                onClick={() => setPrefs((p) => ({ ...p, readingGuide: !p.readingGuide }))}
+                onClick={() => setPrefs((p) => {
+                  const next = !p.readingGuide;
+                  announce(`Reading guide ${next ? 'enabled' : 'disabled'}`);
+                  return { ...p, readingGuide: next };
+                })}
               >
                 <span style={{ fontSize: 11, opacity: 0.8 }}>Line</span>
                 <span>Reading Guide</span>
@@ -586,7 +1009,11 @@ export default function ProSiteWidgets({
                 type="button"
                 className="psw-ui psw-tile"
                 aria-pressed={prefs.pauseMotion}
-                onClick={() => setPrefs((p) => ({ ...p, pauseMotion: !p.pauseMotion }))}
+                onClick={() => setPrefs((p) => {
+                  const next = !p.pauseMotion;
+                  announce(`Pause motion ${next ? 'enabled' : 'disabled'}`);
+                  return { ...p, pauseMotion: next };
+                })}
               >
                 <span style={{ fontSize: 11, opacity: 0.8 }}>Still</span>
                 <span>Pause Motion</span>
@@ -596,6 +1023,7 @@ export default function ProSiteWidgets({
         )}
 
         <button
+          ref={triggerRef}
           type="button"
           className="psw-ui psw-trigger"
           aria-label="Open Reader Assist and Accessibility Options"
