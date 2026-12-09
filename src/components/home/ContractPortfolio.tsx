@@ -38,39 +38,39 @@ export default function ContractPortfolio({
       <section
         id="contract-portfolio"
         data-ba-v2-section="contract-portfolio"
-        className="border-b border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
+        className="py-20 md:py-24 lg:py-28"
         aria-labelledby="contract-portfolio-title"
       >
-        <div className="mx-auto max-w-[1290px] px-6">
-          <div className="mb-10 max-w-3xl md:mb-12">
-            <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+        <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+          <div className="mx-auto mb-12 max-w-3xl text-center md:mb-14">
+            <p className="mb-3 text-[13px] font-bold uppercase leading-[18px] tracking-[0.16em] text-[#163822]">
               Contract Portfolio
             </p>
             <h2
               id="contract-portfolio-title"
-              className="mb-5 font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
+              className="ba-poster-display text-[32px] leading-[1.1] text-[#162b1d] sm:text-[38px] md:text-[44px]"
             >
               Public Lands &amp; Highways We Manage
             </h2>
-            <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-lake-ink md:text-[20px]">
+            <p className="mt-4 text-[17px] leading-[28px] text-[#343a36] md:text-[18px]">
               {portfolio.contracts} active contracts across {portfolio.states.length} states, in four kinds of
               partnership. Open any contract to see what we run.
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {portfolio.groups.map((g) => (
               <article
                 key={g.id}
-                className="flex flex-col rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white p-6"
+                className="flex flex-col rounded-[5px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white/95 p-6 shadow-[0_10px_28px_rgba(12,26,18,0.06)]"
               >
-                <span className="self-start text-[11px] font-semibold uppercase tracking-[0.14em] text-[#163822]">
+                <span className="self-start text-[11px] font-bold uppercase tracking-[0.14em] text-[#163822]">
                   {g.badge}
                 </span>
-                <h3 className="mt-3 font-lake-serif text-[21px] leading-snug text-lake-ink lg:min-h-[54px]">
+                <h3 className="mt-3 font-lake-serif text-[20px] font-semibold leading-snug text-lake-ink lg:min-h-[54px]">
                   {g.title}
                 </h3>
-                <p className="mt-4 font-lake-serif text-[56px] font-light leading-none text-[#163822]">
+                <p className="ba-poster-display mt-4 text-[48px] leading-none text-[#163822]">
                   <CountUp value={g.count} />
                 </p>
                 <p className="mt-2 text-sm text-lake-mute">
@@ -97,16 +97,16 @@ export default function ContractPortfolio({
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-6">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
             <Link
               href="/contact?topic=partnership"
-              className={`inline-flex min-h-[44px] items-center justify-center rounded-none bg-[#163822] px-7 py-3 text-[14px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1f4e30] ${focusRing}`}
+              className={`inline-flex min-h-[48px] items-center justify-center rounded-[5px] bg-[#163822] px-7 py-3 text-[13.5px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4e30] ${focusRing}`}
             >
               Partnership inquiries
             </Link>
             <Link
               href="/services"
-              className={`group inline-flex min-h-[44px] items-center gap-2 rounded-none border-b-2 border-[#163822] pb-1 text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors hover:border-lake-ink hover:text-lake-ink ${focusRing}`}
+              className={`group inline-flex min-h-[44px] items-center gap-2 border-b-2 border-[#163822] pb-1 text-[14.5px] font-bold uppercase tracking-[0.08em] text-[#163822] transition-colors hover:border-lake-ink hover:text-lake-ink ${focusRing}`}
             >
               <span>See what each contract covers</span>
               <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />

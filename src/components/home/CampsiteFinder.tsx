@@ -65,25 +65,25 @@ export default function CampsiteFinder({
       <section
         id="plan-your-stay"
         data-ba-v2-section="plan-your-stay"
-        className="bg-white py-20 md:py-24 lg:py-28"
+        className="py-20 md:py-24 lg:py-28"
         aria-labelledby="plan-your-stay-title"
       >
         <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
-          <div className="mb-12 max-w-3xl">
-            <p className="mb-3 text-[14px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <p className="mb-3 text-[13px] font-bold uppercase leading-[18px] tracking-[0.16em] text-[#163822]">
               Plan Your Stay
             </p>
             <h2
               id="plan-your-stay-title"
-              className="font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]"
+              className="ba-poster-display text-[32px] leading-[1.1] text-[#162b1d] sm:text-[38px] md:text-[44px]"
             >
               Find the Right Campsite
             </h2>
-            <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[28px] text-[#323234] md:text-[18px]">
+            <p className="mt-4 text-[17px] leading-[28px] text-[#343a36] md:text-[18px]">
               Choose a state and what matters to you. Places that list all of it appear below. You can also{' '}
               <Link
                 href="/experiences"
-                className="font-medium text-[#163822] underline decoration-[#163822]/45 decoration-1 underline-offset-4 transition-colors [@media(hover:hover)]:hover:decoration-[#163822]"
+                className="font-semibold text-[#163822] underline decoration-[#163822]/45 decoration-1 underline-offset-4 transition-colors [@media(hover:hover)]:hover:decoration-[#163822]"
               >
                 browse all recreation areas
               </Link>
@@ -91,7 +91,7 @@ export default function CampsiteFinder({
             </p>
           </div>
 
-          <div className="rounded-[6px] border border-[#dfe5e1] bg-[#f7f8f6] p-6 md:p-7">
+          <div className="rounded-[5px] border border-[#d6dfd9] bg-white/95 p-6 shadow-[0_12px_32px_rgba(12,26,18,0.06)] md:p-7">
             <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
               <div className="lg:border-r lg:border-[#dce2de] lg:pr-8">
                 <label
@@ -386,31 +386,31 @@ function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] 
   return (
     <Link
       href={place.href}
-      className={`group flex h-full flex-col overflow-hidden rounded-[6px] border border-[#dfe5e1] bg-white shadow-[0_6px_22px_rgba(16,28,20,0.04)] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:shadow-[0_12px_28px_rgba(16,28,20,0.09)] ${focusRing}`}
+      className={`ba-dark-topo group flex h-full flex-col overflow-hidden rounded-[5px] text-white shadow-[0_14px_34px_rgba(10,24,15,0.16)] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_22px_44px_rgba(10,24,15,0.24)] ${focusRing}`}
     >
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#e8ece9]">
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#132218]">
         <Image
           src={place.image}
           alt={`${place.name}, ${place.location}`}
           fill
           sizes="(min-width: 1024px) 420px, (min-width: 768px) 46vw, 94vw"
-          className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
       <div className="flex min-w-0 flex-1 flex-col p-6">
-        <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-[#5a625b]">{place.location}</p>
-        <h3 className="mt-2 font-lake-serif text-[22px] font-medium leading-[1.28] text-[#163822] transition-colors [@media(hover:hover)]:group-hover:text-[#0f2918] md:text-[24px]">
+        <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#e2c25a]">{place.location}</p>
+        <h3 className="ba-poster-display mt-2 text-[21px] leading-[1.18] text-white md:text-[23px]">
           {place.name}
         </h3>
-        <p className="mt-2 line-clamp-2 text-[15px] leading-[24px] text-[#323234]">{place.tagline}</p>
+        <p className="mt-2.5 line-clamp-2 text-[15px] leading-[24px] text-white/85">{place.tagline}</p>
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Listed amenities">
           {chips.map((id) => (
             <li
               key={id}
               className={`rounded-[4px] border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${
                 picked.includes(id)
-                  ? 'border-[#163822] bg-[#163822] text-white'
-                  : 'border-[#d7ddd9] bg-[#f5f6f5] text-[#1c2520]'
+                  ? 'border-[#c9a227] bg-[#c9a227] text-[#132218]'
+                  : 'border-white/20 bg-white/10 text-white/90'
               }`}
             >
               {facetLabel(id)}
@@ -418,13 +418,13 @@ function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] 
           ))}
         </ul>
         <div className="mt-auto pt-5">
-          <span className="inline-flex items-center gap-1.5 border-b-2 border-[#163822] pb-1 text-[13px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918] [@media(hover:hover)]:group-hover:text-[#0f2918]">
-            Explore area
+          <span className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-5 text-[12.5px] font-bold uppercase tracking-[0.1em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
+            <span>Explore Area</span>
             <span
               aria-hidden="true"
               className="transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5"
             >
-              &gt;
+              &rarr;
             </span>
           </span>
         </div>

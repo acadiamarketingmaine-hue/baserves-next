@@ -1,4 +1,5 @@
 import type { Cta } from '@/content'
+import ActionSymbol from '@/components/ActionSymbol'
 import { externalProps, pillPrimary, telHref } from './styles'
 
 export interface BookingCardProps {
@@ -32,6 +33,7 @@ export default function BookingCard({ title, text, cta, phone, availabilityCue, 
       {text && <p data-lk-booking-text="" className="mt-4 text-[15px] leading-[1.6] text-lake-mute">{text}</p>}
       <a data-lk-booking-cta="" href={cta.url} {...externalProps(cta.url)} className={`${pillPrimary} mt-6 w-full`}>
         {cta.label}
+        <ActionSymbol href={cta.url} v2Only className="h-4 w-4 shrink-0" />
       </a>
       {phone && (
         <p data-lk-booking-phone="" className="mt-3 text-sm text-lake-mute">

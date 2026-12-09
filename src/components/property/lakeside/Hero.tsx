@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import type { Photo } from '@/content'
 import { ListenButton } from '@/components/reader'
+import ActionSymbol from '@/components/ActionSymbol'
 import BookingCard, { type BookingCardProps } from './BookingCard'
 import SectionBridge from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass, frame, pillGhostLight, pillLight, telHref } from './styles'
@@ -127,6 +128,7 @@ export default function Hero({
           <div data-lk-hero="" data-lk-hero-actions="" className="mt-6 flex flex-wrap items-center gap-3">
             <a data-lk-hero-primary="" href={booking.cta.url} {...externalProps(booking.cta.url)} className={`${pillLight} w-full sm:w-auto`}>
               {booking.cta.label}
+              <ActionSymbol href={booking.cta.url} v2Only className="h-4 w-4 shrink-0" />
             </a>
             {booking.phone && (
               <a data-lk-hero-phone="" href={telHref(booking.phone)} className={`${pillGhostLight} w-full sm:w-auto lg:hidden`}>

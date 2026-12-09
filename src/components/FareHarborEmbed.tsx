@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import ActionSymbol from '@/components/ActionSymbol'
 import { bandTint, bandWhite, body, h2, telHref } from '@/components/property/lakeside/styles'
 import {
   dispatchOpenUnifiedBooking,
@@ -435,12 +436,10 @@ export default function FareHarborEmbed({
                               sourceUrl: item.directUrl,
                             })
                           }}
-                          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-[#163822] px-4 py-2.5 text-[12.5px] font-semibold uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-4 py-2.5 text-[12.5px] font-semibold uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                         >
                           <span>Select Dates &amp; Book</span>
-                          <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                          </svg>
+                          <ActionSymbol forceModal className="h-4 w-4 shrink-0" />
                         </a>
                       </div>
                     </div>
@@ -474,9 +473,10 @@ export default function FareHarborEmbed({
                         sourceUrl: activeTab.url,
                       })
                     }
-                    className="inline-flex min-h-[44px] items-center justify-center bg-[#163822] px-5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#0f2918]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#0f2918]"
                   >
-                    Browse All in Booking Modal
+                    <span>Browse All in Booking Modal</span>
+                    <ActionSymbol forceModal className="h-4 w-4 shrink-0" />
                   </button>
                 </div>
               </div>

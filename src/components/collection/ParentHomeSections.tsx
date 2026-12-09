@@ -3,16 +3,22 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import ActionSymbol from '@/components/ActionSymbol'
 import { locationsByState, searchIndex } from '@/components/Navigation'
 import type { SocialFeedPost } from '@/lib/social-feed'
 import { sisterGroups } from './collection-data'
 
 /**
- * Home page sections for the collection design (v2 live default).
- * PropertySpotlights follows Delaware North's Block 2 full-bleed showcase
- * carousel while keeping every property group, title, state, description,
- * photo, and link mounted in the DOM. Every name, line, link and photo here
- * is already on baserves.com.
+ * Home page sections for the v2 collection design:
+ * - PropertySpotlights: Niagara Falls / Grand Canyon diagonal slanted split
+ *   feature slider (.slider-1) breaking a vivid full-color property photograph
+ *   across an angled dark-forest-topo backdrop onto the white topo canvas.
+ * - PlanAndGuides: Niagara overlapping wide-photo + dark-topo card lead banner
+ *   followed by a 2-column photo-top / centered dark-topo-bottom tile pair.
+ * - ParkUpdatesGrid: centered bold uppercase park-poster header + photo-forward
+ *   social cards with explicit external-link UI symbols.
+ * - UnifiedClosingBanner: bold uppercase closing adventure banner + 3-column strip.
+ * Every existing link, title, photo, and description stays mounted in the DOM.
  */
 
 const infoByHref = new Map(searchIndex.map((s) => [s.href, s]))
@@ -24,14 +30,14 @@ for (const g of locationsByState) {
   }
 }
 
-/** High-resolution full-bleed showcase overrides where the menu thumbnail is sub-HD (700px). */
+/** High-resolution showcase overrides where the menu thumbnail is sub-HD (700px). */
 const SHOWCASE_IMAGE_OVERRIDE: Record<string, string> = {
   '/hoosier-national-forest': '/images/indian-celina/fishing-pier.jpg',
 }
 
 function Arrow({ dir }: { dir: 'prev' | 'next' }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="square" strokeLinejoin="miter">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
       <path d={dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
     </svg>
   )
@@ -48,9 +54,9 @@ interface ShowcaseSlide {
 }
 
 /**
- * Unified Delaware North Block 2 full-bleed showcase carousel covering all
- * sisterGroups() properties with category tabs that jump straight to each
- * group while keeping every slide, photo, and link mounted in the DOM.
+ * Niagara Falls / Grand Canyon Diagonal Slanted Split Feature Slider (.slider-1)
+ * covering all sisterGroups() properties while keeping every slide, photo, and
+ * link mounted in the DOM for zero parity loss.
  */
 export function PropertySpotlights() {
   const { slides, groupTabs } = useMemo(() => {
@@ -63,7 +69,6 @@ export function PropertySpotlights() {
       g.properties.forEach((p) => {
         const info = infoByHref.get(p.href)
         const place = placeByHref.get(p.href)
-        // The eyebrow already names the state, so a description that opens with it starts at the facts.
         const rawDesc =
           info?.description.replace(/^([^—]+) — /, (m, lead: string) =>
             place && lead.includes(place.state) ? '' : m,
@@ -141,32 +146,48 @@ export function PropertySpotlights() {
       aria-labelledby="ba-v2-properties"
       aria-roledescription="carousel"
       onKeyDown={handleKeyDown}
-      className="relative overflow-hidden bg-lake-ink text-white"
+      className="relative overflow-hidden py-14 md:py-20 lg:py-24"
     >
-      {/* Top Bar: left-aligned H2 + Interactive Map link (clear of StickyBooking and bottom Chat) + category tabs */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 pt-7 sm:pt-9 md:pt-11 xl:pt-14">
-        <div className="mx-auto max-w-[1290px] px-6">
-          <div className="flex flex-wrap items-baseline gap-x-7 gap-y-1">
+      {/* Signature Niagara Falls / Grand Canyon diagonal slanted dark-forest wall on left,
+          revealing the white topographic contour canvas on the bottom-right corner. */}
+      <div
+        aria-hidden="true"
+        className="ba-dark-topo pointer-events-none absolute inset-y-4 inset-x-0 overflow-hidden lg:inset-y-6 lg:right-auto lg:w-[78%] lg:[clip-path:polygon(0_0,100%_0,74%_100%,0_100%)]"
+      >
+        {activeSlide.image && (
+          <Image
+            src={activeSlide.image}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-[0.16] grayscale"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#13291b]/95 via-[#173121]/88 to-[#173121]/80" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+        {/* Top Header + Interactive Map link + Category Tabs */}
+        <div className="mb-8 pt-6 text-white lg:mb-10 lg:max-w-[56%] lg:pt-8">
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <h2
               id="ba-v2-properties"
-              className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] md:text-[45px] md:leading-[50px]"
+              className="ba-poster-display text-[32px] leading-[1.08] text-white sm:text-[38px] md:text-[44px]"
             >
               Our Properties
             </h2>
             <a
               href="#property-map-section"
-              className="pointer-events-auto group inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.1em] text-white/90 transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.11em] text-[#e2c25a] underline decoration-2 underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span className="border-b-2 border-white/75 pb-1 transition-colors [@media(hover:hover)]:group-hover:border-[#c9a227]">
-                Interactive Map
-              </span>
+              <span>Interactive Map</span>
             </a>
           </div>
 
           <div
             role="tablist"
             aria-label="Property categories"
-            className="pointer-events-auto mt-2 flex flex-wrap items-center gap-x-5 gap-y-0 sm:gap-x-7 md:mt-4 md:w-fit md:gap-x-9 md:border-b md:border-white/25"
+            className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-white/20 pb-1 sm:gap-x-7"
           >
             {groupTabs.map((g, gi) => {
               const isActive = activeSlide.groupIndex === gi
@@ -177,128 +198,109 @@ export function PropertySpotlights() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => goTo(g.startIndex)}
-                  className={`inline-flex min-h-[44px] items-center rounded-none text-left text-[12px] font-medium uppercase tracking-[0.12em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[13px] md:-mb-px md:border-b-2 md:text-[14px] md:tracking-[0.14em] ${
+                  className={`inline-flex min-h-[42px] items-center border-b-2 text-[12px] font-bold uppercase tracking-[0.12em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[13px] ${
                     isActive
-                      ? 'text-white md:border-white'
-                      : 'text-white/80 [@media(hover:hover)]:hover:text-white md:border-transparent [@media(hover:hover)]:md:hover:border-white/50'
+                      ? 'border-[#c9a227] text-[#e2c25a]'
+                      : 'border-transparent text-white/80 hover:border-white/50 hover:text-white'
                   }`}
                 >
-                  <span
-                    className={`border-b-2 pb-1 md:border-b-0 md:pb-0 ${
-                      isActive ? 'border-white' : 'border-transparent'
-                    }`}
-                  >
-                    {g.title}
-                  </span>
+                  {g.title}
                 </button>
               )
             })}
           </div>
         </div>
-      </div>
 
-      {/* Full-bleed horizontal slide track (transform-driven for exact pixel alignment; all slides stay mounted in DOM) */}
-      <div
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        className="w-full overflow-hidden"
-      >
-        <ul
-          style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
-          className="flex w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+        {/* Horizontal slide track (all slides stay mounted in DOM for parity & accessibility) */}
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          className="w-full overflow-hidden pb-6 lg:pb-10"
         >
-          {slides.map((slide, i) => (
-            <li
-              key={slide.href}
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${slides.length}: ${slide.name}`}
-              className="relative min-h-[600px] w-full shrink-0 md:min-h-[650px] xl:min-h-[740px]"
-            >
-              {slide.image && (
-                <Image
-                  src={slide.image}
-                  alt={`${slide.name}${slide.state ? `, ${slide.state}` : ''}`}
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                />
-              )}
-              {/* Directional scrims ensure high contrast across bright skies and shadowed forests */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,18,13,0.76)_0%,rgba(10,18,13,0.24)_36%,rgba(10,18,13,0.22)_54%,rgba(10,18,13,0.88)_100%)]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,18,13,0.80)_0%,rgba(10,18,13,0.46)_48%,rgba(10,18,13,0.08)_100%)]"
-              />
+          <ul
+            style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
+            className="flex w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          >
+            {slides.map((slide, i) => (
+              <li
+                key={slide.href}
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${slides.length}: ${slide.name}`}
+                className="w-full shrink-0"
+              >
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+                  {/* Left copy sitting over the slanted dark-forest wall */}
+                  <div className="order-2 text-white lg:order-1 lg:col-span-5 lg:pr-4">
+                    {slide.state && (
+                      <p className="text-[13px] font-bold uppercase leading-[18px] tracking-[0.16em] text-[#e2c25a]">
+                        {slide.state}
+                      </p>
+                    )}
+                    <h3 className="ba-poster-display mt-2.5 text-[28px] leading-[1.1] text-white sm:text-[34px] lg:text-[38px]">
+                      {slide.name}
+                    </h3>
+                    {slide.desc && (
+                      <p className="mt-4 text-[16.5px] leading-[27px] text-white/90 md:text-[17.5px]">
+                        {slide.desc}
+                      </p>
+                    )}
+                    <div className="mt-7">
+                      <Link
+                        href={slide.href}
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      >
+                        <span>Visit {slide.name}</span>
+                        <ActionSymbol href={slide.href} className="h-4 w-4 shrink-0" />
+                      </Link>
+                    </div>
+                  </div>
 
-              <div className="relative z-10 mx-auto flex min-h-[600px] w-full max-w-[1290px] flex-col justify-end px-6 pb-[100px] pt-[215px] sm:pt-[196px] md:min-h-[650px] md:pb-[108px] md:pt-[196px] xl:min-h-[740px] xl:pb-[116px] xl:pt-[210px]">
-                <div className="max-w-[620px]">
-                  {slide.state && (
-                    <p className="text-[14px] font-medium uppercase leading-[18px] tracking-[0.16em] text-white/90">
-                      {slide.state}
-                    </p>
-                  )}
-                  <h3 className="mt-2 font-lake-serif text-[25px] font-medium leading-[34px] text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.35)] md:text-[30px] md:leading-[36px]">
-                    {slide.name}
-                  </h3>
-                  {slide.desc && (
-                    <p className="mt-3 max-w-[560px] text-[16px] leading-[25px] text-white/90 md:text-[18px] md:leading-[28px]">
-                      {slide.desc}
-                    </p>
-                  )}
-                  <div className="mt-5 md:mt-6">
-                    <Link
-                      href={slide.href}
-                      className="group inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-[16px]"
-                    >
-                      <span className="inline-block border-b-2 border-white pb-1 leading-snug transition-colors [@media(hover:hover)]:group-hover:border-[#c9a227]">
-                        Visit {slide.name}
-                      </span>
-                    </Link>
+                  {/* Right breakout color photograph straddling the diagonal seam onto the white topo canvas */}
+                  <div className="order-1 lg:order-2 lg:col-span-7">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[5px] bg-[#132218] shadow-[0_24px_56px_rgba(10,24,15,0.3)] lg:aspect-[16/11]">
+                      {slide.image && (
+                        <Image
+                          src={slide.image}
+                          alt={`${slide.name}${slide.state ? `, ${slide.state}` : ''}`}
+                          fill
+                          sizes="(min-width: 1024px) 740px, 100vw"
+                          className="object-cover"
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      {/* Bottom architectural control bar: 44x44 hairline arrows, counter, and active group label */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-6 md:pb-7">
-        <div className="mx-auto max-w-[1290px] px-6">
-          <div className="flex items-center justify-between gap-4 border-t border-white/25 pt-4 md:pt-5">
-            <div className="pointer-events-auto flex items-center gap-3 sm:gap-4">
-              <button
-                type="button"
-                aria-label="Previous property"
-                onClick={() => goTo(activeIndex - 1)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/45 bg-black/30 text-white backdrop-blur-[2px] transition-colors [@media(hover:hover)]:hover:border-white [@media(hover:hover)]:hover:bg-white [@media(hover:hover)]:hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <Arrow dir="prev" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next property"
-                onClick={() => goTo(activeIndex + 1)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-white/45 bg-black/30 text-white backdrop-blur-[2px] transition-colors [@media(hover:hover)]:hover:border-white [@media(hover:hover)]:hover:bg-white [@media(hover:hover)]:hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <Arrow dir="next" />
-              </button>
-              <span
-                aria-live="polite"
-                className="ml-1 text-[14px] font-medium tabular-nums tracking-[0.14em] text-white/95"
-              >
-                {counterLabel}
-              </span>
-              <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/30 sm:inline-block" />
-              <span className="hidden text-[12px] font-medium uppercase tracking-[0.14em] text-white/80 sm:inline">
-                {activeSlide.groupTitle}
-              </span>
-            </div>
-          </div>
+        {/* Bottom controls aligned cleanly inside the left dark forest wall */}
+        <div className="flex flex-wrap items-center gap-3 pb-4 text-white lg:max-w-[46%]">
+          <button
+            type="button"
+            aria-label="Previous property"
+            onClick={() => goTo(activeIndex - 1)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[5px] border border-white/40 bg-white/10 text-white transition-colors hover:border-[#c9a227] hover:bg-[#c9a227] hover:text-[#132218] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <Arrow dir="prev" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next property"
+            onClick={() => goTo(activeIndex + 1)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[5px] border border-white/40 bg-white/10 text-white transition-colors hover:border-[#c9a227] hover:bg-[#c9a227] hover:text-[#132218] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <Arrow dir="next" />
+          </button>
+          <span aria-live="polite" className="ml-2 text-[14px] font-bold tabular-nums tracking-[0.14em] text-white">
+            {counterLabel}
+          </span>
+          <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/30 sm:inline-block" />
+          <span className="hidden text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e2c25a] sm:inline">
+            {activeSlide.groupTitle}
+          </span>
         </div>
       </div>
     </section>
@@ -329,65 +331,110 @@ const GUIDES = [
   },
 ]
 
-/** Delaware North Block 5 (news-grid-container) 3-column editorial guides grid for the v2 parent home page. */
+/**
+ * Niagara Falls State Park "Plan Your Trip" composition:
+ * - Centered bold uppercase Lexend heading on the continuous topographic canvas
+ * - Lead guide in Niagara's overlapping wide-photo + offset .ba-dark-topo card (.side-content)
+ * - Next two guides in Niagara's 2-column tall photo-top / centered .ba-dark-topo-bottom tiles
+ */
 export function PlanAndGuides() {
+  const [leadGuide, ...pairGuides] = GUIDES
+
   return (
     <section
       data-ba-v2-section="guides"
       aria-labelledby="ba-v2-guides"
-      className="ba-light-topo bg-white py-20 md:py-24 lg:py-28"
+      className="py-20 md:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-12">
+        <div className="mx-auto mb-12 max-w-3xl text-center md:mb-14">
           <h2
             id="ba-v2-guides"
-            className="font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]"
+            className="ba-poster-display text-[36px] leading-[1.08] text-[#162b1d] sm:text-[42px] md:text-[48px]"
           >
             Plan Your Trip
           </h2>
-          <Link
-            href="/campground-planning-guide"
-            className="group inline-flex min-h-[44px] shrink-0 items-center text-[15px] font-semibold uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
-          >
-            <span className="border-b-2 border-[#163822] pb-1.5 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
-              View All Guides
-            </span>
-          </Link>
+          <div className="mt-4">
+            <Link
+              href="/campground-planning-guide"
+              className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.1em] text-[#163822] underline decoration-2 underline-offset-4 transition-colors hover:text-[#0f2918]"
+            >
+              <span>View All Guides</span>
+              <ActionSymbol href="/campground-planning-guide" className="h-4 w-4 shrink-0" />
+            </Link>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-y-12 md:grid-cols-3 md:gap-x-8 md:gap-y-0 lg:gap-x-10">
-          {GUIDES.map((guide) => (
-            <article key={guide.href} className="flex flex-col">
+        {/* Lead Guide: Niagara overlapping side-content photo + offset dark-forest-topo card */}
+        {leadGuide && (
+          <article className="relative">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[5px] bg-[#132218] shadow-[0_18px_44px_rgba(12,26,18,0.16)] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[470px] lg:w-[76%]">
+              <Image
+                src={leadGuide.image}
+                alt={leadGuide.alt}
+                fill
+                sizes="(min-width: 1280px) 980px, 100vw"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="ba-dark-topo relative z-10 mx-3 -mt-10 rounded-[5px] p-7 text-white shadow-[0_24px_54px_rgba(10,24,15,0.26)] sm:mx-6 sm:p-9 lg:-mt-56 lg:ml-auto lg:mr-0 lg:w-[48%] lg:p-11">
+              <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#e2c25a]">
+                Featured Planning Guide
+              </p>
+              <h3 className="ba-poster-display mt-2.5 text-[24px] leading-[1.15] text-white sm:text-[28px] lg:text-[30px]">
+                {leadGuide.title}
+              </h3>
+              <p className="mt-4 text-[16px] leading-[26px] text-white/90">
+                {leadGuide.body}
+              </p>
+              <div className="mt-7">
+                <Link
+                  href={leadGuide.href}
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span>Read the Guide</span>
+                  <ActionSymbol href={leadGuide.href} className="h-4 w-4 shrink-0" />
+                </Link>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* Pair Guides: Niagara 2-column tall photo-top + centered dark-forest-topo tiles */}
+        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 lg:mt-20 lg:gap-14">
+          {pairGuides.map((guide) => (
+            <article
+              key={guide.href}
+              className="ba-dark-topo group flex flex-col overflow-hidden rounded-[5px] text-white shadow-[0_18px_44px_rgba(10,24,15,0.18)] transition-transform duration-300 [@media(hover:hover)]:hover:-translate-y-1"
+            >
               <Link
                 href={guide.href}
-                className="group flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#163822]"
+                className="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#f5f6f5]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#132218]">
                   <Image
                     src={guide.image}
                     alt={guide.alt}
                     fill
-                    sizes="(min-width: 1280px) 420px, (min-width: 768px) 34vw, 100vw"
-                    className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    sizes="(min-width: 1280px) 610px, (min-width: 768px) 48vw, 100vw"
+                    className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.04] motion-reduce:transition-none"
                   />
                 </div>
-                <h3 className="mt-5 font-lake-serif text-[23px] font-medium leading-[32px] tracking-[-0.01em] text-[#163822] transition-colors [@media(hover:hover)]:group-hover:text-[#0f2918] md:text-[21px] md:leading-[29px] lg:text-[24px] lg:leading-[33px] xl:text-[26px] xl:leading-[36px]">
-                  {guide.title}
-                </h3>
-                <p className="mt-3 text-[16px] leading-[26px] text-[#323234] lg:text-[17px] lg:leading-[27px]">
-                  {guide.body}
-                </p>
-                <span className="mt-auto inline-flex items-center self-start pt-4 text-[17px] font-medium leading-[26px] text-[#163822] lg:text-[18px] lg:leading-[28px]">
-                  <span className="inline-flex items-center gap-1 border-b border-[#163822] pb-0.5 leading-snug transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918] [@media(hover:hover)]:group-hover:text-[#0f2918]">
-                    Read the Guide
-                    <span
-                      aria-hidden="true"
-                      className="inline-block transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5 motion-reduce:transition-none"
-                    >
-                      &gt;
+                <div className="flex flex-1 flex-col items-center px-8 py-9 text-center md:px-10 md:py-10">
+                  <h3 className="ba-poster-display text-[23px] leading-[1.15] text-white md:text-[26px]">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-4 max-w-md text-[16px] leading-[26px] text-white/90">
+                    {guide.body}
+                  </p>
+                  <span className="mt-auto pt-7">
+                    <span className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
+                      <span>Read the Guide</span>
+                      <ActionSymbol href={guide.href} className="h-4 w-4 shrink-0" />
                     </span>
                   </span>
-                </span>
+                </div>
               </Link>
             </article>
           ))}
@@ -399,7 +446,6 @@ export function PlanAndGuides() {
 
 const SOCIAL_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const
 
-/** UTC calendar date, built from parts to stay identical on server and browser. */
 function formatUpdateDate(iso: string): string {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return ''
@@ -424,10 +470,8 @@ function SocialPlatformIcon({ platform }: { platform: 'facebook' | 'instagram' }
 }
 
 /**
- * Delaware North Block 5 (news-grid-container) park updates grid for the v2
- * parent home page: crisp white canvas, 1290px container, 0px-radius cards,
- * edge-to-edge photos, full untruncated H3 titles in #163822, and inline
- * underlined action links.
+ * Niagara Falls "Find Your Inspiration" social strip over continuous topo canvas,
+ * with explicit external-link symbols (↗) on every outbound social link.
  */
 export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
   if (!posts || posts.length === 0) return null
@@ -436,40 +480,33 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
     <section
       data-ba-v2-section="updates"
       aria-labelledby="social-feed-heading"
-      className="bg-[#f7f8f6] py-20 md:py-24 lg:py-28"
+      className="py-20 md:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-12">
-          <div>
-            <p className="mb-3 text-[14px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
-              Live From the Field
-            </p>
-            <h2
-              id="social-feed-heading"
-              className="font-lake-serif text-[38px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[52px]"
-            >
-              Updates From Our Parks &amp; Campgrounds
-            </h2>
-          </div>
-          <a
-            href="https://www.facebook.com/canalbridgecampground"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex min-h-[44px] shrink-0 items-center text-[15px] font-semibold uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
+        <div className="mx-auto mb-12 max-w-3xl text-center md:mb-14">
+          <p className="mb-3 text-[13px] font-bold uppercase leading-[18px] tracking-[0.16em] text-[#163822]">
+            Live From the Field
+          </p>
+          <h2
+            id="social-feed-heading"
+            className="ba-poster-display text-[32px] leading-[1.1] text-[#162b1d] sm:text-[38px] md:text-[44px]"
           >
-            <span className="inline-flex items-center gap-2 border-b-2 border-[#163822] pb-1.5 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
-              Follow Our Parks
-              <svg
-                className="h-4 w-4 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </span>
-          </a>
+            Updates From Our Parks &amp; Campgrounds
+          </h2>
+          <p className="mt-3 text-[17px] font-semibold text-[#343a36]">
+            Follow the adventure across our managed parks.
+          </p>
+          <div className="mt-4">
+            <a
+              href="https://www.facebook.com/canalbridgecampground"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.1em] text-[#163822] underline decoration-2 underline-offset-4 transition-colors hover:text-[#0f2918]"
+            >
+              <span>Follow Our Parks</span>
+              <ActionSymbol href="https://www.facebook.com/canalbridgecampground" className="h-4 w-4 shrink-0" />
+            </a>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-7">
@@ -481,7 +518,7 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
             return (
               <article
                 key={post.id}
-                className="group flex flex-col overflow-hidden rounded-[6px] border border-[#dfe5e1] bg-white shadow-[0_6px_22px_rgba(16,28,20,0.04)] transition-all duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_12px_30px_rgba(16,28,20,0.09)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group flex flex-col overflow-hidden rounded-[5px] border border-[#d6dfd9] bg-white shadow-[0_10px_26px_rgba(12,26,18,0.06)] transition-all duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_16px_36px_rgba(12,26,18,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <a
                   href={post.permalink}
@@ -508,9 +545,9 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
                         {formatUpdateDate(post.timestamp)}
                       </time>
                     )}
-                    <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#163822]">
+                    <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#163822]">
                       {isLetterboxedLogoPost && (
-                        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-none border border-[#d7ddd9] bg-white">
+                        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-[3px] border border-[#d7ddd9] bg-white">
                           <img
                             src={post.image}
                             alt=""
@@ -528,7 +565,7 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
                     </span>
                   </div>
 
-                  <h3 className="mt-2.5 font-lake-serif text-[19px] font-medium leading-[26px] tracking-[-0.01em] text-[#163822] xl:text-[21px] xl:leading-[28px]">
+                  <h3 className="mt-2.5 font-lake-serif text-[19px] font-semibold leading-[26px] tracking-[-0.01em] text-[#163822] xl:text-[20px]">
                     <a
                       href={post.permalink}
                       target="_blank"
@@ -544,33 +581,24 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
                     {post.caption}
                   </p>
 
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#d7ddd9] pt-2.5">
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#e5eae7] pt-2.5">
                     <a
                       href={post.permalink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/link inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium leading-[24px] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-semibold text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                     >
-                      <span className="inline-flex items-center gap-1.5 border-b border-[#163822] pb-0.5 leading-snug transition-colors [@media(hover:hover)]:group-hover/link:border-[#0f2918]">
-                        View Post
-                        <svg
-                          className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover/link:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover/link:translate-x-0"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          aria-hidden="true"
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </span>
+                      <span>View Post</span>
+                      <ActionSymbol href={post.permalink} className="h-3.5 w-3.5 shrink-0" />
                     </a>
                     <a
                       href={post.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-medium uppercase tracking-[0.08em] text-[#4a544e] transition-colors [@media(hover:hover)]:hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                      className="inline-flex min-h-[44px] items-center gap-1 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#4a544e] transition-colors [@media(hover:hover)]:hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                     >
-                      Follow
+                      <span>Follow</span>
+                      <ActionSymbol href={post.profileUrl} className="h-3 w-3 shrink-0" />
                     </a>
                   </div>
                 </div>
@@ -589,21 +617,14 @@ const CLOSING_TRIO = [
   { kicker: 'Partner With Us', title: 'Partnership Inquiries', sub: 'Agency RFP partnerships and park management proposals', href: '/contact?topic=partnership', label: 'Contact Us' },
 ]
 
-/**
- * Unified Delaware North Block 4 (full-screen-container) closing photo banner
- * for the v2 parent home page: combines the closing adventure CTA and the
- * 3-column Stay / Work / Partner action strip into one architectural band over
- * Long Lake's autumn aerial, eliminating stacked dark banners.
- */
 export function UnifiedClosingBanner() {
   return (
     <section
       data-lk-closing=""
       data-ba-v2-section="closing"
       aria-labelledby="ba-v2-closing-heading"
-      className="relative isolate overflow-hidden bg-[#121c16] text-white"
+      className="ba-dark-topo relative isolate overflow-hidden text-white"
     >
-      {/* Full-bleed autumn aerial with clean dark gradient scrims and subtle BA topographic contour texture */}
       <div className="absolute inset-0 z-0">
         <Image
           src="/images/long-lake/fall-aerial.jpg"
@@ -615,36 +636,19 @@ export function UnifiedClosingBanner() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#112418]/85 via-[#13291b]/70 to-[#13291b]/50"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/25"
         />
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 720"
-          preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full text-white opacity-[0.06]"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1"
-        >
-          <path d="M-80 140C160 80 340 210 580 155C820 100 980 24 1220 90C1360 128 1440 80 1520 110" />
-          <path d="M-80 235C190 170 390 305 650 245C910 185 1070 115 1300 180C1400 208 1465 170 1520 190" />
-          <path d="M-80 345C220 285 430 415 710 350C980 288 1140 225 1360 285C1440 308 1480 280 1520 296" />
-          <path d="M-80 465C240 410 470 530 760 470C1030 412 1190 355 1410 410C1470 426 1495 408 1520 420" />
-          <path d="M-80 585C260 535 510 645 810 590C1080 538 1240 490 1460 540" />
-        </svg>
       </div>
 
-      {/* Left-aligned architectural container matching 1320px site grid */}
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 sm:px-8 lg:px-12">
-        {/* Upper lockup */}
-        <div className="max-w-[720px]">
+        <div className="max-w-[740px]">
           <h2
             id="ba-v2-closing-heading"
-            className="ba-park-display text-[40px] font-normal leading-[46px] tracking-[-0.01em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] md:text-[48px] md:leading-[54px]"
+            className="ba-poster-display text-[36px] leading-[1.08] text-white [text-shadow:0_3px_20px_rgba(0,0,0,0.38)] sm:text-[44px] md:text-[50px]"
           >
             Ready for Your Next Adventure?
           </h2>
@@ -662,22 +666,14 @@ export function UnifiedClosingBanner() {
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link
               href="/experiences"
-              className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-8 text-[14px] font-bold uppercase tracking-[0.11em] text-[#1c2520] transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-8 text-[14px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Book Now
-              <svg
-                className="h-4 w-4 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
+              <span>Book Now</span>
+              <ActionSymbol href="/experiences" className="h-4 w-4 shrink-0" />
             </Link>
             <a
               href="tel:+12073077903"
-              className="group inline-flex min-h-[44px] items-center gap-2 rounded-none text-[15px] font-medium uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-[16px]"
+              className="group inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-[16px]"
             >
               <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -689,7 +685,6 @@ export function UnifiedClosingBanner() {
           </div>
         </div>
 
-        {/* Lower 3-column architectural action strip */}
         <ul
           aria-label="Reserve, careers and partnerships"
           className="mt-12 grid grid-cols-1 gap-8 border-t border-white/25 pt-9 md:mt-14 md:grid-cols-3 md:gap-8 md:pt-10"
@@ -699,10 +694,10 @@ export function UnifiedClosingBanner() {
               key={item.title}
               className="flex flex-col items-start border-b border-white/15 pb-7 text-left last:border-b-0 last:pb-0 md:border-b-0 md:border-l md:border-white/20 md:pb-0 md:pl-8 md:first:border-l-0 md:first:pl-0"
             >
-              <p className="text-[12px] font-medium uppercase leading-[18px] tracking-[0.16em] text-[#e2c25a]">
+              <p className="text-[12px] font-bold uppercase leading-[18px] tracking-[0.16em] text-[#e2c25a]">
                 {item.kicker}
               </p>
-              <h3 className="mt-2 font-lake-serif text-[24px] font-medium leading-[30px] tracking-[-0.01em] text-white md:text-[26px] md:leading-[32px]">
+              <h3 className="ba-poster-display mt-2 text-[22px] leading-[1.15] text-white md:text-[24px]">
                 {item.title}
               </h3>
               <p className="mt-2.5 max-w-[340px] flex-1 text-[15px] leading-[24px] text-white/85">
@@ -710,20 +705,12 @@ export function UnifiedClosingBanner() {
               </p>
               <Link
                 href={item.href}
-                className="group mt-5 inline-flex min-h-[44px] items-center rounded-none text-[14px] font-medium uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group mt-5 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.08em] text-[#e2c25a] transition-colors [@media(hover:hover)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <span className="inline-flex items-center gap-2 border-b-2 border-white/90 pb-1 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#c9a227]">
+                <span className="border-b-2 border-[#c9a227] pb-1 leading-none transition-colors [@media(hover:hover)]:group-hover:border-white">
                   {item.label}
-                  <svg
-                    className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
                 </span>
+                <ActionSymbol href={item.href} className="h-3.5 w-3.5 shrink-0" />
               </Link>
             </li>
           ))}

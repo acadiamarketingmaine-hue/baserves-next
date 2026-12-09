@@ -710,15 +710,67 @@ html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-b
   }
 }
 
-/* Niagara Falls State Park / Grand Canyon playful park display font & subtle
-   light topographic contour canvas for airy v2 sections. */
+/* Niagara Falls State Park / Grand Canyon large-scale nested topographic
+   elevation contour canvas (.ba-topo-canvas) & deep park-forest card pattern
+   (.ba-dark-topo), plus playful park-poster display typography (.ba-poster-display). */
 html[data-ba-v2="1"] .ba-park-display {
   font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
   font-style: normal;
 }
-html[data-ba-v2="1"] .ba-light-topo {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500' viewBox='0 0 900 500' fill='none' stroke='%23163822' stroke-opacity='0.045' stroke-width='1.15'%3E%3Cpath d='M-60 90C110 22 250 150 440 94C620 40 740 132 960 66'/%3E%3Cpath d='M-60 196C135 128 290 264 495 198C680 138 780 226 960 172'/%3E%3Cpath d='M-60 322C150 250 325 390 545 318C720 260 810 342 960 296'/%3E%3Cpath d='M-60 440C170 375 365 485 595 430C760 390 835 458 960 416'/%3E%3C/svg%3E");
-  background-size: 900px 500px;
+html[data-ba-v2="1"] .ba-topo-canvas,
+html[data-ba-v2="1"] .ba-light-topo,
+html[data-ba-v2="1"] [data-lakeside] {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200' viewBox='0 0 1600 1200' fill='none' stroke='%23163822' stroke-opacity='0.125' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M-80 180C110 80 260 220 460 150C660 80 790 260 1020 190C1250 120 1420 260 1680 180'/%3E%3Cpath d='M-80 265C130 165 290 315 510 240C720 168 850 340 1085 268C1310 198 1455 340 1680 265'/%3E%3Cpath d='M-80 370C155 275 335 425 560 345C785 265 920 435 1155 362C1365 295 1480 430 1680 370'/%3E%3Cpath d='M-80 610C140 505 315 675 555 585C795 495 965 685 1215 595C1410 525 1510 660 1680 610'/%3E%3Cpath d='M-80 725C165 620 355 790 605 698C845 610 1015 795 1265 708C1450 645 1540 770 1680 725'/%3E%3Cpath d='M-80 865C180 775 390 925 645 838C890 755 1065 925 1315 842C1485 785 1565 895 1680 865'/%3E%3Cpath d='M-80 1030C150 945 350 1095 605 1010C860 925 1045 1085 1295 1005C1465 950 1550 1060 1680 1030'/%3E%3Cpath d='M130 95C210 38 355 48 410 112C462 172 395 258 295 272C190 286 78 232 76 168C74 128 96 118 130 95Z'/%3E%3Cpath d='M178 122C232 88 326 95 360 135C390 172 346 226 282 234C215 242 142 206 144 164C146 142 156 135 178 122Z'/%3E%3Cpath d='M224 148C254 130 304 135 322 156C338 176 312 204 276 208C238 212 202 192 205 170C207 158 213 154 224 148Z'/%3E%3Cpath d='M1040 415C1145 348 1315 362 1380 442C1442 518 1365 628 1235 646C1095 666 962 595 966 508C969 456 998 442 1040 415Z'/%3E%3Cpath d='M1098 452C1168 410 1282 420 1326 472C1368 522 1315 592 1226 604C1135 616 1046 570 1050 514C1052 480 1072 468 1098 452Z'/%3E%3Cpath d='M1155 492C1195 468 1258 475 1282 504C1304 530 1274 568 1225 574C1176 580 1128 554 1132 524C1134 506 1142 500 1155 492Z'/%3E%3Cpath d='M420 845C515 785 675 798 732 872C788 942 715 1042 596 1058C470 1076 352 1012 356 932C359 884 384 868 420 845Z'/%3E%3Cpath d='M475 882C536 845 638 854 676 900C712 944 666 1006 590 1016C510 1026 434 986 438 936C440 906 454 895 475 882Z'/%3E%3C/svg%3E");
+  background-size: 1440px 1080px;
+  background-repeat: repeat;
+}
+html[data-ba-v2="1"] .ba-dark-topo {
+  background-color: #173121;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200' viewBox='0 0 1600 1200' fill='none' stroke='%23ffffff' stroke-opacity='0.085' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M-80 180C110 80 260 220 460 150C660 80 790 260 1020 190C1250 120 1420 260 1680 180'/%3E%3Cpath d='M-80 265C130 165 290 315 510 240C720 168 850 340 1085 268C1310 198 1455 340 1680 265'/%3E%3Cpath d='M-80 370C155 275 335 425 560 345C785 265 920 435 1155 362C1365 295 1480 430 1680 370'/%3E%3Cpath d='M-80 610C140 505 315 675 555 585C795 495 965 685 1215 595C1410 525 1510 660 1680 610'/%3E%3Cpath d='M-80 725C165 620 355 790 605 698C845 610 1015 795 1265 708C1450 645 1540 770 1680 725'/%3E%3Cpath d='M-80 865C180 775 390 925 645 838C890 755 1065 925 1315 842C1485 785 1565 895 1680 865'/%3E%3Cpath d='M130 95C210 38 355 48 410 112C462 172 395 258 295 272C190 286 78 232 76 168C74 128 96 118 130 95Z'/%3E%3Cpath d='M178 122C232 88 326 95 360 135C390 172 346 226 282 234C215 242 142 206 144 164C146 142 156 135 178 122Z'/%3E%3Cpath d='M1040 415C1145 348 1315 362 1380 442C1442 518 1365 628 1235 646C1095 666 962 595 966 508C969 456 998 442 1040 415Z'/%3E%3Cpath d='M1098 452C1168 410 1282 420 1326 472C1368 522 1315 592 1226 604C1135 616 1046 570 1050 514C1052 480 1072 468 1098 452Z'/%3E%3Cpath d='M420 845C515 785 675 798 732 872C788 942 715 1042 596 1058C470 1076 352 1012 356 932C359 884 384 868 420 845Z'/%3E%3C/svg%3E");
+  background-size: 1440px 1080px;
+  background-repeat: repeat;
+}
+/* Let continuous topographic contours flow unbroken across v2 property microsite bands */
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lakeside] > section:not([data-lk-hero-section]):not([data-lk-closing]):not(.bg-lake-spruce):not(.bg-lake-ink) {
+  background-color: transparent !important;
+}
+/* Property microsites wear Niagara Falls / Grand Canyon dark-forest-topo feature cards */
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lk-card-row] > li[data-lk-card-item] {
+  background-color: #173121;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.2'%3E%3Cpath d='M-40 120C140 50 280 190 480 125C680 60 770 185 940 120'/%3E%3Cpath d='M-40 275C160 205 310 345 520 275C715 210 800 330 940 275'/%3E%3Cpath d='M-40 445C175 375 340 510 555 440C745 380 820 490 940 445'/%3E%3C/svg%3E");
+  background-size: 900px 600px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(10, 24, 15, 0.14);
+  color: #ffffff;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lk-card-row] > li[data-lk-card-item] [data-lk-card-media] {
+  border-radius: 0;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lk-card-row] > li[data-lk-card-item] > :not([data-lk-card-media]) {
+  padding-inline: 24px;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lk-card-row] > li[data-lk-card-item] [data-lk-card-meta] {
+  color: #e2c25a;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lk-card-row] > li[data-lk-card-item] [data-lk-card-title] {
+  font-family: var(--font-ba-poster, 'Lexend', 'Montserrat', sans-serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lk-card-row] > li[data-lk-card-item] [data-lk-card-body] {
+  color: rgba(255, 255, 255, 0.88);
+  padding-bottom: 24px;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lk-card-row] > li[data-lk-card-item] [data-lk-card-link] {
+  color: #e2c25a;
+  margin-bottom: 20px;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lk-card-row] > li[data-lk-card-item="text"] {
+  padding-top: 24px;
 }
 /* Ensure every property microsite page clears the 2-tier 98px mobile / 120px desktop header. */
 html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lakeside] [data-lk-hero-section] {
@@ -730,13 +782,14 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lakeside] [data-lk
   }
 }
 
-/* Architectural v2 design tokens (Delaware North grammar in BA forest palette).
-   Scoped strictly to html[data-ba-v2="1"] so ?v=1 stays untouched. */
+/* Architectural v2 design tokens (Niagara Falls / Grand Canyon park-poster
+   character in BA forest palette). Scoped strictly to html[data-ba-v2="1"] so ?v=1 stays untouched. */
 html[data-ba-v2="1"] {
   overflow-x: clip;
   scroll-behavior: auto;
   --font-dn-sans: 'Montserrat', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-ba-park-display: 'Bree Serif', Georgia, serif;
+  --font-ba-poster: 'Lexend', 'Montserrat', system-ui, sans-serif;
   --font-lake-serif: var(--font-dn-sans);
   --font-lake-sans: var(--font-dn-sans);
   --font-serif: var(--font-dn-sans);
@@ -3147,6 +3200,27 @@ html[data-ba-v2="1"] [data-a11y-scale-root] h1.ba-park-display {
   font-weight: 400;
   font-style: normal;
   letter-spacing: -0.01em;
+}
+/* Bold Niagara Falls State Park / Grand Canyon uppercase park-poster headings */
+html[data-ba-v2="1"] .ba-poster-display,
+html[data-ba-v2="1"] [data-a11y-scale-root] :is(h1, h2, h3).ba-poster-display {
+  font-family: var(--font-ba-poster, 'Lexend', 'Montserrat', sans-serif);
+  font-weight: 800;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] h1.ba-poster-display {
+  font-weight: 900;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lakeside] :is([data-lk-hero-section] h1, section h2) {
+  font-family: var(--font-ba-poster, 'Lexend', 'Montserrat', sans-serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lakeside] [data-lk-hero-section] h1 {
+  font-weight: 900;
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] h1[data-ba-hero-title] {
   font-size: clamp(34px, 9.2vw, 40px);

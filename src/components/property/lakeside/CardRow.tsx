@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import type { Photo } from '@/content'
-import Arrow from './Arrow'
+import ActionSymbol from '@/components/ActionSymbol'
 import SectionBridge from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass, h3 } from './styles'
 
@@ -68,7 +68,7 @@ export default function CardRow({ items, columns = 3, shape = 'tall', showBridge
             >
               {item.linkLabel ?? 'Learn more'}
               {item.title && <span className="sr-only">: {item.title}</span>}
-              <Arrow className="lk-nudge h-4 w-4" />
+              <ActionSymbol href={item.href} v2Only className="lk-nudge h-4 w-4 shrink-0" />
             </a>
           )}
         </li>

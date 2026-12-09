@@ -1,5 +1,5 @@
 import type { Cta } from '@/content'
-import Arrow from './Arrow'
+import ActionSymbol from '@/components/ActionSymbol'
 import { externalProps, pillGhost, pillPrimary, textLink } from './styles'
 
 export interface SectionActionsProps {
@@ -29,16 +29,18 @@ export default function SectionActions({ primary, secondary = [], align = 'left'
     >
       <a href={primary.url} {...externalProps(primary.url)} className={pillPrimary}>
         {primary.label}
+        <ActionSymbol href={primary.url} v2Only className="h-4 w-4 shrink-0" />
       </a>
       {secondary.slice(0, 2).map((action) =>
         action.style === 'link' ? (
           <a key={action.label} href={action.url} {...externalProps(action.url)} className={textLink}>
             {action.label}
-            <Arrow className="h-4 w-4" />
+            <ActionSymbol href={action.url} v2Only className="h-4 w-4 shrink-0" />
           </a>
         ) : (
           <a key={action.label} href={action.url} {...externalProps(action.url)} className={pillGhost}>
             {action.label}
+            <ActionSymbol href={action.url} v2Only className="h-4 w-4 shrink-0" />
           </a>
         ),
       )}

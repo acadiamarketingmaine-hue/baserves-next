@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import Link from 'next/link'
+import ActionSymbol from '@/components/ActionSymbol'
 import FareHarborEmbed from '@/components/FareHarborEmbed'
 import { FAREHARBOR } from '@/data/fareharbor'
 import { dispatchOpenUnifiedBooking } from '@/lib/unified-booking'
@@ -550,19 +551,10 @@ function MichiganPropertyCard({
         <div className="mt-auto pt-6">
           <a
             href={unitUrl}
-            className="ba-bd-cta-gold inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap px-4 py-3 text-[12px] font-bold uppercase tracking-[0.07em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2.5 sm:px-5 sm:text-[13px] sm:tracking-[0.09em]"
+            className="ba-bd-cta-gold inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-[5px] px-4 py-3 text-[12px] font-bold uppercase tracking-[0.07em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2.5 sm:px-5 sm:text-[13px] sm:tracking-[0.09em]"
           >
             <span>Check Availability &amp; Book</span>
-            <svg
-              className="ba-bd-arrow h-4 w-4 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.2}
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
+            <ActionSymbol href={unitUrl} className="ba-bd-arrow h-4 w-4 shrink-0" />
           </a>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -571,16 +563,7 @@ function MichiganPropertyCard({
               className="ba-bd-secondary-link inline-flex min-h-[44px] items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e8cb68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cb68]"
             >
               <span className="ba-bd-secondary-label">Browse All {total} Stays</span>
-              <svg
-                className="ba-bd-arrow h-3.5 w-3.5 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
+              <ActionSymbol href={browseAllUrl} className="ba-bd-arrow h-3.5 w-3.5 shrink-0" />
             </a>
 
             <Link
@@ -693,27 +676,24 @@ export default function BookDirectShowcase() {
       data-ba-v2-section="book-direct"
       data-ba-book-direct=""
       aria-labelledby={`${baseId}-heading`}
-      className="border-b border-[#d7ddd9] bg-white py-16 md:py-20 lg:py-24"
+      className="py-20 md:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1290px] px-6">
-        {/* Header block: Delaware North market-leadership typography + gold trail marker */}
-        <div className="mb-8 md:mb-10">
-          <div className="mb-3 flex items-center gap-4">
-            <p className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase leading-[18px] tracking-[0.11em] text-[#163822] sm:shrink-0 sm:text-[13.5px] sm:tracking-[0.14em]">
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-[#c9a227]" />
-              <span>Book Direct — Official Reservations</span>
-            </p>
-            <span aria-hidden="true" className="hidden h-px flex-1 bg-[#d7ddd9] sm:block" />
-          </div>
+      <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+        {/* Centered Niagara/Grand Canyon park-poster header over continuous topo canvas */}
+        <div className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
+          <p className="mb-3 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] text-[#163822]">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#c9a227]" />
+            <span>Book Direct — Official Reservations</span>
+          </p>
 
           <h2
             id={`${baseId}-heading`}
-            className="max-w-4xl font-lake-serif text-[36px] font-light leading-[40px] tracking-[-0.02em] text-[#163822] sm:text-[40px] sm:leading-[44px] md:text-[45px] md:leading-[50px]"
+            className="ba-poster-display text-[32px] leading-[1.1] text-[#162b1d] sm:text-[38px] md:text-[44px]"
           >
             Reserve Cabins, Lodges, Float Trips &amp; Campsites Direct
           </h2>
 
-          <p className="mt-4 max-w-3xl border-l-2 border-[#163822] pl-5 text-[16.5px] leading-[26px] text-[#323234] md:text-[18px] md:leading-[28px]">
+          <p className="mt-4 text-[17px] leading-[28px] text-[#343a36] md:text-[18px]">
             Browse live stays at our Michigan outdoor centers or reserve cabins, river floats, and Saco River campsites directly through BA Services with instant online confirmation.
           </p>
         </div>

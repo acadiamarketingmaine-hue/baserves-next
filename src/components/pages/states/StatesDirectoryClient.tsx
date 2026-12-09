@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Cta } from '@/content'
+import ActionSymbol from '@/components/ActionSymbol'
 import Arrow from '@/components/property/lakeside/Arrow'
 import { externalProps, eyebrow as eyebrowClass, h3, textLink } from '@/components/property/lakeside'
 
@@ -169,10 +170,10 @@ export default function StatesDirectoryClient({ groups }: { groups: StateGroup[]
                         {...externalProps(dest.book.url)}
                         aria-label={`Reserve ${dest.name}`}
                         data-ba-state-reserve=""
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
                       >
                         Reserve
-                        <Arrow className="h-3.5 w-3.5" />
+                        <ActionSymbol href={dest.book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
                       </a>
                     )}
                     <Link href={dest.href} data-ba-state-explore="" className={`${textLink} min-h-[44px]`}>

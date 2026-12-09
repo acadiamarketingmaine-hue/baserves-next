@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { ReaderButton } from '@/components/reader'
+import ActionSymbol from '@/components/ActionSymbol'
 import { listedNewForests } from '@/data/new-forests'
 import { locationsByState, searchIndex, secondaryNavLinks } from '@/components/Navigation'
 import { COLLECTION_LOGO } from './collection-data'
@@ -548,9 +549,10 @@ function CorporateParentHeader({
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={closeDesktopMenu}
-                            className="block py-0.5 text-[16px] font-medium leading-[30px] text-[#163822] transition-colors hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                            className="inline-flex items-center gap-1.5 py-0.5 text-[16px] font-medium leading-[30px] text-[#163822] transition-colors hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                           >
-                            My Reservations ({ctaLabel})
+                            <span>My Reservations ({ctaLabel})</span>
+                            <ActionSymbol href={ctaHref} className="h-3.5 w-3.5 shrink-0" />
                           </a>
                         </div>
                       </div>
@@ -794,9 +796,10 @@ function CorporateParentHeader({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={closeDesktopMenu}
-                        className="block px-6 py-2.5 text-[15.5px] font-semibold leading-[24px] text-[#163822] transition-colors hover:bg-[#f5f7f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                        className="inline-flex w-full items-center justify-between px-6 py-2.5 text-[15.5px] font-semibold leading-[24px] text-[#163822] transition-colors hover:bg-[#f5f7f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
                       >
-                        {ctaLabel} &rarr;
+                        <span>{ctaLabel}</span>
+                        <ActionSymbol href={ctaHref} className="h-3.5 w-3.5 shrink-0" />
                       </a>
                     </li>
                   </ul>
@@ -844,9 +847,10 @@ function CorporateParentHeader({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={closeDesktopMenu}
-                          className="block px-6 py-2.5 text-[15.5px] font-normal text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                          className="flex items-center justify-between gap-2 px-6 py-2.5 text-[15.5px] font-normal text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
                         >
-                          {l.name}
+                          <span>{l.name}</span>
+                          <ActionSymbol href={l.href} className="h-3.5 w-3.5 shrink-0 text-[#163822]" />
                         </a>
                       ) : (
                         <Link

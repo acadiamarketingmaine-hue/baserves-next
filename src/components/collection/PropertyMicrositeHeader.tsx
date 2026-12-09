@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { ReaderButton } from '@/components/reader'
+import ActionSymbol from '@/components/ActionSymbol'
 import { locationsByState, searchIndex } from '@/components/Navigation'
 import type { PropertyMicrositeConfig } from '@/data/property-microsites'
 
@@ -427,9 +428,10 @@ export default function PropertyMicrositeHeader({
               href={ctaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-[32px] items-center whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white/95 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] sm:inline-flex"
+              className="hidden h-[32px] items-center gap-1.5 whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white/95 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] sm:inline-flex"
             >
-              My Reservations
+              <span>My Reservations</span>
+              <ActionSymbol href={ctaHref} className="h-3 w-3 shrink-0" />
             </a>
           </div>
         </div>
@@ -521,9 +523,10 @@ export default function PropertyMicrositeHeader({
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={() => setOpenPillar(null)}
-                                  className="block px-6 py-2.5 text-[16px] font-normal leading-[24px] text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822]"
+                                  className="flex items-center justify-between gap-2 px-6 py-2.5 text-[16px] font-normal leading-[24px] text-[#343434] transition-colors hover:bg-[#f5f7f5] hover:text-[#163822]"
                                 >
-                                  {item.label}
+                                  <span>{item.label}</span>
+                                  <ActionSymbol href={item.href} className="h-3.5 w-3.5 shrink-0 text-[#163822]" />
                                 </a>
                               ) : item.href.startsWith('#') ? (
                                 <a
@@ -561,14 +564,16 @@ export default function PropertyMicrositeHeader({
                   rel="noopener noreferrer"
                   className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:px-3.5 sm:text-[12px] sm:tracking-[0.11em] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
                 >
-                  Book Now
+                  <span>Book Now</span>
+                  <ActionSymbol href={config.bookHref} className="h-3.5 w-3.5 shrink-0" />
                 </a>
               ) : (
                 <Link
                   href={config.bookHref}
                   className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:px-3.5 sm:text-[12px] sm:tracking-[0.11em] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
                 >
-                  Book Now
+                  <span>Book Now</span>
+                  <ActionSymbol href={config.bookHref} className="h-3.5 w-3.5 shrink-0" />
                 </Link>
               )}
 
