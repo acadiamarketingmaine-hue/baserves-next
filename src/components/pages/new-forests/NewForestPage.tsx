@@ -144,7 +144,7 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
   const chips = CHIPS.map((key) => sections[key]).find(Boolean)
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-new-forest-page="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url={path}

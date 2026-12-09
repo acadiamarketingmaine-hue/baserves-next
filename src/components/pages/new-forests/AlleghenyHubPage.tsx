@@ -1,3 +1,4 @@
+import Footer from '@/components/Footer'
 import PropertyHeader from '@/components/collection/PropertyHeader'
 import PropertyFooter from '@/components/collection/PropertyFooter'
 import CollectionBand from '@/components/collection/CollectionBand'
@@ -8,7 +9,8 @@ import { alleghenyNationalForest as content } from '@/content/defaults/allegheny
 import { alleghenyDayUsePass as pass, PASS_PATH } from '@/content/defaults/allegheny-day-use-pass'
 import { PHOTOS, PHOTO_CREDITS } from '@/content/defaults/allegheny-photos'
 import { LakesideShell, SectionActions, frame, h3 } from '@/components/property/lakeside'
-import { ALLEGHENY_BRAND, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
+import { ALLEGHENY_BRAND, ALLEGHENY_CONTACT, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
+import { AlleghenyFooterGate, AlleghenyHeaderGate } from './AlleghenyShellGate'
 import { PhotoCreditLine, WidgetTapTargets, AnglePanel, CardOnPhoto, CenterHero, CenterIntro, FullImage, RowSection, SubNav, TileGrid, type Row, type Tile } from './model-layout'
 
 export const HUB_PATH = '/allegheny-national-forest'
@@ -72,8 +74,10 @@ export default function AlleghenyHubPage() {
     }))
 
   return (
-    <main className="min-h-screen">
-      <PropertyHeader brand={ALLEGHENY_BRAND} links={ALLEGHENY_NAV} cta={{ label: 'Buy the Pass', url: PASS_PATH, kind: 'internal' }} />
+    <main data-ba-allegheny-page="" className="min-h-screen">
+      <AlleghenyHeaderGate ctaUrl={PASS_PATH}>
+        <PropertyHeader brand={ALLEGHENY_BRAND} links={ALLEGHENY_NAV} cta={{ label: 'Buy the Pass', url: PASS_PATH, kind: 'internal' }} />
+      </AlleghenyHeaderGate>
       <PageSchema
         url={HUB_PATH}
         name={content.seo.title}
@@ -147,9 +151,20 @@ export default function AlleghenyHubPage() {
         <PhotoCreditLine credits={PHOTO_CREDITS} />
       </LakesideShell>
 
-      <UtilityLinks />
-      <CollectionBand current={HUB_PATH} />
-      <PropertyFooter contact={ALLEGHENY_FOOTER_CONTACT} current={HUB_PATH} />
+      <AlleghenyFooterGate
+        ctaUrl={PASS_PATH}
+        companyFooter={
+          <Footer
+            phoneHref={ALLEGHENY_CONTACT.phoneHref}
+            phoneDisplay={ALLEGHENY_CONTACT.phoneDisplay}
+            email={ALLEGHENY_CONTACT.email}
+          />
+        }
+      >
+        <UtilityLinks />
+        <CollectionBand current={HUB_PATH} />
+        <PropertyFooter contact={ALLEGHENY_FOOTER_CONTACT} current={HUB_PATH} />
+      </AlleghenyFooterGate>
     </main>
   )
 }

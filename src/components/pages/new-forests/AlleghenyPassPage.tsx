@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Footer from '@/components/Footer'
 import PropertyHeader from '@/components/collection/PropertyHeader'
 import PropertyFooter from '@/components/collection/PropertyFooter'
 import CollectionBand from '@/components/collection/CollectionBand'
@@ -7,7 +8,8 @@ import { PageSchema } from '@/components/SchemaMarkup'
 import { alleghenyDayUsePass as pass, PASS_PATH } from '@/content/defaults/allegheny-day-use-pass'
 import { PHOTO_CREDITS } from '@/content/defaults/allegheny-photos'
 import { LakesideShell, externalProps, pillPrimary } from '@/components/property/lakeside'
-import { ALLEGHENY_BRAND, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
+import { ALLEGHENY_BRAND, ALLEGHENY_CONTACT, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
+import { AlleghenyFooterGate, AlleghenyHeaderGate } from './AlleghenyShellGate'
 import { PhotoCreditLine, WidgetTapTargets, CenterHero, CenterIntro, PhotoMosaic } from './model-layout'
 
 const HUB = '/allegheny-national-forest'
@@ -20,8 +22,10 @@ const HUB = '/allegheny-national-forest'
  */
 export default function AlleghenyPassPage() {
   return (
-    <main className="min-h-screen">
-      <PropertyHeader brand={ALLEGHENY_BRAND} links={ALLEGHENY_NAV} cta={{ label: 'Buy the Pass', url: pass.buy.url, kind: 'external' }} />
+    <main data-ba-allegheny-page="" className="min-h-screen">
+      <AlleghenyHeaderGate ctaUrl={pass.buy.url}>
+        <PropertyHeader brand={ALLEGHENY_BRAND} links={ALLEGHENY_NAV} cta={{ label: 'Buy the Pass', url: pass.buy.url, kind: 'external' }} />
+      </AlleghenyHeaderGate>
       <PageSchema
         url={PASS_PATH}
         name={pass.seo.title}
@@ -86,9 +90,21 @@ export default function AlleghenyPassPage() {
         <PhotoCreditLine credits={PHOTO_CREDITS} />
       </LakesideShell>
 
-      <UtilityLinks />
-      <CollectionBand current={HUB} />
-      <PropertyFooter contact={ALLEGHENY_FOOTER_CONTACT} current={HUB} />
+      <AlleghenyFooterGate
+        ctaUrl={pass.buy.url}
+        ctaExternal
+        companyFooter={
+          <Footer
+            phoneHref={ALLEGHENY_CONTACT.phoneHref}
+            phoneDisplay={ALLEGHENY_CONTACT.phoneDisplay}
+            email={ALLEGHENY_CONTACT.email}
+          />
+        }
+      >
+        <UtilityLinks />
+        <CollectionBand current={HUB} />
+        <PropertyFooter contact={ALLEGHENY_FOOTER_CONTACT} current={HUB} />
+      </AlleghenyFooterGate>
     </main>
   )
 }
