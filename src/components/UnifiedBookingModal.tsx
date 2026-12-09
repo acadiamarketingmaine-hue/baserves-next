@@ -48,9 +48,23 @@ async function fetchEscapeCatalogOnce(): Promise<void> {
     .then((r) => (r.ok ? (r.json() as Promise<EscapeCatalogResponse>) : null))
     .then((data) => {
       if (!data?.properties) return
-      catalogCache.set('chief-noonday-outdoor-center', data.properties['chief-noonday-outdoor-center'] ?? [])
-      catalogCache.set('long-lake-outdoor-center', data.properties['long-lake-outdoor-center'] ?? [])
-      catalogCache.set('day-use-passes', data.properties['day-use-passes'] ?? [])
+      const cn = data.properties['chief-noonday-outdoor-center'] ?? []
+      const ll = data.properties['long-lake-outdoor-center'] ?? []
+      const passes = data.properties['day-use-passes'] ?? []
+      catalogCache.set('chief-noonday-outdoor-center', cn)
+      catalogCache.set('long-lake-outdoor-center', ll)
+      catalogCache.set('day-use-passes', passes)
+      // Pre-warm lead photos in browser cache so opening the modal renders zero grey placeholder
+      if (typeof window !== 'undefined') {
+        const leadUrls = [cn[0]?.images?.[0], ll[0]?.images?.[0], passes[0]?.images?.[0]].filter(
+          (u): u is string => Boolean(u),
+        )
+        for (const u of leadUrls) {
+          const img = new window.Image()
+          img.decoding = 'async'
+          img.src = u
+        }
+      }
     })
     .catch(() => {})
     .finally(() => {
@@ -267,6 +281,13 @@ export default function UnifiedBookingModal() {
 
   const closeRef = useRef<HTMLButtonElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
+  const scrollAreaRef = useRef<HTMLDivElement>(null)
+
+  // Always reset modal body scroll position when changing step, park, or category
+  useEffect(() => {
+    if (!open) return
+    scrollAreaRef.current?.scrollTo({ top: 0 })
+  }, [open, step, parkId, category])
 
   // 1. Background Idle Pre-Loader: warm ALL catalogs shortly after page paint
   useEffect(() => {
@@ -1068,19 +1089,21 @@ export default function UnifiedBookingModal() {
       className="fixed inset-0 z-[10001] flex items-stretch justify-center bg-black/55 p-0 backdrop-blur-[2px] md:items-center md:p-6"
       onClick={closeModal}
     >
-      {/* Relative wrapper holds the floating desktop circular × button right above top-right corner (Whitewater spec) */}
+      {/* Relative wrapper holds the floating desktop circular close button right above top-right corner (Whitewater spec) */}
       <div
-        className="relative flex h-[100dvh] w-full flex-col md:mt-8 md:h-auto md:max-h-[82vh] md:min-h-[600px] md:w-[94vw] md:max-w-[1140px]"
+        className={`relative flex h-[100dvh] w-full flex-col md:mt-6 md:min-h-[600px] md:w-[94vw] md:max-w-[1140px] ${
+          step === 3 ? 'md:h-[85vh]' : 'md:h-auto md:max-h-[86vh]'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Floating dark circular × close button on desktop (exact Whitewater placement) */}
+        {/* Floating dark circular close button on desktop (exact Whitewater placement) */}
         <button
           ref={closeRef}
           type="button"
           onClick={closeModal}
           aria-label="Close booking modal"
           data-ubm-close=""
-          className="hidden h-10 w-10 items-center justify-center rounded-full bg-[#1c2520] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:absolute md:-top-[48px] md:right-0 md:inline-flex"
+          className="hidden h-10 w-10 items-center justify-center rounded-full bg-[#1c2520] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:absolute md:-top-[46px] md:right-0 md:inline-flex"
         >
           <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
@@ -1090,7 +1113,9 @@ export default function UnifiedBookingModal() {
         {/* Crisp white rounded modal card */}
         <div
           data-ubm-shell=""
-          className="relative flex h-full w-full flex-col overflow-hidden bg-white shadow-[0_25px_70px_rgba(0,0,0,0.35)] md:min-h-[600px] md:max-h-[82vh] md:rounded-[16px]"
+          className={`relative flex h-full w-full flex-col overflow-hidden bg-white shadow-[0_25px_70px_rgba(0,0,0,0.35)] md:min-h-[600px] md:rounded-[16px] ${
+            step === 3 ? 'md:h-[85vh]' : 'md:max-h-[86vh]'
+          }`}
         >
           {/* TOP BAR: Park Switcher + Horizontal Pill Category Tabs + Utility Icons (Account, Help, Cart) */}
           <div className="relative z-20 flex shrink-0 items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-4 py-3 md:px-6">
@@ -1131,7 +1156,7 @@ export default function UnifiedBookingModal() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectParkOrCategory(t.parkId, t.category)}
-                      className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[8px] px-3.5 py-2 text-[13.5px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#163822] md:text-[14px] ${
+                      className={`inline-flex min-h-[38px] shrink-0 items-center gap-1 whitespace-nowrap rounded-[8px] px-2.5 py-2 text-[13px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#163822] md:gap-1.5 md:px-3.5 md:text-[14px] ${
                         isActive
                           ? 'bg-[#e4e7e5] font-semibold text-[#163822]'
                           : 'bg-transparent font-medium text-[#1c2520] hover:bg-[#f3f5f4] hover:text-[#163822]'
@@ -1381,7 +1406,7 @@ export default function UnifiedBookingModal() {
               </div>
 
               {/* Secure Checkout Iframe */}
-              <div className="relative min-h-[540px] flex-1 bg-white">
+              <div className="relative min-h-0 flex-1 bg-white">
                 {!iframeLoaded && (
                   <div
                     role="status"
@@ -1410,19 +1435,46 @@ export default function UnifiedBookingModal() {
                   title={`${parkMeta.name} secure checkout`}
                   allow="payment"
                   onLoad={() => setIframeLoaded(true)}
-                  className="h-full min-h-[540px] w-full flex-1 border-0 bg-white"
+                  className="absolute inset-0 block h-full w-full border-0 bg-white"
                 />
               </div>
             </div>
           ) : (
             <div
+              ref={scrollAreaRef}
               data-ubm-scroll=""
-              className="grid flex-1 grid-cols-1 gap-7 overflow-y-auto p-5 md:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10"
+              className="grid flex-1 grid-cols-1 gap-5 overflow-y-auto p-5 md:p-7 lg:grid-cols-12 lg:gap-10 lg:p-8"
             >
+              {/* Mobile Step 2 compact summary header so calendar & times appear immediately at top on phone */}
+              {step === 2 && (
+                <div className="flex items-center gap-3 rounded-[10px] border border-[#e5e7eb] bg-[#f8faf9] p-3 lg:hidden">
+                  <div
+                    className={`h-12 w-16 shrink-0 overflow-hidden rounded-[8px] border border-[#e5e7eb] ${
+                      isPassArt ? 'bg-white p-1' : 'bg-[#eef1ef]'
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={currentPhoto}
+                      alt={activeItem?.title || parkMeta.name}
+                      className={isPassArt ? 'h-full w-full object-contain' : 'h-full w-full object-cover'}
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] font-semibold text-[#1c2520]">
+                      {activeItem ? activeItem.title : parkMeta.name}
+                    </p>
+                    <p className="truncate text-[12.5px] font-medium text-[#163822]">
+                      {activeItem?.priceLabel || parkMeta.name}
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {/* LEFT COLUMN (~42% — 5 of 12 cols): Rounded 16:10 photo + bold title + 2-3 paragraphs + helper links */}
-              <div className="flex flex-col lg:col-span-5">
+              <div className={`${step === 2 ? 'hidden lg:flex' : 'flex'} flex-col lg:col-span-5`}>
                 <div
-                  className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[#e5e7eb]/80 ${
+                  className={`relative aspect-[16/10] max-h-[185px] w-full overflow-hidden rounded-[12px] border border-[#e5e7eb]/80 lg:max-h-none ${
                     isPassArt ? 'bg-white p-3' : 'bg-[#f3f4f6]'
                   }`}
                 >
@@ -1497,17 +1549,19 @@ export default function UnifiedBookingModal() {
                 )}
 
                 {/* Concise 2-3 paragraph description */}
-                <div className="mt-3.5 space-y-2.5 text-[14px] leading-[1.6] text-[#4b5563]">
+                <div className="mt-3 space-y-2 text-[13.5px] leading-[1.58] text-[#4b5563] lg:mt-3.5 lg:text-[14px]">
                   {(activeItem?.descriptionParagraphs ?? [parkMeta.summary]).map((p, idx) => (
-                    <p key={idx}>{p}</p>
+                    <p key={idx} className={idx > 0 ? 'hidden lg:block' : undefined}>
+                      {p}
+                    </p>
                   ))}
                   {activeItem?.cancellationSummary && (
-                    <p className="text-[13px] text-[#6b7280]">{activeItem.cancellationSummary}</p>
+                    <p className="hidden text-[13px] text-[#6b7280] lg:block">{activeItem.cancellationSummary}</p>
                   )}
                 </div>
 
                 {/* Underlined helper links matching Whitewater's "Click here for..." pattern */}
-                <div className="mt-5 space-y-2 text-[14px] text-[#374151]">
+                <div className="mt-4 hidden space-y-1.5 text-[13.5px] text-[#374151] lg:block">
                   <p>
                     View{' '}
                     <Link
@@ -1570,7 +1624,7 @@ export default function UnifiedBookingModal() {
                     {/* Option Rows Stack */}
                     <div
                       data-ubm-scroll=""
-                      className="space-y-3 overflow-y-auto pr-0.5 lg:max-h-[410px]"
+                      className="space-y-2.5 overflow-y-auto pr-0.5 lg:max-h-[435px]"
                     >
                       {loadingCatalog ? (
                         <div className="space-y-3">
@@ -1775,7 +1829,7 @@ export default function UnifiedBookingModal() {
 
                     {/* A. FAREHARBOR LIVE CALENDAR & TIME SLOTS */}
                     {activeItem?.engine === 'fareharbor' && (
-                      <div className="space-y-4">
+                      <div className="space-y-3">
                         {fhLoadingAvail ? (
                           <div className="flex min-h-[260px] flex-col items-center justify-center gap-3 rounded-[12px] border border-[#e5e7eb] bg-[#f8faf9] p-6 text-center">
                             <div
@@ -1804,9 +1858,9 @@ export default function UnifiedBookingModal() {
                           </div>
                         ) : (
                           <>
-                            <div className="rounded-[12px] border border-[#e5e7eb] bg-white p-4">
+                            <div className="rounded-[12px] border border-[#e5e7eb] bg-white p-3.5">
                               {/* Month header */}
-                              <div className="mb-3 flex items-center justify-between">
+                              <div className="mb-2 flex items-center justify-between">
                                 <button
                                   type="button"
                                   aria-label="Previous month"
@@ -1856,7 +1910,7 @@ export default function UnifiedBookingModal() {
                                         setFhSelectedDate(day.date)
                                         void loadFareHarborSlots(activeItem.shortname, activeItem.itemPk, day.date)
                                       }}
-                                      className={`flex h-10 items-center justify-center rounded-[8px] text-[13.5px] font-medium tabular-nums transition-colors ${
+                                      className={`flex h-8 items-center justify-center rounded-[8px] text-[13px] font-medium tabular-nums transition-colors ${
                                         !day.inMonth
                                           ? 'text-transparent pointer-events-none'
                                           : selected
@@ -1874,7 +1928,7 @@ export default function UnifiedBookingModal() {
                             </div>
 
                             {/* Live Departure / Time Slots */}
-                            <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f8faf9] p-4">
+                            <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f8faf9] p-3.5">
                               <p className="text-[13.5px] font-semibold text-[#1c2520]">
                                 {fhSelectedDate
                                   ? `Available Departures — ${formatReadableDate(fhSelectedDate)}`
@@ -1920,7 +1974,7 @@ export default function UnifiedBookingModal() {
 
                     {/* B. ESCAPE.BASERVES.COM LODGING DATES, CALENDAR & LIVE QUOTE */}
                     {activeItem?.engine === 'escape' && (
-                      <div className="space-y-4">
+                      <div className="space-y-3">
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                           <label className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
                             <span>Check-in (2027)</span>
@@ -1986,8 +2040,8 @@ export default function UnifiedBookingModal() {
                         </div>
 
                         {/* Interactive 2027 Calendar Picker */}
-                        <div className="rounded-[12px] border border-[#e5e7eb] bg-white p-4">
-                          <div className="mb-3 flex items-center justify-between">
+                        <div className="rounded-[12px] border border-[#e5e7eb] bg-white p-3.5">
+                          <div className="mb-2 flex items-center justify-between">
                             <button
                               type="button"
                               aria-label="Previous month"
@@ -2031,7 +2085,7 @@ export default function UnifiedBookingModal() {
                                   type="button"
                                   disabled={!cell.inMonth || isBlocked}
                                   onClick={() => handleEscapeDayClick(cell.date)}
-                                  className={`flex h-9 items-center justify-center rounded-[8px] text-[13px] font-medium tabular-nums transition-colors ${
+                                  className={`flex h-8 items-center justify-center rounded-[8px] text-[13px] font-medium tabular-nums transition-colors ${
                                     !cell.inMonth
                                       ? 'text-transparent pointer-events-none'
                                       : isEndpoint
@@ -2060,7 +2114,7 @@ export default function UnifiedBookingModal() {
                         </div>
 
                         {/* Live Price Breakdown Card */}
-                        <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f8faf9] p-4">
+                        <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f8faf9] p-3.5">
                           <div className="flex items-center justify-between text-[13.5px] text-[#374151]">
                             <span>
                               {activeItem.title} ({nightsBetweenIso(checkIn, checkOut)}{' '}
@@ -2177,7 +2231,7 @@ export default function UnifiedBookingModal() {
                     )}
 
                     {/* Step 2 Bottom-Right Back / Next — Continue to Payment */}
-                    <div className="mt-6 flex items-center justify-end gap-3 border-t border-[#f3f4f6] pt-5">
+                    <div className="mt-4 flex items-center justify-end gap-3 border-t border-[#f3f4f6] pt-4">
                       <button
                         type="button"
                         data-ubm-back=""

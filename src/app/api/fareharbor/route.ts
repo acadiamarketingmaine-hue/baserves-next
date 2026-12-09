@@ -55,9 +55,19 @@ function isAllowedShortname(value: string | null): value is FareHarborShortname 
   return Boolean(value && ALLOWED_SHORTNAMES.has(value as FareHarborShortname))
 }
 
+function resizeFilestackUrl(url: string): string {
+  const m = url.match(/^https:\/\/cdn\.filestackcontent\.com\/([A-Za-z0-9_-]+)$/)
+  if (!m) return url
+  return `https://cdn.filestackcontent.com/resize=width:900/auto_image/${m[1]}`
+}
+
 function cleanDescriptionToParagraphs(raw: string | null | undefined, fallback: string[]): string[] {
   if (!raw || !raw.trim()) return fallback
-  const lines = raw
+  // If FareHarbor structured the text with ##About, prefer the editorial About section
+  // over generic "1-30 Night Stay / Check-in: 3pm" duration bullets.
+  const aboutSplit = raw.match(/##\s*About\s*([\s\S]*)/i)
+  const source = aboutSplit ? aboutSplit[1] : raw
+  const lines = source
     .replace(/\r/g, '\n')
     .split('\n')
     .map((l) => l.trim())
@@ -69,31 +79,33 @@ function cleanDescriptionToParagraphs(raw: string | null | undefined, fallback: 
   const flush = () => {
     const cleaned = buffer
       .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/\bALL FLOATS OFF THE RIVER BEFORE 6PM\b/gi, 'All floats must be off the river before 6:00 PM')
       .replace(/\s+/g, ' ')
       .trim()
-    if (cleaned.length >= 24) out.push(cleaned)
+    if (cleaned.length >= 28 && !/^1\s*-\s*\d+\s*night\s*stay\s*available/i.test(cleaned)) {
+      out.push(cleaned)
+    }
     buffer = ''
   }
 
   for (const line of lines) {
-    // Skip raw markdown section headings or all-caps staff shout notices that duplicate our badges
     if (/^#{1,3}\s*/.test(line)) {
       flush()
+      if (/what to bring|cancel/i.test(line)) break
       continue
     }
     if (/^#\d+\s/.test(line)) continue
-    if (/^(ARRIVE 30 MIN|ALL ELECTRONIC WAIVERS|YOU ACCEPT AND ACKNOWLEDGE|IF YOUR FLOATS ARE CANCELED)/i.test(line)) {
+    if (/^(ARRIVE 30 MIN|ALL ELECTRONIC WAIVERS|YOU ACCEPT AND ACKNOWLEDGE|IF YOUR FLOATS ARE CANCELED|check[-\s]?in\s*:)/i.test(line)) {
       continue
     }
     const stripped = line.replace(/^[-*•]\s*/, '').trim()
     if (!stripped) continue
-    // Stop before giant uppercase cancellation walls embedded inside description
     const upperRatio =
       stripped.replace(/[^A-Z]/g, '').length / Math.max(1, stripped.replace(/[^A-Za-z]/g, '').length)
-    if (stripped.length > 45 && upperRatio > 0.78) continue
+    if (stripped.length > 40 && upperRatio > 0.72) continue
 
     buffer = buffer ? `${buffer} ${stripped}` : stripped
-    if (buffer.length >= 210) flush()
+    if (buffer.length >= 200) flush()
     if (out.length >= 3) break
   }
   flush()
@@ -119,17 +131,21 @@ function parseBedrooms(text: string): number | undefined {
   return undefined
 }
 
-function collectImages(item: RawFhItem, preferredLocalFallbacks: string[]): string[] {
+function collectImages(
+  item: RawFhItem,
+  preferredLocalPhotos: string[],
+  leadWithLocal = false,
+): string[] {
   const highRes: string[] = []
-  const lowRes: string[] = []
   const seen = new Set<string>()
 
   const pushUrl = (url: string | null | undefined, isLow?: boolean) => {
     if (!url || !/^https?:\/\//i.test(url)) return
-    if (seen.has(url)) return
-    seen.add(url)
-    if (isLow) lowRes.push(url)
-    else highRes.push(url)
+    if (isLow) return
+    const resized = resizeFilestackUrl(url)
+    if (seen.has(resized)) return
+    seen.add(resized)
+    highRes.push(resized)
   }
 
   for (const img of item.images ?? []) {
@@ -137,9 +153,41 @@ function collectImages(item: RawFhItem, preferredLocalFallbacks: string[]): stri
   }
   pushUrl(item.image_cdn_url, false)
 
+  if (leadWithLocal) {
+    return [...preferredLocalPhotos, ...highRes].slice(0, 8)
+  }
   if (highRes.length > 0) return highRes.slice(0, 8)
-  // If FareHarbor only uploaded a low-res thumbnail, lead with crisp verified local BA photography
-  return [...preferredLocalFallbacks, ...lowRes].slice(0, 6)
+  return preferredLocalPhotos.slice(0, 6)
+}
+
+function meramecCabinLocalPhoto(cabinNum: string): string {
+  const n = parseInt(cabinNum, 10)
+  if (n >= 1 && n <= 8) return `/images/meramec-state-park/cabin-${n}.jpg`
+  if (n === 10) return '/images/meramec-state-park/cabin-10.jpg'
+  if (n === 11) return '/images/meramec-state-park/cabin-11.jpg'
+  if (n === 12 || n === 13) return '/images/meramec-state-park/cabin-12-13.jpg'
+  if (n === 14 || n === 15) return '/images/meramec-state-park/cabin-14-15.jpg'
+  if (n === 16 || n === 17) return '/images/meramec-state-park/cabin-16-17.jpg'
+  if (n === 19) return '/images/meramec-state-park/cabin-19.jpg'
+  return '/images/meramec-state-park/cabin-2.jpg'
+}
+
+const CANAL_BRIDGE_LOCAL_SITES = [
+  '/images/canal-bridge/site-1.jpg',
+  '/images/canal-bridge/site-6.jpg',
+  '/images/canal-bridge/site-12.jpg',
+  '/images/canal-bridge/site-18.jpg',
+  '/images/canal-bridge/site-24.jpg',
+  '/images/canal-bridge/site-30.jpg',
+  '/images/canal-bridge/site-36.jpg',
+  '/images/canal-bridge/beach-1.jpg',
+  '/images/canal-bridge/beach-2.jpg',
+]
+
+function canalBridgeSiteLocalPhoto(rawName: string): string {
+  const m = rawName.match(/(\d+)/)
+  const n = m ? Number(m[1]) : 1
+  return CANAL_BRIDGE_LOCAL_SITES[(Math.max(1, n) - 1) % CANAL_BRIDGE_LOCAL_SITES.length]
 }
 
 function normalizeFareHarborItem(shortname: FareHarborShortname, item: RawFhItem): UnifiedCatalogItem {
@@ -168,11 +216,15 @@ function normalizeFareHarborItem(shortname: FareHarborShortname, item: RawFhItem
         priceUnit: 'trip',
         selectionMode: 'quantity',
         capacity: 10,
-        images: collectImages(item, [
-          '/images/meramec-state-park/watercraft-rentals.jpg',
-          '/images/meramec-state-park/meramec-river.jpg',
-          '/images/meramec-state-park/riverstop-store.jpg',
-        ]),
+        images: collectImages(
+          item,
+          [
+            '/images/meramec-state-park/meramec-river.jpg',
+            '/images/meramec-state-park/float-takeout.jpg',
+            '/images/meramec-state-park/riverstop-store.jpg',
+          ],
+          true,
+        ),
         descriptionParagraphs: [
           'Paddle a scenic 5-mile stretch of the gentle Meramec River by canoe (includes 2 people), single sit-on-top kayak, or 6-, 8-, or 10-person raft. Expect 2 to 5 relaxing hours on the water.',
           'Check in 30 minutes before departure at the Riverstop Store to collect life jackets and board our shuttle to Sappington Bridge, then float straight back to the Meramec State Park takeout.',
@@ -216,7 +268,7 @@ function normalizeFareHarborItem(shortname: FareHarborShortname, item: RawFhItem
         selectionMode: 'stay',
         capacity,
         bedrooms,
-        images: collectImages(item, ['/images/meramec-state-park/cabin-2.jpg']),
+        images: collectImages(item, [meramecCabinLocalPhoto(cabinNum)], true),
         descriptionParagraphs: cleanDescriptionToParagraphs(item.description, [
           `${title} at Meramec State Park accommodates up to ${capacity} guests with ${bedrooms ? `${bedrooms} bedroom${bedrooms > 1 ? 's' : ''}` : 'private park lodging'} and 1–7 night online stays.`,
           'Check-in begins at 4:00 PM and checkout is 11:00 AM. Located near the Meramec River, Fisher Cave, and wooded park trails.',
@@ -254,7 +306,7 @@ function normalizeFareHarborItem(shortname: FareHarborShortname, item: RawFhItem
         priceUnit: 'night',
         selectionMode: 'stay',
         capacity,
-        images: collectImages(item, ['/images/meramec-state-park/hickory-ridge-motel.jpg']),
+        images: collectImages(item, ['/images/meramec-state-park/hickory-ridge-motel.jpg'], true),
         descriptionParagraphs: cleanDescriptionToParagraphs(item.description, [
           `${title} in the Hickory Ridge Motel at Meramec State Park sleeps up to ${capacity} guests with convenient access to park trails, Fisher Cave, and the river.`,
         ]),
@@ -280,11 +332,15 @@ function normalizeFareHarborItem(shortname: FareHarborShortname, item: RawFhItem
       priceUnit: 'package',
       selectionMode: 'stay',
       capacity,
-      images: collectImages(item, [
-        isConference
-          ? '/images/meramec-state-park/conference-center.jpg'
-          : '/images/meramec-state-park/overlook-pavilion.jpg',
-      ]),
+      images: collectImages(
+        item,
+        [
+          isConference
+            ? '/images/meramec-state-park/conference-center.jpg'
+            : '/images/meramec-state-park/overlook-pavilion.jpg',
+        ],
+        true,
+      ),
       descriptionParagraphs: cleanDescriptionToParagraphs(item.description, [
         `${rawName} at Meramec State Park provides dedicated indoor/outdoor event space for conferences, reunions, and park gatherings.`,
       ]),
@@ -310,11 +366,11 @@ function normalizeFareHarborItem(shortname: FareHarborShortname, item: RawFhItem
         priceUnit: 'trip',
         selectionMode: 'quantity',
         capacity: 8,
-        images: collectImages(item, ['/images/Washington-State-Park-1.png']),
-        descriptionParagraphs: cleanDescriptionToParagraphs(item.description, [
-          'Enjoy a scenic 3-mile float trip down the Big River at Washington State Park with shuttle service from the park concession check-in.',
-          'All floaters must be off the river by 6:00 PM sharp. No pets permitted in rafts.',
-        ]),
+        images: collectImages(item, ['/images/Washington-State-Park-1.png'], true),
+        descriptionParagraphs: [
+          'Enjoy a scenic 3-mile float trip down the Big River at Washington State Park. Shuttle transport runs from 9:00 AM to 1:00 PM from park concession check-in.',
+          'All floaters must return off the river before 6:00 PM sharp. No pets are permitted in rafts.',
+        ],
         shortname,
         itemPk: item.pk,
         directUrl,
@@ -371,7 +427,7 @@ function normalizeFareHarborItem(shortname: FareHarborShortname, item: RawFhItem
     priceUnit: 'night',
     selectionMode: 'stay',
     capacity,
-    images: collectImages(item, ['/images/canal-bridge/site-1.jpg', '/images/canal-bridge/beach-1.jpg']),
+    images: collectImages(item, [canalBridgeSiteLocalPhoto(rawName), '/images/canal-bridge/beach-1.jpg'], true),
     descriptionParagraphs: cleanDescriptionToParagraphs(item.description, [
       `${rawName} at Canal Bridge Campground in Fryeburg, Maine is a spacious non-electric tent site with a fire pit and picnic table steps from the sandy Saco River beach.`,
       'Includes access to the central bathhouse with free heated showers. Check-in 2:00 PM, checkout 12:00 PM.',

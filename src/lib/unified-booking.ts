@@ -210,7 +210,7 @@ export const UNIFIED_PARKS: Record<UnifiedParkId, UnifiedParkMeta> = {
     hours: 'Lodging check-in 4:00 PM / checkout 11:00 AM · Float check-ins 30 min prior at Riverstop Store',
     parkPath: '/experiences/meramec-state-park',
     directUrl: 'https://fareharbor.com/embeds/book/meramecpark/?full-items=yes',
-    defaultPhoto: '/images/meramec-state-park/watercraft-rentals.jpg',
+    defaultPhoto: '/images/meramec-state-park/meramec-river.jpg',
     summary:
       'Book 5-mile Meramec River canoe, kayak, and raft float trips, historic 1-to-5 bedroom park cabins, Hickory Ridge Motel rooms, and group conference venues.',
     categories: [

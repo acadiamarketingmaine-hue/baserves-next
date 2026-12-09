@@ -61,7 +61,7 @@ function fallbackPreviewItems(shortname: FareHarborShortname): UnifiedCatalogIte
         priceUnit: 'trip',
         selectionMode: 'quantity',
         capacity: 10,
-        images: ['/images/meramec-state-park/watercraft-rentals.jpg'],
+        images: ['/images/meramec-state-park/meramec-river.jpg'],
         descriptionParagraphs: [
           'Paddle a scenic 5-mile stretch of the gentle Meramec River by canoe, single kayak, or 6–10 person raft with shuttle transport to Sappington Bridge.',
         ],
@@ -401,7 +401,7 @@ export default function FareHarborEmbed({
                   : 'md:grid-cols-2 lg:grid-cols-3'
               }`}
             >
-              {visibleItems.map((item) => {
+              {visibleItems.map((item, idx) => {
                 const photo = item.images[0] || '/images/meramec-state-park/cabin-2.jpg'
                 return (
                   <article
@@ -413,7 +413,7 @@ export default function FareHarborEmbed({
                       <img
                         src={photo}
                         alt={item.title}
-                        loading="lazy"
+                        loading={idx < 3 ? 'eager' : 'lazy'}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
