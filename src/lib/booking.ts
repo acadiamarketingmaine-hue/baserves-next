@@ -1,3 +1,8 @@
+import {
+  buildRecreationGovPrefillUrl,
+  formatRecGovDateParam,
+} from './recreation-gov.ts'
+
 /**
  * Booking deep links.
  *
@@ -7,9 +12,9 @@
  * app/[slug]/page.tsx -> initialFilters). Its path segment is the location, so
  * the location prefill is the path the page already links to.
  *
- * Partner platforms (Recreation.gov) are linked as-is: only parameters the
- * partner actually acts on are ever added, and nothing here claims live
- * availability the page cannot see.
+ * Recreation.gov prefill uses the verified /search?q=...&entity_id=<id>&entity_type=campground&checkin=MM/DD/YYYY&checkout=MM/DD/YYYY
+ * endpoint when dates are supplied (arrivalDate on /camping/campgrounds/<id>
+ * is ignored by Recreation.gov's React app).
  */
 
 export const BOOKING_ORIGIN = 'https://escape.baserves.com'
@@ -63,12 +68,27 @@ export function bookingUrlFor(url: string, stay: StayQuery = {}): string {
     return parsed.toString()
   }
 
-  // Recreation.gov's campground page accepts an arrival date and a length of
-  // stay (the same two values its own availability links carry).
+  // Recreation.gov's /search endpoint pre-populates Check-In and Check-Out
+  // dates in #recApp when given entity_id, entity_type=campground, and
+  // checkin/checkout as MM/DD/YYYY (arrivalDate on /camping/campgrounds/<id>
+  // is ignored). Keep the raw campground URL untouched when dates are absent.
   if (/(^|\.)recreation\.gov$/i.test(parsed.hostname)) {
-    if (checkIn) parsed.searchParams.set('arrivalDate', checkIn)
-    if (nights > 0) parsed.searchParams.set('lengthOfStay', String(nights))
-    return parsed.toString()
+    const cgMatch = parsed.pathname.match(/\/camping\/campgrounds\/(\d{4,12})(?:\/|$)/i)
+    if (cgMatch && checkIn && checkOut && nights > 0) {
+      return buildRecreationGovPrefillUrl({
+        facilityId: cgMatch[1],
+        checkIn,
+        checkOut,
+      })
+    }
+    if (/^\/search\/?$/i.test(parsed.pathname) && checkIn && checkOut && nights > 0) {
+      const ci = formatRecGovDateParam(checkIn)
+      const co = formatRecGovDateParam(checkOut)
+      if (ci) parsed.searchParams.set('checkin', ci)
+      if (co) parsed.searchParams.set('checkout', co)
+      return parsed.toString()
+    }
+    return url
   }
 
   // FareHarbor's booking links accept the start date they open the calendar on.
@@ -120,7 +140,7 @@ export function bookingFormTarget(url: string): BookingFormTarget | undefined {
     return { action, checkInName: 'checkIn', checkOutName: 'checkOut', guestsName: 'guests' }
   }
   if (/(^|\.)recreation\.gov$/i.test(parsed.hostname)) {
-    return { action, checkInName: 'arrivalDate' }
+    return { action, checkInName: 'arrivalDate', checkOutName: 'checkOut', guestsName: 'guests' }
   }
   if (/(^|\.)fareharbor\.com$/i.test(parsed.hostname)) {
     return { action, checkInName: 'start_date', checkOutName: 'end_date' }

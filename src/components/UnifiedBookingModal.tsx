@@ -21,6 +21,11 @@ import {
   type UnifiedCatalogItem,
   type UnifiedParkId,
 } from '@/lib/unified-booking'
+import {
+  RECGOV_CAMPGROUNDS,
+  RECGOV_CAMPGROUND_ORDER,
+} from '@/lib/recreation-gov'
+import RecreationGovModalView, { prefetchRecGovCampground } from './RecreationGovModalView'
 import './unified-booking.css'
 
 /* --------------------------------------------------------------------------
@@ -118,6 +123,20 @@ function prefetchAllCatalogsOnIdle(): void {
   void fetchFareHarborCatalogOnce('meramecpark')
   void fetchFareHarborCatalogOnce('washingtonstateparkmo')
   void fetchFareHarborCatalogOnce('canalbridgeme')
+
+  // Also pre-warm Recreation.gov campground data for any campground links present on this page
+  if (typeof document !== 'undefined') {
+    const seen = new Set<string>()
+    const links = document.querySelectorAll<HTMLAnchorElement>('a[href*="recreation.gov/camping/campgrounds/"]')
+    links.forEach((a) => {
+      if (seen.size >= 2) return
+      const m = a.href.match(/\/camping\/campgrounds\/(\d{4,12})(?:[/?#]|$)/i)
+      if (m && !seen.has(m[1])) {
+        seen.add(m[1])
+        void prefetchRecGovCampground(m[1])
+      }
+    })
+  }
 }
 
 function isDirectBypass(el: HTMLElement): boolean {
@@ -238,6 +257,12 @@ function getTopBarTabs(activeParkId: UnifiedParkId): TopBarTab[] {
 export default function UnifiedBookingModal() {
   const [open, setOpen] = useState(false)
   const [step, setStep] = useState<ModalStep>(1)
+  const [recFacilityId, setRecFacilityId] = useState<string | null>(null)
+  const [recLaunchDates, setRecLaunchDates] = useState<{
+    checkIn?: string
+    checkOut?: string
+    guests?: number
+  }>({})
   const [parkId, setParkId] = useState<UnifiedParkId>('chief-noonday-outdoor-center')
   const [category, setCategory] = useState<string>('cabins')
   const [items, setItems] = useState<UnifiedCatalogItem[]>([])
@@ -363,7 +388,28 @@ export default function UnifiedBookingModal() {
   const openModalWithTarget = useCallback(
     (detail: BookingModalLaunchDetail) => {
       openerRef.current = document.activeElement as HTMLElement | null
-      const targetPark = detail.parkId
+
+      // Recreation.gov in-house Whitewater prefill mode
+      if (detail.recFacilityId) {
+        setRecFacilityId(detail.recFacilityId)
+        setRecLaunchDates({
+          checkIn: detail.checkIn,
+          checkOut: detail.checkOut,
+          guests: detail.guests,
+        })
+        setStep(1)
+        setParkMenuOpen(false)
+        setHelpOpen(false)
+        setCartOpen(false)
+        setIframeLoaded(false)
+        setSourceFallbackUrl(detail.sourceUrl ?? null)
+        setOpen(true)
+        void prefetchRecGovCampground(detail.recFacilityId)
+        return
+      }
+
+      setRecFacilityId(null)
+      const targetPark = detail.parkId ?? 'chief-noonday-outdoor-center'
       const cached = catalogCache.get(targetPark)
 
       setParkId(targetPark)
@@ -546,6 +592,10 @@ export default function UnifiedBookingModal() {
 
       const launch = parseBookingTargetUrl(resolved)
       if (!launch) return
+      // Keep ?v=1 legacy pages untouched for Recreation.gov links
+      if (launch.recFacilityId && document.documentElement.getAttribute('data-ba-v2') !== '1') {
+        return
+      }
 
       event.preventDefault()
       event.stopPropagation()
@@ -578,6 +628,9 @@ export default function UnifiedBookingModal() {
 
       const launch = parseBookingTargetUrl(resolved)
       if (!launch) return
+      if (launch.recFacilityId && document.documentElement.getAttribute('data-ba-v2') !== '1') {
+        return
+      }
       if (typeof form.checkValidity === 'function' && !form.checkValidity()) return
 
       event.preventDefault()
@@ -587,7 +640,7 @@ export default function UnifiedBookingModal() {
 
     const handleCustomOpen = (event: Event) => {
       const ce = event as CustomEvent<BookingModalLaunchDetail>
-      if (!ce.detail?.parkId) return
+      if (!ce.detail?.parkId && !ce.detail?.recFacilityId) return
       openModalWithTarget(ce.detail)
     }
 
@@ -1121,11 +1174,15 @@ export default function UnifiedBookingModal() {
     return parts.join(' · ')
   })()
 
+  const dialogLabel = recFacilityId
+    ? `${RECGOV_CAMPGROUNDS[recFacilityId]?.name || `Recreation.gov Campground #${recFacilityId}`} online reservations`
+    : `${parkMeta.name} online reservations`
+
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${parkMeta.name} online reservations`}
+      aria-label={dialogLabel}
       data-ubm-root="open"
       data-fh-modal="open"
       className="fixed inset-0 z-[10001] flex items-stretch justify-center bg-black/55 p-0 backdrop-blur-[2px] md:items-center md:p-6"
@@ -1134,7 +1191,7 @@ export default function UnifiedBookingModal() {
       {/* Relative wrapper holds the floating desktop circular close button right above top-right corner (Whitewater spec) */}
       <div
         className={`relative flex h-[100dvh] w-full flex-col md:mt-6 md:min-h-[600px] md:w-[94vw] md:max-w-[1140px] ${
-          step === 3 ? 'md:h-[85vh]' : 'md:h-auto md:max-h-[86vh]'
+          !recFacilityId && step === 3 ? 'md:h-[85vh]' : 'md:h-auto md:max-h-[86vh]'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -1156,9 +1213,30 @@ export default function UnifiedBookingModal() {
         <div
           data-ubm-shell=""
           className={`relative flex h-full w-full flex-col overflow-hidden bg-white shadow-[0_25px_70px_rgba(0,0,0,0.35)] md:min-h-[600px] md:rounded-[16px] ${
-            step === 3 ? 'md:h-[85vh]' : 'md:max-h-[86vh]'
+            !recFacilityId && step === 3 ? 'md:h-[85vh]' : 'md:max-h-[86vh]'
           }`}
         >
+          {recFacilityId ? (
+            <RecreationGovModalView
+              key={recFacilityId}
+              facilityId={recFacilityId}
+              initialCheckIn={recLaunchDates.checkIn}
+              initialCheckOut={recLaunchDates.checkOut}
+              initialGuests={recLaunchDates.guests}
+              sourceUrl={sourceFallbackUrl}
+              onClose={closeModal}
+              onSwitchToDirectPark={(nextPark, nextCategory) => {
+                setRecFacilityId(null)
+                handleSelectParkOrCategory(nextPark, nextCategory)
+              }}
+              onSwitchToRecFacility={(nextFacilityId) => {
+                setRecLaunchDates({})
+                setSourceFallbackUrl(`https://www.recreation.gov/camping/campgrounds/${nextFacilityId}`)
+                setRecFacilityId(nextFacilityId)
+              }}
+            />
+          ) : (
+            <>
           {/* TOP BAR: Park Switcher + Horizontal Pill Category Tabs + Utility Icons (Account, Help, Cart) */}
           <div className="relative z-20 flex shrink-0 items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-4 py-3 md:px-6">
             <div className="flex min-w-0 flex-1 items-center gap-1.5 md:gap-2">
@@ -1302,7 +1380,10 @@ export default function UnifiedBookingModal() {
 
             {/* All-Properties ≡ Switcher Dropdown */}
             {parkMenuOpen && (
-              <div className="absolute left-4 top-[calc(100%+6px)] z-30 w-[min(340px,calc(100vw-32px))] rounded-[12px] border border-[#e5e7eb] bg-white p-2 shadow-[0_18px_45px_rgba(0,0,0,0.16)] md:left-6">
+              <div
+                data-ubm-scroll=""
+                className="absolute left-4 top-[calc(100%+6px)] z-30 max-h-[68vh] w-[min(360px,calc(100vw-32px))] overflow-y-auto rounded-[12px] border border-[#e5e7eb] bg-white p-2 shadow-[0_18px_45px_rgba(0,0,0,0.16)] md:left-6"
+              >
                 <p className="px-3 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
                   All BA Services Destinations
                 </p>
@@ -1322,6 +1403,29 @@ export default function UnifiedBookingModal() {
                     >
                       <span className="text-[14px] font-semibold leading-snug">{p.name}</span>
                       <span className="text-[12px] text-[#6b7280]">{p.location}</span>
+                    </button>
+                  )
+                })}
+                <div className="my-2 border-t border-[#e5e7eb]" />
+                <p className="px-3 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                  National Forest Campgrounds (Recreation.gov)
+                </p>
+                {RECGOV_CAMPGROUND_ORDER.map((fid) => {
+                  const cg = RECGOV_CAMPGROUNDS[fid]
+                  return (
+                    <button
+                      key={fid}
+                      type="button"
+                      onClick={() => {
+                        setParkMenuOpen(false)
+                        setRecLaunchDates({})
+                        setSourceFallbackUrl(`https://www.recreation.gov/camping/campgrounds/${fid}`)
+                        setRecFacilityId(fid)
+                      }}
+                      className="flex w-full flex-col rounded-[8px] px-3 py-2 text-left text-[#1c2520] transition-colors hover:bg-[#f5f6f5]"
+                    >
+                      <span className="text-[13.5px] font-semibold leading-snug">{cg.name}</span>
+                      <span className="text-[11.5px] text-[#6b7280]">{cg.location}</span>
                     </button>
                   )
                 })}
@@ -2299,6 +2403,8 @@ export default function UnifiedBookingModal() {
                 )}
               </div>
             </div>
+          )}
+            </>
           )}
         </div>
       </div>

@@ -1,10 +1,12 @@
+import { parseRecGovDateParam } from './recreation-gov.ts'
+
 /**
  * Shared types, allowlisted park registry, and URL parsers for BA Services'
- * Unified Pre-Loaded Booking Modal (Whitewater.org/buy style) covering BOTH
- * escape.baserves.com and FareHarbor properties.
+ * Unified Pre-Loaded Booking Modal (Whitewater.org/buy style) covering
+ * escape.baserves.com, FareHarbor, and Recreation.gov properties.
  */
 
-export type BookingEngine = 'escape' | 'escape-pass' | 'fareharbor'
+export type BookingEngine = 'escape' | 'escape-pass' | 'fareharbor' | 'recreation-gov'
 
 export type UnifiedParkId =
   | 'chief-noonday-outdoor-center'
@@ -130,7 +132,9 @@ export interface EscapeQuoteResponse {
 }
 
 export interface BookingModalLaunchDetail {
-  parkId: UnifiedParkId
+  parkId?: UnifiedParkId
+  /** Numeric Recreation.gov campground facility ID (e.g. "231990" Clear Creek). */
+  recFacilityId?: string
   category?: string
   itemId?: string
   unitSlug?: string
@@ -272,8 +276,9 @@ export function dispatchOpenUnifiedBooking(detail: BookingModalLaunchDetail): vo
 }
 
 /**
- * Parses any baserves.com booking URL pointing at escape.baserves.com or
- * fareharbor.com/embeds/book/... into a structured modal launch target.
+ * Parses any baserves.com booking URL pointing at escape.baserves.com,
+ * fareharbor.com/embeds/book/..., or recreation.gov/camping/campgrounds/<id>
+ * into a structured modal launch target.
  * Returns null for non-booking or account-management URLs (/customer/login, /lookup, /admin).
  */
 export function parseBookingTargetUrl(url: URL): BookingModalLaunchDetail | null {
@@ -403,6 +408,39 @@ export function parseBookingTargetUrl(url: URL): BookingModalLaunchDetail | null
         itemId: itemPk ? `fh-canalbridgeme-${itemPk}` : undefined,
         checkIn,
         checkOut,
+        sourceUrl: url.toString(),
+      }
+    }
+  }
+
+  // 3. recreation.gov/camping/campgrounds/<facilityId>...
+  if (/(^|\.)recreation\.gov$/i.test(host)) {
+    const cgMatch = path.match(/^\/camping\/campgrounds\/(\d{4,12})(?:\/.*)?$/i)
+    if (cgMatch) {
+      const recFacilityId = cgMatch[1]
+      const rawIn =
+        url.searchParams.get('checkIn') ||
+        url.searchParams.get('checkin') ||
+        url.searchParams.get('arrivalDate')
+      const rawOut =
+        url.searchParams.get('checkOut') ||
+        url.searchParams.get('checkout')
+      const rawLength = Number(url.searchParams.get('lengthOfStay') || '')
+      const rawGuests = url.searchParams.get('guests')
+      const checkIn = parseRecGovDateParam(rawIn)
+      let checkOut = parseRecGovDateParam(rawOut)
+      if (!checkOut && checkIn && Number.isFinite(rawLength) && rawLength > 0 && rawLength <= 30) {
+        const ms = Date.parse(`${checkIn}T12:00:00Z`)
+        if (Number.isFinite(ms)) {
+          checkOut = new Date(ms + rawLength * 86_400_000).toISOString().slice(0, 10)
+        }
+      }
+      const guests = rawGuests && Number.isFinite(Number(rawGuests)) ? Number(rawGuests) : undefined
+      return {
+        recFacilityId,
+        checkIn,
+        checkOut,
+        guests,
         sourceUrl: url.toString(),
       }
     }

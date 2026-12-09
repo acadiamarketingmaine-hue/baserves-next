@@ -157,4 +157,8 @@ html[data-ba-v2="1"] [data-fh-embed-tab][aria-selected="true"] {
   [data-ubm-close]:hover {
     background-color: #163822;
   }
+  [data-recgov-handoff-site]:hover {
+    background-color: #163822;
+    color: #ffffff;
+  }
 }
