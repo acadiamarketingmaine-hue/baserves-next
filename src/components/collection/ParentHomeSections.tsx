@@ -314,51 +314,85 @@ const GUIDES = [
     title: 'Campground Reservation & Pass Planning Guide',
     body: 'Reserve a national forest or state park campsite: booking windows, recreation passes, group pavilions, and seasonal opening dates at BA Services parks.',
     image: '/images/indian-celina/boat-launch.jpg',
+    alt: 'Boat launch and forested shoreline at Indian-Celina Lakes Recreation Area in Hoosier National Forest',
   },
   {
     href: '/guides/national-forest-camping-etiquette-fire-safety',
     title: 'National Forest Camping Etiquette & Fire Safety Guide',
+    body: 'Plan ahead for national forest stays with burn-ban checks, bear-safe food storage, quiet hours, generator rules, and Leave No Trace tips.',
     image: '/images/Corinth-Camp-2048x1365.jpg',
+    alt: 'Information kiosk and shaded campground entrance at Corinth Recreation Area in Bankhead National Forest',
   },
   {
     href: '/guides/campground-host-work-camper-guide',
     title: 'How to Become a Campground Host or Work Camper',
+    body: 'See how BA Services hires seasonal campground hosts across national forests and state parks: daily duties, season dates, host sites, and how to apply.',
     image: '/images/monongahela/spruce-knob-panorama.jpg',
+    alt: 'Mountain ridgeline panorama at Spruce Knob in Monongahela National Forest',
   },
 ]
 
-/** Guide tiles for the parent home page (the tagline was consolidated into the Block 1 editorial intro split). */
+/** Delaware North Block 5 (news-grid-container) 3-column editorial guides grid for the v2 parent home page. */
 export function PlanAndGuides() {
-  const [big, ...small] = GUIDES
   return (
-    <section data-ba-v2-section="guides" aria-labelledby="ba-v2-guides" className="bg-lake-paper py-16 md:py-24">
-      <div className={frame}>
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="ba-v2-guides" className="font-lake-serif text-[36px] font-light leading-[1.1] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
+    <section
+      data-ba-v2-section="guides"
+      aria-labelledby="ba-v2-guides"
+      className="border-b border-[#d7ddd9] bg-white py-16 md:py-20"
+    >
+      <div className="mx-auto max-w-[1290px] px-6">
+        <div className="mb-9 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-10">
+          <h2
+            id="ba-v2-guides"
+            className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
+          >
             Plan Your Trip
           </h2>
-          <Link href="/campground-planning-guide" className={gold}>
-            View All Guides
-          </Link>
-        </div>
-        <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <Link href={big.href} className="group relative block min-h-[380px] overflow-hidden bg-lake-ink md:row-span-2 md:min-h-[560px]">
-            <Image src={big.image} alt="" fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-            <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            <span className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
-              <span className="block font-lake-serif text-[26px] font-medium leading-[1.2] tracking-[-0.01em] md:text-[30px]">{big.title}</span>
-              <span className="mt-3 block max-w-md text-[15px] leading-[1.55] text-white/90">{big.body}</span>
-              <span className={`${gold} mt-5`}>Read the Guide</span>
+          <Link
+            href="/campground-planning-guide"
+            className="group inline-flex min-h-[44px] shrink-0 items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
+          >
+            <span className="border-b-2 border-[#163822] pb-1.5 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
+              View All Guides
             </span>
           </Link>
-          {small.map((s) => (
-            <Link key={s.href} href={s.href} className="group block">
-              <span className="relative block aspect-[16/9] overflow-hidden bg-lake-tint">
-                <Image src={s.image} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-              </span>
-              <span className="mt-4 block font-lake-serif text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-lake-ink">{s.title}</span>
-              <span className={`${gold} mt-4`}>Read the Guide</span>
-            </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-y-12 md:grid-cols-3 md:gap-x-5 md:gap-y-0">
+          {GUIDES.map((guide) => (
+            <article key={guide.href} className="flex flex-col">
+              <Link
+                href={guide.href}
+                className="group flex h-full flex-col rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#163822]"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-[#f5f6f5]">
+                  <Image
+                    src={guide.image}
+                    alt={guide.alt}
+                    fill
+                    sizes="(min-width: 1280px) 420px, (min-width: 768px) 34vw, 100vw"
+                    className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                </div>
+                <h3 className="mt-5 font-lake-serif text-[23px] font-medium leading-[32px] tracking-[-0.01em] text-[#163822] transition-colors [@media(hover:hover)]:group-hover:text-[#0f2918] md:text-[21px] md:leading-[29px] lg:text-[24px] lg:leading-[33px] xl:text-[26px] xl:leading-[36px]">
+                  {guide.title}
+                </h3>
+                <p className="mt-3 text-[16px] leading-[26px] text-[#323234] lg:text-[17px] lg:leading-[27px]">
+                  {guide.body}
+                </p>
+                <span className="mt-auto inline-flex items-center self-start pt-4 text-[17px] font-medium leading-[26px] text-[#163822] lg:text-[18px] lg:leading-[28px]">
+                  <span className="inline-flex items-center gap-1 border-b border-[#163822] pb-0.5 leading-snug transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918] [@media(hover:hover)]:group-hover:text-[#0f2918]">
+                    Read the Guide
+                    <span
+                      aria-hidden="true"
+                      className="inline-block transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    >
+                      &gt;
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            </article>
           ))}
         </div>
       </div>

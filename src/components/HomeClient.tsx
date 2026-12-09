@@ -2143,37 +2143,137 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
       )}
 
       {/* Experience Categories */}
-      <section className={`section ${bandTint}`}>
-        <div className="container-custom px-6">
-          <div className="text-center mb-16">
-            <Eyebrow label="What We Offer" rule className="mb-4 flex flex-col items-center" />
-            <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">
-              Explore by <span className="italic">Experience</span>
-            </h2>
-            <p className="subheadline max-w-2xl mx-auto">
-              Whether you're seeking adventure or relaxation, we have something for everyone
-            </p>
-          </div>
+      {v2 ? (
+        <section
+          data-ba-v2-section="experiences"
+          aria-labelledby="ba-v2-experiences"
+          className="border-b border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
+        >
+          <div className="mx-auto max-w-[1290px] px-6">
+            <div className="mb-10 flex flex-col items-start justify-between gap-6 md:mb-12 md:flex-row md:items-end">
+              <div className="max-w-3xl">
+                <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+                  What We Offer
+                </p>
+                <h2
+                  id="ba-v2-experiences"
+                  className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]"
+                >
+                  Explore by Experience
+                </h2>
+                <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] font-medium leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
+                  Whether you&apos;re seeking adventure or relaxation, we have something for everyone
+                </p>
+              </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {experienceCategories.map((category) => (
               <Link
-                key={category.name}
-                href={`/experiences/categories/${category.slug}`}
-                className="group p-6 rounded-2xl border border-lake-line bg-white text-center transition-all duration-300 hover:bg-lake-spruce hover:border-lake-spruce hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                href="/experiences/categories"
+                className="group inline-flex min-h-[44px] shrink-0 items-center rounded-none text-[15px] font-medium uppercase tracking-[0.06em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] md:text-[16px]"
               >
-                <div className="text-lake-spruce group-hover:text-white transition-colors mb-4 flex justify-center">{category.icon}</div>
-                <h3 className="font-lake-serif text-[15px] leading-snug sm:text-[17px] text-lake-ink group-hover:text-white transition-colors mb-1">
-                  {category.name}
-                </h3>
-                <span className="text-sm text-lake-mute group-hover:text-white/70 transition-colors">
-                  {category.count} locations
+                <span className="border-b-2 border-[#163822] pb-1.5 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
+                  View All Categories
                 </span>
               </Link>
-            ))}
+            </div>
+
+            <div className="grid grid-cols-2 gap-px border border-[#d7ddd9] bg-[#d7ddd9] md:grid-cols-6 lg:grid-cols-5">
+              {experienceCategories.map((category, idx) => {
+                const isLast = idx === experienceCategories.length - 1
+                const spanClass =
+                  idx < 3
+                    ? 'md:col-span-2 lg:col-span-1'
+                    : isLast
+                      ? 'col-span-2 md:col-span-3 lg:col-span-1'
+                      : 'md:col-span-3 lg:col-span-1'
+                return (
+                  <Link
+                    key={category.name}
+                    href={`/experiences/categories/${category.slug}`}
+                    className={`group relative flex min-h-[148px] flex-col justify-between rounded-none bg-white p-4 text-left transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#163822] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822] sm:min-h-[164px] sm:p-6 lg:min-h-[176px] ${spanClass} ${
+                      isLast ? 'max-md:min-h-0 max-md:flex-row max-md:items-center max-md:gap-4' : ''
+                    }`}
+                  >
+                    <div className={`flex items-center justify-between gap-3 ${isLast ? 'max-md:shrink-0' : 'mb-5 sm:mb-6'}`}>
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-[#d7ddd9] bg-[#f5f6f5] text-[#163822] transition-colors duration-200 [&_svg]:h-6 [&_svg]:w-6 [@media(hover:hover)]:group-hover:border-white/25 [@media(hover:hover)]:group-hover:bg-white/10 [@media(hover:hover)]:group-hover:text-white"
+                      >
+                        {category.icon}
+                      </span>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.75}
+                        className={`h-4 w-4 shrink-0 text-[#163822]/55 transition-all duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5 [@media(hover:hover)]:group-hover:text-white motion-reduce:transition-none ${
+                          isLast ? 'max-md:hidden' : ''
+                        }`}
+                      >
+                        <path strokeLinecap="square" strokeLinejoin="miter" d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </div>
+
+                    <div className={`min-w-0 ${isLast ? 'max-md:flex-1' : ''}`}>
+                      <h3 className="font-lake-serif text-[15px] font-medium leading-[21px] tracking-[-0.01em] text-[#1c2520] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white sm:text-[17px] sm:leading-[24px] xl:text-[18px]">
+                        {category.name}
+                      </h3>
+                      <span className="mt-1.5 block text-[12px] font-medium uppercase tracking-[0.08em] text-[#5a625b] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white/80 sm:text-[13px] sm:tracking-[0.1em]">
+                        {category.count} locations
+                      </span>
+                    </div>
+
+                    {isLast && (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.75}
+                        className="hidden h-4 w-4 shrink-0 text-[#163822]/55 max-md:block"
+                      >
+                        <path strokeLinecap="square" strokeLinejoin="miter" d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    )}
+                  </Link>
+                )
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className={`section ${bandTint}`}>
+          <div className="container-custom px-6">
+            <div className="text-center mb-16">
+              <Eyebrow label="What We Offer" rule className="mb-4 flex flex-col items-center" />
+              <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">
+                Explore by <span className="italic">Experience</span>
+              </h2>
+              <p className="subheadline max-w-2xl mx-auto">
+                Whether you&apos;re seeking adventure or relaxation, we have something for everyone
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+              {experienceCategories.map((category) => (
+                <Link
+                  key={category.name}
+                  href={`/experiences/categories/${category.slug}`}
+                  className="group p-6 rounded-2xl border border-lake-line bg-white text-center transition-all duration-300 hover:bg-lake-spruce hover:border-lake-spruce hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  <div className="text-lake-spruce group-hover:text-white transition-colors mb-4 flex justify-center">{category.icon}</div>
+                  <h3 className="font-lake-serif text-[15px] leading-snug sm:text-[17px] text-lake-ink group-hover:text-white transition-colors mb-1">
+                    {category.name}
+                  </h3>
+                  <span className="text-sm text-lake-mute group-hover:text-white/70 transition-colors">
+                    {category.count} locations
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {v2 && <PlanAndGuides />}
 
