@@ -826,7 +826,7 @@ function CorporateParentHeader({
                 aria-label="Book Now"
                 aria-expanded={openMenu === 'book'}
                 onClick={closeDesktopMenu}
-                className={`${primaryButton} h-[38px] px-3.5 text-[12px] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]`}
+                className={`${primaryButton} h-[44px] px-3.5 text-[12px] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]`}
               >
                 Book Now
               </Link>

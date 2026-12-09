@@ -733,6 +733,8 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lakeside] [data-lk
 /* Architectural v2 design tokens (Delaware North grammar in BA forest palette).
    Scoped strictly to html[data-ba-v2="1"] so ?v=1 stays untouched. */
 html[data-ba-v2="1"] {
+  overflow-x: clip;
+  scroll-behavior: auto;
   --font-dn-sans: 'Montserrat', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-ba-park-display: 'Bree Serif', Georgia, serif;
   --font-lake-serif: var(--font-dn-sans);
@@ -746,6 +748,12 @@ html[data-ba-v2="1"] {
   --ba-v2-line: rgba(28, 37, 32, 0.14);
   --ba-v2-line-solid: #d7ddd9;
   --ba-v2-radius: 0px;
+}
+html[data-ba-v2="1"]:focus-within {
+  scroll-behavior: smooth;
+}
+html[data-ba-v2="1"] body {
+  overflow-x: clip;
 }
 
 /* The floating booking bar takes 0px architectural edges in v2. */
@@ -1474,7 +1482,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main form[class*="rounded-"]:not([da
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] main form button[type='submit'],
 html[data-ba-v2="1"] [data-a11y-scale-root] main form button[type='submit'][class*="rounded-full"][class*="min-h-["] {
-  border-radius: 0;
+  border-radius: 5px;
   min-height: 52px;
   background-color: #163822;
   color: #ffffff;
@@ -1543,7 +1551,7 @@ html[data-ba-v2="1"] :is(
 
 /* Primary & secondary SectionActions on /contact and /careers (never yellow) */
 html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-ba-contact-form-band], [data-ba-careers-positions]) a[class*="rounded-full"][class*="min-h-["][class*="bg-lake-spruce"] {
-  border-radius: 0;
+  border-radius: 5px;
   min-height: 52px;
   background-color: #163822;
   color: #ffffff;
@@ -1553,7 +1561,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-ba-contact-form-band], [da
   letter-spacing: 0.08em;
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-ba-contact-form-band], [data-ba-careers-positions]) a[class*="rounded-full"][class*="min-h-["][class*="border-lake-ink"] {
-  border-radius: 0;
+  border-radius: 5px;
   min-height: 52px;
   background-color: #ffffff;
   border-color: #163822;
@@ -1577,7 +1585,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-ba-contact-form-band], [da
 /* /contact — Band 2: Delaware North architectural hairline routing rows */
 html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-routing],
 html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-routing].bg-lake-tint {
-  background-color: #ffffff;
+  background-color: #f5f6f5;
   border-bottom: 1px solid #d7ddd9;
 }
 html[data-ba-v2="1"] [data-ba-contact-lead] {
@@ -2138,7 +2146,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] [data-ba-hero-s
 @media (min-width: 1024px) {
   html[data-ba-v2="1"] [data-a11y-scale-root] section[data-ba-inner-hero="photo"] {
     min-height: 740px;
-    padding-top: 132px;
+    padding-top: 144px;
     padding-bottom: 72px;
   }
   html[data-ba-v2="1"] [data-a11y-scale-root] section[data-ba-inner-hero="photo"] [data-ba-hero-scrim] {
@@ -2174,9 +2182,9 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] [data-ba-hero-s
       );
   }
   html[data-ba-v2="1"] [data-a11y-scale-root] section[data-ba-inner-hero="utility"] {
-    min-height: 380px;
-    padding-top: 124px;
-    padding-bottom: 40px;
+    min-height: 396px;
+    padding-top: 140px;
+    padding-bottom: 44px;
   }
   html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] h1[data-ba-hero-title] {
     font-size: 60px;
@@ -2199,7 +2207,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lk-shared-hero] a[data-lk-hero
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] a[class*="rounded-full"][class*="min-h-["].bg-lake-paper {
   width: auto;
   max-width: 100%;
-  border-radius: 0;
+  border-radius: 5px;
   min-height: 48px;
   padding: 11px 24px;
   background-color: #ffffff;
@@ -2214,7 +2222,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] a[class*="round
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-lk-booking-card] a[data-lk-booking-cta][class*="rounded-full"].bg-lake-spruce {
   margin-top: 20px;
   width: 100%;
-  border-radius: 0;
+  border-radius: 5px;
   min-height: 48px;
   padding: 12px 20px;
   background-color: #163822;
@@ -2555,7 +2563,7 @@ html[data-ba-v2="1"] [data-ba-faq-actions] {
   gap: 16px 28px;
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] a[data-ba-faq-primary][class*="rounded-full"][class*="min-h-["] {
-  border-radius: 0;
+  border-radius: 5px;
   min-height: 48px;
   padding: 10px 28px;
   background-color: #163822;
@@ -5564,4 +5572,165 @@ html[data-ba-v2="1"] [data-ba-social-feed] [data-ba-social-badge] {
 }
 html[data-ba-v2="1"] [data-ba-social-feed] [data-ba-social-footer] {
   border-top-color: #d7ddd9;
+}
+
+/* ------------------------------------------------------------------
+   Round 1 Company-Inner Polish (v2 only)
+   - Collision-free y=0 hero clearance on mobile (390x844) & tablet (1024x768)
+   - Zero back-to-back #ffffff -> #ffffff plain-text section runs across
+     /about, /contact, /services, /experiences, /faq, /states, and /guides/*
+   - Crisp padding on post-hero & pre-closing intro/outro editorial bars
+   ------------------------------------------------------------------ */
+
+/* Mobile (<=767px) custom inner heroes (/about, /contact, /careers, /pricing, /services):
+   top-aligned beneath the 76px header with compact type & CTA rows so every CTA
+   and Listen control clears Reader Assist, Chat, and Cookie Preferences at y=0. */
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] section[data-ba-inner-hero="photo"] {
+    align-items: flex-start;
+    min-height: 100svh;
+    padding-top: 94px;
+    padding-bottom: 56px;
+  }
+  html[data-ba-v2="1"]:has([data-pro-cookie]) [data-a11y-scale-root] section[data-ba-inner-hero="photo"] {
+    padding-bottom: 236px;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] section[data-ba-inner-hero="utility"] {
+    align-items: flex-start;
+    padding-top: 94px;
+    padding-bottom: 28px;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] [data-ba-hero-eyebrow] {
+    font-size: 11px;
+    line-height: 1.32;
+    margin-bottom: 6px;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] h1[data-ba-hero-title] {
+    font-size: clamp(27px, 7.4vw, 31px);
+    line-height: 1.07;
+    margin-bottom: 8px;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] h2[data-ba-hero-subhead] {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] p[data-ba-hero-subline] {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.42;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] [data-ba-hero-cta-group],
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] [data-ba-hero-actions] {
+    margin-top: 10px;
+    gap: 6px 12px;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] [data-ba-hero-subactions] {
+    margin-top: 6px;
+    gap: 6px 12px;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lk-shared-hero] a[data-lk-hero-primary][class*="rounded-full"].bg-lake-paper,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] a[class*="rounded-full"][class*="min-h-["].bg-lake-paper {
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] :is([data-lk-shared-hero], [data-ba-inner-hero]) button[data-reader-skip][class*="rounded-full"].border {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Tablet / small laptop (768px-1279px): keep custom hero CTA rows in the left
+   column while the right-docked 480px Cookie Preferences panel is open so
+   /about and /services hero actions never intersect .psw-cookie at 1024x768. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  html[data-ba-v2="1"]:has([data-pro-cookie]) [data-a11y-scale-root] [data-ba-inner-hero] :is(
+    [data-ba-hero-cta-group],
+    [data-ba-hero-actions],
+    [data-ba-hero-subactions]
+  ) {
+    max-width: calc(100vw - 548px);
+  }
+}
+
+/* Section background alternation & breathing room across inner pages (v2 only) */
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-related-pages][data-ba-v2-tone="tint"] {
+  background-color: #f5f6f5;
+  border-top: 1px solid #d7ddd9;
+}
+
+/* /about: Mosaic bottom margin + tinted Mission/Map band */
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mosaic] {
+  padding-bottom: 56px;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mosaic] {
+    padding-bottom: 80px;
+  }
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mission] {
+  background-color: #f5f6f5;
+  border-top: 1px solid #d7ddd9;
+}
+
+/* /services: white Agency RFP FAQ band between tinted Credentials & tinted RelatedPages */
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-services-rfp-faq],
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-services-rfp-faq].bg-lake-tint {
+  background-color: #ffffff;
+}
+
+/* /experiences: padded post-hero callout bar, tinted FAQ band, padded pre-closing outro */
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-exp-intro] {
+  background-color: #f5f6f5;
+  border-bottom: 1px solid #d7ddd9;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside] section[data-ba-exp-intro] {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-exp-faq],
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-exp-faq].bg-white {
+  background-color: #f5f6f5;
+  border-top: 1px solid #d7ddd9;
+  border-bottom: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-exp-outro] {
+  background-color: #ffffff;
+  padding-top: 28px;
+  padding-bottom: 32px;
+}
+
+/* /faq: alternate #f5f6f5 -> #ffffff -> #f5f6f5 below white IntroFacts */
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-faq-group][data-ba-faq-idx="0"],
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-faq-group][data-ba-faq-idx="2"] {
+  background-color: #f5f6f5;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-faq-group][data-ba-faq-idx="1"] {
+  background-color: #ffffff;
+}
+
+/* /guides/campground-reservation-planning: alternate #f5f6f5 / #ffffff below white IntroFacts */
+html[data-ba-v2="1"] [data-ba-guide-page] [data-lakeside] section[data-ba-guide-places],
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-guide-places].bg-white {
+  background-color: #f5f6f5;
+}
+html[data-ba-v2="1"] [data-ba-guide-page] [data-lakeside] section[data-ba-guide-steps],
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-guide-steps].bg-lake-tint {
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-guide-page] [data-lakeside] section[data-ba-guide-forests],
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-guide-forests] {
+  background-color: #f5f6f5;
+  border-top: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-guide-page] [data-lakeside] section[data-ba-guide-faq],
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-guide-faq].bg-white {
+  background-color: #ffffff;
 }

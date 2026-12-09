@@ -208,7 +208,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="pt-14 md:pt-20">
+        <section data-ba-about-mosaic="" className="pt-14 md:pt-20">
           <div className="mx-auto mb-8 w-full max-w-[1440px] px-5 md:mb-10 md:px-12 lg:px-24">
             <div className="max-w-2xl">
               <Eyebrow label="Across Nine States" rule className="mb-4" />
@@ -226,7 +226,7 @@ export default function AboutPage() {
         </section>
 
         {/* Band 3: Peak Interest & How We Operate */}
-        <section className="py-14 md:py-24 lg:py-[120px]">
+        <section data-ba-about-mission="" className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
             <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
               <div>
@@ -324,6 +324,7 @@ export default function AboutPage() {
 
         {/* Band 4c — Cross-links to the rest of the site */}
         <RelatedPagesBand
+          v2Tone="tint"
           eyebrow="Keep exploring"
           heading="Where to go next"
           intro="The parks we manage, the rates they print, and the services that keep them ready."

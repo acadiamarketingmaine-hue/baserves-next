@@ -356,6 +356,7 @@ export default function CampgroundReservationPlanningGuidePage() {
           name="BA Services"
           cta={{ label: 'Explore Recreation Areas', url: '/experiences', kind: 'internal' }}
           phone="+1 207 307-7903"
+          v2MobileBar={false}
         />
       </LakesideShell>
 

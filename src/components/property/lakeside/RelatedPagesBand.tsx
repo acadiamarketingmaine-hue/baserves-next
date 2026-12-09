@@ -20,6 +20,8 @@ export interface RelatedPagesBandProps {
   heading: string
   intro?: ReactNode
   tone?: 'white' | 'paper'
+  /** Optional v2-only background alternation hook; never alters ?v=1. */
+  v2Tone?: 'white' | 'tint'
 }
 
 /**
@@ -38,12 +40,15 @@ export default function RelatedPagesBand({
   heading,
   intro,
   tone = 'paper',
+  v2Tone,
 }: RelatedPagesBandProps) {
   if (!links.length) return null
 
   return (
     <section
       aria-label={heading}
+      data-ba-related-pages=""
+      data-ba-v2-tone={v2Tone}
       className={`${tone === 'white' ? bandWhite : 'bg-lake-paper'} py-14 md:py-20 lg:py-[104px]`}
     >
       <div className={frame}>

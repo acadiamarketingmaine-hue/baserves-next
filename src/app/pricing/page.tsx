@@ -468,6 +468,7 @@ export default function PricingPage() {
           name="BA Services"
           cta={{ label: 'Reserve / Check Availability', url: BOOKING_ORIGIN, kind: 'booking' }}
           phone="+1 207 307-7903"
+          v2MobileBar={false}
         />
       </LakesideShell>
 

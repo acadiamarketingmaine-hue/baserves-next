@@ -23,8 +23,8 @@ export interface IntroFactsProps {
   showBridge?: boolean
 }
 
-/** Purely numeric values ("16", "4") count up; anything with words stays as written. */
-const isCountable = (value: string) => /^\d+$/.test(value)
+/** Purely numeric quantities ("16", "4") count up; 4-digit calendar years ("2001", "1939") and text stay as written. */
+const isCountable = (value: string) => /^\d+$/.test(value) && !/^(19|20)\d{2}$/.test(value)
 
 /** Label + lead, then a hairline-ruled row of facts. */
 export default function IntroFacts({ id, eyebrow, eyebrowRule = false, heading, lead, paragraphs = [], facts, children, showBridge = true }: IntroFactsProps) {

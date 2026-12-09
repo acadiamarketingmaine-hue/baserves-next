@@ -241,7 +241,7 @@ export default async function ExperiencesPage() {
           }}
         />
 
-        <section className="pb-10 md:pb-14">
+        <section data-ba-exp-intro="" className="pb-10 md:pb-14">
           <div className={frame}>
             <p className="mx-auto max-w-3xl text-center text-base text-lake-mute md:text-lg">
               Start with our most-booked destinations:{' '}
@@ -373,7 +373,7 @@ export default async function ExperiencesPage() {
         </section>
 
         {/* AI-Ready Answers — Frequently Asked Questions */}
-        <section className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line`}>
+        <section data-ba-exp-faq="" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line`}>
           <div className={frame}>
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
@@ -390,7 +390,7 @@ export default async function ExperiencesPage() {
           </div>
         </section>
 
-        <section className="pb-14 md:pb-16">
+        <section data-ba-exp-outro="" className="pb-14 md:pb-16">
           <div className={frame}>
             <p className="text-center text-sm text-lake-mute">
               <Link href="/contact" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">

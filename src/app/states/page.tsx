@@ -228,6 +228,7 @@ export default async function StatesPage() {
 
         {/* Band 4b — Cross-links: rates, services, hiring */}
         <RelatedPagesBand
+          v2Tone="tint"
           eyebrow="Keep planning"
           heading="Know the rate, the management, and the crew"
           intro="Nine states of parks are only half the story; these are the pages that answer the rest."
@@ -271,6 +272,7 @@ export default async function StatesPage() {
           name="Parks in 9 States"
           cta={{ label: 'Choose a State', url: '#browse-by-state', kind: 'internal' }}
           phone="+1 207 307-7903"
+          v2MobileBar={false}
         />
       </LakesideShell>
       <Footer />

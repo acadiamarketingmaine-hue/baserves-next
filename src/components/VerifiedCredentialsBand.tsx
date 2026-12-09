@@ -173,7 +173,7 @@ export default function VerifiedCredentialsBand({
                 </div>
                 <Link
                   href="/contact?topic=partnership"
-                  className={`group inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-[2px] bg-[#c9a227] px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#121a15] shadow-[0_4px_0_#967515] transition-all hover:-translate-y-0.5 hover:bg-[#d8b136] active:translate-y-0 motion-reduce:transition-none ${focusRingLight}`}
+                  className={`group inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-[5px] bg-white px-6 py-3 text-[13px] font-bold uppercase tracking-[0.09em] text-[#163822] transition-colors hover:bg-[#eef2ef] ${focusRingLight}`}
                 >
                   <span>Request Capability Statement</span>
                   <Arrow className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />

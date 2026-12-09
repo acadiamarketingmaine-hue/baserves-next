@@ -285,10 +285,10 @@ export default function ServicesPage() {
         </section>
 
         {/* Band 4a: Verified Federal & State Credentials Ledger */}
-        <VerifiedCredentialsBand id="verified-credentials" tone="white" />
+        <VerifiedCredentialsBand id="verified-credentials" tone="tint" />
 
         {/* Band 4b: Government & Agency Procurement FAQ */}
-        <section className={`py-16 md:py-24 ${bandTint}`}>
+        <section data-ba-services-rfp-faq="" className={`py-16 md:py-24 ${bandTint}`}>
           <div className={frame}>
             <div className="max-w-3xl mb-12">
               <Eyebrow label="Agency Procurement & RFP FAQ" rule className="mb-4" />
@@ -320,6 +320,7 @@ export default function ServicesPage() {
         {/* Band 4c: Cross-links to the other core pages */}
         <RelatedPagesBand
           tone="white"
+          v2Tone="tint"
           eyebrow="Keep exploring"
           heading="Rates, parks, and the crew behind the contract"
           intro="Everything else an agency partner or a visitor needs, one click from here."

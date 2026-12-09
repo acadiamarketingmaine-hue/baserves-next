@@ -255,7 +255,7 @@ export default function LakesideMotion() {
             .filter(belowFold)
             .forEach((el) => {
               const raw = el.dataset.count ?? ''
-              if (!/^\d+$/.test(raw)) return
+              if (!/^\d+$/.test(raw) || /^(19|20)\d{2}$/.test(raw)) return
               const end = Number(raw)
               const obj = { n: 0 }
               el.textContent = '0'

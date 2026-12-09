@@ -559,14 +559,14 @@ export default function PropertyMicrositeHeader({
                   href={config.bookHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[38px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3.5 text-[12px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
+                  className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3.5 text-[12px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
                 >
                   Book Now
                 </a>
               ) : (
                 <Link
                   href={config.bookHref}
-                  className="inline-flex h-[38px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3.5 text-[12px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
+                  className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3.5 text-[12px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
                 >
                   Book Now
                 </Link>

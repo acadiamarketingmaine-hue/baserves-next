@@ -197,6 +197,7 @@ export default function FaqPage() {
             key={group.id}
             id={group.id}
             data-ba-faq-group={group.id}
+            data-ba-faq-idx={idx}
             className={`py-14 md:py-20 scroll-mt-28 ${idx % 2 === 0 ? bandWhite : bandTint}`}
           >
             <div className={frame}>
@@ -273,6 +274,7 @@ export default function FaqPage() {
           name="BA Services Reservations"
           cta={{ label: 'Book Your Stay', url: BOOKING_ORIGIN, kind: 'booking' }}
           phone="+1 207 307-7903"
+          v2MobileBar={false}
         />
       </LakesideShell>
 

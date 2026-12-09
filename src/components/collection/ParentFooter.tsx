@@ -20,6 +20,9 @@ const SERVICE_LINKS = [
 const COMPANY_AND_SERVICE_LINKS = [
   { name: 'Home', href: '/' },
   ...footerLinks.company,
+  { name: 'FAQ', href: '/faq' },
+  { name: 'Planning Guides', href: '/guides/campground-reservation-planning' },
+  { name: 'Partnership Inquiries', href: '/contact?topic=partnership' },
   ...SERVICE_LINKS,
 ]
 

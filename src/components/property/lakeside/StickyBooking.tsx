@@ -21,6 +21,11 @@ export interface StickyBookingProps {
    * reserved for park, forest, campground, experience and category pages.
    */
   mobileBar?: boolean
+  /**
+   * Optional v2-only override for mobileBar so utility/directory pages can
+   * suppress the persistent mobile bar in v2 without altering ?v=1 DOM.
+   */
+  v2MobileBar?: boolean
 }
 
 const phoneIcon = (
@@ -48,17 +53,19 @@ const BAR_LIFT_V2 = 'calc(68px + env(safe-area-inset-bottom, 0px))'
  * Desktop: a compact right-aligned bar under the header, which appears once
  * the hero has scrolled away and steps aside at the closing band.
  */
-export default function StickyBooking({ name, cta, phone, mobileBar = true }: StickyBookingProps) {
+export default function StickyBooking({ name, cta, phone, mobileBar = true, v2MobileBar }: StickyBookingProps) {
   const isV2 = useBaV2()
+  const activeMobileBar = isV2 ? (v2MobileBar ?? mobileBar) : mobileBar
   // In v2, every page already pins a sticky header with the primary booking CTA;
   // suppress the redundant floating desktop pill across all v2 pages (zero-diff parity).
   const suppressDesktopV2 = isV2
   // Never display BA Services' Bangor corporate number as a park/property phone button in v2.
-  const effectivePhone = isV2 && mobileBar && isCorporatePhone(phone) ? undefined : phone
+  const effectivePhone = isV2 && activeMobileBar && isCorporatePhone(phone) ? undefined : phone
   const [desktopShown, setDesktopShown] = useState(false)
   const [phoneShown, setPhoneShown] = useState(false)
+  const [cookieOpen, setCookieOpen] = useState(false)
   const [isMobileViewport, setIsMobileViewport] = useState(false)
-  const [top, setTop] = useState(isV2 ? 104 : 88)
+  const [top, setTop] = useState(isV2 ? 118 : 88)
 
   const href = cta.url
 
@@ -69,6 +76,18 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
     mq.addEventListener('change', syncViewport)
     return () => mq.removeEventListener('change', syncViewport)
   }, [])
+
+  useEffect(() => {
+    if (!isV2) {
+      setCookieOpen(false)
+      return
+    }
+    const checkCookie = () => setCookieOpen(Boolean(document.querySelector('[data-pro-cookie]')))
+    checkCookie()
+    const mo = new MutationObserver(checkCookie)
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => mo.disconnect()
+  }, [isV2])
 
   useEffect(() => {
     const hero = document.querySelector('[data-lk-hero-section], [data-ba-hero]')
@@ -89,7 +108,7 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
     const syncDesktop = () =>
       setDesktopShown(!suppressDesktopV2 && pastHero && !atClosing && (!isV2 || (!atFooter && !atBookOnline)))
     const syncPhone = () =>
-      setPhoneShown(mobileBar && (isV2 ? pastHero && !atClosing && !atFooter : !atFooter))
+      setPhoneShown(activeMobileBar && (isV2 ? !cookieOpen && pastHero && !atClosing && !atFooter : !atFooter))
 
     // The collection design hides the legacy header and mounts [data-ba-parent-header],
     // so look up the active header each time and place the desktop bar cleanly below it.
@@ -120,14 +139,14 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
       footerIo.observe(el)
     }
 
-    if (mobileBar || (isV2 && !suppressDesktopV2)) {
+    if (activeMobileBar || (isV2 && !suppressDesktopV2)) {
       const initialFooter = findFooter()
       if (initialFooter) {
         attachFooter(initialFooter)
         syncDesktop()
         syncPhone()
       } else {
-        if (!isV2 && mobileBar) {
+        if (!isV2 && activeMobileBar) {
           atFooter = true
           syncPhone()
         }
@@ -204,7 +223,7 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
       cleanupScroll?.()
       window.removeEventListener('resize', measure)
     }
-  }, [mobileBar, isV2, suppressDesktopV2])
+  }, [activeMobileBar, cookieOpen, isV2, suppressDesktopV2])
 
   // Publish the bar's height so other fixed controls (chat assistant, reader
   // assist toggle) clear it, and clear it again when the bar is gone. Keeps
@@ -291,10 +310,10 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
             data-lk-sticky-cta=""
             href={href}
             {...externalProps(href)}
-            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-lake-spruce px-4 text-[15px] font-semibold text-lake-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+            className="inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-lake-spruce px-4 text-[15px] font-semibold text-lake-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
           >
-            {isV2 ? cta.label : 'Book Your Stay'}
-            <Arrow className="h-4 w-4" />
+            <span className="min-w-0 truncate">{isV2 ? cta.label : 'Book Your Stay'}</span>
+            <Arrow className="h-4 w-4 shrink-0" />
           </a>
           {effectivePhone && (
             <a
