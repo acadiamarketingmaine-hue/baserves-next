@@ -1323,8 +1323,11 @@ html[data-ba-v2="1"] .lk-lightbox > div:first-child > p {
 }
 
 /* While the phone menu drawer or the search overlay is open, the floating
-   chat and Reader Assist buttons step aside instead of sitting on top of it. */
-html[data-ba-v2="1"]:has([aria-label='Mobile menu'][aria-modal='true'], input[aria-label='Search the site']) :is([data-assistant-dock], .psw-trigger-wrap) {
+   chat and Reader Assist buttons step aside instead of sitting on top of it.
+   Scope the search check to the desktop search overlay input (type="text") so
+   the closed mobile drawer's always-mounted type="search" input does not hide
+   the floaters at rest. */
+html[data-ba-v2="1"]:has([aria-label='Mobile menu'][aria-modal='true'], input[type='text'][aria-label='Search the site']) :is([data-assistant-dock], .psw-trigger-wrap) {
   visibility: hidden;
 }
 
