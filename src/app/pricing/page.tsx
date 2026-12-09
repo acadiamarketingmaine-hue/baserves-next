@@ -163,22 +163,22 @@ const rateOffers = RATE_GROUPS.flatMap((g) =>
 
 function RateBoard({ group }: { group: RateGroup }) {
   return (
-    <div id={group.id} className="scroll-mt-28">
-      <p className={`${eyebrowClass} text-lake-moss`}>{group.place}</p>
+    <div id={group.id} data-ba-rate-board="" className="scroll-mt-28">
+      <p data-ba-rate-place="" className={`${eyebrowClass} text-lake-moss`}>{group.place}</p>
       <h3 className="mt-2 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{group.title}</h3>
       <dl className="mt-5 border-t border-lake-line">
         {group.rows.map((r) => (
-          <div key={r.name} className="flex items-baseline justify-between gap-6 border-b border-lake-line py-4">
+          <div key={r.name} data-ba-rate-row="" className="flex items-baseline justify-between gap-6 border-b border-lake-line py-4">
             <div className="min-w-0">
               <dt className="text-[15px] font-medium text-lake-ink md:text-base">{r.label}</dt>
               {r.note && <dd className="mt-0.5 text-sm text-lake-mute">{r.note}</dd>}
             </div>
-            <dd className="shrink-0 font-lake-serif text-[24px] leading-none text-lake-ink md:text-[28px]">{priceLabel(r)}</dd>
+            <dd data-ba-rate-amount="" className="shrink-0 font-lake-serif text-[24px] leading-none text-lake-ink md:text-[28px]">{priceLabel(r)}</dd>
           </div>
         ))}
       </dl>
-      {group.footnote && <p className="mt-4 text-sm leading-relaxed text-lake-mute">{group.footnote}</p>}
-      <Link href={group.link.href} className={`${textLink} mt-2 text-[15px]`}>
+      {group.footnote && <p data-ba-rate-footnote="" className="mt-4 text-sm leading-relaxed text-lake-mute">{group.footnote}</p>}
+      <Link href={group.link.href} data-ba-rate-link="" className={`${textLink} mt-2 text-[15px]`}>
         {group.link.label} →
       </Link>
     </div>
@@ -187,7 +187,7 @@ function RateBoard({ group }: { group: RateGroup }) {
 
 export default function PricingPage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-pricing-page="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/pricing"
@@ -262,13 +262,13 @@ export default function PricingPage() {
         </section>
 
         {/* Band 2 — Awe: what the money reserves, with real row photos */}
-        <section className="py-16 md:py-20">
+        <section data-ba-pricing-reserves="" className="py-16 md:py-20">
           <div className={frame}>
             <SectionHeader
               heading="What your money reserves"
               intro="Historic CCC cabins, a motel by the river, canoes on a floatable state park river, a year-round range, and a whole camp for a wedding — each rate below is printed on its park page."
             />
-            <div className="mt-10">
+            <div data-ba-pricing-showcase="" className="mt-10">
               <RuledRows
                 rows={[
                   {
@@ -332,13 +332,13 @@ export default function PricingPage() {
         </section>
 
         {/* Band 3 — Peak interest: the mechanism */}
-        <section className={`py-16 md:py-20 ${bandWhite}`}>
+        <section data-ba-pricing-how="" className={`py-16 md:py-20 ${bandWhite}`}>
           <div className={frame}>
             <SectionHeader
               heading="How the rate works"
               intro="Four things to know before you book anything on this site."
             />
-            <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 md:gap-12">
+            <div data-ba-pricing-how-grid="" className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 md:gap-12">
               <div>
                 <h3 className="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]">The printed rate is the rate</h3>
                 <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute md:text-base">
@@ -368,25 +368,25 @@ export default function PricingPage() {
         </section>
 
         {/* Band 4 — Deep specifics: the board + AI-ready answers */}
-        <section id="rate-board" className="py-16 md:py-20 scroll-mt-28">
+        <section id="rate-board" data-ba-pricing-board-band="" className="py-16 md:py-20 scroll-mt-28">
           <div className={frame}>
             <SectionHeader
               heading="The full rate board"
               intro="Grouped by park, with the fee notes exactly as the park pages state them."
             />
-            <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-x-16">
+            <div data-ba-pricing-boards="" className="mt-10 grid gap-12 md:grid-cols-2 md:gap-x-16">
               {RATE_GROUPS.map((g) => (
                 <RateBoard key={g.id} group={g} />
               ))}
             </div>
-            <div className="mt-12 border-t border-lake-line pt-8">
+            <div data-ba-pricing-other="" className="mt-12 border-t border-lake-line pt-8">
               <h3 className="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]">Every other park, campground &amp; rest area</h3>
               <p className="mt-3 max-w-2xl text-[15px] leading-[1.65] text-lake-mute md:text-base">
                 Campsite prices, cabin weeks, and group shelters for all remaining BA Services
                 locations print on their own park pages — before dates, before checkout. If a page
                 does not show a rate, call and our team will confirm it.
               </p>
-              <Link href="/experiences" className={`${textLink} mt-2`}>
+              <Link href="/experiences" data-ba-pricing-other-link="" className={`${textLink} mt-2`}>
                 Browse all parks &amp; campgrounds →
               </Link>
             </div>
@@ -394,9 +394,9 @@ export default function PricingPage() {
         </section>
 
         {/* Band 5 — FAQ (visible text mirrored by FAQPage schema) */}
-        <section className={`py-16 md:py-20 ${bandWhite}`}>
+        <section data-ba-pricing-faq="" className={`py-16 md:py-20 ${bandWhite}`}>
           <div className={frame}>
-            <div className="max-w-3xl mx-auto">
+            <div data-ba-pricing-faq-col="" className="max-w-3xl mx-auto">
               <SectionHeader
                 heading="Pricing questions, answered"
                 intro="The questions our reservation team fields most, answered with the published figures."

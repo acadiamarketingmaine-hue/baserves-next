@@ -239,7 +239,7 @@ export default function CampgroundReservationPlanningGuidePage() {
           />
         </IntroFacts>
 
-        <section id="the-places" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
+        <section id="the-places" data-ba-guide-places="" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
             <SectionHeader
               eyebrowRule
@@ -247,7 +247,7 @@ export default function CampgroundReservationPlanningGuidePage() {
               heading="Shores and day-use groves you can actually book"
               intro="Three recreation areas BA Services operates today. Each photo links to the page that prints the sites and the season."
             />
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <ul data-ba-guide-photo-grid="" className="grid grid-cols-1 gap-8 md:grid-cols-3">
               {photos.map((photo) => (
                 <li key={photo.href}>
                   <Link href={photo.href} className="group block">
@@ -271,7 +271,7 @@ export default function CampgroundReservationPlanningGuidePage() {
           </div>
         </section>
 
-        <section id="how-a-reservation-gets-made" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
+        <section id="how-a-reservation-gets-made" data-ba-guide-steps="" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
             <SectionHeader
               eyebrowRule
@@ -279,9 +279,9 @@ export default function CampgroundReservationPlanningGuidePage() {
               heading="How a reservation gets made"
               intro="Four steps. The same order covers a weekend site, a cabin, and a pavilion."
             />
-            <ol className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <ol data-ba-guide-step-grid="" className="grid grid-cols-1 gap-8 md:grid-cols-2">
               {steps.map((step, i) => (
-                <li key={step.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                <li key={step.title} data-ba-guide-step-card="" className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
                   <Eyebrow label={String(i + 1).padStart(2, '0')} />
                   <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{step.title}</h3>
                   <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{step.body}</p>
@@ -291,7 +291,7 @@ export default function CampgroundReservationPlanningGuidePage() {
           </div>
         </section>
 
-        <section id="by-forest" className="py-14 md:py-24 scroll-mt-28">
+        <section id="by-forest" data-ba-guide-forests="" className="py-14 md:py-24 scroll-mt-28">
           <div className={frame}>
             <SectionHeader
               eyebrowRule
@@ -299,9 +299,9 @@ export default function CampgroundReservationPlanningGuidePage() {
               heading="What changes from forest to forest"
               intro="The rule that matters is the one on that park's page, not a national default."
             />
-            <div className="grid grid-cols-1 gap-10">
+            <div data-ba-guide-forest-list="" className="grid grid-cols-1 gap-10">
               {regions.map((region) => (
-                <div key={region.title} className="max-w-3xl border-t border-lake-line pt-8">
+                <div key={region.title} data-ba-guide-forest-item="" className="max-w-3xl border-t border-lake-line pt-8">
                   <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{region.title}</h3>
                   <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{region.body}</p>
                 </div>
@@ -310,9 +310,9 @@ export default function CampgroundReservationPlanningGuidePage() {
           </div>
         </section>
 
-        <section id="reservation-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
+        <section id="reservation-faq" data-ba-guide-faq="" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
-            <div className="mx-auto max-w-3xl">
+            <div data-ba-guide-faq-col="" className="mx-auto max-w-3xl">
               <Eyebrow label="Questions" rule className="mb-4" />
               <h2 className={`${h2Class} mb-8 text-lake-ink`}>Questions before you reserve</h2>
               <div className="divide-y divide-lake-line border-b border-t border-lake-line">

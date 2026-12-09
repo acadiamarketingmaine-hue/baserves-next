@@ -128,7 +128,7 @@ const ALL_FAQS: FaqItem[] = FAQ_GROUPS.flatMap((group) => group.items)
 
 export default function FaqPage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-faq-page="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/faq"
@@ -196,32 +196,35 @@ export default function FaqPage() {
           <section
             key={group.id}
             id={group.id}
+            data-ba-faq-group={group.id}
             className={`py-14 md:py-20 scroll-mt-28 ${idx % 2 === 0 ? bandWhite : bandTint}`}
           >
             <div className={frame}>
-              <div className="max-w-3xl mb-10">
+              <div data-ba-faq-head="" className="max-w-3xl mb-10">
                 <Eyebrow label={group.eyebrow} rule className="mb-4" />
                 <h2 className={`${h2Class} text-lake-ink`}>{group.heading}</h2>
-                <p className="mt-3 text-[16px] leading-[1.6] text-lake-mute">{group.lead}</p>
+                <p data-ba-faq-lead="" className="mt-3 text-[16px] leading-[1.6] text-lake-mute">{group.lead}</p>
               </div>
-              <div className="grid gap-6 md:grid-cols-2">
+              <div data-ba-faq-grid="" className="grid gap-6 md:grid-cols-2">
                 {group.items.map((item) => (
-                  <article key={item.q} className="rounded-md border border-lake-line bg-white p-6">
+                  <article key={item.q} data-ba-faq-item="" className="rounded-md border border-lake-line bg-white p-6">
                     <h3 className="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2.5">{item.q}</h3>
                     <p className="text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
                   </article>
                 ))}
               </div>
               {group.id === 'campground-reservations' && (
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div data-ba-faq-actions="" className="mt-8 flex flex-wrap items-center gap-4">
                   <Link
                     href="/experiences/categories/campground-rentals"
+                    data-ba-faq-primary=""
                     className="inline-flex min-h-[44px] items-center rounded-full bg-lake-spruce px-6 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark"
                   >
                     Reserve / Check Availability
                   </Link>
                   <Link
                     href="/refund_returns"
+                    data-ba-faq-secondary=""
                     className="inline-flex min-h-[44px] items-center text-[14px] font-medium text-lake-spruce underline underline-offset-4 hover:text-lake-spruce-dark"
                   >
                     Read Refund &amp; Returns Policy
@@ -229,15 +232,17 @@ export default function FaqPage() {
                 </div>
               )}
               {group.id === 'agency-rfps' && (
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div data-ba-faq-actions="" className="mt-8 flex flex-wrap items-center gap-4">
                   <Link
                     href="/contact"
+                    data-ba-faq-primary=""
                     className="inline-flex min-h-[44px] items-center rounded-full bg-lake-spruce px-6 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark"
                   >
                     Request a Proposal
                   </Link>
                   <Link
                     href="/services"
+                    data-ba-faq-secondary=""
                     className="inline-flex min-h-[44px] items-center text-[14px] font-medium text-lake-spruce underline underline-offset-4 hover:text-lake-spruce-dark"
                   >
                     Explore Agency Services

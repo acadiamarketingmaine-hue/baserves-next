@@ -26,16 +26,16 @@ export default function SMSTermsPage() {
       />
 
       <LakesideShell>
-      <section className="pt-32 pb-20">
+      <section data-ba-legal-page="" className="pt-32 pb-20">
         <div className={frame}>
-          <div className="max-w-3xl mx-auto">
-            <h1 className="font-lake-serif text-[40px] md:text-[48px] text-lake-ink mb-6">SMS Terms & Conditions</h1>
-            <div className="mb-8">
+          <div data-ba-legal-col="" className="max-w-3xl mx-auto">
+            <h1 data-ba-legal-h1="" className="font-lake-serif text-[40px] md:text-[48px] text-lake-ink mb-6">SMS Terms & Conditions</h1>
+            <div data-ba-legal-listen="" className="mb-8">
               <ListenButton />
             </div>
 
-            <div className="max-w-none">
-              <p className="text-lake-mute mb-6">
+            <div data-ba-legal-prose="" className="max-w-none">
+              <p data-ba-legal-updated="" className="text-lake-mute mb-6">
                 Last updated: January 2026
               </p>
 
@@ -88,11 +88,13 @@ export default function SMSTermsPage() {
                 <li><strong>Phone:</strong> <a href="tel:+12073077903" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">+1 207 307-7903</a></li>
                 <li><strong>Email:</strong> <a href="mailto:support@baserves.com" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">support@baserves.com</a></li>
               </ul>
-              <SectionActions
-                className="mb-2"
-                primary={{ label: 'Call +1 207 307-7903', url: 'tel:+12073077903', kind: 'external' }}
-                secondary={[{ label: 'Email support@baserves.com', url: 'mailto:support@baserves.com', kind: 'external' }, { label: 'Explore Campgrounds & Parks', url: '/experiences', kind: 'internal' }]}
-              />
+              <div data-ba-legal-actions="inline">
+                <SectionActions
+                  className="mb-2"
+                  primary={{ label: 'Call +1 207 307-7903', url: 'tel:+12073077903', kind: 'external' }}
+                  secondary={[{ label: 'Email support@baserves.com', url: 'mailto:support@baserves.com', kind: 'external' }, { label: 'Explore Campgrounds & Parks', url: '/experiences', kind: 'internal' }]}
+                />
+              </div>
 
               <h2 className="font-lake-serif text-[24px] text-lake-ink mt-10 mb-4">Privacy</h2>
               <p className="text-lake-mute mb-4">
