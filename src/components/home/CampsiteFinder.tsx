@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Eyebrow, bandPaper, pillGhost } from '@/components/property/lakeside'
+import { useBaV2 } from '@/lib/ba-preview'
 import {
   FACETS,
   buildPlaces,
@@ -37,6 +38,7 @@ export default function CampsiteFinder({
   states: FinderState[]
   locations: FinderLocation[]
 }) {
+  const v2 = useBaV2()
   const places = useMemo(() => buildPlaces(states, locations), [states, locations])
   const offered = useMemo(() => offeredFacets(places), [places])
   const stateList = useMemo(() => stateNames(places), [places])
@@ -56,6 +58,194 @@ export default function CampsiteFinder({
   const clear = () => {
     setState('all')
     setPicked([])
+  }
+
+  if (v2) {
+    return (
+      <section
+        id="plan-your-stay"
+        data-ba-v2-section="plan-your-stay"
+        className="border-b border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
+        aria-labelledby="plan-your-stay-title"
+      >
+        <div className="mx-auto max-w-[1290px] px-6">
+          <div className="mb-10 max-w-3xl">
+            <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+              Plan Your Stay
+            </p>
+            <h2
+              id="plan-your-stay-title"
+              className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.015em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]"
+            >
+              Find the Right Campsite
+            </h2>
+            <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
+              Choose a state and what matters to you. Places that list all of it appear below. You can also{' '}
+              <Link
+                href="/experiences"
+                className="font-medium text-[#163822] underline decoration-[#163822]/45 decoration-1 underline-offset-4 transition-colors [@media(hover:hover)]:hover:decoration-[#163822]"
+              >
+                browse all recreation areas
+              </Link>
+              .
+            </p>
+          </div>
+
+          <div className="rounded-none border border-[#d7ddd9] border-t-2 border-t-[#163822] bg-white p-5 md:p-6">
+            <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
+              <div className="lg:border-r lg:border-[#d7ddd9] lg:pr-8">
+                <label
+                  htmlFor="finder-state"
+                  className="mb-2.5 block text-[12px] font-semibold uppercase tracking-[0.14em] text-[#163822]"
+                >
+                  State
+                </label>
+                <div className="relative">
+                  <select
+                    id="finder-state"
+                    value={state}
+                    onChange={(e) => setState(e.target.value)}
+                    className={`min-h-[44px] w-full cursor-pointer appearance-none rounded-none border pl-3.5 pr-10 text-[15px] font-medium transition-colors ${focusRing} ${
+                      state !== 'all'
+                        ? 'border-[#163822] bg-[#163822] text-white'
+                        : 'border-[#cbd5d1] bg-white text-[#1c2520] [@media(hover:hover)]:hover:border-[#163822]'
+                    }`}
+                  >
+                    <option value="all" className="bg-white text-[#1c2520]">
+                      All states
+                    </option>
+                    {stateList.map((s) => (
+                      <option key={s} value={s} className="bg-white text-[#1c2520]">
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                    strokeLinecap="square"
+                    className={`pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 ${
+                      state !== 'all' ? 'text-white' : 'text-[#163822]'
+                    }`}
+                  >
+                    <path d="M5 7.5L10 12.5L15 7.5" />
+                  </svg>
+                </div>
+              </div>
+
+              <fieldset>
+                <legend className="mb-2.5 block text-[12px] font-semibold uppercase tracking-[0.14em] text-[#163822]">
+                  What matters to you
+                </legend>
+                <div className="flex flex-wrap gap-2">
+                  {FACETS.filter((f) => offered.includes(f.id)).map((f) => {
+                    const on = picked.includes(f.id)
+                    const empty = !on && counts[f.id] === 0
+                    return (
+                      <button
+                        key={f.id}
+                        type="button"
+                        aria-pressed={on}
+                        disabled={empty}
+                        onClick={() => toggle(f.id)}
+                        className={`inline-flex min-h-[44px] items-center rounded-none border px-4 text-[13px] font-medium uppercase tracking-[0.06em] transition-colors ${focusRing} ${
+                          on
+                            ? 'border-[#163822] bg-[#163822] text-white'
+                            : empty
+                              ? 'cursor-not-allowed border-[#e2e7e4] bg-[#f5f6f5] text-[#5a625b] opacity-55'
+                              : 'border-[#d7ddd9] bg-white text-[#1c2520] [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:bg-[#f5f6f5] [@media(hover:hover)]:hover:text-[#163822]'
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    )
+                  })}
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <div className="mt-6 flex min-h-[44px] flex-wrap items-center justify-between gap-3 border-b border-[#d7ddd9] pb-3">
+            <p role="status" aria-live="polite" className="text-[15px] font-medium uppercase tracking-[0.06em] text-[#1c2520]">
+              {resultsLabel(matches.length, query)}
+              {picked.length > 0 && matches.length > 0 && (
+                <span className="font-normal normal-case tracking-normal text-[#5a625b]">
+                  {' '}
+                  with {picked.map(facetLabel).join(' + ').toLowerCase()}
+                </span>
+              )}
+            </p>
+            {filtered && (
+              <button
+                type="button"
+                onClick={clear}
+                className={`inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] ${focusRing}`}
+              >
+                <span className="border-b-2 border-[#163822] pb-0.5">Clear filters</span>
+              </button>
+            )}
+          </div>
+
+          {matches.length === 0 ? (
+            <div className="mt-6 rounded-none border border-[#d7ddd9] bg-white p-8 md:p-10">
+              <p className="font-lake-serif text-[24px] font-normal leading-snug text-[#163822]">
+                Nothing lists all of those yet.
+              </p>
+              <p className="mt-2 max-w-xl text-[16px] leading-relaxed text-[#5a625b]">
+                Remove a filter, or call us and we will point you to the right park.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-5">
+                <button
+                  type="button"
+                  onClick={clear}
+                  className={`inline-flex min-h-[44px] items-center justify-center rounded-none bg-[#163822] px-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:bg-[#0f2918] ${focusRing}`}
+                >
+                  Clear filters
+                </button>
+                <a
+                  href="tel:+12073077903"
+                  className={`inline-flex min-h-[44px] items-center rounded-none text-[14px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] ${focusRing}`}
+                >
+                  <span className="border-b-2 border-[#163822] pb-1">+1 207 307-7903</span>
+                </a>
+              </div>
+            </div>
+          ) : (
+            <ul className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {visible.map((p) => (
+                <li key={p.id}>
+                  <PlaceCardV2 place={p} picked={picked} />
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#d7ddd9] pt-6 md:flex-row md:items-center">
+            {matches.length > INITIAL_VISIBLE ? (
+              <button
+                type="button"
+                onClick={() => setShowAll((v) => !v)}
+                aria-expanded={showAll}
+                className={`group inline-flex min-h-[44px] shrink-0 items-center rounded-none text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] ${focusRing}`}
+              >
+                <span className="border-b-2 border-[#163822] pb-1 transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
+                  {showAll ? 'Show fewer places' : `Show all ${matches.length} places`}
+                </span>
+              </button>
+            ) : (
+              <span />
+            )}
+
+            <p className="text-[13px] leading-relaxed text-[#5a625b]">
+              Filters use the amenities each park lists on its own page. A park that does not list one may still offer it.
+            </p>
+          </div>
+        </div>
+      </section>
+    )
   }
 
   return (
@@ -182,6 +372,58 @@ export default function CampsiteFinder({
         </p>
       </div>
     </section>
+  )
+}
+
+function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] }) {
+  const chips = [...place.facets].sort((a, b) => Number(picked.includes(b)) - Number(picked.includes(a))).slice(0, 3)
+  return (
+    <Link
+      href={place.href}
+      className={`group flex h-full flex-col rounded-none border border-[#d7ddd9] bg-white transition-colors duration-200 [@media(hover:hover)]:hover:border-[#163822] ${focusRing}`}
+    >
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-none bg-[#e8ece9]">
+        <Image
+          src={place.image}
+          alt={`${place.name}, ${place.location}`}
+          fill
+          sizes="(min-width: 1024px) 420px, (min-width: 768px) 46vw, 94vw"
+          className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col p-6">
+        <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-[#5a625b]">{place.location}</p>
+        <h3 className="mt-2 font-lake-serif text-[22px] font-medium leading-[1.28] text-[#163822] transition-colors [@media(hover:hover)]:group-hover:text-[#0f2918] md:text-[24px]">
+          {place.name}
+        </h3>
+        <p className="mt-2 line-clamp-2 text-[15px] leading-[24px] text-[#323234]">{place.tagline}</p>
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Listed amenities">
+          {chips.map((id) => (
+            <li
+              key={id}
+              className={`rounded-none border px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.06em] ${
+                picked.includes(id)
+                  ? 'border-[#163822] bg-[#163822] text-white'
+                  : 'border-[#d7ddd9] bg-[#f5f6f5] text-[#1c2520]'
+              }`}
+            >
+              {facetLabel(id)}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto pt-5">
+          <span className="inline-flex items-center gap-1.5 border-b-2 border-[#163822] pb-1 text-[13px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918] [@media(hover:hover)]:group-hover:text-[#0f2918]">
+            Explore area
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5"
+            >
+              &gt;
+            </span>
+          </span>
+        </div>
+      </div>
+    </Link>
   )
 }
 

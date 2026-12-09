@@ -1040,43 +1040,95 @@ function StatesGrid() {
 
   return (
     <>
-      <section className={`py-16 ${bandTint}`}>
-        <div className="container-custom px-6">
-          <div className="text-center mb-12">
-            <Eyebrow label="Browse by State" rule className="mb-4 flex flex-col items-center" />
-            <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">
-              Outdoor Experiences &amp; Bookings <span className="italic">By State</span>
-            </h2>
-            <p className="subheadline max-w-2xl mx-auto">
-              Click a state to explore our recreation areas and book your next adventure
-            </p>
-          </div>
+      {v2 ? (
+        <section
+          data-ba-v2-section="browse-by-state"
+          className="border-b border-[#d7ddd9] bg-white py-16 md:py-20"
+        >
+          <div className="mx-auto max-w-[1290px] px-6">
+            <div className="mb-10 max-w-3xl">
+              <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+                Browse by State
+              </p>
+              <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.015em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+                Outdoor Experiences &amp; Bookings By State
+              </h2>
+              <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
+                Click a state to explore our recreation areas and book your next adventure
+              </p>
+            </div>
 
-          <div className="flex flex-wrap justify-center gap-6 md:gap-10">
-            {statesData.map((state) => (
-              <button
-                key={state.name}
-                onClick={() => setSelectedState(state)}
-                className="group flex flex-col items-center gap-3 rounded-2xl border border-lake-line bg-white p-4 transition-all duration-300 hover:border-lake-spruce hover:shadow-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-              >
-                <div className="relative w-24 h-24 md:w-28 md:h-28 transition-transform duration-300 group-hover:scale-110">
-                  <Image
-                    src={state.icon}
-                    alt={state.name}
-                    fill
-                    loading="eager"
-                    sizes="(min-width: 768px) 112px, 96px"
-                    className="object-contain opacity-70 group-hover:opacity-100 transition-opacity"
+            <div className="grid grid-cols-2 gap-px border border-[#d7ddd9] bg-[#d7ddd9] md:grid-cols-4 lg:grid-cols-7">
+              {statesData.map((state, idx) => (
+                <button
+                  key={state.name}
+                  type="button"
+                  onClick={() => setSelectedState(state)}
+                  className={`group relative flex min-h-[136px] cursor-pointer flex-col items-center justify-center gap-3.5 rounded-none bg-white px-3 py-6 text-center transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#f5f6f5] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822] lg:min-h-[156px] lg:py-7 ${
+                    idx === statesData.length - 1 ? 'col-span-2 md:col-span-2 lg:col-span-1' : ''
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-transparent transition-colors duration-200 [@media(hover:hover)]:group-hover:bg-[#163822]"
                   />
-                </div>
-                <span className="font-lake-serif text-[17px] text-lake-ink group-hover:text-lake-spruce transition-colors">
-                  {state.name}
-                </span>
-              </button>
-            ))}
+                  <div className="relative h-14 w-14 transition-transform duration-300 [@media(hover:hover)]:group-hover:scale-105 lg:h-16 lg:w-16">
+                    <Image
+                      src={state.icon}
+                      alt={state.name}
+                      fill
+                      loading="eager"
+                      sizes="(min-width: 1024px) 64px, 56px"
+                      className="object-contain opacity-75 transition-opacity duration-200 [@media(hover:hover)]:group-hover:opacity-100"
+                    />
+                  </div>
+                  <span className="font-lake-serif text-[15px] font-medium leading-tight tracking-[0.01em] text-[#1c2520] transition-colors [@media(hover:hover)]:group-hover:text-[#163822] xl:text-[16px]">
+                    {state.name}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className={`py-16 ${bandTint}`}>
+          <div className="container-custom px-6">
+            <div className="text-center mb-12">
+              <Eyebrow label="Browse by State" rule className="mb-4 flex flex-col items-center" />
+              <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">
+                Outdoor Experiences &amp; Bookings <span className="italic">By State</span>
+              </h2>
+              <p className="subheadline max-w-2xl mx-auto">
+                Click a state to explore our recreation areas and book your next adventure
+              </p>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-6 md:gap-10">
+              {statesData.map((state) => (
+                <button
+                  key={state.name}
+                  onClick={() => setSelectedState(state)}
+                  className="group flex flex-col items-center gap-3 rounded-2xl border border-lake-line bg-white p-4 transition-all duration-300 hover:border-lake-spruce hover:shadow-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  <div className="relative w-24 h-24 md:w-28 md:h-28 transition-transform duration-300 group-hover:scale-110">
+                    <Image
+                      src={state.icon}
+                      alt={state.name}
+                      fill
+                      loading="eager"
+                      sizes="(min-width: 768px) 112px, 96px"
+                      className="object-contain opacity-70 group-hover:opacity-100 transition-opacity"
+                    />
+                  </div>
+                  <span className="font-lake-serif text-[17px] text-lake-ink group-hover:text-lake-spruce transition-colors">
+                    {state.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* State Modal */}
       {selectedState && v2 && <StateDialog state={selectedState} onClose={() => setSelectedState(null)} />}
@@ -1709,55 +1761,66 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
       <StatesGrid />
 
       {/* Featured Locations */}
-      <section className={`section ${bandPaper}`}>
-        <div className="container-custom px-6">
-          <div className="text-center mb-16">
-            <Eyebrow label="Featured Destinations" rule className="mb-4 flex flex-col items-center" />
-            <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">
-              Discover Our <span className="italic">Recreation Areas</span>
-            </h2>
-            <p className="subheadline max-w-2xl mx-auto">
-              Each location offers unique experiences, from lakeside camping to mountain adventures. Plan a stay at{' '}
-              <Link href="/long-lake-outdoor-center" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
-                Long Lake Outdoor Center
-              </Link>{' '}
-              or{' '}
-              <Link href="/chief-noonday-outdoor-center" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
-                Chief Noonday Outdoor Center
-              </Link>
-              , browse the full{' '}
-              <Link href="/experiences" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
-                experiences directory
-              </Link>
-              , and <Link href="/leave-a-review" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">leave a review</Link> after your visit.
-            </p>
-          </div>
+      {v2 ? (
+        <section
+          data-ba-v2-section="featured-destinations"
+          className="border-b border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
+        >
+          <div className="mx-auto max-w-[1290px] px-6">
+            <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-3xl">
+                <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+                  Featured Destinations
+                </p>
+                <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.015em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+                  Discover Our Recreation Areas
+                </h2>
+                <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
+                  Each location offers unique experiences, from lakeside camping to mountain adventures. Plan a stay at{' '}
+                  <Link href="/long-lake-outdoor-center" className="font-medium text-[#163822] underline decoration-[#163822]/45 decoration-1 underline-offset-4 transition-colors [@media(hover:hover)]:hover:decoration-[#163822]">
+                    Long Lake Outdoor Center
+                  </Link>{' '}
+                  or{' '}
+                  <Link href="/chief-noonday-outdoor-center" className="font-medium text-[#163822] underline decoration-[#163822]/45 decoration-1 underline-offset-4 transition-colors [@media(hover:hover)]:hover:decoration-[#163822]">
+                    Chief Noonday Outdoor Center
+                  </Link>
+                  , browse the full{' '}
+                  <Link href="/experiences" className="font-medium text-[#163822] underline decoration-[#163822]/45 decoration-1 underline-offset-4 transition-colors [@media(hover:hover)]:hover:decoration-[#163822]">
+                    experiences directory
+                  </Link>
+                  , and{' '}
+                  <Link href="/leave-a-review" className="font-medium text-[#163822] underline decoration-[#163822]/45 decoration-1 underline-offset-4 transition-colors [@media(hover:hover)]:hover:decoration-[#163822]">
+                    leave a review
+                  </Link>{' '}
+                  after your visit.
+                </p>
+              </div>
 
-          {/* Carousel with arrows */}
-          <div className="relative group/carousel">
-            {/* Left arrow */}
-            <button
-              onClick={prev}
-              className="absolute -left-2 md:-left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-12 md:h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-lake-paper hover:shadow-xl transition-all duration-200 border border-lake-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-              aria-label="Previous destinations"
-            >
-              <svg className="w-4 h-4 md:w-5 md:h-5 text-lake-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={prev}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-[#163822]/30 bg-white text-[#163822] transition-colors [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:bg-[#163822] [@media(hover:hover)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  aria-label="Previous destinations"
+                >
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.75} d="M15 5l-7 7 7 7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={next}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-[#163822]/30 bg-white text-[#163822] transition-colors [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:bg-[#163822] [@media(hover:hover)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  aria-label="Next destinations"
+                >
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.75} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
 
-            {/* Right arrow */}
-            <button
-              onClick={next}
-              className="absolute -right-2 md:-right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-12 md:h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-lake-paper hover:shadow-xl transition-all duration-200 border border-lake-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-              aria-label="Next destinations"
-            >
-              <svg className="w-4 h-4 md:w-5 md:h-5 text-lake-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-
-            {/* Sliding track */}
+            {/* Sliding track (20px architectural grid gap) */}
             <div
               className="overflow-hidden"
               onTouchStart={onTouchStart}
@@ -1765,58 +1828,67 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               onTouchEnd={onTouchEnd}
             >
               <div
-                className="flex gap-8"
+                className="flex items-stretch gap-5"
                 style={{
-                  transform: `translateX(calc(-${currentIndex} * (100% / ${cardsPerView} + ${32 / cardsPerView}px) + ${dragOffset}px))`,
+                  transform: `translateX(calc(-${currentIndex} * (100% / ${cardsPerView} + ${20 / cardsPerView}px) + ${dragOffset}px))`,
                   transition: isDragging ? 'none' : 'transform 500ms cubic-bezier(0.4, 0, 0.2, 1)',
                 }}
               >
                 {featuredLocations.map((location) => (
                   <button
                     key={location.name}
+                    type="button"
                     onClick={() => setSelectedLocation(location)}
-                    className="location-card group text-left cursor-pointer flex-shrink-0 border border-lake-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                    style={{ width: `calc((100% - ${(cardsPerView - 1) * 32}px) / ${cardsPerView})` }}
+                    className="group flex flex-shrink-0 cursor-pointer flex-col rounded-none border border-[#d7ddd9] bg-white text-left transition-colors duration-200 [@media(hover:hover)]:hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                    style={{ width: `calc((100% - ${(cardsPerView - 1) * 20}px) / ${cardsPerView})` }}
                   >
-                    <div className="location-card-image">
+                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-none bg-[#e8ece9]">
                       <Image
                         src={location.image}
                         alt={location.name}
                         fill
                         loading="eager"
-                        sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        sizes="(min-width: 1024px) 420px, (min-width: 768px) 48vw, 94vw"
+                        className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                       />
-                      <div className="location-card-overlay" />
-                      <div className="absolute bottom-4 left-4 right-4">
-                        <span className="inline-block px-3 py-1 bg-white/90 text-lake-ink text-xs font-semibold rounded-full mb-2">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                      <div className="absolute bottom-3 left-3 right-3">
+                        <span className="inline-block rounded-none bg-white/95 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#163822]">
                           {location.tagline}
                         </span>
                       </div>
                     </div>
-                    <div className="p-6">
-                      <div className="flex flex-wrap gap-2 mb-3">
+                    <div className="flex min-w-0 flex-1 flex-col p-6">
+                      <div className="mb-2.5 flex flex-wrap gap-x-2 gap-y-1">
                         {location.features.slice(0, 4).map((feature) => (
-                          <span key={feature} className="text-xs text-lake-mute">
+                          <span key={feature} className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#5a625b]">
                             {feature} •
                           </span>
                         ))}
                       </div>
-                      <h3 className="font-lake-serif text-xl text-lake-ink mb-2 group-hover:text-lake-spruce transition-colors">
+                      <h3 className="mb-2 font-lake-serif text-[22px] font-medium leading-[1.3] text-[#163822] transition-colors [@media(hover:hover)]:group-hover:text-[#0f2918] md:text-[26px] md:leading-[34px]">
                         {location.name}
                       </h3>
-                      <p className="text-lake-mute text-sm italic mb-3">{location.description}</p>
-                      <div className="flex items-center text-sm text-lake-mute mb-4">
-                        <svg className="w-4 h-4 mr-1 text-red-500" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                      <p className="mb-3 text-[15px] leading-[24px] text-[#323234]">
+                        {location.description}
+                      </p>
+                      <div className="mb-5 flex items-center gap-1.5 text-[13px] font-medium text-[#5a625b]">
+                        <svg className="h-4 w-4 shrink-0 text-[#163822]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1113 0c0 5.4-6.5 11-6.5 11z" />
+                          <circle cx="12" cy="10" r="2.25" />
                         </svg>
                         {location.location}
                       </div>
-                      <div className="flex justify-between gap-3 text-sm border-t border-lake-line pt-4">
-                        {Object.entries(location.stats).map(([key, value]) => (
-                          <div key={key} className="flex flex-col">
-                            <span className="font-semibold text-lake-spruce">{value}</span>
-                            <span className="text-lake-mute capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
+                      <div className="mt-auto grid grid-cols-3 gap-3 border-t border-[#d7ddd9] pt-4 text-sm">
+                        {Object.entries(location.stats).map(([key, value], statIdx) => (
+                          <div
+                            key={key}
+                            className={`flex flex-col ${statIdx > 0 ? 'border-l border-[#d7ddd9] pl-3' : ''}`}
+                          >
+                            <span className="font-semibold leading-tight text-[#163822]">{value}</span>
+                            <span className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[#5a625b]">
+                              {key.replace(/([A-Z])/g, ' $1')}
+                            </span>
                           </div>
                         ))}
                       </div>
@@ -1825,59 +1897,250 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 ))}
               </div>
             </div>
-          </div>
 
-          {/* Page dots — 44px-tall, 18px-wide hit areas that sit side by side (12 dots
-              won't fit at 390px any wider). Never overlap them: the next button paints
-              on top and takes the click meant for this dot. */}
-          <div className="flex justify-center mt-8">
-            {Array.from({ length: totalDots }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goTo(i * cardsPerView)}
-                className="group/dot flex h-11 w-[18px] items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                aria-label={`Show slide ${i + 1} of ${totalDots}`}
-                aria-current={i === activeDot ? 'true' : undefined}
+            {/* Pagination bars — 44px-tall hit areas */}
+            <div className="mt-6 flex items-center justify-center">
+              {Array.from({ length: totalDots }).map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => goTo(i * cardsPerView)}
+                  className="group/dot flex h-11 w-[24px] items-center justify-center rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  aria-label={`Show slide ${i + 1} of ${totalDots}`}
+                  aria-current={i === activeDot ? 'true' : undefined}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`block h-[3px] shrink-0 rounded-none transition-all duration-300 ${
+                      i === activeDot
+                        ? 'w-4 bg-[#163822]'
+                        : 'w-2 bg-[#cbd5d1] [@media(hover:hover)]:group-hover/dot:bg-[#163822]/60'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+
+            {/* Architectural action strip */}
+            <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-[#d7ddd9] pt-7">
+              <a
+                href="/experiences"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-none bg-[#163822] px-7 text-[14px] font-semibold uppercase tracking-[0.1em] text-white transition-colors [@media(hover:hover)]:hover:bg-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
               >
-                <span
-                  aria-hidden="true"
-                  className={`block h-2.5 shrink-0 rounded-full transition-all duration-300 ${
-                    i === activeDot ? 'bg-lake-spruce w-6' : 'bg-lake-line w-2.5 group-hover/dot:bg-lake-moss'
-                  }`}
-                />
-              </button>
-            ))}
+                Book Your Stay
+              </a>
+              <a
+                href="tel:+12073077903"
+                className="group inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+              >
+                <span className="border-b-2 border-[#163822] pb-1 transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
+                  Call us
+                </span>
+              </a>
+            </div>
           </div>
+        </section>
+      ) : (
+        <section className={`section ${bandPaper}`}>
+          <div className="container-custom px-6">
+            <div className="text-center mb-16">
+              <Eyebrow label="Featured Destinations" rule className="mb-4 flex flex-col items-center" />
+              <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">
+                Discover Our <span className="italic">Recreation Areas</span>
+              </h2>
+              <p className="subheadline max-w-2xl mx-auto">
+                Each location offers unique experiences, from lakeside camping to mountain adventures. Plan a stay at{' '}
+                <Link href="/long-lake-outdoor-center" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
+                  Long Lake Outdoor Center
+                </Link>{' '}
+                or{' '}
+                <Link href="/chief-noonday-outdoor-center" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
+                  Chief Noonday Outdoor Center
+                </Link>
+                , browse the full{' '}
+                <Link href="/experiences" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">
+                  experiences directory
+                </Link>
+                , and <Link href="/leave-a-review" className="text-lake-spruce underline hover:text-lake-spruce-dark transition-colors">leave a review</Link> after your visit.
+              </p>
+            </div>
 
-          <SectionActions
-            className="mt-12"
-            align="center"
-            primary={{ label: 'Book Your Stay', url: '/experiences', kind: 'booking' }}
-            secondary={[{ label: 'Call us', url: 'tel:+12073077903', kind: 'external' }]}
-          />
-        </div>
-      </section>
+            {/* Carousel with arrows */}
+            <div className="relative group/carousel">
+              {/* Left arrow */}
+              <button
+                onClick={prev}
+                className="absolute -left-2 md:-left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-12 md:h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-lake-paper hover:shadow-xl transition-all duration-200 border border-lake-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                aria-label="Previous destinations"
+              >
+                <svg className="w-4 h-4 md:w-5 md:h-5 text-lake-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              {/* Right arrow */}
+              <button
+                onClick={next}
+                className="absolute -right-2 md:-right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-12 md:h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-lake-paper hover:shadow-xl transition-all duration-200 border border-lake-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                aria-label="Next destinations"
+              >
+                <svg className="w-4 h-4 md:w-5 md:h-5 text-lake-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              {/* Sliding track */}
+              <div
+                className="overflow-hidden"
+                onTouchStart={onTouchStart}
+                onTouchMove={onTouchMove}
+                onTouchEnd={onTouchEnd}
+              >
+                <div
+                  className="flex gap-8"
+                  style={{
+                    transform: `translateX(calc(-${currentIndex} * (100% / ${cardsPerView} + ${32 / cardsPerView}px) + ${dragOffset}px))`,
+                    transition: isDragging ? 'none' : 'transform 500ms cubic-bezier(0.4, 0, 0.2, 1)',
+                  }}
+                >
+                  {featuredLocations.map((location) => (
+                    <button
+                      key={location.name}
+                      onClick={() => setSelectedLocation(location)}
+                      className="location-card group text-left cursor-pointer flex-shrink-0 border border-lake-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                      style={{ width: `calc((100% - ${(cardsPerView - 1) * 32}px) / ${cardsPerView})` }}
+                    >
+                      <div className="location-card-image">
+                        <Image
+                          src={location.image}
+                          alt={location.name}
+                          fill
+                          loading="eager"
+                          sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <div className="location-card-overlay" />
+                        <div className="absolute bottom-4 left-4 right-4">
+                          <span className="inline-block px-3 py-1 bg-white/90 text-lake-ink text-xs font-semibold rounded-full mb-2">
+                            {location.tagline}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="p-6">
+                        <div className="flex flex-wrap gap-2 mb-3">
+                          {location.features.slice(0, 4).map((feature) => (
+                            <span key={feature} className="text-xs text-lake-mute">
+                              {feature} •
+                            </span>
+                          ))}
+                        </div>
+                        <h3 className="font-lake-serif text-xl text-lake-ink mb-2 group-hover:text-lake-spruce transition-colors">
+                          {location.name}
+                        </h3>
+                        <p className="text-lake-mute text-sm italic mb-3">{location.description}</p>
+                        <div className="flex items-center text-sm text-lake-mute mb-4">
+                          <svg className="w-4 h-4 mr-1 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                          </svg>
+                          {location.location}
+                        </div>
+                        <div className="flex justify-between gap-3 text-sm border-t border-lake-line pt-4">
+                          {Object.entries(location.stats).map(([key, value]) => (
+                            <div key={key} className="flex flex-col">
+                              <span className="font-semibold text-lake-spruce">{value}</span>
+                              <span className="text-lake-mute capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Page dots — 44px-tall, 18px-wide hit areas that sit side by side (12 dots
+                won't fit at 390px any wider). Never overlap them: the next button paints
+                on top and takes the click meant for this dot. */}
+            <div className="flex justify-center mt-8">
+              {Array.from({ length: totalDots }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => goTo(i * cardsPerView)}
+                  className="group/dot flex h-11 w-[18px] items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                  aria-label={`Show slide ${i + 1} of ${totalDots}`}
+                  aria-current={i === activeDot ? 'true' : undefined}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`block h-2.5 shrink-0 rounded-full transition-all duration-300 ${
+                      i === activeDot ? 'bg-lake-spruce w-6' : 'bg-lake-line w-2.5 group-hover/dot:bg-lake-moss'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+
+            <SectionActions
+              className="mt-12"
+              align="center"
+              primary={{ label: 'Book Your Stay', url: '/experiences', kind: 'booking' }}
+              secondary={[{ label: 'Call us', url: 'tel:+12073077903', kind: 'external' }]}
+            />
+          </div>
+        </section>
+      )}
 
       {/* Map */}
       {/* Tour hooks (AssistantPanel.tsx expandMap/closeTourMap): keep the id
           on this <section>, plus a `.text-center` and `.container-custom`
           descendant, exactly as the selectors expect. */}
-      <section id="property-map-section" className="relative z-10 py-16 bg-white">
-        <div className="container-custom px-6">
-          <div className="text-center mb-10">
-            <Eyebrow label="Our Locations" rule className="mb-4 flex flex-col items-center" />
-            <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">
-              Find Us Across <span className="italic">America</span>
-            </h2>
-            <p className="subheadline max-w-2xl mx-auto">
-              Click a pin to explore our recreation areas
-            </p>
+      {v2 ? (
+        <section
+          id="property-map-section"
+          data-ba-v2-section="property-map"
+          className="relative z-10 border-b border-[#d7ddd9] bg-white py-16 md:py-20"
+        >
+          <div className="container-custom [&.container-custom]:max-w-[1290px] px-6">
+            <div className="text-center mb-10">
+              <div className="max-w-3xl text-left">
+                <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+                  Our Locations
+                </p>
+                <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.015em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+                  Find Us Across America
+                </h2>
+                <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
+                  Click a pin to explore our recreation areas
+                </p>
+              </div>
+            </div>
+            <div
+              id="property-map-container"
+              className="h-[500px] overflow-hidden rounded-none border border-[#d7ddd9] border-t-2 border-t-[#163822] bg-[#f5f6f5] transition-all duration-700 [&_.leaflet-container]:!rounded-none [&_.leaflet-container]:!shadow-none"
+            >
+              <PropertyMap />
+            </div>
           </div>
-          <div id="property-map-container" className="h-[500px] transition-all duration-700">
-            <PropertyMap />
+        </section>
+      ) : (
+        <section id="property-map-section" className="relative z-10 py-16 bg-white">
+          <div className="container-custom px-6">
+            <div className="text-center mb-10">
+              <Eyebrow label="Our Locations" rule className="mb-4 flex flex-col items-center" />
+              <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">
+                Find Us Across <span className="italic">America</span>
+              </h2>
+              <p className="subheadline max-w-2xl mx-auto">
+                Click a pin to explore our recreation areas
+              </p>
+            </div>
+            <div id="property-map-container" className="h-[500px] transition-all duration-700">
+              <PropertyMap />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Experience Categories */}
       <section className={`section ${bandTint}`}>
