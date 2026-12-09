@@ -230,7 +230,7 @@ export default function FareHarborModal() {
 
     const safetyTimer = window.setTimeout(() => {
       setLoaded(true)
-    }, 12000)
+    }, 3500)
 
     document.addEventListener('keydown', handleKeyDown)
     return () => {

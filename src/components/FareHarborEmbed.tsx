@@ -71,7 +71,7 @@ export default function FareHarborEmbed({
     if (!inView || !activeTab || loadedUrl === activeTab.url) return
     const timer = window.setTimeout(() => {
       setLoadedUrl(activeTab.url)
-    }, 12000)
+    }, 2600)
     return () => window.clearTimeout(timer)
   }, [inView, activeTab, loadedUrl])
 
