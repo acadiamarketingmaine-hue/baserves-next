@@ -43,15 +43,15 @@ const MANAGED = [
 
 /** The accent for the booking CTA (BA's existing gold, ink text on it is 6.6:1). */
 const accentBlock =
-  'bg-[#c9a227] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]'
+  'bg-[#c9a227] text-[#121a15] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
 
 type DesktopMenu = 'services' | 'locations' | 'book' | null
 
 const navLink =
-  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent px-2 text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#c9a227] xl:px-2.5 xl:text-[14px] 2xl:text-[15px]'
+  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent px-2 text-[12.5px] font-semibold uppercase leading-none tracking-[0.04em] text-[#1c2520] transition-colors hover:border-[#163822] hover:text-[#163822] focus-visible:border-[#163822] focus-visible:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#163822] xl:px-2.5 xl:text-[14px] 2xl:text-[15px]'
 
 const navLinkActive = (isHighlighted: boolean) =>
-  isHighlighted ? `${navLink} !border-[#c9a227] !text-[#e0be4c]` : navLink
+  isHighlighted ? `${navLink} !border-[#163822] !text-[#163822]` : navLink
 
 /** Full-width dark translucent mega-bar docked flush beneath the 96px header; stays out of tab/pointer order while closed. */
 const megaBarClasses = (isOpen: boolean) =>
@@ -259,11 +259,15 @@ function CorporateParentHeader({
   ]
 
   return (
-    <header data-ba-parent-header="" className="fixed inset-x-0 top-0 z-50 bg-lake-ink text-white shadow-[0_1px_0_rgba(255,255,255,0.1)]">
-      <div className="relative flex h-[72px] items-stretch lg:h-[96px]">
-        {/* Wordmark, top left — pure white directly on dark bar, no white box or halo */}
-        <Link href="/" aria-label="BA Services home" className="my-auto flex shrink-0 items-center py-1 pl-4 pr-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:pl-6 xl:pl-10 min-[1400px]:pl-14 2xl:pl-20">
-          <Image src={COLLECTION_LOGO.src} alt="BA Services" width={180} height={60} className="h-[40px] w-auto mix-blend-screen [filter:invert(1)_grayscale(1)_brightness(2.4)] lg:h-[44px] xl:h-[50px] min-[1400px]:h-[54px]" priority />
+    <header
+      data-ba-parent-header=""
+      data-ba-corporate-header="1"
+      className="fixed inset-x-0 top-0 z-50 bg-white text-[#1c2520] shadow-[0_1px_0_rgba(22,56,34,0.10),0_4px_18px_rgba(16,28,20,0.06)]"
+    >
+      <div className="relative z-10 flex h-[72px] items-stretch lg:h-[96px]">
+        {/* Original full-color BA Services logo on crisp white header */}
+        <Link href="/" aria-label="BA Services home" className="my-auto flex shrink-0 items-center py-1 pl-4 pr-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:pl-6 xl:pl-10 min-[1400px]:pl-14 2xl:pl-20">
+          <Image src={COLLECTION_LOGO.src} alt="BA Services" width={180} height={60} className="h-[42px] w-auto lg:h-[48px] xl:h-[52px] min-[1400px]:h-[56px]" priority />
         </Link>
 
         {/* Primary uppercase nav — full 96px hit height, 4px gold bottom border on hover/focus/open, zero pipes or chevrons */}
@@ -306,7 +310,7 @@ function CorporateParentHeader({
               >
                 Services
               </Link>
-              <div className={megaBarClasses(openMenu === 'services')}>
+              <div data-ba-dark-panel="1" className={megaBarClasses(openMenu === 'services')}>
                 <div className="mx-auto max-w-[1320px] px-6 py-8 xl:px-8">
                   <div className="grid grid-cols-4 gap-6 xl:gap-8">
                     <div>
@@ -417,7 +421,7 @@ function CorporateParentHeader({
               >
                 Locations
               </Link>
-              <div className={megaBarClasses(openMenu === 'locations')}>
+              <div data-ba-dark-panel="1" className={megaBarClasses(openMenu === 'locations')}>
                 <div className="mx-auto max-w-[1320px] px-6 py-8 xl:px-8">
                   <div className="grid max-h-[calc(100vh-12rem)] grid-cols-4 gap-6 overflow-y-auto xl:gap-8">
                     {locationColumns.map((column, ci) => (
@@ -515,7 +519,7 @@ function CorporateParentHeader({
         {/* Right side: Listen, Search, Log In, refined vertically centered Book CTA */}
         <div className="ml-auto flex shrink-0 items-stretch gap-1 pr-2 lg:ml-0 lg:gap-2 lg:pr-6 xl:pr-10 min-[1400px]:pr-12">
           <div className="flex items-center gap-0.5 lg:gap-1">
-            <ReaderButton compact className="!text-white hover:!text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]" />
+            <ReaderButton compact className="!text-[#1c2520] hover:!text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]" />
             <button
               type="button"
               aria-label="Search"
@@ -523,7 +527,7 @@ function CorporateParentHeader({
                 setOpenMenu(null)
                 setSearchOpen(true)
               }}
-              className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+              className="inline-flex h-[44px] w-[44px] items-center justify-center text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
             >
               <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
@@ -533,7 +537,7 @@ function CorporateParentHeader({
               href={ctaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:inline-flex xl:px-3 xl:text-[14px]"
+              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[12.5px] font-semibold uppercase leading-none tracking-[0.04em] text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:inline-flex xl:px-3 xl:text-[14px]"
             >
               {ctaLabel}
             </a>
@@ -564,6 +568,7 @@ function CorporateParentHeader({
               <span className="hidden xl:inline">Book Your Adventure</span>
             </Link>
             <div
+              data-ba-dark-panel="1"
               className={`absolute right-0 top-full z-50 hidden transition-opacity duration-150 lg:block ${
                 openMenu === 'book' ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
               }`}
@@ -601,7 +606,7 @@ function CorporateParentHeader({
             type="button"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center self-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:hidden"
+            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center self-center text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:hidden"
           >
             <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
             {menuOpen ? (
@@ -618,7 +623,7 @@ function CorporateParentHeader({
         </div>
       </div>
 
-      {/* Full-screen dark mobile navigation overlay (Delaware North pattern) */}
+      {/* Full-screen mobile navigation overlay with crisp white original-logo top bar */}
       <div
         ref={drawerRef}
         role="dialog"
@@ -626,25 +631,26 @@ function CorporateParentHeader({
         aria-label="Mobile menu"
         aria-hidden={!menuOpen}
         data-ba-menu-open={menuOpen ? 'true' : undefined}
+        data-ba-dark-panel="1"
         {...((!menuOpen ? { inert: '' } : {}) as Record<string, unknown>)}
         className={`fixed inset-0 z-[70] flex flex-col bg-[#0d1310] text-white transition-opacity duration-200 lg:hidden ${
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        {/* Top row: transparent white logo left, thin large close button right */}
-        <div className="flex h-[72px] shrink-0 items-center justify-between px-5">
+        {/* Top row: crisp white header strip with original full-color BA Services logo */}
+        <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-[#e3e8e5] bg-white px-5 text-[#1c2520]">
           <Link
             href="/"
             aria-label="BA Services home"
             onClick={() => setMenuOpen(false)}
-            className="flex min-h-[44px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+            className="flex min-h-[44px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
           >
             <Image
               src={COLLECTION_LOGO.src}
               alt="BA Services"
               width={180}
               height={60}
-              className="h-[40px] w-auto mix-blend-screen [filter:invert(1)_grayscale(1)_brightness(2.4)]"
+              className="h-[40px] w-auto"
             />
           </Link>
           <button
@@ -652,7 +658,7 @@ function CorporateParentHeader({
             type="button"
             onClick={closeMenu}
             aria-label="Close menu"
-            className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center text-[#1c2520] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
           >
             <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
               <path d="M6 6l16 16M22 6L6 22" />

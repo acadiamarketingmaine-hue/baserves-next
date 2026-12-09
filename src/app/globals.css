@@ -713,6 +713,14 @@ html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-b
 html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header]::before {
   opacity: 1;
 }
+/* Corporate ParentHeader is crisp solid white with original full-color BA logo
+   at y=0 and on scroll (keeps header-check ::before scrim contract intact). */
+html[data-ba-v2="1"] [data-ba-parent-header][data-ba-corporate-header="1"]::before {
+  background-color: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 rgba(22, 56, 34, 0.1), 0 4px 18px rgba(16, 28, 20, 0.06);
+}
 @media (prefers-reduced-motion: reduce) {
   html[data-ba-v2="1"] [data-ba-parent-header],
   html[data-ba-v2="1"] [data-ba-parent-header]::before {
@@ -5218,7 +5226,8 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main form :is(
   outline-offset: 2px;
 }
 html[data-ba-v2="1"] :is(
-  [data-ba-parent-header],
+  [data-ba-parent-header]:not([data-ba-corporate-header="1"]),
+  [data-ba-dark-panel="1"],
   [data-ba-parent-footer],
   [data-lk-hero-section],
   [data-ba-hero],
@@ -5255,6 +5264,10 @@ html[data-ba-v2="1"] [data-pdf-modal] > div > div:first-child :where(a, button):
    with horizontal padding clear of the label text. */
 html[data-ba-v2="1"] [data-ba-parent-header] nav[aria-label="Main"] > ul > li > a:focus-visible {
   outline: 2px solid #c9a227;
+  outline-offset: -3px;
+}
+html[data-ba-v2="1"] [data-ba-parent-header][data-ba-corporate-header="1"] nav[aria-label="Main"] > ul > li > a:focus-visible {
+  outline: 2px solid #163822;
   outline-offset: -3px;
 }
 /* Light islands inside dark containers restore forest-green focus contrast. */
