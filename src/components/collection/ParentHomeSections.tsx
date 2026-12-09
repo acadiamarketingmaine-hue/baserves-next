@@ -149,7 +149,7 @@ export function PropertySpotlights() {
           <div className="flex flex-wrap items-baseline gap-x-7 gap-y-1">
             <h2
               id="ba-v2-properties"
-              className="font-lake-serif text-[36px] font-light leading-[40px] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-[40px] sm:leading-[44px] md:text-[45px] md:leading-[50px]"
+              className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] md:text-[45px] md:leading-[50px]"
             >
               Our Properties
             </h2>
@@ -436,7 +436,7 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
     <section
       data-ba-v2-section="updates"
       aria-labelledby="social-feed-heading"
-      className="border-t border-[#d7ddd9] bg-white py-16 md:py-20"
+      className="border-t border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
     >
       <div className="mx-auto max-w-[1290px] px-6">
         <div className="mb-9 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-10">
@@ -446,7 +446,7 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
             </p>
             <h2
               id="social-feed-heading"
-              className="font-lake-serif text-[36px] font-light leading-[40px] tracking-[-0.02em] text-[#163822] sm:text-[40px] sm:leading-[44px] md:text-[45px] md:leading-[50px]"
+              className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
             >
               Updates From Our Parks &amp; Campgrounds
             </h2>
@@ -472,89 +472,109 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
-          {posts.map((post) => (
-            <article
-              key={post.id}
-              className="group flex flex-col rounded-none bg-white transition-transform duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              <a
-                href={post.permalink}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View post from ${post.accountName}`}
-                className="block aspect-[4/3] w-full overflow-hidden rounded-none border border-[#d7ddd9] bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {posts.map((post) => {
+            const isLetterboxedLogoPost = post.image.includes('post-4')
+            const heroSrc = isLetterboxedLogoPost ? '/images/canal-bridge/beach-1.jpg' : post.image
+            const heroWidth = isLetterboxedLogoPost ? 2048 : post.width
+            const heroHeight = isLetterboxedLogoPost ? 1365 : post.height
+            return (
+              <article
+                key={post.id}
+                className="group flex flex-col rounded-none border border-[#d7ddd9] bg-white transition-transform duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <img
-                  src={post.image}
-                  alt={post.accountName}
-                  width={post.width}
-                  height={post.height}
-                  loading="eager"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-              </a>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[13px] leading-[18px] text-[#4a544e]">
-                {post.timestamp && (
-                  <time dateTime={post.timestamp} className="font-medium tabular-nums tracking-[0.02em] text-[#4a544e]">
-                    {formatUpdateDate(post.timestamp)}
-                  </time>
-                )}
-                <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#163822]">
-                  <SocialPlatformIcon platform={post.platform} />
-                  <span>{post.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>
-                </span>
-              </div>
-
-              <h3 className="mt-2.5 font-lake-serif text-[19px] font-medium leading-[26px] tracking-[-0.01em] text-[#163822] xl:text-[21px] xl:leading-[28px]">
                 <a
                   href={post.permalink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  aria-label={`View post from ${post.accountName}`}
+                  className="block aspect-[4/3] w-full overflow-hidden rounded-none border-b border-[#d7ddd9] bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                 >
-                  {post.accountName}
-                  <span className="sr-only"> update</span>
+                  <img
+                    src={heroSrc}
+                    alt={post.accountName}
+                    width={heroWidth}
+                    height={heroHeight}
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
                 </a>
-              </h3>
 
-              <p className="mt-2.5 flex-1 text-[15px] leading-[24px] text-[#323234] line-clamp-3">
-                {post.caption}
-              </p>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] leading-[18px] text-[#4a544e]">
+                    {post.timestamp && (
+                      <time dateTime={post.timestamp} className="font-medium tabular-nums tracking-[0.02em] text-[#4a544e]">
+                        {formatUpdateDate(post.timestamp)}
+                      </time>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#163822]">
+                      {isLetterboxedLogoPost && (
+                        <img
+                          src={post.image}
+                          alt=""
+                          aria-hidden="true"
+                          width={18}
+                          height={18}
+                          loading="eager"
+                          decoding="async"
+                          className="h-[18px] w-[18px] shrink-0 rounded-none border border-[#d7ddd9] bg-white object-cover object-bottom"
+                        />
+                      )}
+                      <SocialPlatformIcon platform={post.platform} />
+                      <span>{post.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>
+                    </span>
+                  </div>
 
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#d7ddd9] pt-2.5">
-                <a
-                  href={post.permalink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/link inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium leading-[24px] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
-                >
-                  <span className="inline-flex items-center gap-1.5 border-b border-[#163822] pb-0.5 leading-snug transition-colors [@media(hover:hover)]:group-hover/link:border-[#0f2918]">
-                    View Post
-                    <svg
-                      className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover/link:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover/link:translate-x-0"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      aria-hidden="true"
+                  <h3 className="mt-2.5 font-lake-serif text-[19px] font-medium leading-[26px] tracking-[-0.01em] text-[#163822] xl:text-[21px] xl:leading-[28px]">
+                    <a
+                      href={post.permalink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </a>
-                <a
-                  href={post.profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-medium uppercase tracking-[0.08em] text-[#4a544e] transition-colors [@media(hover:hover)]:hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
-                >
-                  Follow
-                </a>
-              </div>
-            </article>
-          ))}
+                      {post.accountName}
+                      <span className="sr-only"> update</span>
+                    </a>
+                  </h3>
+
+                  <p className="mt-2.5 flex-1 text-[15px] leading-[24px] text-[#323234] line-clamp-3">
+                    {post.caption}
+                  </p>
+
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#d7ddd9] pt-2.5">
+                    <a
+                      href={post.permalink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/link inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium leading-[24px] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                    >
+                      <span className="inline-flex items-center gap-1.5 border-b border-[#163822] pb-0.5 leading-snug transition-colors [@media(hover:hover)]:group-hover/link:border-[#0f2918]">
+                        View Post
+                        <svg
+                          className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 [@media(hover:hover)]:group-hover/link:translate-x-[5px] motion-reduce:transition-none motion-reduce:group-hover/link:translate-x-0"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                    </a>
+                    <a
+                      href={post.profileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-medium uppercase tracking-[0.08em] text-[#4a544e] transition-colors [@media(hover:hover)]:hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                    >
+                      Follow
+                    </a>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
@@ -622,7 +642,7 @@ export function UnifiedClosingBanner() {
         <div className="max-w-[720px]">
           <h2
             id="ba-v2-closing-heading"
-            className="font-lake-serif text-[36px] font-light leading-[40px] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] sm:text-[40px] sm:leading-[44px] lg:text-[45px] lg:leading-[50px]"
+            className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] md:text-[45px] md:leading-[50px]"
           >
             Ready for Your Next Adventure?
           </h2>

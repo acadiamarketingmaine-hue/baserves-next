@@ -35,7 +35,12 @@ export default function ContractPortfolio({
 
   if (v2) {
     return (
-      <section id="contract-portfolio" className="bg-white py-16 md:py-20" aria-labelledby="contract-portfolio-title">
+      <section
+        id="contract-portfolio"
+        data-ba-v2-section="contract-portfolio"
+        className="border-b border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
+        aria-labelledby="contract-portfolio-title"
+      >
         <div className="mx-auto max-w-[1290px] px-6">
           <div className="mb-10 max-w-3xl md:mb-12">
             <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
@@ -43,9 +48,9 @@ export default function ContractPortfolio({
             </p>
             <h2
               id="contract-portfolio-title"
-              className="mb-5 font-lake-serif text-[40px] font-normal leading-[1.08] text-[#163822] md:text-[45px] md:leading-[50px]"
+              className="mb-5 font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
             >
-              Public Lands &amp; Highways <span className="italic">We Manage</span>
+              Public Lands &amp; Highways We Manage
             </h2>
             <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-lake-ink md:text-[20px]">
               {portfolio.contracts} active contracts across {portfolio.states.length} states, in four kinds of

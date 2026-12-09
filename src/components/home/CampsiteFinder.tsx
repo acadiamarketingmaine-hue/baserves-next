@@ -75,7 +75,7 @@ export default function CampsiteFinder({
             </p>
             <h2
               id="plan-your-stay-title"
-              className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]"
+              className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
             >
               Find the Right Campsite
             </h2>

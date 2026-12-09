@@ -311,7 +311,7 @@ const statesData = [
   {
     name: 'Michigan',
     icon: '/images/states/michigan.png',
-    logo: '/images/states/michigan-dnr.png',
+    logo: undefined as string | undefined,
     heading: "Michigan's Ultimate Outdoor Escape",
     properties: [
       {
@@ -547,14 +547,14 @@ function PartnershipJourney() {
 
   if (v2) {
     return (
-      <section ref={sectionRef} className="bg-white py-16 md:py-20">
+      <section ref={sectionRef} data-ba-v2-section="partnership" className="bg-white py-16 md:py-20">
         <div className="mx-auto max-w-[1290px] px-6">
           {/* Header */}
           <div className="mb-10 max-w-3xl">
             <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
               Partnership Opportunities
             </p>
-            <h2 className="mb-5 font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+            <h2 className="mb-5 font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
               Your Success Is Our Mission
             </h2>
             <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-lake-ink md:text-[20px]">
@@ -965,7 +965,7 @@ function BookingWidgets() {
   return (
     <section
       data-ba-v2-section={v2 ? 'book-direct' : undefined}
-      className={v2 ? 'border-b border-lake-line bg-white py-14 md:py-20' : 'py-12 md:py-16 bg-lake-paper'}
+      className={v2 ? 'border-b border-lake-line bg-white py-16 md:py-20' : 'py-12 md:py-16 bg-lake-paper'}
     >
       <div className={v2 ? 'mx-auto max-w-[1290px] px-6' : 'max-w-[1400px] mx-auto px-5'}>
         {v2 ? (
@@ -1050,7 +1050,7 @@ function StatesGrid() {
               <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                 Browse by State
               </p>
-              <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+              <h2 className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
                 Outdoor Experiences &amp; Bookings By State
               </h2>
               <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
@@ -1435,7 +1435,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
         <section
           data-lk-hero-section=""
           data-ba-v2-section="hero"
-          className="relative flex min-h-[664px] items-center overflow-hidden bg-lake-ink md:min-h-[780px] lg:min-h-[900px]"
+          className="relative flex min-h-[680px] items-start overflow-hidden bg-lake-ink sm:items-center md:min-h-[780px] lg:min-h-[900px]"
         >
           {/* Background Video — zero play/pause buttons or native controls */}
           <div className="absolute inset-0">
@@ -1457,16 +1457,16 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
           </div>
 
           {/* Left-aligned Delaware North architectural lockup inside 1290px container */}
-          <div className="relative z-10 mx-auto w-full max-w-[1290px] px-6 pt-[96px] pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+          <div className="relative z-10 mx-auto w-full max-w-[1290px] px-6 pt-[86px] pb-[184px] sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
             <div className="max-w-[680px]">
-              <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-0.5 sm:mb-4">
-                <p className="text-[14px] font-medium uppercase leading-[18px] tracking-[0.16em] text-white/90">
+              <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-0 sm:mb-4 sm:gap-x-5">
+                <p className="text-[12.5px] font-medium uppercase leading-[18px] tracking-[0.14em] text-white/90 sm:text-[14px] sm:tracking-[0.16em]">
                   Outdoor Recreation Management
                 </p>
                 <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/35 sm:inline-block" />
                 <a
                   href="tel:+12073077903"
-                  className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-medium uppercase leading-[18px] tracking-[0.08em] text-white/95 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-[13px] font-medium uppercase leading-[18px] tracking-[0.08em] text-white/95 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px]"
                 >
                   <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -1475,18 +1475,18 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 </a>
               </div>
 
-              <h1 className="font-lake-serif text-[48px] font-light leading-[54px] tracking-[-0.02em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] sm:text-[54px] sm:leading-[58px] lg:text-[60px] lg:leading-[65px]">
+              <h1 className="font-lake-serif text-[42px] font-light leading-[46px] tracking-[-0.02em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] sm:text-[54px] sm:leading-[58px] lg:text-[60px] lg:leading-[65px]">
                 Find Your<br />
                 Adventure.
               </h1>
-              <h2 className="mt-4 max-w-[580px] font-lake-sans text-[20px] font-medium leading-[28px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] md:mt-5 md:text-[22px] md:leading-[30px]">
+              <h2 className="mt-3 max-w-[580px] font-lake-sans text-[18px] font-medium leading-[25px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:mt-4 sm:text-[20px] sm:leading-[28px] md:mt-5 md:text-[22px] md:leading-[30px]">
                 Parks and recreation areas, ready when you are.
               </h2>
-              <p className="mt-2.5 max-w-[540px] text-[16px] leading-[26px] text-white/90 md:mt-3 md:text-[18px] md:leading-[28px]">
+              <p className="mt-2 max-w-[540px] text-[15px] leading-[23px] text-white/90 sm:mt-2.5 sm:text-[16px] sm:leading-[26px] md:mt-3 md:text-[18px] md:leading-[28px]">
                 Well-kept facilities and unspoiled scenery at every managed site.
               </p>
 
-              <div className="mt-6 flex flex-col items-start gap-4 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
+              <div className="mt-5 flex flex-col items-start gap-2.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
                 <a
                   href="/experiences"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-none bg-[#c9a227] px-7 text-[14px] font-semibold uppercase tracking-[0.1em] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -1496,10 +1496,10 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </a>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-8 sm:gap-y-2">
                   <Link
                     href="/experiences"
-                    className="group inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
+                    className="group inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-medium uppercase tracking-[0.05em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
                   >
                     <span className="border-b-2 border-white/85 pb-1 transition-colors group-hover:border-[#c9a227]">
                       Explore Locations
@@ -1507,7 +1507,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   </Link>
                   <Link
                     href="/contact?topic=partnership"
-                    className="group inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
+                    className="group inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-medium uppercase tracking-[0.05em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
                   >
                     <span className="border-b-2 border-white/85 pb-1 transition-colors group-hover:border-[#c9a227]">
                       Partnership Inquiries
@@ -1620,7 +1620,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
       {/* Editorial Intro / Tagline Split + Integrated 4-Stat Strip (v2) vs Legacy Intro (v1) */}
       {v2 ? (
-        <section data-ba-v2-section="intro" className="bg-white py-14 md:py-20 lg:py-24">
+        <section data-ba-v2-section="intro" className="bg-white py-16 md:py-20 lg:py-24">
           <div className="mx-auto max-w-[1290px] px-6">
             <div className="grid grid-cols-1 items-stretch gap-10 lg:min-h-[524px] lg:grid-cols-12 lg:gap-14 xl:gap-16">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-lake-ink sm:aspect-[16/9] lg:col-span-6 lg:aspect-auto lg:min-h-[524px]">
@@ -1638,10 +1638,10 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   <p className="text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                     Who We Are
                   </p>
-                  <ListenButton className="!border-lake-line !bg-white !px-3.5 !text-[12px] !font-medium !tracking-[0.1em] !text-[#163822] hover:!border-[#163822] hover:!bg-[#163822]/5" />
+                  <ListenButton className="!min-h-[44px] !rounded-none !border-lake-line !bg-white !px-3.5 !text-[12px] !font-medium !tracking-[0.1em] !text-[#163822] hover:!border-[#163822] hover:!bg-[#163822]/5" />
                 </div>
 
-                <h2 className="font-lake-serif text-[36px] font-light leading-[40px] tracking-[-0.02em] text-[#163822] sm:text-[40px] sm:leading-[44px] lg:text-[45px] lg:leading-[50px]">
+                <h2 className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
                   {COLLECTION_TAGLINE}
                 </h2>
 
@@ -1772,7 +1772,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                   Featured Destinations
                 </p>
-                <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+                <h2 className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
                   Discover Our Recreation Areas
                 </h2>
                 <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
@@ -1860,9 +1860,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                     </div>
                     <div className="flex min-w-0 flex-1 flex-col p-6">
                       <div className="mb-2.5 flex flex-wrap gap-x-2 gap-y-1">
-                        {location.features.slice(0, 4).map((feature) => (
+                        {location.features.slice(0, 4).map((feature, idx, arr) => (
                           <span key={feature} className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#5a625b]">
-                            {feature} •
+                            {feature}{idx < arr.length - 1 ? ' •' : ''}
                           </span>
                         ))}
                       </div>
@@ -2107,7 +2107,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                   Our Locations
                 </p>
-                <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+                <h2 className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
                   Find Us Across America
                 </h2>
                 <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
@@ -2157,7 +2157,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 </p>
                 <h2
                   id="ba-v2-experiences"
-                  className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]"
+                  className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]"
                 >
                   Explore by Experience
                 </h2>
@@ -2282,13 +2282,13 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
       {/* State Department of Transportation Contracts */}
       {v2 ? (
-        <section className="border-t border-lake-line bg-white py-16 md:py-20">
+        <section data-ba-v2-section="rest-areas" className="border-b border-[#d7ddd9] bg-white py-16 md:py-20">
           <div className="mx-auto max-w-[1290px] px-6">
             <div className="mb-10 max-w-3xl">
               <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                 State Department of Transportation Contracts
               </p>
-              <h2 className="mb-5 font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+              <h2 className="mb-5 font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
                 Rest Area Management
               </h2>
               <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-lake-ink md:text-[20px]">
@@ -2299,61 +2299,83 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             <div className="grid gap-5 md:grid-cols-2">
               <Link
                 href="/services/iowa-dot"
-                className="group flex flex-col justify-between rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white p-7 transition-colors hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                className="group flex flex-col justify-between overflow-hidden rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white transition-colors hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
               >
-                <div>
-                  <div className="mb-4 flex items-center gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-lake-line bg-[#f7f5f0] text-[#163822]">
-                      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                    </div>
-                    <div>
-                      <h3 className="font-lake-serif text-[24px] font-medium leading-snug tracking-[-0.01em] text-lake-ink transition-colors group-hover:text-[#163822]">
-                        Iowa DOT
-                      </h3>
-                      <p className="text-xs font-medium uppercase tracking-[0.1em] text-lake-mute">
-                        Department of Transportation
-                      </p>
-                    </div>
-                  </div>
-                  <p className="mb-5 text-[15px] leading-relaxed text-lake-mute">
-                    Rest area facilities along the I-29 corridor near Sioux City, serving northbound and southbound travelers.
-                  </p>
+                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-lake-line bg-[#e8ece9]">
+                  <Image
+                    src="/images/iowa-dot-collage-web.jpg"
+                    alt="Lewis and Clark historical relief panels at Iowa DOT I-29 rest area facilities managed by BA Services"
+                    fill
+                    sizes="(min-width: 768px) 620px, 100vw"
+                    className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
                 </div>
-                <div className="flex flex-wrap items-center gap-4 border-t border-lake-line pt-4 text-sm text-lake-mute">
-                  <span><span className="font-semibold text-lake-ink">2</span> Rest Areas</span>
-                  <span className="text-lake-line">|</span>
-                  <span><span className="font-semibold text-lake-ink">I-29</span> Corridor</span>
+                <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
+                  <div>
+                    <div className="mb-4 flex items-center gap-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-lake-line bg-[#f5f6f5] text-[#163822]">
+                        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                      </div>
+                      <div>
+                        <h3 className="font-lake-serif text-[24px] font-medium leading-snug tracking-[-0.01em] text-lake-ink transition-colors group-hover:text-[#163822]">
+                          Iowa DOT
+                        </h3>
+                        <p className="text-xs font-medium uppercase tracking-[0.1em] text-lake-mute">
+                          Department of Transportation
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mb-5 text-[15px] leading-relaxed text-lake-mute">
+                      Rest area facilities along the I-29 corridor near Sioux City, serving northbound and southbound travelers.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4 border-t border-lake-line pt-4 text-sm text-lake-mute">
+                    <span><span className="font-semibold text-lake-ink">2</span> Rest Areas</span>
+                    <span className="text-lake-line">|</span>
+                    <span><span className="font-semibold text-lake-ink">I-29</span> Corridor</span>
+                  </div>
                 </div>
               </Link>
 
               <Link
                 href="/services/utah-dot"
-                className="group flex flex-col justify-between rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white p-7 transition-colors hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                className="group flex flex-col justify-between overflow-hidden rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white transition-colors hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
               >
-                <div>
-                  <div className="mb-4 flex items-center gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-lake-line bg-[#f7f5f0] text-[#163822]">
-                      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-                    </div>
-                    <div>
-                      <h3 className="font-lake-serif text-[24px] font-medium leading-snug tracking-[-0.01em] text-lake-ink transition-colors group-hover:text-[#163822]">
-                        Utah DOT
-                      </h3>
-                      <p className="text-xs font-medium uppercase tracking-[0.1em] text-lake-mute">
-                        Department of Transportation
-                      </p>
-                    </div>
-                  </div>
-                  <p className="mb-5 text-[15px] leading-relaxed text-lake-mute">
-                    Statewide rest area management across 28 facilities spanning I-15, I-80, I-70, and scenic byways through three regions.
-                  </p>
+                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-lake-line bg-[#e8ece9]">
+                  <Image
+                    src="/images/utah-welcome-sign-1600.jpg"
+                    alt="Welcome to Utah highway sign against red rock canyon cliffs at Utah DOT rest area managed by BA Services"
+                    fill
+                    sizes="(min-width: 768px) 620px, 100vw"
+                    className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
                 </div>
-                <div className="flex flex-wrap items-center gap-4 border-t border-lake-line pt-4 text-sm text-lake-mute">
-                  <span><span className="font-semibold text-lake-ink">28</span> Rest Areas</span>
-                  <span className="text-lake-line">|</span>
-                  <span><span className="font-semibold text-lake-ink">3</span> Regions</span>
-                  <span className="text-lake-line">|</span>
-                  <span className="font-semibold text-lake-ink">Statewide</span>
+                <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
+                  <div>
+                    <div className="mb-4 flex items-center gap-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-lake-line bg-[#f5f6f5] text-[#163822]">
+                        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                      </div>
+                      <div>
+                        <h3 className="font-lake-serif text-[24px] font-medium leading-snug tracking-[-0.01em] text-lake-ink transition-colors group-hover:text-[#163822]">
+                          Utah DOT
+                        </h3>
+                        <p className="text-xs font-medium uppercase tracking-[0.1em] text-lake-mute">
+                          Department of Transportation
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mb-5 text-[15px] leading-relaxed text-lake-mute">
+                      Statewide rest area management across 28 facilities spanning I-15, I-80, I-70, and scenic byways through three regions.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4 border-t border-lake-line pt-4 text-sm text-lake-mute">
+                    <span><span className="font-semibold text-lake-ink">28</span> Rest Areas</span>
+                    <span className="text-lake-line">|</span>
+                    <span><span className="font-semibold text-lake-ink">3</span> Regions</span>
+                    <span className="text-lake-line">|</span>
+                    <span className="font-semibold text-lake-ink">Statewide</span>
+                  </div>
                 </div>
               </Link>
             </div>
@@ -2437,7 +2459,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
       {/* Services Section */}
       {v2 ? (
-        <section className="relative overflow-hidden bg-[#163822] py-16 text-white md:py-24">
+        <section data-ba-v2-section="services" className="relative overflow-hidden bg-[#163822] py-16 text-white md:py-24">
           <div className="absolute inset-0" aria-hidden="true">
             <Image
               src="/images/long-lake/grounds.jpg"
@@ -2455,7 +2477,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <p className="mb-4 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-white/85">
                   Our Services
                 </p>
-                <h2 className="mb-6 font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-white sm:text-[40px] md:text-[45px] md:leading-[50px]">
+                <h2 className="mb-6 font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-white md:text-[45px] md:leading-[50px]">
                   Professional Recreation Area Management
                 </h2>
                 <p className="mb-8 border-l-2 border-white/60 pl-5 text-[18px] font-medium leading-[28px] text-white/90">

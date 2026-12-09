@@ -62,9 +62,9 @@ export function StateDialog({ state, onClose }: { state: StateEntry; onClose: ()
       subtitle={state.heading}
       mark={<Image src={state.icon} alt={state.name} fill sizes="56px" className="object-contain brightness-0 invert opacity-85" />}
       aside={
-        state.logo ? (
+        state.logo && state.logo !== state.icon && !state.logo.includes('michigan-dnr') ? (
           <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-white p-1.5 sm:h-16 sm:w-16">
-            <Image src={state.logo} alt={`${state.name} DNR`} width={56} height={56} className="h-full w-full object-contain" />
+            <Image src={state.logo} alt={`${state.name} mark`} width={56} height={56} className="h-full w-full object-contain" />
           </div>
         ) : null
       }

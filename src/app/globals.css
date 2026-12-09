@@ -4900,3 +4900,154 @@ html[data-ba-v2="1"] [data-ba-pricing-page] a[data-ba-pricing-other-link] {
     color: #ffffff;
   }
 }
+
+/* ==========================================================================
+   Company Home Round 1 Polish (v2 only — ?v=1 untouched)
+   1. Unified 45px/50px desktop & 40px/44px mobile H2 scale on closing banner
+   2. Eliminate duplicate top-right StickyBooking occlusion on parent home
+   3. Prevent Cookie / Reader Assist / Chat floaters from occluding hero CTAs
+   4. Architectural 0px overrides for injected Book Direct (.baserves-widget)
+   5. Architectural 0px overrides & 44x44px zoom targets on #property-map-container
+   ========================================================================== */
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-v2-section="closing"] h2.font-lake-serif {
+  font-size: 40px;
+  line-height: 44px;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside] section[data-ba-v2-section="closing"] h2.font-lake-serif {
+    font-size: 45px;
+    line-height: 50px;
+  }
+}
+
+/* ParentHeader already holds a permanent BOOK YOUR ADVENTURE CTA at top-right;
+   hide the duplicate floating .lk-sticky--top bar on the v2 home page so it
+   never covers right-column eyebrows, H2 headings, Listen buttons, or cards. */
+html[data-ba-v2="1"]:has([data-ba-v2-section="hero"]) .lk-sticky--top {
+  display: none !important;
+}
+
+/* Floating widget & Cookie Preferences coordination */
+html[data-ba-v2="1"]:has([data-pro-cookie]) [data-chat='hint'] {
+  display: none !important;
+}
+@media (max-width: 1279px) {
+  html[data-ba-v2="1"] [data-chat='hint'] {
+    display: none !important;
+  }
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] .psw-trigger-wrap {
+    bottom: max(16px, var(--ba-bookbar-lift, 0px)) !important;
+  }
+}
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] .psw-cookie {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: max(0px, var(--ba-bookbar-lift, 0px)) !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    font-size: 12px !important;
+    line-height: 1.38 !important;
+  }
+  html[data-ba-v2="1"] .psw-cookie > div {
+    gap: 8px !important;
+  }
+  html[data-ba-v2="1"] .psw-cookie > div > div:first-child strong {
+    display: inline !important;
+    margin-right: 4px !important;
+    margin-bottom: 0 !important;
+  }
+  html[data-ba-v2="1"] .psw-cookie > div > div:last-child {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  html[data-ba-v2="1"] .psw-cookie .psw-btn-primary,
+  html[data-ba-v2="1"] .psw-cookie .psw-btn-ghost {
+    min-height: 44px !important;
+    padding: 0 9px !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.05em !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Architectural 0px overrides for injected escape.baserves.com widget.js */
+html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget),
+html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) * {
+  border-radius: 0 !important;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
+}
+html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-nav-btn {
+  width: 44px !important;
+  height: 44px !important;
+  border: 1px solid #d7ddd9 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #163822 !important;
+  box-shadow: none !important;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease !important;
+}
+html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-book-btn {
+  min-height: 46px !important;
+  background: #c9a227 !important;
+  color: #1c2520 !important;
+  border: 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+  transition: background-color 160ms ease !important;
+}
+html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-dot {
+  width: 12px !important;
+  height: 3px !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-nav-btn:hover {
+    background: #163822 !important;
+    color: #ffffff !important;
+    border-color: #163822 !important;
+  }
+  html[data-ba-v2="1"] :is(#chief-noonday-widget, #long-lake-widget) .baserves-book-btn:hover {
+    background: #dcb83a !important;
+    color: #1c2520 !important;
+  }
+}
+
+/* Architectural 0px overrides & 44x44px zoom buttons on #property-map-container */
+html[data-ba-v2="1"] #property-map-container [class*="rounded-"],
+html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom,
+html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom a,
+html[data-ba-v2="1"] #property-map-container .leaflet-popup-content-wrapper,
+html[data-ba-v2="1"] #property-map-container .property-card-popup * {
+  border-radius: 0 !important;
+}
+html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom {
+  border: 1px solid #d7ddd9 !important;
+  box-shadow: none !important;
+}
+html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom a {
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 42px !important;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
+  font-weight: 500 !important;
+  color: #163822 !important;
+  background-color: #ffffff !important;
+  border-color: #d7ddd9 !important;
+}
+html[data-ba-v2="1"] #property-map-container > div > div.absolute.top-3.right-3 {
+  border: 1px solid #d7ddd9;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.98);
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] #property-map-container .leaflet-control-zoom a:hover {
+    background-color: #163822 !important;
+    color: #ffffff !important;
+  }
+}
