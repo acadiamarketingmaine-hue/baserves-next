@@ -506,6 +506,7 @@ const partnershipStats = [
 ]
 
 function PartnershipJourney() {
+  const v2 = useBaV2()
   const [isVisible, setIsVisible] = useState(false)
   const [activeStep, setActiveStep] = useState(0)
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -533,7 +534,7 @@ function PartnershipJourney() {
           return () => clearInterval(interval)
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     )
 
     if (sectionRef.current) {
@@ -542,6 +543,135 @@ function PartnershipJourney() {
 
     return () => observer.disconnect()
   }, [reducedMotion])
+
+  if (v2) {
+    return (
+      <section ref={sectionRef} className="bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-[1290px] px-6">
+          {/* Header */}
+          <div className="mb-10 max-w-3xl">
+            <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+              Partnership Opportunities
+            </p>
+            <h2 className="mb-5 font-lake-serif text-[40px] font-normal leading-[1.08] text-[#163822] md:text-[45px] md:leading-[50px]">
+              Your Success Is <span className="italic">Our Mission</span>
+            </h2>
+            <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-lake-ink md:text-[20px]">
+              We handle the complexities of recreation area management so you can focus on growth.
+              Here&apos;s how partnering with{' '}
+              <Link href="/about" className="text-[#163822] underline underline-offset-4 transition-colors hover:text-lake-ink">
+                BA Services
+              </Link>{' '}
+              transforms your operations.
+            </p>
+          </div>
+
+          {/* 4-column horizontal numbered hairline timeline (01-04) */}
+          <div className="mb-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {partnershipSteps.map((step) => (
+              <div
+                key={step.number}
+                className="flex flex-col rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white p-5"
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="font-lake-serif text-[28px] font-light leading-none text-[#163822]">
+                    {String(step.number).padStart(2, '0')}
+                  </span>
+                  <span className="text-[#163822]/80" aria-hidden="true">
+                    {step.icon}
+                  </span>
+                </div>
+                <h3 className="mb-2 font-lake-serif text-[19px] leading-snug text-lake-ink">
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-lake-mute">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Sharp 0px-radius 2-column bottom split */}
+          <div className="grid items-stretch gap-5 lg:grid-cols-12">
+            {/* Left: deep #163822 "The Numbers Speak" 2x2 stat grid */}
+            <div className="flex flex-col justify-between rounded-none bg-[#163822] p-8 text-white lg:col-span-5">
+              <div>
+                <h3 className="mb-1 font-lake-serif text-[26px] font-normal leading-tight text-white md:text-[30px]">
+                  The Numbers Speak
+                </h3>
+                <p className="mb-7 text-[15px] text-white/75">
+                  Real results from real partnerships
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/20 pt-6">
+                {partnershipStats.map((stat) => (
+                  <div key={stat.label} className="border-l-2 border-white/30 pl-4">
+                    <div className="mb-1 font-lake-serif text-[38px] font-light leading-none text-white lg:text-[44px]">
+                      {stat.display ? (
+                        <span>{stat.display}</span>
+                      ) : isVisible ? (
+                        <PartnershipCounter target={stat.number} suffix={stat.suffix} isActive={isVisible} />
+                      ) : (
+                        <span>{stat.number}{stat.suffix}</span>
+                      )}
+                    </div>
+                    <div className="text-xs font-medium uppercase tracking-[0.06em] text-white/80">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: 3 crisp 2px-left-bordered benefit rows + CTA */}
+            <div className="flex flex-col justify-between rounded-none border border-lake-line bg-white p-7 lg:col-span-7 lg:p-8">
+              <div className="space-y-5">
+                <div className="border-l-2 border-[#163822] pl-5">
+                  <h4 className="mb-1 font-lake-serif text-[19px] leading-snug text-lake-ink">
+                    Significant Cost Reduction
+                  </h4>
+                  <p className="text-[15px] leading-relaxed text-lake-mute">
+                    Our economies of scale and operational expertise translate to major savings on staffing, equipment, and supplies—without sacrificing quality.
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-[#163822] pl-5">
+                  <h4 className="mb-1 font-lake-serif text-[19px] leading-snug text-lake-ink">
+                    Complete Peace of Mind
+                  </h4>
+                  <p className="text-[15px] leading-relaxed text-lake-mute">
+                    Full liability coverage, compliance management, and trained staff mean you can rest easy knowing your recreation area is in expert hands.
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-[#163822] pl-5">
+                  <h4 className="mb-1 font-lake-serif text-[19px] leading-snug text-lake-ink">
+                    5-Star Visitor Experiences
+                  </h4>
+                  <p className="text-[15px] leading-relaxed text-lake-mute">
+                    Professional management, pristine facilities, and attentive service create memorable experiences that keep visitors coming back.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7 border-t border-lake-line pt-6">
+                <Link
+                  href="/contact?topic=partnership"
+                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-none border-b-2 border-[#163822] pb-1 text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors hover:border-lake-ink hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                >
+                  Let&apos;s Discuss Your Needs
+                  <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden bg-white">
@@ -1562,104 +1692,262 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
       <ContractPortfolio states={statesData} restAreas={restAreas} />
 
       {/* State Department of Transportation Contracts */}
-      <section className={`py-16 ${bandPaper}`}>
-        <div className="container-custom px-6">
-          <div className="text-center mb-10">
-            <Eyebrow label="State Department of Transportation Contracts" rule className="mb-4 flex flex-col items-center" />
-            <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">Rest Area Management</h2>
-            <p className="text-xl text-lake-mute max-w-3xl mx-auto">
-              We partner with state Departments of Transportation to operate and maintain rest area facilities, ensuring safe and welcoming stops for millions of travelers.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Link href="/services/iowa-dot" className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-lake-line hover:shadow-lg transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce">
-              <div className="p-8">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 bg-lake-tint rounded-xl flex items-center justify-center">
-                    <svg className="w-6 h-6 text-lake-spruce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+      {v2 ? (
+        <section className="border-t border-lake-line bg-white py-16 md:py-20">
+          <div className="mx-auto max-w-[1290px] px-6">
+            <div className="mb-10 max-w-3xl">
+              <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+                State Department of Transportation Contracts
+              </p>
+              <h2 className="mb-5 font-lake-serif text-[40px] font-normal leading-[1.08] text-[#163822] md:text-[45px] md:leading-[50px]">
+                Rest Area Management
+              </h2>
+              <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-lake-ink md:text-[20px]">
+                We partner with state Departments of Transportation to operate and maintain rest area facilities, ensuring safe and welcoming stops for millions of travelers.
+              </p>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              <Link
+                href="/services/iowa-dot"
+                className="group flex flex-col justify-between rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white p-7 transition-colors hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+              >
+                <div>
+                  <div className="mb-4 flex items-center gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-lake-line bg-[#f7f5f0] text-[#163822]">
+                      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                    </div>
+                    <div>
+                      <h3 className="font-lake-serif text-[24px] leading-snug text-lake-ink transition-colors group-hover:text-[#163822]">
+                        Iowa DOT
+                      </h3>
+                      <p className="text-xs font-medium uppercase tracking-[0.1em] text-lake-mute">
+                        Department of Transportation
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-lake-serif text-xl text-lake-ink group-hover:text-lake-spruce transition-colors">Iowa DOT</h3>
-                    <p className="text-sm text-lake-mute">Department of Transportation</p>
-                  </div>
+                  <p className="mb-5 text-[15px] leading-relaxed text-lake-mute">
+                    Rest area facilities along the I-29 corridor near Sioux City, serving northbound and southbound travelers.
+                  </p>
                 </div>
-                <p className="text-lake-mute mb-4">Rest area facilities along the I-29 corridor near Sioux City, serving northbound and southbound travelers.</p>
-                <div className="flex items-center gap-4 text-sm text-lake-mute">
-                  <span className="font-semibold text-lake-ink">2</span> Rest Areas
+                <div className="flex flex-wrap items-center gap-4 border-t border-lake-line pt-4 text-sm text-lake-mute">
+                  <span><span className="font-semibold text-lake-ink">2</span> Rest Areas</span>
                   <span className="text-lake-line">|</span>
-                  <span className="font-semibold text-lake-ink">I-29</span> Corridor
+                  <span><span className="font-semibold text-lake-ink">I-29</span> Corridor</span>
                 </div>
-              </div>
-            </Link>
-            <Link href="/services/utah-dot" className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-lake-line hover:shadow-lg transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce">
-              <div className="p-8">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 bg-lake-tint rounded-xl flex items-center justify-center">
-                    <svg className="w-6 h-6 text-lake-spruce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+              </Link>
+
+              <Link
+                href="/services/utah-dot"
+                className="group flex flex-col justify-between rounded-none border border-lake-line border-t-2 border-t-[#163822] bg-white p-7 transition-colors hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+              >
+                <div>
+                  <div className="mb-4 flex items-center gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-lake-line bg-[#f7f5f0] text-[#163822]">
+                      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                    </div>
+                    <div>
+                      <h3 className="font-lake-serif text-[24px] leading-snug text-lake-ink transition-colors group-hover:text-[#163822]">
+                        Utah DOT
+                      </h3>
+                      <p className="text-xs font-medium uppercase tracking-[0.1em] text-lake-mute">
+                        Department of Transportation
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-lake-serif text-xl text-lake-ink group-hover:text-lake-spruce transition-colors">Utah DOT</h3>
-                    <p className="text-sm text-lake-mute">Department of Transportation</p>
-                  </div>
+                  <p className="mb-5 text-[15px] leading-relaxed text-lake-mute">
+                    Statewide rest area management across 28 facilities spanning I-15, I-80, I-70, and scenic byways through three regions.
+                  </p>
                 </div>
-                <p className="text-lake-mute mb-4">Statewide rest area management across 28 facilities spanning I-15, I-80, I-70, and scenic byways through three regions.</p>
-                <div className="flex items-center gap-4 text-sm text-lake-mute">
-                  <span className="font-semibold text-lake-ink">28</span> Rest Areas
+                <div className="flex flex-wrap items-center gap-4 border-t border-lake-line pt-4 text-sm text-lake-mute">
+                  <span><span className="font-semibold text-lake-ink">28</span> Rest Areas</span>
                   <span className="text-lake-line">|</span>
-                  <span className="font-semibold text-lake-ink">3</span> Regions
+                  <span><span className="font-semibold text-lake-ink">3</span> Regions</span>
                   <span className="text-lake-line">|</span>
                   <span className="font-semibold text-lake-ink">Statewide</span>
                 </div>
-              </div>
-            </Link>
-          </div>
-          <ScopeAccordion />
-          <SectionActions
-            className="mt-10"
-            align="center"
-            primary={{ label: 'Explore our services', url: '/services', kind: 'internal' }}
-          />
-        </div>
-      </section>
+              </Link>
+            </div>
 
-      {/* Services Section */}
-      <section className="section bg-lake-spruce text-white">
-        <div className="container-custom px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <Eyebrow label="Our Services" tone="ember-light" rule className="mb-4" />
-              <h2 className="font-lake-serif headline-lg mb-6">
-                Professional Recreation Area <span className="italic">Management</span>
-              </h2>
-              <p className="text-xl text-white/70 leading-relaxed mb-8">
-                Beyond providing unforgettable outdoor experiences, we offer comprehensive management
-                services to keep recreation areas pristine and welcoming for all visitors. Our <Link href="/careers" className="text-lake-ember-light underline hover:text-white transition-colors">dedicated team</Link> makes it all possible.
-              </p>
-              <Link href="/services" className={pillLight}>
-                Learn About Our Services
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <ScopeAccordion architectural />
+
+            <div className="mt-10">
+              <Link
+                href="/services"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-none border-b-2 border-[#163822] pb-1 text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors hover:border-lake-ink hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+              >
+                Explore our services
+                <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </Link>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {services.map((service) => (
-                <div
-                  key={service.title}
-                  className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-lake-ember-light/20 text-lake-ember-light flex items-center justify-center mb-4">
-                    {service.icon}
+          </div>
+        </section>
+      ) : (
+        <section className={`py-16 ${bandPaper}`}>
+          <div className="container-custom px-6">
+            <div className="text-center mb-10">
+              <Eyebrow label="State Department of Transportation Contracts" rule className="mb-4 flex flex-col items-center" />
+              <h2 className="font-lake-serif headline-lg text-lake-ink mb-4">Rest Area Management</h2>
+              <p className="text-xl text-lake-mute max-w-3xl mx-auto">
+                We partner with state Departments of Transportation to operate and maintain rest area facilities, ensuring safe and welcoming stops for millions of travelers.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              <Link href="/services/iowa-dot" className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-lake-line hover:shadow-lg transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce">
+                <div className="p-8">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 bg-lake-tint rounded-xl flex items-center justify-center">
+                      <svg className="w-6 h-6 text-lake-spruce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                    </div>
+                    <div>
+                      <h3 className="font-lake-serif text-xl text-lake-ink group-hover:text-lake-spruce transition-colors">Iowa DOT</h3>
+                      <p className="text-sm text-lake-mute">Department of Transportation</p>
+                    </div>
                   </div>
-                  <h3 className="font-lake-serif text-[19px] text-white mb-2">{service.title}</h3>
-                  <p className="text-white/70 text-sm">{service.description}</p>
+                  <p className="text-lake-mute mb-4">Rest area facilities along the I-29 corridor near Sioux City, serving northbound and southbound travelers.</p>
+                  <div className="flex items-center gap-4 text-sm text-lake-mute">
+                    <span className="font-semibold text-lake-ink">2</span> Rest Areas
+                    <span className="text-lake-line">|</span>
+                    <span className="font-semibold text-lake-ink">I-29</span> Corridor
+                  </div>
                 </div>
-              ))}
+              </Link>
+              <Link href="/services/utah-dot" className="group bg-white rounded-2xl overflow-hidden shadow-sm border border-lake-line hover:shadow-lg transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce">
+                <div className="p-8">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 bg-lake-tint rounded-xl flex items-center justify-center">
+                      <svg className="w-6 h-6 text-lake-spruce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+                    </div>
+                    <div>
+                      <h3 className="font-lake-serif text-xl text-lake-ink group-hover:text-lake-spruce transition-colors">Utah DOT</h3>
+                      <p className="text-sm text-lake-mute">Department of Transportation</p>
+                    </div>
+                  </div>
+                  <p className="text-lake-mute mb-4">Statewide rest area management across 28 facilities spanning I-15, I-80, I-70, and scenic byways through three regions.</p>
+                  <div className="flex items-center gap-4 text-sm text-lake-mute">
+                    <span className="font-semibold text-lake-ink">28</span> Rest Areas
+                    <span className="text-lake-line">|</span>
+                    <span className="font-semibold text-lake-ink">3</span> Regions
+                    <span className="text-lake-line">|</span>
+                    <span className="font-semibold text-lake-ink">Statewide</span>
+                  </div>
+                </div>
+              </Link>
+            </div>
+            <ScopeAccordion />
+            <SectionActions
+              className="mt-10"
+              align="center"
+              primary={{ label: 'Explore our services', url: '/services', kind: 'internal' }}
+            />
+          </div>
+        </section>
+      )}
+
+      {/* Services Section */}
+      {v2 ? (
+        <section className="relative overflow-hidden bg-[#163822] py-16 text-white md:py-24">
+          <div className="absolute inset-0" aria-hidden="true">
+            <Image
+              src="/images/long-lake/grounds.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover opacity-25"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#163822]/95 via-[#163822]/85 to-[#163822]/75" />
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-[1290px] px-6">
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
+                <p className="mb-4 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-white/85">
+                  Our Services
+                </p>
+                <h2 className="mb-6 font-lake-serif text-[40px] font-normal leading-[1.08] text-white md:text-[45px] md:leading-[50px]">
+                  Professional Recreation Area <span className="italic">Management</span>
+                </h2>
+                <p className="mb-8 border-l-2 border-white/60 pl-5 text-[18px] font-medium leading-[28px] text-white/90">
+                  Beyond providing unforgettable outdoor experiences, we offer comprehensive management
+                  services to keep recreation areas pristine and welcoming for all visitors. Our{' '}
+                  <Link href="/careers" className="text-white underline underline-offset-4 transition-colors hover:text-[#dcb83a]">
+                    dedicated team
+                  </Link>{' '}
+                  makes it all possible.
+                </p>
+                <Link
+                  href="/services"
+                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-none border-b-2 border-white pb-1 text-[15px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:border-[#dcb83a] hover:text-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Learn About Our Services
+                  <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+                {services.map((service) => (
+                  <div
+                    key={service.title}
+                    className="rounded-none border border-white/20 bg-[#163822]/65 p-6 backdrop-blur-[2px] transition-colors hover:border-white/45"
+                  >
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-none border border-white/25 bg-white/10 text-white">
+                      {service.icon}
+                    </div>
+                    <h3 className="mb-2 font-lake-serif text-[20px] leading-snug text-white">
+                      {service.title}
+                    </h3>
+                    <p className="text-[15px] leading-relaxed text-white/80">
+                      {service.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className="section bg-lake-spruce text-white">
+          <div className="container-custom px-6">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <Eyebrow label="Our Services" tone="ember-light" rule className="mb-4" />
+                <h2 className="font-lake-serif headline-lg mb-6">
+                  Professional Recreation Area <span className="italic">Management</span>
+                </h2>
+                <p className="text-xl text-white/70 leading-relaxed mb-8">
+                  Beyond providing unforgettable outdoor experiences, we offer comprehensive management
+                  services to keep recreation areas pristine and welcoming for all visitors. Our <Link href="/careers" className="text-lake-ember-light underline hover:text-white transition-colors">dedicated team</Link> makes it all possible.
+                </p>
+                <Link href="/services" className={pillLight}>
+                  Learn About Our Services
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {services.map((service) => (
+                  <div
+                    key={service.title}
+                    className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-lake-ember-light/20 text-lake-ember-light flex items-center justify-center mb-4">
+                      {service.icon}
+                    </div>
+                    <h3 className="font-lake-serif text-[19px] text-white mb-2">{service.title}</h3>
+                    <p className="text-white/70 text-sm">{service.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Partnership Benefits - Animated Journey */}
       <PartnershipJourney />

@@ -2,7 +2,21 @@
 
 import ServiceAccordion from './ServiceAccordion'
 
-export default function ScopeAccordion() {
+export default function ScopeAccordion({ architectural = false }: { architectural?: boolean }) {
+  if (architectural) {
+    return (
+      <div className="mt-12 border-t border-lake-line pt-10">
+        <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h3 className="font-lake-serif text-[26px] leading-snug text-[#163822]">
+            Active Contracts &amp; Scope of Services
+          </h3>
+          <p className="text-sm text-lake-mute">Tap any contract group to explore our management portfolio</p>
+        </div>
+        <ServiceAccordion compact tone="lake" architectural />
+      </div>
+    )
+  }
+
   return (
     <div className="mt-10">
       <div className="flex items-center gap-3 mb-6">

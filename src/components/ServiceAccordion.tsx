@@ -160,16 +160,114 @@ const contractGroups: ContractGroup[] = [
 export default function ServiceAccordion({
   compact = false,
   tone = 'default',
+  architectural = false,
 }: {
   compact?: boolean
   /** 'lake' swaps the per-group colour badges for one neutral lake-tint chip
    * and swaps borders/links to the Lakeside palette. Additive only — the
    * default ('default', used on /services) renders exactly as before. */
   tone?: 'default' | 'lake'
+  /** v2 architectural hairline-ruled styling (0px radius). */
+  architectural?: boolean
 }) {
   const [openGroup, setOpenGroup] = useState<string | null>(null)
   const [openContract, setOpenContract] = useState<string | null>(null)
   const lake = tone === 'lake'
+
+  if (architectural) {
+    return (
+      <div className="border-t border-lake-line">
+        {contractGroups.map((group) => (
+          <div key={group.id} className="border-b border-lake-line bg-white">
+            {/* Group header */}
+            <button
+              onClick={() => setOpenGroup(openGroup === group.id ? null : group.id)}
+              aria-expanded={openGroup === group.id}
+              className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:bg-[#f7f5f0]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+            >
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#163822] sm:w-[175px] sm:shrink-0">
+                  {group.badge}
+                </span>
+                <span className="font-lake-serif text-[20px] leading-snug text-lake-ink">{group.label}</span>
+              </div>
+              <svg
+                className={`h-5 w-5 shrink-0 text-[#163822] transition-transform duration-300 ${openGroup === group.id ? 'rotate-180' : ''}`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            {/* Group content */}
+            <div className={`transition-all duration-500 ease-in-out ${openGroup === group.id ? 'max-h-[4000px] opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
+              <div className="pb-6 pt-1 space-y-3">
+                {group.contracts.map((contract) => (
+                  <div key={contract.name} className="border border-lake-line bg-white">
+                    {/* Contract header */}
+                    <button
+                      onClick={() => setOpenContract(openContract === contract.name ? null : contract.name)}
+                      aria-expanded={openContract === contract.name}
+                      className="flex min-h-[52px] w-full items-center justify-between gap-4 bg-[#f7f5f0]/70 px-5 py-3.5 text-left transition-colors hover:bg-[#f7f5f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                    >
+                      <div className="text-left">
+                        <div className="text-[15px] font-semibold text-lake-ink">{contract.name}</div>
+                        <div className="text-xs text-lake-mute">{contract.location} — {contract.stats}</div>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <Link
+                          href={contract.href}
+                          onClick={(e) => e.stopPropagation()}
+                          className="hidden text-xs font-semibold uppercase tracking-[0.08em] text-[#163822] hover:underline sm:block"
+                        >
+                          View Page
+                        </Link>
+                        <svg
+                          className={`h-4 w-4 text-[#163822] transition-transform duration-300 ${openContract === contract.name ? 'rotate-180' : ''}`}
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </div>
+                    </button>
+
+                    {/* Contract scope */}
+                    <div className={`transition-all duration-400 ease-in-out ${openContract === contract.name ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'} overflow-hidden`}>
+                      <div className={`grid gap-5 border-t border-lake-line p-5 ${compact ? 'grid-cols-1 sm:grid-cols-2' : 'sm:grid-cols-2'}`}>
+                        {contract.scope.map((cat) => (
+                          <div key={cat.title}>
+                            <h3 className="mb-2 text-sm font-semibold text-lake-ink">{cat.title}</h3>
+                            <ul className="space-y-1.5">
+                              {cat.items.map((item, itemIndex) => (
+                                <li key={`${cat.title}-${itemIndex}`} className="flex items-start text-xs leading-relaxed text-lake-mute">
+                                  <svg className="mr-1.5 mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#163822]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                  </svg>
+                                  {typeof item === 'string' ? item : (
+                                    <Link href={item.href} className="underline underline-offset-2 hover:text-[#163822]">
+                                      {item.text}
+                                    </Link>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-3">
