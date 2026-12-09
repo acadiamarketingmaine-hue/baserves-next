@@ -1396,7 +1396,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main form label:not(:has(input[type=
   font-weight: 500;
   color: #163822;
 }
-html[data-ba-v2="1"] [data-a11y-scale-root] main form[class*="rounded-"] {
+html[data-ba-v2="1"] [data-a11y-scale-root] main form[class*="rounded-"]:not([data-ba-v2-form]) {
   border-radius: 0;
   border-color: #d7ddd9;
 }
@@ -1617,14 +1617,15 @@ html[data-ba-v2="1"] [data-a11y-scale-root] a[data-ba-contact-routing-primary][c
 }
 
 /* /contact — Band 3: Inquiry Form & Headquarters direct channels */
-html[data-ba-v2="1"] [data-ba-contact-form-band] {
-  background-color: #f5f6f5;
+html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-form-band] {
+  background-color: #ffffff;
   border-bottom: 1px solid #d7ddd9;
 }
 html[data-ba-v2="1"] [data-ba-contact-form-inner] {
   max-width: 960px;
 }
-html[data-ba-v2="1"] [data-ba-contact-hq] {
+html[data-ba-v2="1"] [data-lakeside] div[data-ba-contact-hq],
+html[data-ba-v2="1"] [data-lakeside] div[data-ba-contact-hq].border-lake-line {
   border-top: 1px solid #1c2520;
   padding-top: 48px;
   margin-top: 64px;
@@ -1633,7 +1634,7 @@ html[data-ba-v2="1"] [data-ba-contact-hq-grid] {
   gap: 0;
   border-top: 1px solid #d7ddd9;
   border-bottom: 1px solid #d7ddd9;
-  background-color: #ffffff;
+  background-color: #f5f6f5;
 }
 html[data-ba-v2="1"] [data-ba-contact-hq-item] {
   border-radius: 0;
@@ -1680,7 +1681,7 @@ html[data-ba-v2="1"] [data-ba-contact-hq-item] a {
 /* /contact — Band 4: 2-column Delaware North editorial FAQs */
 html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-faqs],
 html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-faqs].bg-lake-tint {
-  background-color: #ffffff;
+  background-color: #f5f6f5;
 }
 html[data-ba-v2="1"] [data-ba-contact-faqs-grid] {
   gap: 32px 48px;
@@ -1796,7 +1797,8 @@ html[data-ba-v2="1"] [data-ba-careers-eeo] {
   line-height: 1.65;
   font-style: normal;
 }
-html[data-ba-v2="1"] [data-ba-careers-apply-card] {
+html[data-ba-v2="1"] [data-lakeside] div[data-ba-careers-apply-card],
+html[data-ba-v2="1"] [data-lakeside] div[data-ba-careers-apply-card].border-lake-line {
   border-radius: 0;
   background-color: #ffffff;
   border: 1px solid #d7ddd9;
@@ -1804,11 +1806,12 @@ html[data-ba-v2="1"] [data-ba-careers-apply-card] {
   padding: 24px 20px;
 }
 @media (min-width: 768px) {
-  html[data-ba-v2="1"] [data-ba-careers-apply-card] {
-    padding: 44px 48px;
+  html[data-ba-v2="1"] [data-lakeside] div[data-ba-careers-apply-card],
+  html[data-ba-v2="1"] [data-lakeside] div[data-ba-careers-apply-card].border-lake-line {
+    padding: 40px 48px 48px 48px;
   }
 }
-html[data-ba-v2="1"] [data-ba-careers-paper-box] {
+html[data-ba-v2="1"] [data-lakeside] div[data-ba-careers-paper-box] {
   border-radius: 0;
   background-color: #ffffff;
   border: 1px solid #d7ddd9;

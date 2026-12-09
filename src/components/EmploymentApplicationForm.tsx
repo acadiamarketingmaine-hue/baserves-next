@@ -243,7 +243,7 @@ export default function EmploymentApplicationForm() {
   const labelClass = v2
     ? 'block text-[13px] font-medium uppercase tracking-[0.06em] text-[#163822] mb-2'
     : 'block text-sm font-medium text-lake-ink mb-1'
-  const firstSectionClass = v2 ? 'border-t border-[#1c2520] pt-6' : ''
+  const firstSectionClass = v2 ? '!mt-0 border-t border-[#1c2520] pt-6' : ''
   const sectionClass = v2 ? 'border-t border-[#1c2520] pt-8 mt-10' : 'border-t-2 border-lake-line pt-6 mt-8'
   const sectionHeadingClass = v2
     ? 'font-lake-serif text-[24px] md:text-[28px] font-normal leading-[1.2] text-[#163822] mb-2'
@@ -280,7 +280,7 @@ export default function EmploymentApplicationForm() {
       className={v2 ? 'space-y-9' : 'space-y-8'}
     >
       {/* Honeypot: hidden from people and from screen readers; bots fill it. */}
-      <div aria-hidden="true" className="absolute left-[-9999px] top-auto w-px h-px overflow-hidden">
+      <div aria-hidden="true" className="!mt-0 absolute left-[-9999px] top-auto w-px h-px overflow-hidden">
         <label htmlFor="app-website">Website</label>
         <input id="app-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e => setHoneypot(e.target.value)} />
       </div>
