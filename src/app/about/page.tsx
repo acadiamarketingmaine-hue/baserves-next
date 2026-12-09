@@ -3,6 +3,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import VerifiedCredentialsBand from '@/components/VerifiedCredentialsBand'
 import { og } from '@/lib/seo'
 import { ORIGIN } from '@/lib/schema'
 import { PageSchema } from '@/components/SchemaMarkup'
@@ -273,6 +274,9 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        {/* Band 3b: Verified Federal & State Credentials Ledger */}
+        <VerifiedCredentialsBand id="verified-credentials" tone="white" />
 
         {/* Band 4: Local & Stewardship Proof */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>

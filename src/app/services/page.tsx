@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import ServiceAccordion from '@/components/ServiceAccordion'
+import VerifiedCredentialsBand from '@/components/VerifiedCredentialsBand'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { faq } from '@/lib/schema'
@@ -282,6 +283,9 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+
+        {/* Band 4a: Verified Federal & State Credentials Ledger */}
+        <VerifiedCredentialsBand id="verified-credentials" tone="white" />
 
         {/* Band 4b: Government & Agency Procurement FAQ */}
         <section className={`py-16 md:py-24 ${bandTint}`}>
