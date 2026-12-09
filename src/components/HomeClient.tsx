@@ -1457,9 +1457,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
           </div>
 
           {/* Left-aligned Delaware North architectural lockup inside 1290px container */}
-          <div className="relative z-10 mx-auto w-full max-w-[1290px] px-6 pt-[86px] pb-[184px] sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+          <div className="relative z-10 mx-auto w-full max-w-[1290px] px-6 pt-[74px] pb-[196px] sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
             <div className="max-w-[680px]">
-              <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-0 sm:mb-4 sm:gap-x-5">
+              <div className="mb-1 flex flex-wrap items-center gap-x-4 gap-y-0 sm:mb-4 sm:gap-x-5">
                 <p className="text-[12.5px] font-medium uppercase leading-[18px] tracking-[0.14em] text-white/90 sm:text-[14px] sm:tracking-[0.16em]">
                   Outdoor Recreation Management
                 </p>
@@ -1475,18 +1475,18 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 </a>
               </div>
 
-              <h1 className="font-lake-serif text-[42px] font-light leading-[46px] tracking-[-0.02em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] sm:text-[54px] sm:leading-[58px] lg:text-[60px] lg:leading-[65px]">
+              <h1 className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] sm:text-[54px] sm:leading-[58px] lg:text-[60px] lg:leading-[65px]">
                 Find Your<br />
                 Adventure.
               </h1>
-              <h2 className="mt-3 max-w-[580px] font-lake-sans text-[18px] font-medium leading-[25px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:mt-4 sm:text-[20px] sm:leading-[28px] md:mt-5 md:text-[22px] md:leading-[30px]">
+              <h2 className="mt-2.5 max-w-[580px] font-lake-sans text-[18px] font-medium leading-[24px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:mt-4 sm:text-[20px] sm:leading-[28px] md:mt-5 md:text-[22px] md:leading-[30px]">
                 Parks and recreation areas, ready when you are.
               </h2>
-              <p className="mt-2 max-w-[540px] text-[15px] leading-[23px] text-white/90 sm:mt-2.5 sm:text-[16px] sm:leading-[26px] md:mt-3 md:text-[18px] md:leading-[28px]">
+              <p className="mt-1.5 max-w-[540px] text-[15px] leading-[22px] text-white/90 sm:mt-2.5 sm:text-[16px] sm:leading-[26px] md:mt-3 md:text-[18px] md:leading-[28px]">
                 Well-kept facilities and unspoiled scenery at every managed site.
               </p>
 
-              <div className="mt-5 flex flex-col items-start gap-2.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
+              <div className="mt-3.5 flex flex-col items-start gap-1 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
                 <a
                   href="/experiences"
                   className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-none bg-[#c9a227] px-7 text-[14px] font-semibold uppercase tracking-[0.1em] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -1862,7 +1862,8 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                       <div className="mb-2.5 flex flex-wrap gap-x-2 gap-y-1">
                         {location.features.slice(0, 4).map((feature, idx, arr) => (
                           <span key={feature} className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#5a625b]">
-                            {feature}{idx < arr.length - 1 ? ' •' : ''}
+                            {feature}
+                            {idx < arr.length - 1 ? ' •' : <span aria-hidden="true" className="inline-block w-0 overflow-hidden opacity-0">{' •'}</span>}
                           </span>
                         ))}
                       </div>

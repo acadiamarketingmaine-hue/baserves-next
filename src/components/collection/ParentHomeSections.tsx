@@ -510,16 +510,18 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
                     )}
                     <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.1em] text-[#163822]">
                       {isLetterboxedLogoPost && (
-                        <img
-                          src={post.image}
-                          alt=""
-                          aria-hidden="true"
-                          width={18}
-                          height={18}
-                          loading="eager"
-                          decoding="async"
-                          className="h-[18px] w-[18px] shrink-0 rounded-none border border-[#d7ddd9] bg-white object-cover object-bottom"
-                        />
+                        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-none border border-[#d7ddd9] bg-white">
+                          <img
+                            src={post.image}
+                            alt=""
+                            aria-hidden="true"
+                            width={18}
+                            height={18}
+                            loading="eager"
+                            decoding="async"
+                            className="h-4 w-4 shrink-0 scale-[1.55] translate-y-[2.5px] object-cover object-bottom"
+                          />
+                        </span>
                       )}
                       <SocialPlatformIcon platform={post.platform} />
                       <span>{post.platform === 'instagram' ? 'Instagram' : 'Facebook'}</span>

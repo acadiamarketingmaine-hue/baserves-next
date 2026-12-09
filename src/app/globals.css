@@ -4909,12 +4909,12 @@ html[data-ba-v2="1"] [data-ba-pricing-page] a[data-ba-pricing-other-link] {
    4. Architectural 0px overrides for injected Book Direct (.baserves-widget)
    5. Architectural 0px overrides & 44x44px zoom targets on #property-map-container
    ========================================================================== */
-html[data-ba-v2="1"] [data-lakeside] section[data-ba-v2-section="closing"] h2.font-lake-serif {
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing][data-ba-v2-section="closing"] h2.font-lake-serif {
   font-size: 40px;
   line-height: 44px;
 }
 @media (min-width: 768px) {
-  html[data-ba-v2="1"] [data-lakeside] section[data-ba-v2-section="closing"] h2.font-lake-serif {
+  html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing][data-ba-v2-section="closing"] h2.font-lake-serif {
     font-size: 45px;
     line-height: 50px;
   }
@@ -4929,11 +4929,13 @@ html[data-ba-v2="1"]:has([data-ba-v2-section="hero"]) .lk-sticky--top {
 
 /* Floating widget & Cookie Preferences coordination */
 html[data-ba-v2="1"]:has([data-pro-cookie]) [data-chat='hint'] {
-  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 @media (max-width: 1279px) {
   html[data-ba-v2="1"] [data-chat='hint'] {
-    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 }
 @media (min-width: 768px) {
