@@ -77,6 +77,10 @@ export default function ParentFooter({
             <p className="text-[15px] font-medium uppercase tracking-[0.06em]">
               {COLLECTION_NAME} <span aria-hidden="true">|</span> <span className="normal-case tracking-normal text-white/85">{COLLECTION_TAGLINE}</span>
             </p>
+            {/* The current footer's own sentence, kept word for word. */}
+            <p className="mt-4 max-w-[640px] text-[15px] leading-[1.6] text-white/70">
+              From the rockbound coast of Maine to the salt flats of Utah, our managed sites offer well-kept facilities, unspoiled scenery, and seamless experiences for every visitor.
+            </p>
             <div className="mt-8 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
               {groups.map((g) => (
                 <div key={g.title}>
