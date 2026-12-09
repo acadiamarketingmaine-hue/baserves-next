@@ -6,6 +6,8 @@ import { A11Y_PREPAINT_SCRIPT } from '@/components/a11y'
 import ProSiteWidgets from '@/components/ProSiteWidgets'
 import PdfViewerModal from '@/components/PdfViewerModal'
 import UnifiedBookingModal from '@/components/UnifiedBookingModal'
+import SuperfusionStyles from '@/components/superfusion/SuperfusionStyles'
+import SeasonalTripPopup from '@/components/superfusion/SeasonalTripPopup'
 import Analytics from '@/components/Analytics'
 import { BA_V2_PREPAINT } from '@/lib/ba-preview-script'
 
@@ -82,6 +84,8 @@ export default function RootLayout({
             <ReaderPill />
             <PdfViewerModal />
             <UnifiedBookingModal />
+            <SuperfusionStyles />
+            <SeasonalTripPopup />
             <ProSiteWidgets accentColor="#1a472a" privacyHref="/privacy" mobileBottomOffset={12} />
         </ReaderProvider>
       </body>

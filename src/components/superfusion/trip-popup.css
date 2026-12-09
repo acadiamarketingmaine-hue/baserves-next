@@ -1,0 +1,342 @@
+/* --------------------------------------------------------------------------
+   BA Services v2 — Seasonal Trip-Planner Slide-In Popup
+   Yosemite right-edge curved dock + Grand Canyon hospitality conversion card
+   in BA forest green (#163822), gold top rule (#c9a227), custom BA faint
+   topographic contours, and Bree Serif display headline.
+   Strictly gated to html[data-ba-v2="1"]; ?v=1 stays untouched.
+   -------------------------------------------------------------------------- */
+
+html[data-ba-v2="1"] [data-ba-trip-popup] {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px) + var(--ba-bookbar-lift, 0px));
+  max-width: 366px;
+  margin: 0 auto;
+  z-index: 44;
+  border-radius: 24px 0 0 0;
+  background-color: var(--ba-sf-forest, #163822);
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(201, 162, 39, 0.14), transparent 54%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='360' viewBox='0 0 420 360' fill='none' stroke-linecap='round'%3E%3Cpath d='M-24 58C44 26 118 82 198 46C276 12 344 64 444 34' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.2'/%3E%3Cpath d='M-24 128C52 94 128 152 214 114C294 78 358 134 444 102' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.15'/%3E%3Cpath d='M-24 206C60 172 136 226 226 188C308 154 366 208 444 176' stroke='%23ffffff' stroke-opacity='0.075' stroke-width='1.15'/%3E%3Cpath d='M-24 286C56 254 142 308 232 270C314 236 372 288 444 258' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.1'/%3E%3Cpath d='M254 62C298 34 368 42 392 84C414 124 382 178 326 186C268 194 214 162 218 118C221 90 234 74 254 62Z' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.15'/%3E%3Cpath d='M278 86C308 68 352 74 368 100C382 124 360 156 324 160C286 164 252 144 256 118C258 102 266 94 278 86Z' stroke='%23c9a227' stroke-opacity='0.08' stroke-width='1.1'/%3E%3Cpath d='M48 228C86 204 144 212 164 246C184 280 156 324 108 332C58 340 12 314 16 274C18 252 30 240 48 228Z' stroke='%23ffffff' stroke-opacity='0.075' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 420px 360px;
+  border-top: 3px solid var(--ba-sf-gold, #c9a227);
+  border-left: 1px solid rgba(201, 162, 39, 0.35);
+  border-right: 1px solid rgba(201, 162, 39, 0.25);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.24);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
+  color: #ffffff;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  padding: 18px 18px 8px 20px;
+  overflow: hidden;
+  transform: translateX(105%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-ba-trip-popup] {
+    left: auto;
+    right: 0;
+    bottom: calc(96px + var(--ba-cookie-lift, 0px) + var(--ba-bookbar-lift, 0px));
+    width: 356px;
+    max-width: calc(100vw - 24px);
+    margin: 0;
+    border-radius: 28px 0 0 0;
+    border-right: 0;
+    padding: 20px 20px 10px 22px;
+  }
+}
+
+html[data-ba-v2="1"] [data-ba-trip-popup][data-open="true"] {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Instant zero-collision CSS guard whenever cookie consent or any active overlay is present */
+html[data-ba-v2="1"]:has(
+  [data-pro-cookie]:not([aria-hidden="true"]):not([hidden]),
+  [role="dialog"]:not([aria-hidden="true"]):not([inert]):not([hidden]),
+  [aria-modal="true"]:not([aria-hidden="true"]):not([inert]):not([hidden]),
+  [data-ba-menu-open="true"],
+  [data-ba-search-open="true"],
+  [data-ubm-root="open"],
+  [data-fh-modal="open"],
+  [data-pdf-modal="open"]
+) [data-ba-trip-popup],
+html[data-ubm-open="true"] [data-ba-trip-popup],
+html[data-fh-modal-open="true"] [data-ba-trip-popup] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Top-right 44x44px accessible close button */
+html[data-ba-v2="1"] .ba-tp-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+html[data-ba-v2="1"] .ba-tp-close:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+  color: #ffffff;
+}
+
+/* Eyebrow + custom BA pine-and-compass arch emblem */
+html[data-ba-v2="1"] .ba-tp-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 40px;
+}
+
+html[data-ba-v2="1"] .ba-tp-emblem {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--ba-sf-gold-soft, #e2c25a);
+}
+
+html[data-ba-v2="1"] .ba-tp-eyebrow {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ba-sf-gold-soft, #e2c25a);
+}
+
+/* Bree Serif National-Park display headline */
+html[data-ba-v2="1"] .ba-tp-heading {
+  margin: 8px 0 0;
+  padding-right: 32px;
+  font-family: var(--font-ba-park-display, 'Bree Serif', Georgia, serif);
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] .ba-tp-heading {
+    font-size: 23px;
+  }
+}
+
+html[data-ba-v2="1"] .ba-tp-copy {
+  margin: 8px 0 0;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Conversion action stack */
+html[data-ba-v2="1"] .ba-tp-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Action 1: Primary tactile pressed-lip gold CTA */
+html[data-ba-v2="1"] .ba-tp-primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 10px 2px 10px 2px;
+  background-color: var(--ba-sf-gold, #c9a227);
+  color: var(--ba-sf-forest-ink, #132a1a);
+  box-shadow: 0 4px 0 var(--ba-sf-gold-lip, #8f6f12);
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+html[data-ba-v2="1"] .ba-tp-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ba-sf-gold-lip, #8f6f12);
+}
+
+html[data-ba-v2="1"] .ba-tp-primary:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Action 2: Secondary outlined 2027 Day-Use Pass row */
+html[data-ba-v2="1"] .ba-tp-pass {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1.5px solid rgba(226, 194, 90, 0.52);
+  border-radius: 8px 2px 8px 2px;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+html[data-ba-v2="1"] .ba-tp-pass:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}
+
+/* Action 3: Compact state directory link with animated underline + arrow glide */
+html[data-ba-v2="1"] .ba-tp-footer-row {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+html[data-ba-v2="1"] .ba-tp-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 2px;
+  color: var(--ba-sf-gold-soft, #e2c25a);
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 12.5px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+html[data-ba-v2="1"] .ba-tp-text-label {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+html[data-ba-v2="1"] .ba-tp-text-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  opacity: 0.72;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+html[data-ba-v2="1"] .ba-tp-text-link:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+html[data-ba-v2="1"] .ba-tp-arrow {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pointer-only hover interactions (zero mobile sticky-hover dependence) */
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] .ba-tp-close:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+
+  html[data-ba-v2="1"] .ba-tp-primary:hover {
+    background-color: var(--ba-sf-gold-hover, #d8b337);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--ba-sf-gold-lip, #8f6f12);
+  }
+
+  html[data-ba-v2="1"] .ba-tp-primary:hover .ba-tp-arrow {
+    transform: translateX(4px);
+  }
+
+  html[data-ba-v2="1"] .ba-tp-pass:hover {
+    border-color: #e2c25a;
+    background-color: rgba(201, 162, 39, 0.16);
+    color: #ffffff;
+  }
+
+  html[data-ba-v2="1"] .ba-tp-pass:hover .ba-tp-arrow {
+    transform: translateX(3px);
+  }
+
+  html[data-ba-v2="1"] .ba-tp-text-link:hover {
+    color: #ffffff;
+  }
+
+  html[data-ba-v2="1"] .ba-tp-text-link:hover .ba-tp-text-label::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  html[data-ba-v2="1"] .ba-tp-text-link:hover .ba-tp-arrow {
+    transform: translateX(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ba-v2="1"] [data-ba-trip-popup],
+  html[data-ba-v2="1"] .ba-tp-close,
+  html[data-ba-v2="1"] .ba-tp-primary,
+  html[data-ba-v2="1"] .ba-tp-pass,
+  html[data-ba-v2="1"] .ba-tp-text-link,
+  html[data-ba-v2="1"] .ba-tp-text-label::after,
+  html[data-ba-v2="1"] .ba-tp-arrow {
+    transition: none;
+  }
+
+  html[data-ba-v2="1"] [data-ba-trip-popup] {
+    transform: none;
+  }
+}

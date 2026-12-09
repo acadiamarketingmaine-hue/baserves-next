@@ -1,0 +1,18 @@
+/* --------------------------------------------------------------------------
+   BA Services v2 — Superfusion Baseline Design Tokens
+   Strictly scoped to html[data-ba-v2="1"] so ?v=1 legacy pages stay untouched.
+   Loaded sitewide by <SuperfusionStyles /> in src/app/layout.tsx for Unit 1+
+   (Bree Serif National-Park display accent, pressed-lip CTAs, organic frames).
+   -------------------------------------------------------------------------- */
+
+html[data-ba-v2="1"] {
+  --font-ba-park-display: 'Bree Serif', Georgia, serif;
+  --ba-sf-forest: #163822;
+  --ba-sf-forest-deep: #0f2918;
+  --ba-sf-forest-ink: #132a1a;
+  --ba-sf-gold: #c9a227;
+  --ba-sf-gold-soft: #e2c25a;
+  --ba-sf-gold-hover: #d8b337;
+  --ba-sf-gold-lip: #8f6f12;
+  --ba-sf-cream: #f7f4ec;
+}
