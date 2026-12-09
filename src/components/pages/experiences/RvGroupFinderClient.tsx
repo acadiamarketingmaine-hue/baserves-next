@@ -108,9 +108,9 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
   }, [location])
 
   return (
-    <div>
+    <div data-ba-rv-finder="">
       {/* Filter Console */}
-      <div className="rounded-2xl border border-lake-line bg-white p-5 shadow-sm md:p-7">
+      <div data-ba-rv-console="" className="rounded-2xl border border-lake-line bg-white p-5 shadow-sm md:p-7">
         {/* Step 1: Setup Type */}
         <fieldset>
           <legend className="mb-3 block text-xs font-semibold uppercase tracking-[0.14em] text-lake-moss">

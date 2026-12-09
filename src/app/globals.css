@@ -3183,3 +3183,770 @@ html[data-ba-v2="1"] [data-ba-parent-footer] .leaflet-container {
   border-radius: 0 !important;
   font-family: var(--font-dn-sans);
 }
+
+/* ------------------------------------------------------------------
+   Company Inner Remaining Pages — Unit 1 (v2 only)
+   Covers /blog, /blog/*, /reviews, /leave-a-review, /rewards,
+   /small-business-connection, /guides/2027-seasonal-campground-host-*,
+   /experiences/rv-and-group-finder, /campground-planning-guide, and
+   /government-concession-rfp-partner-guide. Strictly scoped under
+   html[data-ba-v2="1"] so ?v=1 stays untouched.
+   ------------------------------------------------------------------ */
+
+/* 1. /blog index (no-hero editorial index; clears fixed ParentHeader) */
+html[data-ba-v2="1"] [data-ba-blog-index] {
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-blog-index-inner] {
+  max-width: 820px;
+  padding: 112px 20px 72px;
+}
+html[data-ba-v2="1"] [data-ba-blog-index-inner] h1 {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: #163822;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-blog-index-inner] > p:first-of-type {
+  margin-top: 28px;
+  max-width: 680px;
+  border-left: 2px solid #163822;
+  padding-left: 20px;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-blog-entry] {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-blog-entry] h2 {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-blog-entry] p {
+  margin-top: 12px;
+  max-width: 680px;
+  font-size: 17px;
+  line-height: 28px;
+  color: #323234;
+}
+html[data-ba-v2="1"] a[data-ba-blog-cta] {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #163822;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-blog-foot] {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid #1c2520;
+  font-size: 16px;
+  line-height: 26px;
+  color: #4a544e;
+}
+html[data-ba-v2="1"] [data-ba-blog-foot] a {
+  color: #163822;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-color: #163822;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-ba-blog-index-inner] {
+    padding: 148px 32px 104px;
+  }
+  html[data-ba-v2="1"] [data-ba-blog-index-inner] h1 {
+    font-size: 45px;
+    line-height: 50px;
+  }
+  html[data-ba-v2="1"] [data-ba-blog-entry] h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+
+/* 2. /blog/* article padding & editorial rhythm */
+html[data-ba-v2="1"] [data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) {
+  padding-top: 56px;
+  padding-bottom: 56px;
+  border-top: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) > .grid > div {
+  border-top: 2px solid #163822;
+  padding-top: 20px;
+}
+html[data-ba-v2="1"] [data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) h3 {
+  font-size: 23px;
+  line-height: 30px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) p {
+  font-size: 17px;
+  line-height: 28px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) article {
+  border-top-color: #d7ddd9;
+  padding-top: 24px;
+}
+html[data-ba-v2="1"] [data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) article:first-child {
+  border-top-color: #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) p a {
+  color: #163822;
+  font-weight: 500;
+  text-decoration-color: rgba(22, 56, 34, 0.55);
+  text-underline-offset: 5px;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) {
+    padding-top: 84px;
+    padding-bottom: 84px;
+  }
+}
+
+/* 3. /reviews (Delaware North photo hero + 0px architectural cards + hairline FAQ) */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-reviews-page] a[data-ba-google-profile-link] {
+  border-radius: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid #ffffff;
+  color: #163822;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-ba-reviews-page] section:not([data-ba-hero]):not([data-lk-closing]) :is(article, .grid > div)[class*="rounded-2xl"] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  background-color: #ffffff;
+  box-shadow: none;
+  padding: 28px;
+}
+html[data-ba-v2="1"] [data-ba-reviews-page] article blockquote {
+  font-size: 16.5px;
+  line-height: 27px;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-reviews-page] section:not([data-ba-hero]):not([data-lk-closing]) .grid > div[class*="rounded-2xl"] h3 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-reviews-page] section:not([data-ba-hero]):not([data-lk-closing]) .grid > div[class*="rounded-2xl"] p {
+  font-size: 16px;
+  line-height: 26px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-reviews-page] .max-w-3xl > h2.font-lake-serif {
+  font-weight: 300;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-reviews-page] .max-w-3xl .divide-y {
+  border-top: 1px solid #1c2520;
+  border-bottom: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-reviews-page] .max-w-3xl .divide-y h3 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-reviews-page] .max-w-3xl .divide-y p {
+  font-size: 17px;
+  line-height: 27px;
+  color: #323234;
+}
+
+/* 4. /leave-a-review (Delaware North photo hero + architectural feedback form) */
+html[data-ba-v2="1"] [data-ba-leave-review-page] section:not([data-ba-hero]) .grid > div[class*="rounded-md"] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  background-color: #ffffff;
+  padding: 28px;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] section:not([data-ba-hero]) .grid > div[class*="rounded-md"] h3 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] section:not([data-ba-hero]) .grid > div[class*="rounded-md"] p {
+  font-size: 16px;
+  line-height: 26px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form form {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 3px solid #163822;
+  background-color: #ffffff;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form form h2 {
+  font-size: clamp(28px, 3.2vw, 36px);
+  line-height: 1.15;
+  font-weight: 300;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form fieldset button[aria-pressed] {
+  border-radius: 0;
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: none;
+  padding: 14px 18px;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form fieldset button[aria-pressed="true"] {
+  background-color: #163822;
+  border-color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form fieldset button[aria-pressed="true"] span:first-child {
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form fieldset button[aria-pressed="true"] span:last-child {
+  color: rgba(255, 255, 255, 0.85);
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form fieldset button[aria-pressed="false"] {
+  background-color: #ffffff;
+  border-color: #cbd5d1;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form :is(input, select, textarea) {
+  border-radius: 0;
+  border-color: #cbd5d1;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-leave-review-page] #feedback-form button[type="submit"] {
+  border-radius: 0;
+  background-color: #163822;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form .bg-green-50 {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 3px solid #163822;
+  background-color: #f5f6f5;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form .bg-green-50 .rounded-full {
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] [data-ba-closing-band] {
+  border-top: 1px solid #d7ddd9;
+  background-color: #f5f6f5;
+}
+html[data-ba-v2="1"] [data-ba-leave-review-page] [data-ba-closing-band] p {
+  font-size: 18px;
+  line-height: 28px;
+  color: #323234;
+}
+
+/* 5. /small-business-connection + shared dark closing banner ([data-ba-dark-closing]) */
+html[data-ba-v2="1"] [data-ba-sbc-page] section:not([data-ba-hero]):not([data-ba-dark-closing]) .grid > div[class*="rounded-md"] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  background-color: #ffffff;
+  padding: 28px;
+}
+html[data-ba-v2="1"] [data-ba-sbc-page] section:not([data-ba-hero]):not([data-ba-dark-closing]) .grid > div[class*="rounded-md"] h3 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-sbc-page] section:not([data-ba-hero]):not([data-ba-dark-closing]) .grid > div[class*="rounded-md"] p {
+  font-size: 16px;
+  line-height: 26px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-sbc-page] #partner-directory ul a {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-left: 2px solid #163822;
+  background-color: #ffffff;
+  padding: 18px 20px;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-dark-closing] {
+  background-color: #163822;
+  color: #ffffff;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-dark-closing] h2 {
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-dark-closing] p {
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.9);
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] section[data-ba-dark-closing] a.bg-lake-paper[class*="rounded-full"] {
+  border-radius: 0;
+  min-height: 50px;
+  padding: 12px 28px;
+  background-color: #ffffff;
+  border: 1px solid #ffffff;
+  color: #163822;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] section[data-ba-dark-closing] a.border[class*="rounded-full"] {
+  border-radius: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: rgba(255, 255, 255, 0.82);
+  box-shadow: none;
+}
+
+/* 6. /rewards (no-hero solid header flush against dark forest banner, 0px cards & icon tiles) */
+html[data-ba-v2="1"] main[data-ba-rewards-page] {
+  padding-top: 72px;
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] main[data-ba-rewards-page] {
+    padding-top: 96px;
+  }
+}
+html[data-ba-v2="1"] [data-ba-rewards-hero] {
+  background-color: #163822;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-ba-rewards-hero] {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+}
+html[data-ba-v2="1"] [data-ba-rewards-pattern] {
+  display: none;
+}
+html[data-ba-v2="1"] [data-ba-rewards-hero-inner] {
+  max-width: 1320px;
+  text-align: left;
+}
+html[data-ba-v2="1"] [data-ba-rewards-badge] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin-bottom: 16px;
+  border-radius: 0;
+  background-color: transparent;
+  backdrop-filter: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+html[data-ba-v2="1"] [data-ba-rewards-hero-inner] h1 {
+  max-width: 780px;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+html[data-ba-v2="1"] [data-ba-rewards-hero-inner] > div.flex.justify-center {
+  justify-content: flex-start;
+  margin-bottom: 18px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rewards-hero-inner] button[data-reader-skip][class*="rounded-full"] {
+  border-radius: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-ba-v2="1"] [data-ba-rewards-hero-inner] > p {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.9);
+}
+html[data-ba-v2="1"] [data-ba-rewards-hero-actions] {
+  justify-content: flex-start;
+  gap: 16px 24px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rewards-hero-actions] a.bg-lake-paper[class*="rounded-full"] {
+  border-radius: 0;
+  min-height: 50px;
+  padding: 12px 28px;
+  background-color: #ffffff;
+  color: #163822;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rewards-hero-actions] a.border[class*="rounded-full"] {
+  border-radius: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: rgba(255, 255, 255, 0.82);
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-ba-rewards-page] section:not([data-ba-rewards-hero]) .grid > div[class*="rounded-md"] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  background-color: #ffffff;
+  padding: 28px;
+}
+html[data-ba-v2="1"] [data-ba-rewards-page] section:not([data-ba-rewards-hero]) .grid > div[class*="rounded-md"] h3 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-rewards-page] section:not([data-ba-rewards-hero]) .grid > div[class*="rounded-md"] p {
+  font-size: 16px;
+  line-height: 26px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-rewards-perks] .w-14.h-14.rounded-full {
+  border-radius: 0;
+  background-color: #f5f6f5;
+  border: 1px solid #d7ddd9;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-rewards-page] .divide-y {
+  border-top: 1px solid #1c2520;
+  border-bottom: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-rewards-page] .divide-y h3 {
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-rewards-page] .divide-y p {
+  font-size: 17px;
+  line-height: 28px;
+  color: #323234;
+}
+
+/* 7. /guides/2027-seasonal-campground-host-application-checklist */
+html[data-ba-v2="1"] [data-ba-host-checklist] [data-ba-host-hero] {
+  background-color: #163822;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  padding-top: 112px;
+  padding-bottom: 64px;
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-ba-host-checklist] [data-ba-host-hero] {
+    min-height: 540px;
+    padding-top: 140px;
+    padding-bottom: 80px;
+  }
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] [data-ba-host-eyebrow] {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] [data-ba-host-title] {
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] [data-ba-host-lead] {
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.9);
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-host-checklist] a[data-ba-host-cta="light"] {
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 12px 28px;
+  background-color: #ffffff;
+  color: #163822;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-host-checklist] a[data-ba-host-cta="primary"] {
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 12px 28px;
+  background-color: #163822;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] section {
+  border-top: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] section h2 {
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] section :is(p, li) {
+  font-size: 18px;
+  line-height: 28px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] section :is(p, li) a {
+  color: #163822;
+  font-weight: 500;
+  text-decoration-color: rgba(22, 56, 34, 0.55);
+  text-underline-offset: 5px;
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] [data-ba-host-faq] {
+  border-top: 1px solid #d7ddd9;
+  padding-top: 24px;
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] [data-ba-host-faq]:first-child {
+  border-top-color: #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-host-checklist] [data-ba-host-faq] h3 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+
+/* 8. /experiences/rv-and-group-finder, /campground-planning-guide, /government-concession-rfp-partner-guide */
+html[data-ba-v2="1"] [data-ba-rv-finder] [data-ba-rv-console] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 3px solid #163822;
+  box-shadow: none;
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] [data-ba-rv-console] legend,
+html[data-ba-v2="1"] [data-ba-rv-finder] [data-ba-rv-console] label {
+  color: #163822;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] [data-ba-rv-console] button,
+html[data-ba-v2="1"] [data-ba-rv-finder] [data-ba-rv-console] select,
+html[data-ba-v2="1"] [data-ba-rv-finder] [data-ba-rv-console] span[class*="rounded-full"] {
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] [data-ba-rv-console] button[aria-pressed="true"] {
+  background-color: #163822;
+  border-color: #163822;
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] [data-ba-rv-console] button[aria-pressed="false"] {
+  border-color: #d7ddd9;
+  color: #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] ul > li {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  box-shadow: none;
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] ul > li > a span[class*="rounded-full"] {
+  border-radius: 0;
+  background-color: rgba(22, 56, 34, 0.92);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: none;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] ul > li h3 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] ul > li div[class*="rounded-xl"] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-left: 2px solid #163822;
+  background-color: #f5f6f5;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] ul > li [aria-label="Compatible setups and amenities"] span {
+  border-radius: 0;
+  border-color: #d7ddd9;
+  font-size: 12px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rv-finder] ul > li a[class*="rounded-full"] {
+  border-radius: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rv-finder] ul > li a[class*="rounded-full"].bg-lake-spruce {
+  background-color: #163822;
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rv-finder] ul > li a[class*="rounded-full"].border {
+  border-color: #d7ddd9;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-rv-finder] div[class*="border-dashed"] {
+  border-radius: 0;
+  border-color: #cbd5d1;
+}
+html[data-ba-v2="1"] :is([data-ba-finder-page], [data-ba-planning-hub]) section:not([data-lk-hero-section]):not([data-lk-closing]) .grid > div[class*="rounded-xl"] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  background-color: #ffffff;
+  padding: 28px;
+}
+html[data-ba-v2="1"] :is([data-ba-finder-page], [data-ba-planning-hub]) section:not([data-lk-hero-section]):not([data-lk-closing]) .grid > div[class*="rounded-xl"] h3 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] :is([data-ba-finder-page], [data-ba-planning-hub]) section:not([data-lk-hero-section]):not([data-lk-closing]) .grid > div[class*="rounded-xl"] p {
+  font-size: 16px;
+  line-height: 26px;
+  color: #323234;
+}
+html[data-ba-v2="1"] :is([data-ba-finder-page], [data-ba-planning-hub], [data-ba-rfp-guide]) .divide-y {
+  border-top: 1px solid #1c2520;
+  border-bottom: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] :is([data-ba-finder-page], [data-ba-planning-hub], [data-ba-rfp-guide]) .divide-y h3 {
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] :is([data-ba-finder-page], [data-ba-planning-hub], [data-ba-rfp-guide]) .divide-y p {
+  font-size: 17px;
+  line-height: 27px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-rfp-guide] #portfolio .grid > div.border-t {
+  border-top: 1px solid #d7ddd9;
+  border-left: 2px solid #163822;
+  padding: 24px 0 4px 24px;
+}
+html[data-ba-v2="1"] [data-ba-rfp-guide] #portfolio .grid > div.border-t:first-child {
+  border-top-color: #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-rfp-guide] #portfolio .grid > div.border-t h3 {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-rfp-guide] #portfolio .grid > div.border-t p {
+  font-size: 17px;
+  line-height: 28px;
+  color: #323234;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] a[data-ba-blog-cta]:hover,
+  html[data-ba-v2="1"] [data-ba-blog-foot] a:hover {
+    color: #0f2918;
+    text-decoration-color: #1c2520;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-reviews-page] a[data-ba-google-profile-link]:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rewards-hero-actions] a.bg-lake-paper[class*="rounded-full"]:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] section[data-ba-dark-closing] a.bg-lake-paper[class*="rounded-full"]:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-host-checklist] a[data-ba-host-cta="light"]:hover {
+    background-color: #eef1ef;
+    color: #0f2918;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rewards-hero-actions] a.border[class*="rounded-full"]:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] section[data-ba-dark-closing] a.border[class*="rounded-full"]:hover {
+    color: #ffffff;
+    text-decoration-color: #ffffff;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-leave-review-page] #feedback-form button[type="submit"]:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-host-checklist] a[data-ba-host-cta="primary"]:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rv-finder] ul > li a[class*="rounded-full"].bg-lake-spruce:hover {
+    background-color: #0f2918;
+    color: #ffffff;
+  }
+  html[data-ba-v2="1"] [data-ba-leave-review-page] #feedback-form fieldset button[aria-pressed="false"]:hover,
+  html[data-ba-v2="1"] [data-ba-sbc-page] #partner-directory ul a:hover,
+  html[data-ba-v2="1"] [data-ba-rv-finder] [data-ba-rv-console] button[aria-pressed="false"]:not(:disabled):hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-rv-finder] ul > li a[class*="rounded-full"].border:hover {
+    background-color: #f5f6f5;
+    border-color: #163822;
+    color: #163822;
+  }
+}

@@ -158,8 +158,9 @@ export default function ReviewsPage() {
       />
 
       <LakesideShell>
+        <div data-ba-reviews-page="">
         {/* Band 1 — Hook */}
-        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-ba-hero="" data-ba-inner-hero="photo" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
             src="/images/Corinth-Camp-2048x1365.jpg"
             alt=""
@@ -170,16 +171,17 @@ export default function ReviewsPage() {
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <h1 className="font-lake-serif headline-xl text-white mb-4">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-4">
                 BA Services Reviews
               </h1>
-              <h2 className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
+              <h2 data-ba-hero-subhead="" className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
                 Verified Google feedback from campers and visitors across our managed parks.
               </h2>
-              <p className="text-base md:text-lg text-white/90 leading-relaxed max-w-xl">
+              <p data-ba-hero-subline="" className="text-base md:text-lg text-white/90 leading-relaxed max-w-xl">
                 Real words from guests who stayed at our campgrounds and worked with our on-site teams.
               </p>
+              <div data-ba-hero-cta-group="">
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href={BA_GOOGLE_WRITE_REVIEW_URL}
@@ -198,6 +200,7 @@ export default function ReviewsPage() {
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <a
+                  data-ba-google-profile-link=""
                   href={BA_GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -207,6 +210,7 @@ export default function ReviewsPage() {
                   <span>View BA Services on Google</span>
                 </a>
                 <ListenButton variant="light" />
+              </div>
               </div>
             </div>
           </div>
@@ -367,6 +371,7 @@ export default function ReviewsPage() {
             },
           ]}
         />
+        </div>
       </LakesideShell>
 
       <Footer />

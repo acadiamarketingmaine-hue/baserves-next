@@ -213,8 +213,9 @@ export default function LeaveReviewPage() {
       <Navigation />
 
       <LakesideShell>
+        <div data-ba-leave-review-page="">
         {/* Band 1: Hook — Clean Above-the-Fold Hero */}
-        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-ba-hero="" data-ba-inner-hero="photo" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
             src="/images/Burlingame1-2048x1365.jpg"
             alt=""
@@ -225,16 +226,17 @@ export default function LeaveReviewPage() {
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <h1 className="font-lake-serif headline-xl text-white mb-4">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-4">
                 Share Your Park or Rest Area Experience
               </h1>
-              <h2 className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
+              <h2 data-ba-hero-subhead="" className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
                 Direct feedback to the on-site crews who maintain your destination.
               </h2>
-              <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
+              <p data-ba-hero-subline="" className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
                 Every note helps our campground hosts and rest area teams keep facilities spotless, safe, and welcoming.
               </p>
+              <div data-ba-hero-cta-group="">
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#feedback-form" className={pillLight}>
                   Start Your Review
@@ -248,6 +250,7 @@ export default function LeaveReviewPage() {
               </div>
               <div className="mt-6">
                 <ListenButton variant="light" />
+              </div>
               </div>
             </div>
           </div>
@@ -548,7 +551,7 @@ export default function LeaveReviewPage() {
         </section>
 
         {/* Band 4: Closing Conversion Door */}
-        <section className={`py-14 md:py-20 ${bandTint}`}>
+        <section data-ba-closing-band="" className={`py-14 md:py-20 ${bandTint}`}>
           <div className={`${frame} text-center`}>
             <h2 className="font-lake-serif text-3xl md:text-4xl text-lake-ink mb-4">
               Planning Your Next Outdoor Visit?
@@ -558,6 +561,7 @@ export default function LeaveReviewPage() {
             </p>
           </div>
         </section>
+        </div>
       </LakesideShell>
 
       <Footer />

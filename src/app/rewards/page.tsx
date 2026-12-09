@@ -120,11 +120,11 @@ export default function RewardsPage() {
         description={metadata.description}
         nodes={[faq('/rewards', rewardsFaqs)]}
       />
-      <main className="pt-28">
+      <main data-ba-rewards-page="" className="pt-28">
         <LakesideShell>
           {/* Band 1 — Hook */}
-          <section className="relative bg-lake-spruce py-20 md:py-24 overflow-hidden">
-            <div className="absolute inset-0 opacity-10" aria-hidden="true">
+          <section data-ba-rewards-hero="" className="relative bg-lake-spruce py-20 md:py-24 overflow-hidden">
+            <div data-ba-rewards-pattern="" className="absolute inset-0 opacity-10" aria-hidden="true">
               <div
                 className="absolute inset-0"
                 style={{
@@ -133,8 +133,8 @@ export default function RewardsPage() {
                 }}
               />
             </div>
-            <div className={`${frame} max-w-4xl text-center relative`}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white/90 text-sm font-medium mb-6">
+            <div data-ba-rewards-hero-inner="" className={`${frame} max-w-4xl text-center relative`}>
+              <div data-ba-rewards-badge="" className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white/90 text-sm font-medium mb-6">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
@@ -149,7 +149,7 @@ export default function RewardsPage() {
               <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
                 Earn points on every cabin, campsite, and watercraft booking across BA Services recreation areas — and unlock member-only upgrades and priority booking.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div data-ba-rewards-hero-actions="" className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link href="/experiences" className={pillLight}>
                   Book Your Next Adventure
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -198,7 +198,7 @@ export default function RewardsPage() {
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
+              <div data-ba-rewards-perks="" className="grid md:grid-cols-2 gap-6">
                 {upcomingPerks.map((perk) => (
                   <div
                     key={perk.title}

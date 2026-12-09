@@ -142,7 +142,7 @@ const guideFaqs = [
 
 export default function GovernmentConcessionRfpPartnerGuidePage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-rfp-guide="" className="min-h-screen">
       <Navigation />
 
       <PageSchema

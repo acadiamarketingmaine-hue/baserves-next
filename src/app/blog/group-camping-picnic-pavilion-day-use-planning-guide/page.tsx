@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: twitter(title, description, photo),
 }
 export default function GroupPlanningGuide() {
-  return <main className="min-h-screen"><Navigation />
+  return <main data-ba-blog-post="" className="min-h-screen"><Navigation />
     <PageSchema url={path} routeKey={path} name={title} crumbName="Group gathering guide" description={description} type="WebPage" image={photo} mainEntity={`${url}#article`} crumbs={[{name:'Blog',url:'/blog'}]} nodes={[
       { '@type':'Article', '@id':`${url}#article`, headline:title, description, image:`${ORIGIN}${photo}`, datePublished:'2026-12-04', dateModified:'2026-12-04', author:ref(ID.business), publisher:ref(ID.business), mainEntityOfPage:ref(url), inLanguage:'en-US' },
       { '@type':'FAQPage', '@id':`${url}#faq`, mainEntity:faqs.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}})) },

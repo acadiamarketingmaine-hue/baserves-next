@@ -282,7 +282,7 @@ const planningFaqs = [
 
 export default function CampgroundPlanningGuidePage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-planning-hub="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/campground-planning-guide"

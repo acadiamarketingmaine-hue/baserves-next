@@ -138,8 +138,9 @@ export default function SmallBusinessConnectionPage() {
       />
 
       <LakesideShell>
+        <div data-ba-sbc-page="">
         {/* Band 1: Hook — Clean Above-the-Fold Hero */}
-        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+        <section data-ba-hero="" data-ba-inner-hero="photo" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
           <Image
             src="/images/long-lake/fall-foliage.jpg"
             alt=""
@@ -150,16 +151,17 @@ export default function SmallBusinessConnectionPage() {
             aria-hidden="true"
           />
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <h1 className="font-lake-serif headline-xl text-white mb-4">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-4">
                 Small Business Connection
               </h1>
-              <h2 className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
+              <h2 data-ba-hero-subhead="" className="text-xl md:text-2xl font-medium text-white/95 mb-5 leading-snug">
                 Trusted Maine and New England service businesses in our partner network.
               </h2>
-              <p className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
+              <p data-ba-hero-subline="" className="text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
                 We are proud to stand alongside independent local companies that share our commitment to quality work, honest pricing, and dependable service.
               </p>
+              <div data-ba-hero-cta-group="">
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#partner-directory" className={pillLight}>
                   Browse Partner Network
@@ -173,6 +175,7 @@ export default function SmallBusinessConnectionPage() {
               </div>
               <div className="mt-6">
                 <ListenButton variant="light" />
+              </div>
               </div>
             </div>
           </div>
@@ -246,7 +249,7 @@ export default function SmallBusinessConnectionPage() {
         </section>
 
         {/* Band 4: Inspire Frictionless Action */}
-        <section className="py-16 md:py-20 bg-lake-spruce text-white">
+        <section data-ba-dark-closing="" className="py-16 md:py-20 bg-lake-spruce text-white">
           <div className={`${frame} text-center`}>
             <h2 className="font-lake-serif text-3xl md:text-5xl text-white mb-4">
               Need Recreation Facility Management?
@@ -264,6 +267,7 @@ export default function SmallBusinessConnectionPage() {
             </div>
           </div>
         </section>
+        </div>
       </LakesideShell>
 
       <Footer />

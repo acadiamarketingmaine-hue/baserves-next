@@ -93,7 +93,7 @@ export default async function RvAndGroupFinderPage() {
   )
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-finder-page="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url={PAGE_PATH}
