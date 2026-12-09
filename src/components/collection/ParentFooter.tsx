@@ -123,6 +123,26 @@ export default function ParentFooter({
                     DOT Rest Areas
                   </span>
                 </div>
+                <p className="mt-1 text-[10px] leading-tight text-white/50">
+                  <a
+                    href="https://leafletjs.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline-offset-2 hover:text-white/80 hover:underline"
+                  >
+                    Leaflet
+                  </a>{' '}
+                  &middot; &copy;{' '}
+                  <a
+                    href="https://www.openstreetmap.org/copyright"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline-offset-2 hover:text-white/80 hover:underline"
+                  >
+                    OpenStreetMap
+                  </a>{' '}
+                  contributors
+                </p>
               </div>
             </div>
 
