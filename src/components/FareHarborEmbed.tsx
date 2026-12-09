@@ -1,8 +1,14 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { bandTint, bandWhite, body, h2, telHref } from '@/components/property/lakeside/styles'
-import './fareharbor.css'
+import {
+  dispatchOpenUnifiedBooking,
+  type FareHarborShortname,
+  type UnifiedCatalogItem,
+} from '@/lib/unified-booking'
+import { getCachedParkCatalog, loadUnifiedParkCatalog } from './UnifiedBookingModal'
+import './unified-booking.css'
 
 export interface FareHarborTab {
   id: string
@@ -28,6 +34,179 @@ export interface FareHarborEmbedProps {
   band?: 'tint' | 'white' | 'paper'
 }
 
+function detectShortname(tabs: readonly FareHarborTab[]): FareHarborShortname {
+  for (const tab of tabs) {
+    const m = tab.url.match(/\/embeds\/book\/([^/?#]+)/i)
+    const sn = (m?.[1] || '').toLowerCase()
+    if (sn === 'meramecpark' || sn === 'washingtonstateparkmo' || sn === 'canalbridgeme') {
+      return sn
+    }
+  }
+  return 'meramecpark'
+}
+
+function fallbackPreviewItems(shortname: FareHarborShortname): UnifiedCatalogItem[] {
+  if (shortname === 'meramecpark') {
+    return [
+      {
+        id: 'fh-meramecpark-305135',
+        parkId: 'meramecpark',
+        engine: 'fareharbor',
+        category: 'river-floating',
+        title: 'Meramec River Float Trips (Canoes, Kayaks & Rafts)',
+        subtitle: '5-mile scenic river float · Shuttle included from Riverstop Store',
+        badges: ['2027 Season Open', 'Electronic Waiver Required', '2–5 Hours · 5 Miles'],
+        price: null,
+        priceLabel: 'Canoes, Kayaks & 6–10 Person Rafts',
+        priceUnit: 'trip',
+        selectionMode: 'quantity',
+        capacity: 10,
+        images: ['/images/meramec-state-park/watercraft-rentals.jpg'],
+        descriptionParagraphs: [
+          'Paddle a scenic 5-mile stretch of the gentle Meramec River by canoe, single kayak, or 6–10 person raft with shuttle transport to Sappington Bridge.',
+        ],
+        shortname: 'meramecpark',
+        itemPk: 305135,
+        directUrl: 'https://fareharbor.com/embeds/book/meramecpark/items/305135/?full-items=yes',
+      },
+      {
+        id: 'fh-meramecpark-436319',
+        parkId: 'meramecpark',
+        engine: 'fareharbor',
+        category: 'cabins',
+        title: 'Park Cabins (1–5 Bedrooms)',
+        subtitle: '19 cabins sleeping 4 to 12 guests · Pet-friendly & ADA options',
+        badges: ['1–7 Night Stays', 'Up to 12 Guests', 'Pet-Friendly Options'],
+        price: null,
+        priceLabel: '1–7 Night Stays · Live Rates at Checkout',
+        priceUnit: 'night',
+        selectionMode: 'stay',
+        capacity: 12,
+        images: ['/images/meramec-state-park/cabin-2.jpg'],
+        descriptionParagraphs: [
+          'Historic Meramec State Park cabins nestled among Ozark hardwoods steps from the river, Fisher Cave, and wooded trails.',
+        ],
+        shortname: 'meramecpark',
+        itemPk: 436319,
+        directUrl: 'https://fareharbor.com/embeds/book/meramecpark/?flow=889002',
+      },
+      {
+        id: 'fh-meramecpark-436429',
+        parkId: 'meramecpark',
+        engine: 'fareharbor',
+        category: 'motel',
+        title: 'Hickory Ridge Motel Rooms',
+        subtitle: 'Standard & loft motel rooms · Sleeps 4–6 guests',
+        badges: ['Standard & Loft Rooms', 'Up to 6 Guests', '1–7 Night Stays'],
+        price: null,
+        priceLabel: '1–7 Night Stays · Live Rates at Checkout',
+        priceUnit: 'night',
+        selectionMode: 'stay',
+        capacity: 6,
+        images: ['/images/meramec-state-park/hickory-ridge-motel.jpg'],
+        descriptionParagraphs: [
+          'Comfortable motel rooms and loft suites at Hickory Ridge with easy access to park dining, cave tours, and float check-in.',
+        ],
+        shortname: 'meramecpark',
+        itemPk: 436429,
+        directUrl: 'https://fareharbor.com/embeds/book/meramecpark/?flow=891015',
+      },
+    ]
+  }
+  if (shortname === 'washingtonstateparkmo') {
+    return [
+      {
+        id: 'fh-washingtonstateparkmo-444753',
+        parkId: 'washingtonstateparkmo',
+        engine: 'fareharbor',
+        category: 'cabins',
+        title: 'Washington State Park Cabins',
+        subtitle: '11 historic park cabins · 1–7 night stays · Dog-friendly options',
+        badges: ['1–7 Night Stays', 'Up to 6 Guests', 'Dog-Friendly Options'],
+        price: null,
+        priceLabel: '1–7 Night Stays · Live Rates at Checkout',
+        priceUnit: 'night',
+        selectionMode: 'stay',
+        capacity: 6,
+        images: ['/images/washington-thunderbird-lodge.png'],
+        descriptionParagraphs: [
+          'Historic CCC-built cabins in Washington State Park surrounded by trails, Big River bluffs, and ancient petroglyphs.',
+        ],
+        shortname: 'washingtonstateparkmo',
+        itemPk: 444753,
+        directUrl: 'https://fareharbor.com/embeds/book/washingtonstateparkmo/?full-items=yes&flow=926821',
+      },
+      {
+        id: 'fh-washingtonstateparkmo-444880',
+        parkId: 'washingtonstateparkmo',
+        engine: 'fareharbor',
+        category: 'river-floating',
+        title: 'Big River 3-Mile Float Trip',
+        subtitle: 'Scenic 3-mile float on the Big River · Shuttle included',
+        badges: ['3-Mile Float', 'Canoes, Kayaks & Rafts', 'Shuttle Included'],
+        price: null,
+        priceLabel: 'Watercraft Rentals · Live Rates at Checkout',
+        priceUnit: 'trip',
+        selectionMode: 'quantity',
+        capacity: 8,
+        images: ['/images/Washington-State-Park-1.png'],
+        descriptionParagraphs: [
+          'Float 3 relaxing miles along the Big River with concession check-in and scheduled shuttle service.',
+        ],
+        shortname: 'washingtonstateparkmo',
+        itemPk: 444880,
+        directUrl: 'https://fareharbor.com/embeds/book/washingtonstateparkmo/items/444880/calendar/?full-items=no',
+      },
+    ]
+  }
+  return [
+    {
+      id: 'fh-canalbridgeme-502374',
+      parkId: 'canalbridgeme',
+      engine: 'fareharbor',
+      category: 'campsites',
+      title: 'Saco River Tent Campsites (Sites 1–36)',
+      subtitle: '36 spacious non-electric sites · Fire pit, picnic table & heated showers',
+      badges: ['1–7 Night Stays', 'Up to 8 Guests', 'Pet-Friendly', 'Saco River Beach'],
+      price: null,
+      priceLabel: '1–7 Night Stays · Live Rates at Checkout',
+      priceUnit: 'night',
+      selectionMode: 'stay',
+      capacity: 8,
+      images: ['/images/canal-bridge/beach-1.jpg'],
+      descriptionParagraphs: [
+        'Choose from 36 wooded and riverside tent campsites along Fryeburg’s sandy Saco River beach with free heated showers.',
+      ],
+      shortname: 'canalbridgeme',
+      itemPk: 502374,
+      directUrl: 'https://fareharbor.com/embeds/book/canalbridgeme/?full-items=yes&flow=1064313',
+    },
+  ]
+}
+
+function filterItemsForTab(
+  items: UnifiedCatalogItem[],
+  tabId: string,
+): UnifiedCatalogItem[] {
+  if (tabId === 'all') {
+    // Showcase a curated balanced view: float trip first, plus top items across categories
+    const floats = items.filter((i) => i.category === 'river-floating')
+    const cabins = items.filter((i) => i.category === 'cabins')
+    const motel = items.filter((i) => i.category === 'motel')
+    const venues = items.filter((i) => i.category === 'venues')
+    const campsites = items.filter((i) => i.category === 'campsites')
+    return [...floats, ...cabins.slice(0, 4), ...motel.slice(0, 2), ...venues.slice(0, 2), ...campsites.slice(0, 6)]
+  }
+  if (tabId === 'lodging') {
+    return items.filter((i) => i.category === 'cabins' || i.category === 'motel' || i.category === 'venues')
+  }
+  if (tabId === 'cabins') return items.filter((i) => i.category === 'cabins')
+  if (tabId === 'motel') return items.filter((i) => i.category === 'motel')
+  if (tabId === 'river-floating') return items.filter((i) => i.category === 'river-floating')
+  if (tabId === 'campsites') return items.filter((i) => i.category === 'campsites')
+  return items
+}
+
 export default function FareHarborEmbed({
   parkName,
   eyebrow = 'Online Reservations',
@@ -38,42 +217,36 @@ export default function FareHarborEmbed({
   band = 'tint',
 }: FareHarborEmbedProps) {
   const baseId = useId()
+  const shortname = useMemo(() => detectShortname(tabs), [tabs])
   const [activeId, setActiveId] = useState(tabs[0]?.id ?? '')
-  const [loadedUrl, setLoadedUrl] = useState<string | null>(null)
-  const [inView, setInView] = useState(false)
-  const frameRef = useRef<HTMLDivElement>(null)
+  const [catalog, setCatalog] = useState<UnifiedCatalogItem[]>(() => {
+    const cached = getCachedParkCatalog(shortname)
+    return cached && cached.length > 0 ? cached : fallbackPreviewItems(shortname)
+  })
+  const [expanded, setExpanded] = useState(false)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   const activeTab = tabs.find((t) => t.id === activeId) ?? tabs[0]
   const isMultiTab = tabs.length > 1
-  const isLoaded = Boolean(activeTab && loadedUrl === activeTab.url)
 
   useEffect(() => {
-    const el = frameRef.current
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setInView(true)
-      return
+    let cancelled = false
+    void loadUnifiedParkCatalog(shortname).then((loaded) => {
+      if (!cancelled && loaded.length > 0) {
+        setCatalog(loaded)
+      }
+    })
+    return () => {
+      cancelled = true
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setInView(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '400px 0px' },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+  }, [shortname])
 
-  useEffect(() => {
-    if (!inView || !activeTab || loadedUrl === activeTab.url) return
-    const timer = window.setTimeout(() => {
-      setLoadedUrl(activeTab.url)
-    }, 2600)
-    return () => window.clearTimeout(timer)
-  }, [inView, activeTab, loadedUrl])
+  const filteredItems = useMemo(() => {
+    const matched = filterItemsForTab(catalog, activeTab?.id ?? 'all')
+    return matched.length > 0 ? matched : catalog
+  }, [catalog, activeTab?.id])
+
+  const visibleItems = expanded ? filteredItems : filteredItems.slice(0, 6)
 
   if (!activeTab) return null
 
@@ -89,6 +262,7 @@ export default function FareHarborEmbed({
     const nextTab = tabs[nextIndex]
     if (nextTab) {
       setActiveId(nextTab.id)
+      setExpanded(false)
       tabRefs.current[nextIndex]?.focus()
     }
   }
@@ -123,7 +297,6 @@ export default function FareHarborEmbed({
         </div>
 
         <div
-          ref={frameRef}
           data-fh-embed-frame=""
           className="overflow-hidden rounded-lg border border-lake-line border-t-[3px] border-t-[#c9a227] bg-white shadow-[0_20px_50px_-28px_rgba(18,32,23,0.22)]"
         >
@@ -146,6 +319,7 @@ export default function FareHarborEmbed({
               href={activeTab.url}
               target="_blank"
               rel="noopener noreferrer"
+              data-booking-direct="true"
               data-fh-direct="true"
               data-fh-direct-btn=""
               className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-white/35 bg-transparent px-4 py-2 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2c25a]"
@@ -157,7 +331,7 @@ export default function FareHarborEmbed({
             </a>
           </div>
 
-          {/* Tab strip for multi-offering parks; crisp offering sub-bar for single-offering parks */}
+          {/* Native BA Category Tab Strip */}
           {isMultiTab ? (
             <div
               data-fh-embed-tabs=""
@@ -180,9 +354,12 @@ export default function FareHarborEmbed({
                     aria-controls={`${baseId}-panel`}
                     tabIndex={selected ? 0 : -1}
                     data-fh-embed-tab=""
-                    onClick={() => setActiveId(tab.id)}
+                    onClick={() => {
+                      setActiveId(tab.id)
+                      setExpanded(false)
+                    }}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`min-h-[48px] shrink-0 whitespace-nowrap border-b-[3px] border-r border-r-[#d7ddd9]/60 last:border-r-0 px-5 py-3 text-[12.5px] uppercase tracking-[0.09em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#163822] sm:px-6 sm:text-[13px] ${
+                    className={`min-h-[48px] shrink-0 whitespace-nowrap border-b-[3px] border-r border-r-[#d7ddd9]/60 px-5 py-3 text-[12.5px] uppercase tracking-[0.09em] transition-colors last:border-r-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#163822] sm:px-6 sm:text-[13px] ${
                       selected
                         ? 'border-[#c9a227] bg-white font-semibold text-[#163822]'
                         : 'border-transparent bg-transparent font-medium text-[#4a544e]'
@@ -208,48 +385,131 @@ export default function FareHarborEmbed({
             </div>
           )}
 
-          {/* Embedded FareHarbor booking frame */}
+          {/* Native BA Offering Cards Grid (ZERO raw FareHarbor catalog iframes!) */}
           <div
             id={`${baseId}-panel`}
             role={isMultiTab ? 'tabpanel' : undefined}
             aria-labelledby={isMultiTab ? `${baseId}-tab-${activeTab.id}` : undefined}
-            className="relative min-h-[700px] w-full bg-white md:min-h-[820px]"
+            className="bg-white p-5 sm:p-6 md:p-8"
           >
-            {!isLoaded && (
-              <div
-                role="status"
-                aria-live="polite"
-                className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white/95 px-6 text-center"
-              >
-                <div
-                  data-fh-spinner=""
-                  aria-hidden="true"
-                  className="h-9 w-9 animate-spin border-2 border-[#163822]/20 border-t-[#163822]"
-                />
-                <p className="text-[15px] font-medium text-[#1c2520]">
-                  Loading {activeTab.label} availability...
+            <div
+              className={`grid grid-cols-1 gap-6 ${
+                visibleItems.length === 1
+                  ? 'md:grid-cols-1 lg:max-w-[780px]'
+                  : visibleItems.length === 2
+                  ? 'md:grid-cols-2'
+                  : 'md:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
+              {visibleItems.map((item) => {
+                const photo = item.images[0] || '/images/meramec-state-park/cabin-2.jpg'
+                return (
+                  <article
+                    key={item.id}
+                    className="group flex flex-col overflow-hidden border border-[#d7ddd9] bg-white transition-colors hover:border-[#163822]/45"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eef1ef]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={photo}
+                        alt={item.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-5">
+                      {item.badges.length > 0 && (
+                        <div className="mb-2.5 flex flex-wrap gap-1.5">
+                          {item.badges.slice(0, 3).map((b) => (
+                            <span
+                              key={b}
+                              className="inline-block bg-[#eef3f0] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#163822]"
+                            >
+                              {b}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <h3 className="text-[18px] font-semibold leading-snug text-[#1c2520]">
+                        {item.title}
+                      </h3>
+
+                      {item.descriptionParagraphs[0] && (
+                        <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-[#4a544e]">
+                          {item.descriptionParagraphs[0]}
+                        </p>
+                      )}
+
+                      <div className="mt-auto pt-4">
+                        <p className="mb-3 text-[13px] font-semibold text-[#163822]">
+                          {item.priceLabel}
+                        </p>
+                        <a
+                          href={item.directUrl}
+                          onClick={(e) => {
+                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+                            e.preventDefault()
+                            dispatchOpenUnifiedBooking({
+                              parkId: shortname,
+                              category: item.category,
+                              itemId: item.id,
+                              sourceUrl: item.directUrl,
+                            })
+                          }}
+                          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-[#163822] px-4 py-2.5 text-[12.5px] font-semibold uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                        >
+                          <span>Select Dates &amp; Book</span>
+                          <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+
+            {filteredItems.length > 6 && (
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e7eb] pt-5">
+                <p className="text-[13.5px] text-[#4a544e]">
+                  Showing {visibleItems.length} of {filteredItems.length} bookable options in {activeTab.label}.
                 </p>
-                <p className="max-w-md text-[13.5px] text-[#5a625b]">
-                  Secure online reservations powered by FareHarbor.
-                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setExpanded((v) => !v)}
+                    className="inline-flex min-h-[44px] items-center justify-center border border-[#1c2520] bg-white px-5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#1c2520] transition-colors hover:bg-[#f5f6f5]"
+                  >
+                    {expanded ? 'Show Fewer' : `Show All ${filteredItems.length} Options`}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      dispatchOpenUnifiedBooking({
+                        parkId: shortname,
+                        category:
+                          activeTab.id === 'all' || activeTab.id === 'lodging'
+                            ? filteredItems[0]?.category
+                            : activeTab.id,
+                        sourceUrl: activeTab.url,
+                      })
+                    }
+                    className="inline-flex min-h-[44px] items-center justify-center bg-[#163822] px-5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#0f2918]"
+                  >
+                    Browse All in Booking Modal
+                  </button>
+                </div>
               </div>
             )}
-
-            <iframe
-              key={activeTab.url}
-              src={activeTab.url}
-              title={`${parkName} — ${activeTab.label} online booking`}
-              loading="lazy"
-              allow="payment"
-              onLoad={() => setLoadedUrl(activeTab.url)}
-              className="block h-[700px] min-h-[700px] w-full border-0 bg-white md:h-[820px] md:min-h-[820px]"
-            />
           </div>
 
           {/* Grounded utility footer strip */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-lake-line bg-[#f8f9f8] px-4 py-3 text-[13px] text-[#4a544e] sm:px-6">
             <p>
-              Official BA Services reservation portal — live dates and instant confirmation via FareHarbor.
+              Official BA Services reservation portal — live in-house date selection with encrypted FareHarbor checkout.
             </p>
             {phone && (
               <p className="inline-flex items-center gap-1.5">

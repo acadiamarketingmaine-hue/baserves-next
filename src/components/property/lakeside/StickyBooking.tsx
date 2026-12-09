@@ -70,19 +70,21 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
   useEffect(() => {
     const hero = document.querySelector('[data-lk-hero-section], [data-ba-hero]')
     const closing = document.querySelector('[data-lk-closing]')
+    const bookOnline = document.getElementById('book-online')
 
-    // Desktop bar: after the hero, never over the closing band (and in v2,
-    // never over the footer or on corporate pages where ParentHeader already
-    // displays BOOK YOUR ADVENTURE permanently at top-right).
+    // Desktop bar: after the hero, never over the closing band or #book-online
+    // (and in v2, never over the footer or on corporate pages where ParentHeader
+    // already displays BOOK YOUR ADVENTURE permanently at top-right).
     // Mobile bar: in v2, stays hidden over the hero at y=0 (matching desktop)
     // and steps aside at the closing band or footer; in ?v=1, keeps the
     // original always-on-until-footer behavior.
     let pastHero = false
     let atClosing = false
+    let atBookOnline = false
     let atFooter = false
 
     const syncDesktop = () =>
-      setDesktopShown(!suppressDesktopV2 && pastHero && !atClosing && (!isV2 || !atFooter))
+      setDesktopShown(!suppressDesktopV2 && pastHero && !atClosing && (!isV2 || (!atFooter && !atBookOnline)))
     const syncPhone = () =>
       setPhoneShown(mobileBar && (isV2 ? pastHero && !atClosing && !atFooter : !atFooter))
 
@@ -176,6 +178,15 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
       closingIo.observe(closing)
     }
 
+    let bookOnlineIo: IntersectionObserver | undefined
+    if (bookOnline && isV2) {
+      bookOnlineIo = new IntersectionObserver(([e]) => {
+        atBookOnline = e.isIntersecting
+        syncDesktop()
+      })
+      bookOnlineIo.observe(bookOnline)
+    }
+
     measure()
     const rafId = requestAnimationFrame(measure)
     window.addEventListener('resize', measure, { passive: true })
@@ -186,6 +197,7 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
       footerMo?.disconnect()
       heroIo?.disconnect()
       closingIo?.disconnect()
+      bookOnlineIo?.disconnect()
       cleanupScroll?.()
       window.removeEventListener('resize', measure)
     }
