@@ -8,6 +8,7 @@ import { ReaderButton } from '@/components/reader'
 import { listedNewForests } from '@/data/new-forests'
 import { locationsByState, searchIndex, secondaryNavLinks, topNavLinks } from '@/components/Navigation'
 import { COLLECTION_LOGO } from './collection-data'
+import { lakeSerif } from '@/components/property/lakeside/fonts'
 
 /**
  * The BA Services (parent) header for the collection design preview: the
@@ -38,14 +39,6 @@ const MANAGED = [
   { name: 'Washington State Park', href: '/washington-state-park', image: '/images/washington-thunderbird-lodge.png', sub: 'Missouri — cabins, pool, trails' },
   { name: 'Yankee Springs Recreation Area', href: '/yankee-springs-recreation-area', image: '/images/yankee-springs/hill-cabins.jpg', sub: 'Michigan — 200+ sites, 30+ miles of trails' },
 ]
-
-const categoryColors: Record<string, string> = {
-  Pages: 'bg-gray-100 text-gray-600',
-  Services: 'bg-blue-100 text-blue-700',
-  Locations: 'bg-green-100 text-green-700',
-  Experiences: 'bg-amber-100 text-amber-700',
-  Booking: 'bg-purple-100 text-purple-700',
-}
 
 /** The accent for the booking block (BA's existing gold, ink text on it is 6.6:1). */
 const accentBlock =
@@ -504,13 +497,13 @@ export default function ParentHeader({
 
       {/* Search */}
       {searchOpen && (
-        <div className="fixed inset-0 z-[100]" onClick={() => setSearchOpen(false)}>
-          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
-          <div className="relative mx-auto mt-20 max-w-xl px-4" onClick={(e) => e.stopPropagation()}>
-            <div className="overflow-hidden border border-gray-200 bg-white text-gray-900 shadow-2xl">
-              <div className="flex items-center gap-3 border-b border-gray-100 px-4 py-3">
-                <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        <div className={`${lakeSerif.variable} fixed inset-0 z-[100]`} onClick={() => setSearchOpen(false)}>
+          <div className="absolute inset-0 bg-lake-ink/75" />
+          <div className="relative mx-auto mt-16 max-w-2xl px-4 sm:mt-24" onClick={(e) => e.stopPropagation()}>
+            <div className="overflow-hidden bg-white text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] motion-safe:animate-[baDialogRise_220ms_ease-out]">
+              <div className="flex items-center gap-3 border-b-[3px] border-[#c9a227] bg-lake-ink px-5 py-4 sm:px-6 sm:py-5">
+                <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-[#e2c25a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="square" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 <input
                   ref={searchInputRef}
@@ -519,25 +512,26 @@ export default function ParentHeader({
                   placeholder="Search locations, services, experiences..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="flex-1 bg-transparent text-base text-gray-900 placeholder-gray-500 outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-[17px] text-white placeholder-white/55 outline-none sm:text-lg"
                 />
-                <button onClick={() => setSearchOpen(false)} className="border border-gray-200 px-1.5 py-0.5 text-xs text-gray-500 hover:text-gray-700">
+                <button onClick={() => setSearchOpen(false)} className="inline-flex min-h-[36px] items-center border border-white/30 px-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   ESC
                 </button>
               </div>
-              <div className="max-h-[60vh] overflow-y-auto">
-                {query.trim() && results.length === 0 && <div className="px-4 py-8 text-center text-sm text-gray-500">No results for &ldquo;{query}&rdquo;</div>}
+              <div className="max-h-[60vh] overflow-y-auto overscroll-contain">
+                {query.trim() && results.length === 0 && <div className="px-6 py-10 text-center text-[15px] text-lake-mute">No results for &ldquo;{query}&rdquo;</div>}
                 {results.length > 0 && (
-                  <div className="py-2">
+                  <div className="divide-y divide-lake-line">
                     {results.map((item) => (
-                      <button key={item.href} onClick={() => handleResultClick(item.href)} className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-gray-50">
+                      <button key={item.href} onClick={() => handleResultClick(item.href)} className="group flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-lake-paper focus-visible:bg-lake-paper focus-visible:outline-none sm:px-6">
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium text-gray-900">{item.title}</span>
-                            <span className={`px-1.5 py-0.5 text-xs font-medium ${categoryColors[item.category] || 'bg-gray-100 text-gray-600'}`}>{item.category}</span>
-                          </div>
-                          <p className="mt-0.5 truncate text-xs text-gray-500">{item.description}</p>
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-lake-ember">{item.category}</span>
+                          <div className="mt-0.5 font-lake-serif text-[18px] leading-snug text-lake-ink">{item.title}</div>
+                          <p className="mt-0.5 truncate text-[13px] text-lake-mute">{item.description}</p>
                         </div>
+                        <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-lake-mute transition-transform group-hover:translate-x-0.5 group-hover:text-lake-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="square" strokeWidth={2} d="M5 12h14m-5-5l5 5-5 5" />
+                        </svg>
                       </button>
                     ))}
                   </div>
