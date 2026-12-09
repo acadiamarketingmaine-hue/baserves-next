@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { ReaderButton } from '@/components/reader'
 import { listedNewForests } from '@/data/new-forests'
 import { locationsByState, searchIndex, secondaryNavLinks, topNavLinks } from '@/components/Navigation'
@@ -44,15 +44,19 @@ const MANAGED = [
 const accentBlock =
   'bg-[#c9a227] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
+type DesktopMenu = 'services' | 'locations' | 'book' | null
+
 const navLink =
   'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent text-[14px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline-none xl:text-[15px] 2xl:text-[16px]'
 
-const navLinkGroup =
-  `${navLink} group-hover:border-[#c9a227] group-hover:text-[#e0be4c] group-focus-within:border-[#c9a227] group-focus-within:text-[#e0be4c]`
+const navLinkActive = (isOpen: boolean) =>
+  isOpen ? `${navLink} !border-[#c9a227] !text-[#e0be4c]` : navLink
 
-/** Dropdown panels open on hover and on keyboard focus, and stay out of the tab order and the reading order while closed. */
-const panelShell =
-  'invisible absolute top-full z-50 pt-0 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100'
+/** Full-width dark translucent mega-bar docked flush beneath the 96px header; stays out of tab/pointer order while closed. */
+const megaBarClasses = (isOpen: boolean) =>
+  `absolute inset-x-0 top-full z-50 border-t border-white/10 bg-[#121915]/95 text-white shadow-2xl backdrop-blur-md transition-opacity duration-150 ${
+    isOpen ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
+  }`
 
 function Thumb({ src, alt, size = 40 }: { src: string; alt: string; size?: number }) {
   return (
@@ -74,6 +78,7 @@ export default function ParentHeader({
   phoneDisplay?: string
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState<DesktopMenu>(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
   const searchInputRef = useRef<HTMLInputElement>(null)
@@ -81,6 +86,17 @@ export default function ParentHeader({
   const menuCloseRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
+  const pathname = usePathname()
+
+  const closeDesktopMenu = useCallback(() => {
+    setOpenMenu(null)
+    const el = document.activeElement as HTMLElement | null
+    if (el?.closest('[data-ba-parent-header] [data-ba-panel-host]')) el.blur()
+  }, [])
+
+  useEffect(() => {
+    setOpenMenu(null)
+  }, [pathname])
 
   const results = useMemo(() => {
     if (!query.trim()) return []
@@ -111,17 +127,17 @@ export default function ParentHeader({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSearchOpen(false)
-        const el = document.activeElement as HTMLElement | null
-        if (el?.closest('[data-ba-parent-header] [data-ba-panel-host]')) el.blur()
+        closeDesktopMenu()
       }
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
+        setOpenMenu(null)
         setSearchOpen(true)
       }
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [])
+  }, [closeDesktopMenu])
 
   const closeMenu = useCallback(() => {
     setMenuOpen(false)
@@ -163,6 +179,17 @@ export default function ParentHeader({
   }
 
   const managed = [...MANAGED, ...listedNewForests().map((f) => ({ name: f.name, href: f.href, image: f.image, sub: `${f.state} — ${f.blurb}` }))]
+  const locationColumns = useMemo(() => {
+    const cols: (typeof locationsByState)[] = [[], [], [], []]
+    locationsByState.forEach((group, i) => {
+      if (i < 2) cols[0].push(group)
+      else if (i < 4) cols[1].push(group)
+      else if (i < 6) cols[2].push(group)
+      else if (i === 6) cols[3].push(group)
+      else cols[(i - 7) % 4].push(group)
+    })
+    return cols
+  }, [])
   const bookLinks = [
     { name: 'Browse All Locations', href: '/experiences', external: false },
     ...secondaryNavLinks.filter((l) => l.name !== 'Book' && l.name !== 'Pricing').map((l) => ({ name: l.name, href: l.href, external: Boolean((l as { external?: boolean }).external) })),
@@ -189,55 +216,109 @@ export default function ParentHeader({
                 </li>
               ))}
 
-            <li data-ba-panel-host="" className="group relative flex h-full items-stretch">
-              <Link href="/services" className={navLinkGroup}>
+            <li
+              data-ba-panel-host="services"
+              className="static flex h-full items-stretch"
+              onMouseEnter={() => setOpenMenu('services')}
+              onMouseLeave={() => setOpenMenu((cur) => (cur === 'services' ? null : cur))}
+              onFocus={(e) => {
+                if (e.target.matches(':focus-visible')) setOpenMenu('services')
+              }}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setOpenMenu((cur) => (cur === 'services' ? null : cur))
+                }
+              }}
+            >
+              <Link
+                href="/services"
+                aria-expanded={openMenu === 'services'}
+                onClick={closeDesktopMenu}
+                className={navLinkActive(openMenu === 'services')}
+              >
                 Services
               </Link>
-              <div className={`${panelShell} left-1/2 -translate-x-1/3`}>
-                <div className="w-[700px] max-w-[calc(100vw-2rem)] border-t-[3px] border-[#c9a227] bg-white p-7 text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
-                  <div className="grid grid-cols-2 gap-6">
+              <div className={megaBarClasses(openMenu === 'services')}>
+                <div className="mx-auto max-w-[1320px] px-6 py-8 xl:px-8">
+                  <div className="grid grid-cols-4 gap-6 xl:gap-8">
                     <div>
-                      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Government · DOT Rest Areas</p>
-                      <div className="space-y-1">
+                      <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
+                        Government · DOT Rest Areas
+                      </p>
+                      <div className="space-y-3.5">
                         {DOT.map((d) => (
-                          <Link key={d.href} href={d.href} className="group/item flex items-center gap-3 px-2 py-2 hover:bg-lake-paper">
-                            <Thumb src={d.image} alt={d.name.replace(' DOT', '')} />
-                            <span>
-                              <span className="block text-sm font-semibold text-lake-ink group-hover/item:text-lake-spruce">{d.name}</span>
-                              <span className="block text-xs text-lake-mute">{d.sub}</span>
+                          <Link
+                            key={d.href}
+                            href={d.href}
+                            onClick={closeDesktopMenu}
+                            className="group/item block py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+                          >
+                            <span className="block text-[15px] font-semibold leading-snug text-white transition-colors group-hover/item:text-[#e0be4c]">
+                              {d.name}
+                            </span>
+                            <span className="mt-0.5 block text-[12px] leading-snug text-white/65">
+                              {d.sub}
                             </span>
                           </Link>
                         ))}
                       </div>
-                      <div className="mt-4 border-t border-lake-line pt-3">
-                        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Services</p>
+                    </div>
+
+                    <div>
+                      <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
+                        Core Services
+                      </p>
+                      <div className="space-y-2.5">
                         {SERVICES.map((s) => (
-                          <Link key={s.href} href={s.href} className="block px-2 py-1.5 text-sm text-lake-mute hover:bg-lake-paper hover:text-lake-spruce">
+                          <Link
+                            key={s.href}
+                            href={s.href}
+                            onClick={closeDesktopMenu}
+                            className="block text-[16px] leading-[26px] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+                          >
                             {s.name}
                           </Link>
                         ))}
                       </div>
                     </div>
-                    <div>
-                      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Concessions · Recreation Management</p>
-                      <div className="space-y-1">
+
+                    <div className="col-span-2">
+                      <p className="mb-4 text-[12px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
+                        Concessions · Recreation Management
+                      </p>
+                      <div className="grid grid-cols-2 gap-x-6 gap-y-3">
                         {managed.map((p) => (
-                          <Link key={p.href} href={p.href} className="group/item flex items-center gap-3 px-2 py-1.5 hover:bg-lake-paper">
-                            <Thumb src={p.image} alt={p.name} />
-                            <span>
-                              <span className="block text-sm font-semibold text-lake-ink group-hover/item:text-lake-spruce">{p.name}</span>
-                              <span className="block text-xs text-lake-mute">{p.sub}</span>
+                          <Link
+                            key={p.href}
+                            href={p.href}
+                            onClick={closeDesktopMenu}
+                            className="group/item block py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+                          >
+                            <span className="block text-[15px] font-semibold leading-snug text-white transition-colors group-hover/item:text-[#e0be4c]">
+                              {p.name}
+                            </span>
+                            <span className="mt-0.5 block text-[12px] leading-snug text-white/65">
+                              {p.sub}
                             </span>
                           </Link>
                         ))}
                       </div>
                     </div>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-lake-line pt-4">
-                    <Link href="/services" className="text-[12.5px] font-bold uppercase tracking-[0.1em] text-lake-ink underline-offset-4 hover:underline">
+
+                  <div className="mt-6 flex items-center justify-between border-t border-white/[0.12] pt-5">
+                    <Link
+                      href="/services"
+                      onClick={closeDesktopMenu}
+                      className="inline-flex min-h-[44px] items-center text-[13px] font-bold uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+                    >
                       View All Services &rarr;
                     </Link>
-                    <Link href="/contact?topic=partnership" className={`${accentBlock} inline-flex min-h-[44px] items-center px-5 text-[12.5px] font-bold uppercase tracking-[0.1em]`}>
+                    <Link
+                      href="/contact?topic=partnership"
+                      onClick={closeDesktopMenu}
+                      className={`${accentBlock} inline-flex min-h-[44px] items-center px-5 text-[12.5px] font-bold uppercase tracking-[0.1em]`}
+                    >
                       Partnership Inquiries
                     </Link>
                   </div>
@@ -245,51 +326,91 @@ export default function ParentHeader({
               </div>
             </li>
 
-            <li data-ba-panel-host="" className="group relative flex h-full items-stretch">
-              <Link href="/experiences" className={navLinkGroup}>
+            <li
+              data-ba-panel-host="locations"
+              className="static flex h-full items-stretch"
+              onMouseEnter={() => setOpenMenu('locations')}
+              onMouseLeave={() => setOpenMenu((cur) => (cur === 'locations' ? null : cur))}
+              onFocus={(e) => {
+                if (e.target.matches(':focus-visible')) setOpenMenu('locations')
+              }}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  setOpenMenu((cur) => (cur === 'locations' ? null : cur))
+                }
+              }}
+            >
+              <Link
+                href="/experiences"
+                aria-expanded={openMenu === 'locations'}
+                onClick={closeDesktopMenu}
+                className={navLinkActive(openMenu === 'locations')}
+              >
                 Locations
               </Link>
-              <div className={`${panelShell} right-0`}>
-                <div className="w-[680px] max-w-[calc(100vw-2rem)] border-t-[3px] border-[#c9a227] bg-white p-6 text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
-                  <div className="grid max-h-[calc(100vh-12rem)] grid-cols-2 gap-6 overflow-y-auto">
-                    {[locationsByState.slice(0, 4), locationsByState.slice(4)].map((column, ci) => (
-                      <div key={ci} className="space-y-4">
+              <div className={megaBarClasses(openMenu === 'locations')}>
+                <div className="mx-auto max-w-[1320px] px-6 py-8 xl:px-8">
+                  <div className="grid max-h-[calc(100vh-12rem)] grid-cols-4 gap-6 overflow-y-auto xl:gap-8">
+                    {locationColumns.map((column, ci) => (
+                      <div key={ci} className="space-y-6">
                         {column.map((group) => (
                           <div key={group.state}>
-                            <div className="mb-1.5 flex items-center gap-2 px-2">
-                              <Image src={group.icon} alt={group.state} width={14} height={14} className="opacity-60" />
-                              <span className="text-xs font-bold uppercase tracking-wider text-lake-mute">{group.state}</span>
+                            <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
+                              {group.state}
+                            </p>
+                            <div className="space-y-3">
+                              {group.locations.map((loc) => (
+                                <div key={loc.href}>
+                                  <Link
+                                    href={loc.href}
+                                    onClick={closeDesktopMenu}
+                                    className="group/item block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+                                  >
+                                    <span className="block text-[15px] font-medium leading-snug text-white transition-colors group-hover/item:text-[#e0be4c]">
+                                      {loc.name}
+                                    </span>
+                                    {loc.blurb ? (
+                                      <span className="mt-0.5 block text-[12px] leading-snug text-white/60">
+                                        {loc.blurb}
+                                      </span>
+                                    ) : null}
+                                  </Link>
+                                  {loc.children?.length ? (
+                                    <div className="mt-2 space-y-1.5 border-l border-white/15 pl-3">
+                                      {loc.children.map((child) => (
+                                        <Link
+                                          key={child.href}
+                                          href={child.href}
+                                          onClick={closeDesktopMenu}
+                                          className="block text-[13px] leading-snug text-white/75 transition-colors hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+                                        >
+                                          {child.name}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  ) : null}
+                                </div>
+                              ))}
                             </div>
-                            {group.locations.map((loc) => (
-                              <div key={loc.href}>
-                                <Link href={loc.href} className="group/item flex items-center gap-3 px-2 py-2 hover:bg-lake-paper">
-                                  <Thumb src={loc.image} alt={loc.name} />
-                                  <span className="min-w-0">
-                                    <span className="block text-sm font-semibold text-lake-ink group-hover/item:text-lake-spruce">{loc.name}</span>
-                                    {loc.blurb ? <span className="block truncate text-xs text-lake-mute">{loc.blurb}</span> : null}
-                                  </span>
-                                </Link>
-                                {loc.children?.length ? (
-                                  <div className="mb-1 ml-[3.25rem] border-l border-lake-line pl-2">
-                                    {loc.children.map((child) => (
-                                      <Link key={child.href} href={child.href} className="block px-2 py-1 text-sm text-lake-mute hover:bg-lake-paper hover:text-lake-spruce">
-                                        {child.name}
-                                      </Link>
-                                    ))}
-                                  </div>
-                                ) : null}
-                              </div>
-                            ))}
                           </div>
                         ))}
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-lake-line pt-4">
-                    <Link href="/experiences/categories/campground-rentals" className="text-[12.5px] font-bold uppercase tracking-[0.1em] text-lake-ink underline-offset-4 hover:underline">
+
+                  <div className="mt-6 flex items-center justify-between border-t border-white/[0.12] pt-5">
+                    <Link
+                      href="/experiences/categories/campground-rentals"
+                      onClick={closeDesktopMenu}
+                      className="inline-flex min-h-[44px] items-center text-[13px] font-bold uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
+                    >
                       Browse Campgrounds &rarr;
                     </Link>
-                    <Link href="/experiences" className={`${accentBlock} inline-flex min-h-[44px] items-center px-5 text-[12.5px] font-bold uppercase tracking-[0.1em]`}>
+                    <Link
+                      href="/experiences"
+                      onClick={closeDesktopMenu}
+                      className={`${accentBlock} inline-flex min-h-[44px] items-center px-5 text-[12.5px] font-bold uppercase tracking-[0.1em]`}
+                    >
                       View All Locations
                     </Link>
                   </div>
@@ -321,7 +442,10 @@ export default function ParentHeader({
             <button
               type="button"
               aria-label="Search"
-              onClick={() => setSearchOpen(true)}
+              onClick={() => {
+                setOpenMenu(null)
+                setSearchOpen(true)
+              }}
               className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
               <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -338,25 +462,54 @@ export default function ParentHeader({
             </a>
           </div>
 
-          <div data-ba-panel-host="" className="group relative flex h-full items-center">
+          <div
+            data-ba-panel-host="book"
+            className="relative flex h-full items-center"
+            onMouseEnter={() => setOpenMenu('book')}
+            onMouseLeave={() => setOpenMenu((cur) => (cur === 'book' ? null : cur))}
+            onFocus={(e) => {
+              if (e.target.matches(':focus-visible')) setOpenMenu('book')
+            }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setOpenMenu((cur) => (cur === 'book' ? null : cur))
+              }
+            }}
+          >
             <Link
               href="/experiences"
               aria-label="Book your adventure"
+              aria-expanded={openMenu === 'book'}
+              onClick={closeDesktopMenu}
               className={`${accentBlock} inline-flex h-[44px] items-center justify-center whitespace-nowrap px-4 text-[13px] font-bold uppercase leading-none tracking-[0.08em] xl:px-5`}
             >
               <span className="xl:hidden">Book</span>
               <span className="hidden xl:inline">Book Your Adventure</span>
             </Link>
-            <div className={`${panelShell} right-0 hidden lg:block`}>
-              <ul className="w-[240px] border-t-[3px] border-[#c9a227] bg-white py-2 text-lake-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
+            <div
+              className={`absolute right-0 top-full z-50 hidden transition-opacity duration-150 lg:block ${
+                openMenu === 'book' ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
+              }`}
+            >
+              <ul className="w-[248px] border-t-2 border-[#c9a227] bg-[#121915]/95 py-2 text-white shadow-2xl backdrop-blur-md">
                 {bookLinks.map((l) => (
                   <li key={l.name}>
                     {l.external ? (
-                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] hover:bg-lake-paper">
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeDesktopMenu}
+                        className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:bg-white/5 hover:text-[#e0be4c] focus-visible:bg-white/5 focus-visible:text-[#e0be4c] focus-visible:outline-none"
+                      >
                         {l.name}
                       </a>
                     ) : (
-                      <Link href={l.href} className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] hover:bg-lake-paper">
+                      <Link
+                        href={l.href}
+                        onClick={closeDesktopMenu}
+                        className="block px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:bg-white/5 hover:text-[#e0be4c] focus-visible:bg-white/5 focus-visible:text-[#e0be4c] focus-visible:outline-none"
+                      >
                         {l.name}
                       </Link>
                     )}
