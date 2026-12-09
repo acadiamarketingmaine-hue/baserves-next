@@ -17,6 +17,7 @@ import ScopeAccordion from '@/components/ScopeAccordion'
 import SocialFeedSection from '@/components/SocialFeedSection'
 import CampsiteFinder from '@/components/home/CampsiteFinder'
 import ContractPortfolio from '@/components/home/ContractPortfolio'
+import { StateDialog, QuickViewDialog } from '@/components/collection/HomeDialogs'
 import type { SocialFeedPost } from '@/lib/social-feed'
 import { useBaV2 } from '@/lib/ba-preview'
 // Parent-style home sections of the collection design (shown unless the browser asked for ?v=1).
@@ -866,6 +867,7 @@ function BookingWidgets() {
 
 function StatesGrid() {
   const [selectedState, setSelectedState] = useState<typeof statesData[0] | null>(null)
+  const v2 = useBaV2()
 
   return (
     <>
@@ -908,7 +910,8 @@ function StatesGrid() {
       </section>
 
       {/* State Modal */}
-      {selectedState && (
+      {selectedState && v2 && <StateDialog state={selectedState} onClose={() => setSelectedState(null)} />}
+      {selectedState && !v2 && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           onClick={() => setSelectedState(null)}
@@ -1718,7 +1721,8 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
       <Footer />
 
       {/* Property Quick View Modal */}
-      {selectedLocation && (
+      {selectedLocation && v2 && <QuickViewDialog place={selectedLocation} onClose={() => setSelectedLocation(null)} />}
+      {selectedLocation && !v2 && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           onClick={() => setSelectedLocation(null)}

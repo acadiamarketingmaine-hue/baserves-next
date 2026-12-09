@@ -746,3 +746,13 @@ html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button)[class*="rounded-full"
 html[data-ba-v2="1"] section[data-lk-hero-section] div[class*="bg-gradient-to-r"][class*="from-black/80"] {
   background-image: linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.06));
 }
+
+/* Collection dialog (src/components/collection/CollectionDialog.tsx). */
+@keyframes baDialogFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes baDialogRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
