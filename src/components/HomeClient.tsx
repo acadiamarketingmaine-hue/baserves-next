@@ -1582,7 +1582,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 {stats.map((stat, idx) => (
                   <div
                     key={stat.label}
-                    className={`flex flex-col-reverse justify-between py-6 lg:py-8 ${
+                    className={`flex flex-col-reverse justify-end py-6 lg:py-8 ${
                       idx === 0
                         ? 'pr-4 lg:pl-0 lg:pr-8'
                         : idx === 1
