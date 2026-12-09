@@ -562,7 +562,7 @@ export default function PropertyMicrositeHeader({
                   href={config.bookHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:px-3.5 sm:text-[12px] sm:tracking-[0.11em] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
+                  className="inline-flex h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[5px] bg-[#163822] px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:gap-2 sm:px-3.5 sm:text-[12px] sm:tracking-[0.11em] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
                 >
                   <span>Book Now</span>
                   <ActionSymbol href={config.bookHref} className="h-3.5 w-3.5 shrink-0" />
@@ -570,7 +570,7 @@ export default function PropertyMicrositeHeader({
               ) : (
                 <Link
                   href={config.bookHref}
-                  className="inline-flex h-[44px] items-center justify-center whitespace-nowrap rounded-[5px] bg-[#163822] px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:px-3.5 sm:text-[12px] sm:tracking-[0.11em] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
+                  className="inline-flex h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[5px] bg-[#163822] px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:gap-2 sm:px-3.5 sm:text-[12px] sm:tracking-[0.11em] lg:h-[44px] lg:px-5 lg:text-[13px] xl:px-6 xl:text-[13.5px]"
                 >
                   <span>Book Now</span>
                   <ActionSymbol href={config.bookHref} className="h-3.5 w-3.5 shrink-0" />
