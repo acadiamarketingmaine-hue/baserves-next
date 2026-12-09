@@ -360,9 +360,41 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-actions] a[
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Mobile sizing: keep >=46px touch targets with comfortable inline padding */
+/* Mobile sizing: keep >=46px primary / >=44px secondary touch targets and
+   compact hero action rows so phone + Listen sit side-by-side cleanly above
+   Reader Assist & Cookie Preferences on 390x844 viewports. */
 @media (max-width: 767px) {
-  html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-primary].ba-sf-cta[class*="rounded-full"].bg-lake-paper,
+  html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] [data-lk-hero-actions] {
+    gap: 8px 8px;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-primary].ba-sf-cta[class*="rounded-full"].bg-lake-paper {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-phone].ba-sf-cta[class*="rounded-full"].border {
+    min-height: 44px;
+    padding: 8px 11px;
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] button[data-reader-skip][class*="rounded-full"].border {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-closing] [data-lk-closing-actions] a[data-lk-closing-primary].ba-sf-cta[class*="rounded-full"],
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] [data-lk-actions] a[data-lk-action-primary].ba-sf-cta[class*="rounded-full"].bg-lake-spruce {
     min-height: 46px;
@@ -372,7 +404,6 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-actions] a[
     text-align: center;
   }
 
-  html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-phone].ba-sf-cta[class*="rounded-full"].border,
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-closing] [data-lk-closing-actions] a[data-lk-closing-phone].ba-sf-cta[class*="rounded-full"],
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] [data-lk-actions] a[data-lk-action-outline].ba-sf-cta[class*="rounded-full"] {
     min-height: 46px;
