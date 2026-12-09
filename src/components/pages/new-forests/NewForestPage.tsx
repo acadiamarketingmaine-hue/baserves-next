@@ -177,7 +177,7 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
           booking={{ title: content.name, text: sections.closingCta?.intro, cta: heroCta, phone }}
         />
 
-        <nav aria-label="On this page" className="border-t border-white/10 bg-lake-spruce text-white/90">
+        <nav data-ba-forest-jumpnav="" aria-label="On this page" className="border-t border-white/10 bg-lake-spruce text-white/90">
           <div className={`${frame} flex items-center gap-6 overflow-x-auto whitespace-nowrap py-1`}>
             <a
               href="#about"
@@ -215,7 +215,7 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
           {ctas.parentForest && <SectionActions className="mt-8 md:mt-10" primary={ctas.parentForest} />}
         </IntroFacts>
 
-        <section className={`py-14 md:py-24 ${bandWhite}`}>
+        <section data-ba-forest-chips="" className={`py-14 md:py-24 ${bandWhite}`}>
           <div className={frame}>
             <SectionHeader heading={chips?.heading ?? 'Things to do'} showBridge={false} />
             <IconChipList items={content.features} />

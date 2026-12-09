@@ -75,7 +75,7 @@ export default function CampsiteFinder({
             </p>
             <h2
               id="plan-your-stay-title"
-              className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.015em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]"
+              className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]"
             >
               Find the Right Campsite
             </h2>
@@ -169,7 +169,7 @@ export default function CampsiteFinder({
           </div>
 
           <div className="mt-6 flex min-h-[44px] flex-wrap items-center justify-between gap-3 border-b border-[#d7ddd9] pb-3">
-            <p role="status" aria-live="polite" className="text-[15px] font-medium uppercase tracking-[0.06em] text-[#1c2520]">
+            <p role="status" aria-live="polite" className="text-[15px] font-medium uppercase tracking-[0.06em] text-[#1c2520] tabular-nums">
               {resultsLabel(matches.length, query)}
               {picked.length > 0 && matches.length > 0 && (
                 <span className="font-normal normal-case tracking-normal text-[#5a625b]">
@@ -190,11 +190,17 @@ export default function CampsiteFinder({
           </div>
 
           {matches.length === 0 ? (
-            <div className="mt-6 rounded-none border border-[#d7ddd9] bg-white p-8 md:p-10">
-              <p className="font-lake-serif text-[24px] font-normal leading-snug text-[#163822]">
+            <div
+              data-ba-finder-empty=""
+              className="mt-6 rounded-none border border-[#d7ddd9] border-t-2 border-t-[#163822] bg-white p-8 md:p-10"
+            >
+              <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#163822]">
+                No Matching Locations
+              </p>
+              <p className="font-lake-serif text-[24px] font-medium leading-snug text-[#163822]">
                 Nothing lists all of those yet.
               </p>
-              <p className="mt-2 max-w-xl text-[16px] leading-relaxed text-[#5a625b]">
+              <p className="mt-2 max-w-xl text-[16px] leading-relaxed text-[#4a544e]">
                 Remove a filter, or call us and we will point you to the right park.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-5">
@@ -401,7 +407,7 @@ function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] 
           {chips.map((id) => (
             <li
               key={id}
-              className={`rounded-none border px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.06em] ${
+              className={`rounded-none border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${
                 picked.includes(id)
                   ? 'border-[#163822] bg-[#163822] text-white'
                   : 'border-[#d7ddd9] bg-[#f5f6f5] text-[#1c2520]'

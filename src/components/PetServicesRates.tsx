@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useBaV2 } from '@/lib/ba-preview'
 
 // ============================================
 // CARDEN KENNELS & UNCOMMON DOG - RATES
@@ -295,7 +296,240 @@ const contactPhone = '(207) 307-7903'
 // ============================================
 
 export default function PetServicesRates() {
+  const v2 = useBaV2()
   const [activeTab, setActiveTab] = useState<'boarding' | 'daycare' | 'grooming'>('boarding')
+
+  if (v2) {
+    return (
+      <div data-ba-pet-rates="" className="bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-[1290px] px-6">
+          {/* Header */}
+          <div className="mb-10 max-w-3xl">
+            <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#163822]">
+              Rates &amp; Packages
+            </p>
+            <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
+              Our Services &amp; Rates
+            </h2>
+            <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-[#1c2520]">
+              Premium care packages designed with your pet&apos;s comfort and happiness in mind
+            </p>
+          </div>
+
+          {/* Service Category Tabs */}
+          <div className="mb-12 flex flex-wrap gap-2 border-b border-[#1c2520] pb-6" role="tablist" aria-label="Pet service categories">
+            {(['boarding', 'daycare', 'grooming'] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab}
+                onClick={() => setActiveTab(tab)}
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-none border px-6 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] ${
+                  activeTab === tab
+                    ? 'border-[#163822] bg-[#163822] text-white'
+                    : 'border-[#d7ddd9] bg-white text-[#1c2520] [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:bg-[#f5f6f5]'
+                }`}
+              >
+                {servicesData[tab].title}
+              </button>
+            ))}
+          </div>
+
+          {/* Active Service Section */}
+          <div className="mb-16">
+            <div className="mb-8 max-w-3xl">
+              <h3 className="font-lake-serif text-[28px] font-light leading-[1.15] tracking-[-0.015em] text-[#163822] md:text-[32px]">
+                {servicesData[activeTab].title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-[1.6] text-[#4a544e]">{servicesData[activeTab].subtitle}</p>
+            </div>
+
+            {/* Package Cards */}
+            <div
+              className={`grid gap-6 ${
+                activeTab === 'daycare' ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
+              {servicesData[activeTab].packages.map((pkg) => (
+                <div
+                  key={pkg.name}
+                  className={`relative flex flex-col justify-between rounded-none border border-[#d7ddd9] border-t-2 ${
+                    pkg.highlight
+                      ? 'border-t-[#163822] bg-[#163822] text-white'
+                      : 'border-t-[#163822] bg-white text-[#1c2520]'
+                  }`}
+                >
+                  <div className="flex flex-1 flex-col p-6">
+                    {/* Package Header */}
+                    <div className="mb-4 flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h4 className={`font-lake-serif text-[21px] font-medium leading-snug ${pkg.highlight ? 'text-white' : 'text-[#163822]'}`}>
+                          {pkg.name}
+                        </h4>
+                        <p className={`mt-1 text-[13px] font-medium not-italic ${pkg.highlight ? 'text-white/80' : 'text-[#4a544e]'}`}>
+                          {pkg.tagline}
+                        </p>
+                      </div>
+                      {pkg.highlight && (
+                        <span className="shrink-0 rounded-none border border-white/35 bg-white/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
+                          {activeTab === 'daycare' ? 'Best Value' : 'Premium'}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Description */}
+                    <p className={`mb-5 text-[15px] leading-[1.6] ${pkg.highlight ? 'text-white/90' : 'text-[#323234]'}`}>
+                      {pkg.description}
+                    </p>
+
+                    {/* Features */}
+                    <ul className="mb-6 space-y-2">
+                      {pkg.features.map((feature, i) => (
+                        <li key={i} className="flex items-start gap-2.5">
+                          <svg
+                            className={`mt-1 h-4 w-4 shrink-0 ${pkg.highlight ? 'text-[#e2c25a]' : 'text-[#163822]'}`}
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                            aria-hidden="true"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          <span className={`text-[13.5px] leading-[1.5] ${pkg.highlight ? 'text-white/85' : 'text-[#4a544e]'}`}>
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Pricing Ledger */}
+                    <div
+                      className={`mt-auto rounded-none border-t pt-4 ${
+                        pkg.highlight ? 'border-white/25' : 'border-[#d7ddd9]'
+                      }`}
+                    >
+                      <div className="divide-y divide-current/15">
+                        {pkg.pricing.map((price, i) => (
+                          <div key={i} className="flex items-baseline justify-between gap-4 py-2 first:pt-0 last:pb-0">
+                            <span className={`text-[14px] ${pkg.highlight ? 'text-white/85' : 'text-[#4a544e]'}`}>
+                              {price.label}
+                            </span>
+                            <div className="shrink-0 text-right tabular-nums">
+                              <span className={`text-[20px] font-medium ${pkg.highlight ? 'text-white' : 'text-[#163822]'}`}>
+                                {price.price}
+                              </span>
+                              {price.per && (
+                                <span className={`ml-1 text-[12px] ${pkg.highlight ? 'text-white/75' : 'text-[#5a625b]'}`}>
+                                  {price.per}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Ala Carte Services (shown with grooming) */}
+          {activeTab === 'grooming' && (
+            <div className="mb-16">
+              <div className="mb-8 max-w-3xl">
+                <h3 className="font-lake-serif text-[26px] font-light leading-snug text-[#163822]">
+                  {servicesData.alacarte.title}
+                </h3>
+                <p className="mt-1.5 text-[15px] text-[#4a544e]">{servicesData.alacarte.subtitle}</p>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {servicesData.alacarte.items.map((item) => (
+                  <div
+                    key={item.name}
+                    className="rounded-none border border-[#d7ddd9] border-t-2 border-t-[#163822] bg-white p-5"
+                  >
+                    <div className="mb-2 flex items-baseline justify-between gap-3">
+                      <h4 className="font-medium text-[#163822]">{item.name}</h4>
+                      <span className="shrink-0 text-right font-semibold text-[#163822] tabular-nums">
+                        {item.price}
+                      </span>
+                    </div>
+                    <p className="text-[13.5px] leading-[1.55] text-[#4a544e]">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Add-On Activities */}
+          <div className="mb-16">
+            <div className="mb-8 max-w-3xl">
+              <h3 className="font-lake-serif text-[28px] font-light leading-snug text-[#163822]">
+                {servicesData.addons.title}
+              </h3>
+              <p className="mt-1.5 text-[15px] text-[#4a544e]">{servicesData.addons.subtitle}</p>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              {servicesData.addons.items.map((addon) => (
+                <div
+                  key={addon.name}
+                  className="rounded-none border border-[#d7ddd9] border-t-2 border-t-[#163822] bg-white p-6"
+                >
+                  <div className="mb-2.5 flex items-baseline justify-between gap-4 border-b border-[#d7ddd9] pb-3">
+                    <h4 className="text-[18px] font-medium text-[#163822]">{addon.name}</h4>
+                    <span className="shrink-0 text-right text-[18px] font-semibold text-[#163822] tabular-nums">
+                      {addon.price}
+                    </span>
+                  </div>
+                  <p className="text-[15px] leading-[1.6] text-[#323234]">{addon.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="rounded-none border-t-2 border-t-[#c9a227] bg-[#163822] p-8 text-white md:p-12">
+            <h3 className="font-lake-serif text-[28px] font-light leading-tight text-white md:text-[34px]">
+              Ready to Book Your Pet&apos;s Stay?
+            </h3>
+            <p className="mt-3 max-w-xl text-[16px] leading-[1.6] text-white/85">
+              Application and evaluation required for daycare participation. Contact us to get started!
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <a
+                href={bookingUrls.bangor}
+                className="inline-flex min-h-[48px] items-center justify-center rounded-none bg-white px-7 py-3 text-[13.5px] font-semibold uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:bg-[#eef1ef] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Apply at Carden Kennels (Bangor)
+              </a>
+              <a
+                href={bookingUrls.holden}
+                className="inline-flex min-h-[48px] items-center justify-center rounded-none border border-white/60 bg-transparent px-7 py-3 text-[13.5px] font-semibold uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:border-white [@media(hover:hover)]:hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Apply at Uncommon Dog (Holden)
+              </a>
+            </div>
+            <p className="mt-6 text-[15px] text-white/85">
+              Questions? Call us at{' '}
+              <a
+                href={`tel:${contactPhone.replace(/[^0-9]/g, '')}`}
+                className="inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4 [@media(hover:hover)]:hover:text-[#e2c25a]"
+              >
+                {contactPhone}
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="py-16 bg-gradient-to-b from-amber-50 to-white">

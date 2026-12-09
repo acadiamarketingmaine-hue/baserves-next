@@ -59,16 +59,23 @@ export default function IntroFacts({ id, eyebrow, eyebrowRule = false, heading, 
 
         {facts.length > 0 && (
           <dl
+            data-lk-facts-grid=""
+            data-lk-facts-count={facts.length}
             className="mt-12 border-t border-lake-line md:mt-20 md:grid md:border-b md:py-8"
             style={{ gridTemplateColumns: `repeat(${facts.length}, minmax(0, 1fr))` }}
           >
             {facts.map((fact) => (
               <div
                 key={fact.key}
+                data-lk-fact-cell=""
                 className="flex items-baseline justify-between gap-4 border-b border-lake-line py-4 md:block md:border-0 md:py-0 md:pr-6"
               >
-                <dt className={`${eyebrowClass} text-[11px] text-lake-moss`}>{fact.label}</dt>
-                <dd className="font-lake-serif text-[24px] leading-tight text-lake-ink md:mt-3 md:text-[32px]">
+                <dt data-lk-fact-label="" className={`${eyebrowClass} text-[11px] text-lake-moss`}>{fact.label}</dt>
+                <dd
+                  data-lk-fact-value=""
+                  data-lk-fact-size={fact.value.length > 8 ? 'text' : 'num'}
+                  className="font-lake-serif text-[24px] leading-tight text-lake-ink tabular-nums md:mt-3 md:text-[32px]"
+                >
                   {isCountable(fact.value) ? (
                     // Fixed-width box so the count-up never nudges its neighbours.
                     <span

@@ -129,7 +129,8 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
             >
               <span>All Setups</span>
               <span
-                className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                data-ba-rv-count=""
+                className={`rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${
                   setup === 'all' ? 'bg-white/20 text-lake-paper' : 'bg-lake-paper text-lake-mute'
                 }`}
               >
@@ -161,7 +162,8 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
                     <span className="leading-tight">{opt.label}</span>
                   </span>
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
+                    data-ba-rv-count=""
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${
                       active ? 'bg-white/20 text-lake-paper' : 'bg-lake-paper text-lake-mute'
                     }`}
                   >
@@ -201,7 +203,8 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
                   >
                     <span>{opt.label}</span>
                     <span
-                      className={`text-xs ${
+                      data-ba-rv-amenity-count=""
+                      className={`text-xs tabular-nums ${
                         active ? 'text-lake-paper/85' : 'text-lake-mute'
                       }`}
                     >
@@ -223,6 +226,7 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
             </label>
             <select
               id="rv-finder-location"
+              data-ba-rv-select=""
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               className={`min-h-[48px] w-full rounded-xl border border-lake-line bg-white px-4 text-base text-lake-ink ${focusRing}`}
@@ -248,8 +252,8 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
       </div>
 
       {/* Live Match Summary Bar */}
-      <div className="mt-6 flex min-h-[44px] flex-wrap items-center justify-between gap-3">
-        <p role="status" aria-live="polite" className="text-[17px] font-medium text-lake-ink">
+      <div data-ba-rv-status="" className="mt-6 flex min-h-[44px] flex-wrap items-center justify-between gap-3">
+        <p role="status" aria-live="polite" className="text-[17px] font-medium text-lake-ink tabular-nums">
           {matches.length === 0
             ? `No BA Services properties match that exact combination${locationDisplay}`
             : `Showing ${matches.length} ${matches.length === 1 ? 'compatible property' : 'compatible properties'}${locationDisplay}`}
@@ -270,6 +274,7 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
         {hasFilters && (
           <button
             type="button"
+            data-ba-rv-reset=""
             onClick={resetAll}
             className={`inline-flex min-h-[44px] items-center px-2 text-[15px] font-medium text-lake-spruce underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-spruce ${focusRing}`}
           >
@@ -280,18 +285,21 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
 
       {/* Results Grid or Empty State */}
       {matches.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-lake-line bg-white p-8 text-center">
-          <p className="font-lake-serif text-[22px] text-lake-ink">
+        <div data-ba-rv-empty="" className="mt-4 rounded-2xl border border-dashed border-lake-line bg-white p-8 text-center">
+          <p data-ba-rv-empty-eyebrow="" className="hidden">
+            No Matching Properties
+          </p>
+          <p data-ba-rv-empty-title="" className="font-lake-serif text-[22px] text-lake-ink">
             No single park lists every selected filter together.
           </p>
-          <p className="mx-auto mt-2 max-w-xl text-[15px] leading-[1.6] text-lake-mute">
+          <p data-ba-rv-empty-copy="" className="mx-auto mt-2 max-w-xl text-[15px] leading-[1.6] text-lake-mute">
             Remove one filter to widen your search, or call our Bangor office and we will match your rig size or group headcount to the right loop.
           </p>
-          <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <button type="button" onClick={resetAll} className={pillPrimary}>
+          <div data-ba-rv-empty-actions="" className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <button type="button" data-ba-rv-empty-reset="" onClick={resetAll} className={pillPrimary}>
               Reset all filters
             </button>
-            <a href="tel:+12073077903" className={pillGhost}>
+            <a href="tel:+12073077903" data-ba-rv-empty-phone="" className={pillGhost}>
               Call +1 207 307-7903
             </a>
           </div>
@@ -346,10 +354,11 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
                   </div>
 
                   {/* Compatibility Pills */}
-                  <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Compatible setups and amenities">
+                  <div data-ba-rv-tags="" className="mt-4 flex flex-wrap gap-1.5" aria-label="Compatible setups and amenities">
                     {park.setups.map((s) => (
                       <span
                         key={s}
+                        data-ba-rv-tag-active={setup === s ? 'true' : undefined}
                         className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
                           setup === s
                             ? 'border-lake-spruce bg-lake-spruce text-lake-paper'
@@ -362,6 +371,7 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
                     {park.amenities.map((a) => (
                       <span
                         key={a}
+                        data-ba-rv-tag-active={amenities.includes(a) ? 'true' : undefined}
                         className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
                           amenities.includes(a)
                             ? 'border-lake-spruce bg-lake-spruce text-lake-paper'

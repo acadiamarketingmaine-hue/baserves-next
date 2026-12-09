@@ -173,7 +173,7 @@ function RateBoard({ group }: { group: RateGroup }) {
               <dt className="text-[15px] font-medium text-lake-ink md:text-base">{r.label}</dt>
               {r.note && <dd className="mt-0.5 text-sm text-lake-mute">{r.note}</dd>}
             </div>
-            <dd data-ba-rate-amount="" className="shrink-0 font-lake-serif text-[24px] leading-none text-lake-ink md:text-[28px]">{priceLabel(r)}</dd>
+            <dd data-ba-rate-amount="" className="shrink-0 font-lake-serif text-[24px] leading-none text-lake-ink text-right tabular-nums md:text-[28px]">{priceLabel(r)}</dd>
           </div>
         ))}
       </dl>
