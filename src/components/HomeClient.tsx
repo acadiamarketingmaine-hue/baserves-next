@@ -20,6 +20,7 @@ import ContractPortfolio from '@/components/home/ContractPortfolio'
 import { StateDialog, QuickViewDialog } from '@/components/collection/HomeDialogs'
 import type { SocialFeedPost } from '@/lib/social-feed'
 import { useBaV2 } from '@/lib/ba-preview'
+import { COLLECTION_TAGLINE } from '@/components/collection/collection-data'
 // Parent-style home sections of the collection design (shown unless the browser asked for ?v=1).
 import { PropertySpotlights, PlanAndGuides, BannerTrio } from '@/components/collection/ParentHomeSections'
 
@@ -1167,7 +1168,7 @@ function StatesGrid() {
   )
 }
 
-function AnimatedCounter({ target, suffix = '', isActive }: { target: number; suffix?: string; isActive: boolean }) {
+function AnimatedCounter({ target, suffix = '', isActive, reducedMotion = false }: { target: number; suffix?: string; isActive: boolean; reducedMotion?: boolean }) {
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -1177,19 +1178,20 @@ function AnimatedCounter({ target, suffix = '', isActive }: { target: number; su
     }
 
     // Reduced motion: show the final figure immediately, no count-up.
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reducedMotion || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       setCount(target)
       return
     }
 
     let startTime: number
     let animationFrame: number
-    const duration = 2000
+    const duration = 900
 
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp
       const progress = Math.min((timestamp - startTime) / duration, 1)
-      setCount(Math.floor(progress * target))
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(eased * target))
       if (progress < 1) {
         animationFrame = requestAnimationFrame(animate)
       }
@@ -1197,9 +1199,9 @@ function AnimatedCounter({ target, suffix = '', isActive }: { target: number; su
 
     animationFrame = requestAnimationFrame(animate)
     return () => cancelAnimationFrame(animationFrame)
-  }, [target, isActive])
+  }, [target, isActive, reducedMotion])
 
-  return <span>{count}{suffix}</span>
+  return <span className="tabular-nums">{count}{suffix}</span>
 }
 
 interface HomeClientProps {
@@ -1296,21 +1298,21 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
   }, [currentIndex, next, reducedMotion])
 
   useEffect(() => {
+    const el = statsRef.current
+    if (!el) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setStatsVisible(true)
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.15 }
     )
 
-    if (statsRef.current) {
-      observer.observe(statsRef.current)
-    }
+    observer.observe(el)
 
     return () => observer.disconnect()
-  }, [])
+  }, [v2])
 
   // Stop animations: pause the autoplaying hero video and show its poster
   // frame instead. Applies immediately when the toggle flips, and on mount
@@ -1330,7 +1332,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
     } else {
       video.play().catch(() => {})
     }
-  }, [reducedMotion])
+  }, [reducedMotion, v2])
 
   return (
     <>
@@ -1339,142 +1341,328 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
       <LakesideShell>
 
       {/* Hero Section */}
-      <section data-lk-hero-section="" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-lake-ink">
-        {/* Background Video */}
-        <div className="absolute inset-0">
-          <video
-            ref={heroVideoRef}
-            // No `autoPlay` attribute: the browser re-asserts it after
-            // video.load() (used below to restore the poster), which would
-            // race our own pause and win. Playback is driven entirely by the
-            // effect above instead, so "Stop animations" always wins.
-            muted
-            loop
-            playsInline
-            {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
-            // `metadata`, not `auto`: the phone file is 1.1 MB and on a phone
-            // connection it was competing with the CSS, fonts and hero copy
-            // that paint the LCP (PageSpeed mobile: 3.9s LCP, 1.76s of it
-            // element render delay). The poster below is local and paints
-            // immediately; the effect above calls play() as soon as the page
-            // hydrates, so the video still autoplays — just not ahead of the
-            // text the visitor is reading.
-            // Desktop source is 2880 wide on purpose. A 1280 frame stretched
-            // across 1440 CSS px at 2x (2880 device px) reads soft. Phone
-            // stays on the 720 file.
-            preload="metadata"
-            poster="/videos/hero-poster.jpg"
-            className="absolute inset-0 w-full h-full object-cover"
-          >
-            <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
-            <source src="/videos/hero-720.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
-        </div>
-
-        {/* Content. `w-full` matters here specifically: this section is a
-            flex container (for vertical centering), so without it this div
-            would shrink-to-fit its content's intrinsic width instead of
-            filling the section like every other `.container-custom` on the
-            page — and that intrinsic width shifts a few px once the serif
-            headline's webfont finishes loading, which was a measurable
-            source of home's CLS. */}
-        <div className="relative z-10 container-custom w-full px-6 pt-20 pb-48 sm:pt-28 sm:pb-24 md:pb-0">
-          <div className="max-w-3xl">
-            <a
-              href="tel:+12073077903"
-              className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-5 sm:mb-8 animate-fade-in motion-reduce:animate-none hover:bg-white/20 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      {v2 ? (
+        <section
+          data-lk-hero-section=""
+          data-ba-v2-section="hero"
+          className="relative flex min-h-[664px] items-center overflow-hidden bg-lake-ink md:min-h-[780px] lg:min-h-[900px]"
+        >
+          {/* Background Video — zero play/pause buttons or native controls */}
+          <div className="absolute inset-0">
+            <video
+              ref={heroVideoRef}
+              muted
+              loop
+              playsInline
+              {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
+              preload="metadata"
+              poster="/videos/hero-poster.jpg"
+              className="absolute inset-0 h-full w-full object-cover"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              +1 207 307-7903
-            </a>
+              <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
+              <source src="/videos/hero-720.mp4" type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(12,20,15,0.74)_0%,rgba(12,20,15,0.48)_50%,rgba(12,20,15,0.16)_100%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.34)_0%,transparent_24%,transparent_72%,rgba(0,0,0,0.42)_100%)]" />
+          </div>
 
-            <h1 className="font-lake-serif headline-xl text-white mb-4 animate-fade-in-up motion-reduce:animate-none drop-shadow-lg">
-              Find Your<br />
-              <span className="italic drop-shadow-lg">Adventure.</span>
-            </h1>
-            <h2 className="text-xl md:text-2xl font-semibold text-white mb-4 drop-shadow-md">
-              Parks and recreation areas, ready when you are.
-            </h2>
-            <p className="text-lg text-white/90 leading-relaxed mb-6 sm:mb-10 max-w-xl animate-fade-in-up motion-reduce:animate-none delay-200 drop-shadow-md">
-              Well-kept facilities and unspoiled scenery at every managed site.
-            </p>
+          {/* Left-aligned Delaware North architectural lockup inside 1290px container */}
+          <div className="relative z-10 mx-auto w-full max-w-[1290px] px-6 pt-[96px] pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+            <div className="max-w-[680px]">
+              <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-0.5 sm:mb-4">
+                <p className="text-[14px] font-medium uppercase leading-[18px] tracking-[0.16em] text-white/90">
+                  Outdoor Recreation Management
+                </p>
+                <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/35 sm:inline-block" />
+                <a
+                  href="tel:+12073077903"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-medium uppercase leading-[18px] tracking-[0.08em] text-white/95 transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  +1 207 307-7903
+                </a>
+              </div>
 
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-4 animate-fade-in-up motion-reduce:animate-none delay-300">
-              <a
-                href="/experiences"
-                className={`${pillLight} text-lg`}
-              >
-                Book Your Adventure
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-              <Link href="/experiences" className={`${pillGhostLight} text-lg`}>
-                Explore Locations
-              </Link>
-              <Link href="/contact?topic=partnership" className={pillGhostLight}>
-                Partnership Inquiries
-              </Link>
+              <h1 className="font-lake-serif text-[54px] font-light leading-[58px] tracking-[-0.015em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] lg:text-[60px] lg:leading-[65px]">
+                Find Your<br />
+                <span className="italic">Adventure.</span>
+              </h1>
+              <h2 className="mt-4 max-w-[580px] font-lake-sans text-[20px] font-medium leading-[28px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] md:mt-5 md:text-[22px] md:leading-[30px]">
+                Parks and recreation areas, ready when you are.
+              </h2>
+              <p className="mt-2.5 max-w-[540px] text-[16px] leading-[26px] text-white/90 md:mt-3 md:text-[18px] md:leading-[28px]">
+                Well-kept facilities and unspoiled scenery at every managed site.
+              </p>
+
+              <div className="mt-6 flex flex-col items-start gap-4 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
+                <a
+                  href="/experiences"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-none bg-[#c9a227] px-7 text-[14px] font-semibold uppercase tracking-[0.1em] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Book Your Adventure
+                  <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8">
+                  <Link
+                    href="/experiences"
+                    className="group inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
+                  >
+                    <span className="border-b-2 border-white/85 pb-1 transition-colors group-hover:border-[#c9a227]">
+                      Explore Locations
+                    </span>
+                  </Link>
+                  <Link
+                    href="/contact?topic=partnership"
+                    className="group inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
+                  >
+                    <span className="border-b-2 border-white/85 pb-1 transition-colors group-hover:border-[#c9a227]">
+                      Partnership Inquiries
+                    </span>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-          <svg className="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </div>
-      </section>
-
-      <section className="bg-white py-14 md:py-16">
-        <div className="container-custom px-6 max-w-3xl">
-          <div className="mb-6 min-h-[44px]">
-            <ListenButton />
+          {/* Scroll indicator */}
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2">
+            <svg className="h-5 w-5 text-white/75" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
           </div>
-          <p className="text-lg md:text-xl text-lake-ink leading-relaxed">
-            From the rockbound coast of Maine to the salt flats of Utah, from the storied mountains of West Virginia to the sandy shores of Rhode Island, across the endless plains of Iowa and the richly contoured landscapes of Indiana and Michigan, to the rugged heart of Missouri—our managed sites offer well-kept facilities, unspoiled scenery, and seamless experiences for every visitor.
-          </p>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section data-lk-hero-section="" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-lake-ink">
+          {/* Background Video */}
+          <div className="absolute inset-0">
+            <video
+              ref={heroVideoRef}
+              // No `autoPlay` attribute: the browser re-asserts it after
+              // video.load() (used below to restore the poster), which would
+              // race our own pause and win. Playback is driven entirely by the
+              // effect above instead, so "Stop animations" always wins.
+              muted
+              loop
+              playsInline
+              {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
+              // `metadata`, not `auto`: the phone file is 1.1 MB and on a phone
+              // connection it was competing with the CSS, fonts and hero copy
+              // that paint the LCP (PageSpeed mobile: 3.9s LCP, 1.76s of it
+              // element render delay). The poster below is local and paints
+              // immediately; the effect above calls play() as soon as the page
+              // hydrates, so the video still autoplays — just not ahead of the
+              // text the visitor is reading.
+              // Desktop source is 2880 wide on purpose. A 1280 frame stretched
+              // across 1440 CSS px at 2x (2880 device px) reads soft. Phone
+              // stays on the 720 file.
+              preload="metadata"
+              poster="/videos/hero-poster.jpg"
+              className="absolute inset-0 w-full h-full object-cover"
+            >
+              <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
+              <source src="/videos/hero-720.mp4" type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
+          </div>
+
+          {/* Content. `w-full` matters here specifically: this section is a
+              flex container (for vertical centering), so without it this div
+              would shrink-to-fit its content's intrinsic width instead of
+              filling the section like every other `.container-custom` on the
+              page — and that intrinsic width shifts a few px once the serif
+              headline's webfont finishes loading, which was a measurable
+              source of home's CLS. */}
+          <div className="relative z-10 container-custom w-full px-6 pt-20 pb-48 sm:pt-28 sm:pb-24 md:pb-0">
+            <div className="max-w-3xl">
+              <a
+                href="tel:+12073077903"
+                className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-5 sm:mb-8 animate-fade-in motion-reduce:animate-none hover:bg-white/20 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                +1 207 307-7903
+              </a>
+
+              <h1 className="font-lake-serif headline-xl text-white mb-4 animate-fade-in-up motion-reduce:animate-none drop-shadow-lg">
+                Find Your<br />
+                <span className="italic drop-shadow-lg">Adventure.</span>
+              </h1>
+              <h2 className="text-xl md:text-2xl font-semibold text-white mb-4 drop-shadow-md">
+                Parks and recreation areas, ready when you are.
+              </h2>
+              <p className="text-lg text-white/90 leading-relaxed mb-6 sm:mb-10 max-w-xl animate-fade-in-up motion-reduce:animate-none delay-200 drop-shadow-md">
+                Well-kept facilities and unspoiled scenery at every managed site.
+              </p>
+
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-4 animate-fade-in-up motion-reduce:animate-none delay-300">
+                <a
+                  href="/experiences"
+                  className={`${pillLight} text-lg`}
+                >
+                  Book Your Adventure
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+                <Link href="/experiences" className={`${pillGhostLight} text-lg`}>
+                  Explore Locations
+                </Link>
+                <Link href="/contact?topic=partnership" className={pillGhostLight}>
+                  Partnership Inquiries
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Scroll indicator */}
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+            <svg className="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </div>
+        </section>
+      )}
+
+      {/* Editorial Intro / Tagline Split + Integrated 4-Stat Strip (v2) vs Legacy Intro (v1) */}
+      {v2 ? (
+        <section data-ba-v2-section="intro" className="bg-white py-14 md:py-20 lg:py-24">
+          <div className="mx-auto max-w-[1290px] px-6">
+            <div className="grid grid-cols-1 items-stretch gap-10 lg:min-h-[524px] lg:grid-cols-12 lg:gap-14 xl:gap-16">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-lake-ink sm:aspect-[16/9] lg:col-span-6 lg:aspect-auto lg:min-h-[524px]">
+                <Image
+                  src="/images/monongahela/spruce-knob-panorama.jpg"
+                  alt="Panoramic view of forested mountain ridges in Monongahela National Forest managed by BA Services"
+                  fill
+                  sizes="(min-width: 1280px) 620px, (min-width: 1024px) 48vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="flex flex-col justify-center lg:col-span-6">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+                    Who We Are
+                  </p>
+                  <ListenButton className="!border-lake-line !bg-white !px-3.5 !text-[12px] !font-medium !tracking-[0.1em] !text-[#163822] hover:!border-[#163822] hover:!bg-[#163822]/5" />
+                </div>
+
+                <h2 className="font-lake-serif text-[40px] font-normal leading-[42px] tracking-[-0.01em] text-[#163822] lg:text-[45px] lg:leading-[50px]">
+                  {COLLECTION_TAGLINE}
+                </h2>
+
+                <p className="mt-6 border-l-2 border-[#163822] pl-5 text-[20px] font-medium leading-[28px] text-[#323234]">
+                  BA Services manages campgrounds, national forests, state parks, and DOT rest areas across 9 states, with well-kept facilities for visitors.
+                </p>
+
+                <p className="mt-5 text-[18px] leading-[28px] text-[#323234]">
+                  From the rockbound coast of Maine to the salt flats of Utah, from the storied mountains of West Virginia to the sandy shores of Rhode Island, across the endless plains of Iowa and the richly contoured landscapes of Indiana and Michigan, to the rugged heart of Missouri—our managed sites offer well-kept facilities, unspoiled scenery, and seamless experiences for every visitor.
+                </p>
+
+                <div className="mt-7">
+                  <Link
+                    href="/about"
+                    className="group inline-flex min-h-[44px] items-center rounded-none text-[16px] font-medium uppercase tracking-[0.06em] text-[#163822] transition-colors hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  >
+                    <span className="border-b-2 border-[#163822] pb-1 transition-colors group-hover:border-lake-ink">
+                      Who We Are
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Integrated Four Stats Strip */}
+            <div ref={statsRef} className="mt-14 lg:mt-16">
+              <dl className="grid grid-cols-2 border-y border-lake-line lg:grid-cols-4">
+                {stats.map((stat, idx) => (
+                  <div
+                    key={stat.label}
+                    className={`flex flex-col-reverse justify-between py-6 lg:py-8 ${
+                      idx === 0
+                        ? 'pr-4 lg:pl-0 lg:pr-8'
+                        : idx === 1
+                          ? 'border-l border-lake-line pl-5 lg:px-8'
+                          : idx === 2
+                            ? 'border-t border-lake-line pr-4 lg:border-t-0 lg:border-l lg:px-8'
+                            : 'border-l border-t border-lake-line pl-5 lg:border-t-0 lg:pl-8 lg:pr-0'
+                    }`}
+                  >
+                    <dt className="mt-2 text-[14px] font-medium uppercase leading-[18px] tracking-[0.12em] text-lake-mute">
+                      {stat.label}
+                    </dt>
+                    <dd className="font-lake-serif text-[36px] font-normal leading-[1.05] tracking-[-0.015em] text-[#163822] tabular-nums md:text-[45px] md:leading-[50px]">
+                      {statsVisible ? (
+                        <AnimatedCounter
+                          target={stat.target}
+                          suffix={stat.suffix}
+                          isActive={statsVisible}
+                          reducedMotion={reducedMotion}
+                        />
+                      ) : (
+                        <span>{stat.target}{stat.suffix}</span>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="bg-white py-14 md:py-16">
+          <div className="container-custom px-6 max-w-3xl">
+            <div className="mb-6 min-h-[44px]">
+              <ListenButton />
+            </div>
+            <p className="text-lg md:text-xl text-lake-ink leading-relaxed">
+              From the rockbound coast of Maine to the salt flats of Utah, from the storied mountains of West Virginia to the sandy shores of Rhode Island, across the endless plains of Iowa and the richly contoured landscapes of Indiana and Michigan, to the rugged heart of Missouri—our managed sites offer well-kept facilities, unspoiled scenery, and seamless experiences for every visitor.
+            </p>
+          </div>
+        </section>
+      )}
 
       {v2 && <PropertySpotlights />}
 
       {/* Featured Properties Booking Widgets */}
       <BookingWidgets />
 
-      {/* Stats Section */}
-      <section ref={statsRef} className="py-14 md:py-20 bg-white">
-        <div className="container-custom px-6">
-          <dl
-            className="border-t border-lake-line md:grid md:border-b md:py-8"
-            style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
-          >
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="flex items-baseline justify-between gap-4 border-b border-lake-line py-4 md:block md:border-0 md:py-0 md:pr-6"
-              >
-                <dt className="text-xs font-medium uppercase tracking-[0.14em] text-lake-moss">{stat.label}</dt>
-                <dd className="font-lake-serif text-[28px] leading-tight text-lake-ink md:mt-3 md:text-[40px]">
-                  {statsVisible ? (
-                    <AnimatedCounter
-                      target={stat.target}
-                      suffix={stat.suffix}
-                      isActive={statsVisible}
-                    />
-                  ) : (
-                    '0'
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      {/* Stats Section (legacy v1 only — consolidated into Block 1 Intro band on v2) */}
+      {!v2 && (
+        <section ref={statsRef} className="py-14 md:py-20 bg-white">
+          <div className="container-custom px-6">
+            <dl
+              className="border-t border-lake-line md:grid md:border-b md:py-8"
+              style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
+            >
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex items-baseline justify-between gap-4 border-b border-lake-line py-4 md:block md:border-0 md:py-0 md:pr-6"
+                >
+                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-lake-moss">{stat.label}</dt>
+                  <dd className="font-lake-serif text-[28px] leading-tight text-lake-ink md:mt-3 md:text-[40px]">
+                    {statsVisible ? (
+                      <AnimatedCounter
+                        target={stat.target}
+                        suffix={stat.suffix}
+                        isActive={statsVisible}
+                        reducedMotion={reducedMotion}
+                      />
+                    ) : (
+                      '0'
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
 
       {/* Plan Your Stay: state + amenity finder over the park list below */}
       <CampsiteFinder states={statesData} locations={allLocations} />

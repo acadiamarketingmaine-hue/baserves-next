@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { locationsByState, searchIndex } from '@/components/Navigation'
 import { frame } from '@/components/property/lakeside'
-import { COLLECTION_TAGLINE, sisterGroups } from './collection-data'
+import { sisterGroups } from './collection-data'
 
 /**
  * Home page sections for the collection design preview (?v=2). They follow
@@ -129,57 +129,42 @@ const GUIDES = [
   },
 ]
 
-/** The collection's own line with a link to About, then guide tiles: one large, two small. */
+/** Guide tiles for the parent home page (the tagline was consolidated into the Block 1 editorial intro split). */
 export function PlanAndGuides() {
   const [big, ...small] = GUIDES
   return (
-    <>
-      <section data-ba-v2-section="tagline" className="bg-white py-16 md:py-24">
-        <div className={`${frame} grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center`}>
-          <p className="font-lake-serif text-[32px] leading-[1.15] text-lake-ink md:text-[44px]">{COLLECTION_TAGLINE}</p>
-          <div>
-            <p className="max-w-xl text-[17px] leading-[1.65] text-lake-mute">
-              BA Services manages campgrounds, national forests, state parks, and DOT rest areas across 9 states, with well-kept facilities for visitors.
-            </p>
-            <Link href="/about" className={`${gold} mt-6`}>
-              Who We Are
-            </Link>
-          </div>
+    <section data-ba-v2-section="guides" aria-labelledby="ba-v2-guides" className="bg-lake-paper py-16 md:py-24">
+      <div className={frame}>
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="ba-v2-guides" className="font-lake-serif text-[34px] leading-[1.1] text-lake-ink md:text-[44px]">
+            Plan Your Trip
+          </h2>
+          <Link href="/campground-planning-guide" className={gold}>
+            View All Guides
+          </Link>
         </div>
-      </section>
-      <section data-ba-v2-section="guides" aria-labelledby="ba-v2-guides" className="bg-lake-paper py-16 md:py-24">
-        <div className={frame}>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="ba-v2-guides" className="font-lake-serif text-[34px] leading-[1.1] text-lake-ink md:text-[44px]">
-              Plan Your Trip
-            </h2>
-            <Link href="/campground-planning-guide" className={gold}>
-              View All Guides
-            </Link>
-          </div>
-          <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <Link href={big.href} className="group relative block min-h-[380px] overflow-hidden bg-lake-ink md:row-span-2 md:min-h-[560px]">
-              <Image src={big.image} alt="" fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <span className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
-                <span className="block font-lake-serif text-[28px] leading-[1.15] md:text-[34px]">{big.title}</span>
-                <span className="mt-3 block max-w-md text-[15px] leading-[1.55] text-white/90">{big.body}</span>
-                <span className={`${gold} mt-5`}>Read the Guide</span>
+        <div className="grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <Link href={big.href} className="group relative block min-h-[380px] overflow-hidden bg-lake-ink md:row-span-2 md:min-h-[560px]">
+            <Image src={big.image} alt="" fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            <span className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
+              <span className="block font-lake-serif text-[28px] leading-[1.15] md:text-[34px]">{big.title}</span>
+              <span className="mt-3 block max-w-md text-[15px] leading-[1.55] text-white/90">{big.body}</span>
+              <span className={`${gold} mt-5`}>Read the Guide</span>
+            </span>
+          </Link>
+          {small.map((s) => (
+            <Link key={s.href} href={s.href} className="group block">
+              <span className="relative block aspect-[16/9] overflow-hidden bg-lake-tint">
+                <Image src={s.image} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
               </span>
+              <span className="mt-4 block font-lake-serif text-[24px] leading-[1.2] text-lake-ink">{s.title}</span>
+              <span className={`${gold} mt-4`}>Read the Guide</span>
             </Link>
-            {small.map((s) => (
-              <Link key={s.href} href={s.href} className="group block">
-                <span className="relative block aspect-[16/9] overflow-hidden bg-lake-tint">
-                  <Image src={s.image} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                </span>
-                <span className="mt-4 block font-lake-serif text-[24px] leading-[1.2] text-lake-ink">{s.title}</span>
-                <span className={`${gold} mt-4`}>Read the Guide</span>
-              </Link>
-            ))}
-          </div>
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }
 
