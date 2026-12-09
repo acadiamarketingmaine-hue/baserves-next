@@ -16,7 +16,8 @@ import { LakesideShell, SectionActions, Eyebrow, bandPaper, bandTint, pillLight,
 const PropertyMap = dynamic(() => import('@/components/PropertyMap'), { ssr: false })
 import ScopeAccordion from '@/components/ScopeAccordion'
 import SocialFeedSection from '@/components/SocialFeedSection'
-import CampsiteFinder from '@/components/home/CampsiteFinder'
+import CampsiteFinder, { type CampsiteExternalFilter } from '@/components/home/CampsiteFinder'
+import type { FacetId } from '@/lib/campsite-finder'
 import ContractPortfolio from '@/components/home/ContractPortfolio'
 import BookDirectShowcase from '@/components/home/BookDirectShowcase'
 import { StateDialog, QuickViewDialog } from '@/components/collection/HomeDialogs'
@@ -597,7 +598,7 @@ function PartnershipJourney() {
           {/* 2-column bottom split */}
           <div className="grid items-stretch gap-6 lg:grid-cols-12">
             {/* Left: deep forest-topo "The Numbers Speak" 2x2 stat grid */}
-            <div className="ba-dark-topo flex flex-col justify-between rounded-[5px] p-8 text-white shadow-[0_18px_42px_rgba(10,24,15,0.18)] lg:col-span-5">
+            <div className="ba-dark-topo ba-topo-surface flex flex-col justify-between rounded-[5px] p-8 text-white shadow-[0_18px_42px_rgba(10,24,15,0.18)] lg:col-span-5">
               <div>
                 <h3 className="ba-poster-display mb-1 text-[24px] leading-tight text-white md:text-[28px]">
                   The Numbers Speak
@@ -661,12 +662,10 @@ function PartnershipJourney() {
               <div className="mt-7 border-t border-lake-line pt-6">
                 <Link
                   href="/contact?topic=partnership"
-                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-none border-b-2 border-[#163822] pb-1 text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors hover:border-lake-ink hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  className="ba-link-gravy group inline-flex min-h-[44px] items-center gap-2 rounded-none text-[15px] font-semibold uppercase tracking-[0.08em] text-[#163822] transition-colors hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                 >
-                  Let&apos;s Discuss Your Needs
-                  <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
+                  <span className="ba-link-text">Let&apos;s Discuss Your Needs</span>
+                  <ActionSymbol href="/contact?topic=partnership" className="h-4 w-4 shrink-0" />
                 </Link>
               </div>
             </div>
@@ -1032,7 +1031,7 @@ function StatesGrid() {
                   key={state.name}
                   type="button"
                   onClick={() => setSelectedState(state)}
-                  className={`group relative flex min-h-[152px] cursor-pointer flex-col items-center justify-center gap-3.5 rounded-[5px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white/95 px-4 py-6 text-center shadow-[0_8px_22px_rgba(12,26,18,0.06)] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-t-[#c9a227] [@media(hover:hover)]:hover:bg-[#173121] [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:shadow-[0_16px_34px_rgba(10,24,15,0.18)] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:min-h-[168px] lg:py-7 ${
+                  className={`group relative flex min-h-[152px] cursor-pointer flex-col items-center justify-center gap-3.5 rounded-none border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white/95 px-4 py-6 text-center shadow-[0_8px_22px_rgba(12,26,18,0.06)] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-t-[#c9a227] [@media(hover:hover)]:hover:bg-[#173121] [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:shadow-[0_16px_34px_rgba(10,24,15,0.18)] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:min-h-[168px] lg:py-7 ${
                     idx === statesData.length - 1 ? 'col-span-2 md:col-span-2 lg:col-span-1' : ''
                   }`}
                 >
@@ -1276,12 +1275,37 @@ interface HomeClientProps {
   restAreas: { utah: number; iowa: number }
 }
 
+const HERO_EXPERIENCE_OPTIONS: readonly { value: FacetId | 'all'; label: string }[] = [
+  { value: 'all', label: 'All Experiences' },
+  { value: 'camping', label: 'Camping' },
+  { value: 'cabins', label: 'Cabins' },
+  { value: 'fishing', label: 'Fishing' },
+  { value: 'boating', label: 'Boating' },
+  { value: 'swimming', label: 'Swimming' },
+  { value: 'group', label: 'Group Events' },
+]
+
 export default function HomeClient({ featuredDateKey, socialPosts = [], restAreas }: HomeClientProps) {
   const v2 = useBaV2()
   const [statsVisible, setStatsVisible] = useState(false)
   const statsRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const heroVideoRef = useRef<HTMLVideoElement>(null)
+  const [dockState, setDockState] = useState('all')
+  const [dockExperience, setDockExperience] = useState<FacetId | 'all'>('all')
+  const [heroJumpFilter, setHeroJumpFilter] = useState<CampsiteExternalFilter | null>(null)
+
+  const handleHeroQuickJump = useCallback(
+    (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault()
+      setHeroJumpFilter({ state: dockState, facet: dockExperience, nonce: Date.now() })
+      const target = document.getElementById('plan-your-stay')
+      if (target) {
+        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
+      }
+    },
+    [dockState, dockExperience, reducedMotion],
+  )
 
   // Carousel state — 1 card on mobile, 3 on desktop, smooth translateX sliding
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -1405,7 +1429,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
         <section
           data-lk-hero-section=""
           data-ba-v2-section="hero"
-          className="relative flex min-h-[max(680px,100svh)] items-start overflow-hidden bg-lake-ink sm:items-center md:min-h-[780px] lg:min-h-[900px]"
+          className="relative flex min-h-[max(760px,100svh)] flex-col justify-between overflow-hidden bg-lake-ink sm:min-h-[700px] lg:min-h-[732px]"
         >
           {/* Background Video — zero play/pause buttons or native controls */}
           <div className="absolute inset-0">
@@ -1427,10 +1451,10 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
           </div>
 
           {/* Left-aligned architectural lockup with generous clearance under the 110px white header */}
-          <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 pt-[108px] pb-[196px] sm:px-8 sm:pt-36 sm:pb-24 lg:px-12 lg:pt-[156px] lg:pb-28">
+          <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 items-start px-6 pt-[94px] pb-6 sm:items-center sm:px-8 sm:pt-32 sm:pb-8 lg:px-12 lg:pt-[144px] lg:pb-10">
             <div className="max-w-[700px]">
-              <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-0 sm:mb-4 sm:gap-x-5">
-                <p className="text-[12.5px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-white/90 sm:text-[14px] sm:tracking-[0.16em]">
+              <div className="mb-1.5 flex flex-wrap items-center gap-x-4 gap-y-0 sm:mb-3.5 sm:gap-x-5">
+                <p className="text-[12px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-white/90 sm:text-[14px] sm:tracking-[0.16em]">
                   Outdoor Recreation Management
                 </p>
                 <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/35 sm:inline-block" />
@@ -1445,39 +1469,39 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 </a>
               </div>
 
-              <h1 className="ba-poster-display text-[44px] font-black leading-[1.04] tracking-[0.01em] text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.42)] sm:text-[60px] lg:text-[70px]">
+              <h1 className="ba-poster-display text-[36px] font-black leading-[1.03] tracking-[0.01em] text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.42)] sm:text-[56px] lg:text-[66px]">
                 Find Your<br />
                 Adventure.
               </h1>
-              <h2 className="mt-3.5 max-w-[580px] font-lake-sans text-[18px] font-semibold leading-[26px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:mt-4 sm:text-[20px] sm:leading-[28px] md:mt-5 md:text-[22px] md:leading-[30px]">
+              <h2 className="mt-2.5 max-w-[580px] font-lake-sans text-[16.5px] font-semibold leading-[24px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] sm:mt-3.5 sm:text-[20px] sm:leading-[28px] md:mt-4 md:text-[22px] md:leading-[30px]">
                 Parks and recreation areas, ready when you are.
               </h2>
-              <p className="mt-2 max-w-[540px] text-[15px] leading-[24px] text-white/90 sm:mt-3 sm:text-[16px] sm:leading-[26px] md:text-[18px] md:leading-[28px]">
+              <p className="mt-1.5 max-w-[540px] text-[14.5px] leading-[22px] text-white/90 sm:mt-2.5 sm:text-[16px] sm:leading-[26px] md:text-[18px] md:leading-[28px]">
                 Well-kept facilities and unspoiled scenery at every managed site.
               </p>
 
-              <div className="mt-5 flex flex-col items-start gap-2 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
+              <div className="mt-4 flex flex-col items-start gap-1.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-3">
                 <a
                   href="/experiences"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-8 text-[14px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_4px_0_#8f6f12,0_10px_24px_rgba(0,0,0,0.24)] transition-all hover:-translate-y-px hover:bg-[#dcb83a] active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[50px] sm:px-8 sm:text-[14px]"
                 >
                   <span>Book Your Adventure</span>
                   <ActionSymbol href="/experiences" className="h-4 w-4 shrink-0" />
                 </a>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-8 sm:gap-y-2">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-0.5 sm:gap-x-8 sm:gap-y-2">
                   <Link
                     href="/experiences"
-                    className="group inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-medium uppercase tracking-[0.05em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
+                    className="ba-link-gravy group inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
                   >
-                    <span className="border-b-2 border-white/85 pb-1 transition-colors group-hover:border-[#c9a227]">
+                    <span className="ba-link-text">
                       Explore Locations
                     </span>
                   </Link>
                   <Link
                     href="/contact?topic=partnership"
-                    className="group inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-medium uppercase tracking-[0.05em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
+                    className="ba-link-gravy group inline-flex min-h-[44px] items-center rounded-none text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[14px] sm:tracking-[0.08em]"
                   >
-                    <span className="border-b-2 border-white/85 pb-1 transition-colors group-hover:border-[#c9a227]">
+                    <span className="ba-link-text">
                       Partnership Inquiries
                     </span>
                   </Link>
@@ -1486,12 +1510,67 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             </div>
           </div>
 
-          {/* Scroll indicator */}
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2">
-            <svg className="h-5 w-5 text-white/75" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
+          {/* Hero Bottom-Docked PLAN YOUR STAY Quick-Jump Bar (Yosemite ref: home-top.jpg) */}
+          <form
+            data-ba-hero-dock="1"
+            onSubmit={handleHeroQuickJump}
+            aria-label="Plan your stay quick park finder"
+            className="ba-dark-topo ba-topo-surface relative z-20 w-full border-t-2 border-[#c9a227] shadow-[0_-12px_32px_rgba(8,20,12,0.28)]"
+          >
+            <div className="mx-auto grid w-full max-w-[1320px] grid-cols-2 items-center gap-2.5 px-5 py-3.5 sm:px-8 sm:py-4 lg:min-h-[78px] lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] lg:gap-4 lg:px-12 lg:py-3.5">
+              <div className="col-span-2 flex items-center gap-2.5 lg:col-span-1 lg:pr-3">
+                <span aria-hidden="true" className="h-5 w-[3px] shrink-0 bg-[#c9a227]" />
+                <p className="ba-poster-display text-[14px] leading-none tracking-[0.06em] text-white sm:text-[15px] lg:text-[17px]">
+                  Plan Your Stay
+                </p>
+              </div>
+
+              <div className="relative">
+                <label htmlFor="hero-dock-state" className="sr-only">
+                  State
+                </label>
+                <select
+                  id="hero-dock-state"
+                  value={dockState}
+                  onChange={(e) => setDockState(e.target.value)}
+                  className="ba-hero-dock-select w-full cursor-pointer"
+                >
+                  <option value="all">All States</option>
+                  {statesData.map((s) => (
+                    <option key={s.name} value={s.name}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="relative">
+                <label htmlFor="hero-dock-experience" className="sr-only">
+                  Experience
+                </label>
+                <select
+                  id="hero-dock-experience"
+                  value={dockExperience}
+                  onChange={(e) => setDockExperience(e.target.value as FacetId | 'all')}
+                  className="ba-hero-dock-select w-full cursor-pointer"
+                >
+                  {HERO_EXPERIENCE_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                className="ba-hero-dock-btn ba-cta-gravy col-span-2 inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap px-6 lg:col-span-1 lg:min-h-[48px] lg:px-7"
+              >
+                <span>Find Parks</span>
+                <ActionSymbol href="#plan-your-stay" className="h-4 w-4 shrink-0" />
+              </button>
+            </div>
+          </form>
         </section>
       ) : (
         <section data-lk-hero-section="" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-lake-ink">
@@ -1586,13 +1665,16 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
         </section>
       )}
 
-      {/* Niagara Falls State Park Signature Overlapping Panorama + Floating Dark-Topo Intro Card (v2) */}
+      {/* Niagara Falls State Park Signature Overlapping Panorama + Yosemite Asymmetric Breakout + Floating Dark-Topo Intro Card (v2) */}
       {v2 ? (
         <section data-ba-v2-section="intro" className="py-20 md:py-24 lg:py-28">
           <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
             <div className="relative">
-              {/* Wide panoramic photo anchored left on continuous topographic canvas */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[5px] bg-lake-ink shadow-[0_20px_50px_rgba(12,26,18,0.16)] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[560px] lg:w-[84%]">
+              {/* Wide panoramic photo anchored left with Yosemite 28px single-corner radius & -20px breakout */}
+              <div
+                data-ba-breakout-photo="left"
+                className="relative aspect-[16/10] w-full overflow-hidden bg-lake-ink shadow-[0_20px_50px_rgba(12,26,18,0.16)] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[560px] lg:w-[84%]"
+              >
                 <Image
                   src="/images/monongahela/spruce-knob-panorama.jpg"
                   alt="Panoramic view of forested mountain ridges in Monongahela National Forest managed by BA Services"
@@ -1603,7 +1685,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               </div>
 
               {/* Overlapping deep-forest-topo editorial card breaking onto the right contour margin */}
-              <div className="ba-dark-topo relative z-10 mx-3 -mt-12 rounded-[5px] p-7 text-white shadow-[0_24px_56px_rgba(10,24,15,0.28)] sm:mx-6 sm:p-10 lg:-mt-64 lg:ml-auto lg:mr-0 lg:w-[58%] lg:p-12 xl:w-[54%]">
+              <div className="ba-dark-topo ba-topo-surface relative z-10 mx-3 -mt-12 rounded-[5px] p-7 text-white shadow-[0_24px_56px_rgba(10,24,15,0.28)] sm:mx-6 sm:p-10 lg:-mt-64 lg:ml-auto lg:mr-0 lg:w-[58%] lg:p-12 xl:w-[54%]">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <p className="text-[13px] font-bold uppercase leading-[18px] tracking-[0.16em] text-[#e2c25a]">
                     Who We Are
@@ -1629,7 +1711,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <div className="mt-7">
                   <Link
                     href="/about"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <span>Who We Are</span>
                     <ActionSymbol href="/about" className="h-4 w-4 shrink-0" />
@@ -1727,7 +1809,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
       )}
 
       {/* Plan Your Stay: state + amenity finder over the park list below */}
-      <CampsiteFinder states={statesData} locations={allLocations} />
+      <CampsiteFinder states={statesData} locations={allLocations} externalFilter={heroJumpFilter} />
 
       {/* Explore by State */}
       <StatesGrid />
@@ -1736,15 +1818,15 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
       {v2 ? (
         <section
           data-ba-v2-section="featured-destinations"
-          className="border-b border-[#d7ddd9] bg-[#f5f6f5] py-16 md:py-20"
+          className="border-y border-[#d7ddd9] bg-white/75 py-20 md:py-24"
         >
-          <div className="mx-auto max-w-[1290px] px-6">
+          <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
             <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
-                <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
+                <p className="mb-3 text-[13px] font-bold uppercase leading-[18px] tracking-[0.16em] text-[#163822]">
                   Featured Destinations
                 </p>
-                <h2 className="font-lake-serif text-[40px] font-light leading-[44px] tracking-[-0.02em] text-[#163822] md:text-[45px] md:leading-[50px]">
+                <h2 className="ba-poster-display text-[32px] leading-[1.1] text-[#162b1d] sm:text-[38px] md:text-[44px]">
                   Discover Our Recreation Areas
                 </h2>
                 <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
@@ -1772,7 +1854,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <button
                   type="button"
                   onClick={prev}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-[#163822]/30 bg-white text-[#163822] transition-colors [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:bg-[#163822] [@media(hover:hover)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[5px] border border-[#163822]/30 bg-white text-[#163822] transition-colors [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:bg-[#163822] [@media(hover:hover)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                   aria-label="Previous destinations"
                 >
                   <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1782,7 +1864,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <button
                   type="button"
                   onClick={next}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-[#163822]/30 bg-white text-[#163822] transition-colors [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:bg-[#163822] [@media(hover:hover)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[5px] border border-[#163822]/30 bg-white text-[#163822] transition-colors [@media(hover:hover)]:hover:border-[#163822] [@media(hover:hover)]:hover:bg-[#163822] [@media(hover:hover)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                   aria-label="Next destinations"
                 >
                   <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1792,9 +1874,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               </div>
             </div>
 
-            {/* Sliding track (20px architectural grid gap) */}
+            {/* Sliding track with vertical hover-lift & shadow breathing buffer */}
             <div
-              className="overflow-hidden"
+              className="-my-4 overflow-x-hidden py-4"
               onTouchStart={onTouchStart}
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
@@ -1810,49 +1892,61 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   <button
                     key={location.name}
                     type="button"
+                    data-ba-kinetic-card="recreation"
                     onClick={() => setSelectedLocation(location)}
-                    className="group flex flex-shrink-0 cursor-pointer flex-col rounded-none border border-[#d7ddd9] bg-white text-left transition-colors duration-200 [@media(hover:hover)]:hover:border-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                    className="ba-kinetic-card ba-kinetic-card--rec group flex flex-shrink-0 cursor-pointer flex-col overflow-hidden rounded-[6px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white text-left shadow-[0_10px_28px_rgba(12,26,18,0.06)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
                     style={{ width: `calc((100% - ${(cardsPerView - 1) * 20}px) / ${cardsPerView})` }}
                   >
-                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-none bg-[#e8ece9]">
+                    <div className="ba-kinetic-media relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#132218]">
                       <Image
                         src={location.image}
                         alt={location.name}
                         fill
                         loading="eager"
-                        sizes="(min-width: 1024px) 420px, (min-width: 768px) 48vw, 94vw"
-                        className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        sizes="(min-width: 1024px) 560px, (min-width: 768px) 52vw, 96vw"
+                        className="object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-                      <div className="absolute bottom-3 left-3 right-3">
-                        <span className="inline-block rounded-none bg-white/95 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#163822]">
+                      <div className="absolute bottom-3 left-3 right-14">
+                        <span className="inline-block rounded-[4px] bg-white/95 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#163822]">
                           {location.tagline}
                         </span>
                       </div>
                     </div>
-                    <div className="flex min-w-0 flex-1 flex-col p-6">
-                      <div className="mb-2.5 flex flex-wrap gap-x-2 gap-y-1">
+                    <div className="ba-kinetic-body relative flex min-w-0 flex-1 flex-col p-6">
+                      <span aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--forest">
+                        <ActionSymbol forceModal className="h-4 w-4 shrink-0" />
+                      </span>
+                      <div className="mb-2 flex flex-wrap gap-x-2 gap-y-1">
                         {location.features.slice(0, 4).map((feature, idx, arr) => (
-                          <span key={feature} className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#5a625b]">
+                          <span key={feature} className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b564f]">
                             {feature}
                             {idx < arr.length - 1 ? ' •' : <span aria-hidden="true" className="inline-block w-0 overflow-hidden opacity-0">{' •'}</span>}
                           </span>
                         ))}
                       </div>
-                      <h3 className="mb-2 font-lake-serif text-[22px] font-medium leading-[1.3] text-[#163822] transition-colors [@media(hover:hover)]:group-hover:text-[#0f2918] md:text-[26px] md:leading-[34px]">
+                      <h3 className="ba-poster-display mb-1.5 text-[20px] leading-[1.2] text-[#162b1d] transition-colors [@media(hover:hover)]:group-hover:text-[#163822] md:text-[22px]">
                         {location.name}
                       </h3>
-                      <p className="mb-3 text-[15px] leading-[24px] text-[#323234]">
-                        {location.description}
-                      </p>
-                      <div className="mb-5 flex items-center gap-1.5 text-[13px] font-medium text-[#5a625b]">
+                      <div className="mb-3 flex items-center gap-1.5 text-[13px] font-medium text-[#4b564f]">
                         <svg className="h-4 w-4 shrink-0 text-[#163822]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1113 0c0 5.4-6.5 11-6.5 11z" />
                           <circle cx="12" cy="10" r="2.25" />
                         </svg>
                         {location.location}
                       </div>
-                      <div className="mt-auto grid grid-cols-3 gap-3 border-t border-[#d7ddd9] pt-4 text-sm">
+                      <div className="ba-kinetic-reveal">
+                        <div className="ba-kinetic-reveal-inner">
+                          <p className="mb-3.5 text-[14.5px] leading-[23px] text-[#323234]">
+                            {location.description}
+                          </p>
+                          <div className="mb-3.5 inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.1em] text-[#163822]">
+                            <span>Quick View Details</span>
+                            <ActionSymbol forceModal className="h-3.5 w-3.5 shrink-0" />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mt-auto grid grid-cols-3 gap-3 border-t border-[#d7ddd9] pt-3.5 text-sm">
                         {Object.entries(location.stats).map(([key, value], statIdx) => (
                           <div
                             key={key}
@@ -1898,15 +1992,16 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-[#d7ddd9] pt-7">
               <a
                 href="/experiences"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-none bg-[#163822] px-7 text-[14px] font-semibold uppercase tracking-[0.1em] text-white transition-colors [@media(hover:hover)]:hover:bg-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-white transition-colors [@media(hover:hover)]:hover:bg-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
               >
-                Book Your Stay
+                <span>Book Your Stay</span>
+                <ActionSymbol href="/experiences" className="h-4 w-4 shrink-0" />
               </a>
               <a
                 href="tel:+12073077903"
-                className="group inline-flex min-h-[44px] items-center rounded-none text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                className="ba-link-gravy group inline-flex min-h-[44px] items-center rounded-none text-[15px] font-semibold uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
               >
-                <span className="border-b-2 border-[#163822] pb-1 transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
+                <span className="ba-link-text">
                   Call us
                 </span>
               </a>
@@ -2139,9 +2234,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               <div className="mt-5">
                 <Link
                   href="/experiences/categories"
-                  className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.09em] text-[#163822] underline decoration-2 underline-offset-4 transition-colors hover:text-[#0f2918]"
+                  className="ba-link-gravy inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.09em] text-[#163822] transition-colors hover:text-[#0f2918]"
                 >
-                  <span>View All Categories</span>
+                  <span className="ba-link-text">View All Categories</span>
                   <ActionSymbol href="/experiences/categories" className="h-4 w-4 shrink-0" />
                 </Link>
               </div>
@@ -2286,7 +2381,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                       <span><span className="text-[#e2c25a]">I-29</span> Corridor</span>
                     </div>
                   </div>
-                  <span className="mt-7 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
+                  <span className="ba-cta-gravy mt-7 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
                     <span>See Details</span>
                     <ActionSymbol href="/services/iowa-dot" className="h-4 w-4 shrink-0" />
                   </span>
@@ -2325,7 +2420,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                       <span className="text-[#e2c25a]">Statewide</span>
                     </div>
                   </div>
-                  <span className="mt-7 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
+                  <span className="ba-cta-gravy mt-7 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
                     <span>See Details</span>
                     <ActionSymbol href="/services/utah-dot" className="h-4 w-4 shrink-0" />
                   </span>
@@ -2338,7 +2433,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             <div className="mt-10 text-center">
               <Link
                 href="/services"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-white transition-colors hover:bg-[#1f4d30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
               >
                 <span>Explore our services</span>
                 <ActionSymbol href="/services" className="h-4 w-4 shrink-0" />
@@ -2410,7 +2505,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
       {/* Services Section */}
       {v2 ? (
-        <section data-ba-v2-section="services" className="ba-dark-topo relative overflow-hidden py-20 text-white md:py-24 lg:py-28">
+        <section data-ba-v2-section="services" className="ba-dark-topo ba-topo-surface relative overflow-hidden py-20 text-white md:py-24 lg:py-28">
           <div className="absolute inset-0" aria-hidden="true">
             <Image
               src="/images/long-lake/grounds.jpg"
@@ -2420,6 +2515,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               className="object-cover opacity-20"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#142c1d]/95 via-[#163321]/85 to-[#163321]/75" />
+            <div className="ba-topo-veil absolute inset-0" />
           </div>
 
           <div className="relative z-10 mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
@@ -2441,7 +2537,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 </p>
                 <Link
                   href="/services"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span>Learn About Our Services</span>
                   <ActionSymbol href="/services" className="h-4 w-4 shrink-0" />

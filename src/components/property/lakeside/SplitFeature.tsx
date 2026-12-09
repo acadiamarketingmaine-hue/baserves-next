@@ -30,7 +30,12 @@ export default function SplitFeature({
   return (
     <div data-lk-split="" className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
       {photo && (
-        <div data-reveal="fade" data-lk-split-photo="" className={`relative aspect-[4/3] overflow-hidden rounded-md ${reverse ? 'lg:order-2' : ''}`}>
+        <div
+          data-reveal="fade"
+          data-lk-split-photo=""
+          data-lk-split-side={reverse ? 'right' : 'left'}
+          className={`relative aspect-[4/3] overflow-hidden rounded-md ${reverse ? 'lg:order-2' : ''}`}
+        >
           <Image
             src={photo.src}
             alt={photo.alt}

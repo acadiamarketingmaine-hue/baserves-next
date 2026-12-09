@@ -1,8 +1,9 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import ActionSymbol from '@/components/ActionSymbol'
 import { Eyebrow, bandPaper, pillGhost } from '@/components/property/lakeside'
 import { useBaV2 } from '@/lib/ba-preview'
 import {
@@ -31,12 +32,20 @@ const focusRing =
  * page already publishes (see src/lib/campsite-finder.ts). Nothing here is
  * invented: a place matches only what its own page lists.
  */
+export interface CampsiteExternalFilter {
+  state: string
+  facet: FacetId | 'all'
+  nonce: number
+}
+
 export default function CampsiteFinder({
   states,
   locations,
+  externalFilter,
 }: {
   states: FinderState[]
   locations: FinderLocation[]
+  externalFilter?: CampsiteExternalFilter | null
 }) {
   const v2 = useBaV2()
   const places = useMemo(() => buildPlaces(states, locations), [states, locations])
@@ -46,6 +55,20 @@ export default function CampsiteFinder({
   const [state, setState] = useState('all')
   const [picked, setPicked] = useState<FacetId[]>([])
   const [showAll, setShowAll] = useState(false)
+
+  useEffect(() => {
+    if (!externalFilter) return
+    const nextState = externalFilter.state === 'all' || stateList.includes(externalFilter.state)
+      ? externalFilter.state
+      : 'all'
+    const nextPicked: FacetId[] =
+      externalFilter.facet !== 'all' && offered.includes(externalFilter.facet)
+        ? [externalFilter.facet]
+        : []
+    setState(nextState)
+    setPicked(nextPicked)
+    setShowAll(false)
+  }, [externalFilter, stateList, offered])
 
   const query = { state, facets: picked }
   const matches = useMemo(() => filterPlaces(places, { state, facets: picked }), [places, state, picked])
@@ -65,7 +88,7 @@ export default function CampsiteFinder({
       <section
         id="plan-your-stay"
         data-ba-v2-section="plan-your-stay"
-        className="py-20 md:py-24 lg:py-28"
+        className="scroll-mt-[120px] py-20 md:py-24 lg:py-28"
         aria-labelledby="plan-your-stay-title"
       >
         <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
@@ -182,9 +205,9 @@ export default function CampsiteFinder({
               <button
                 type="button"
                 onClick={clear}
-                className={`inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] ${focusRing}`}
+                className={`ba-link-gravy inline-flex min-h-[44px] items-center rounded-none text-[13px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] ${focusRing}`}
               >
-                <span className="border-b-2 border-[#163822] pb-0.5">Clear filters</span>
+                <span className="ba-link-text">Clear filters</span>
               </button>
             )}
           </div>
@@ -235,9 +258,9 @@ export default function CampsiteFinder({
                 type="button"
                 onClick={() => setShowAll((v) => !v)}
                 aria-expanded={showAll}
-                className={`group inline-flex min-h-[44px] shrink-0 items-center rounded-none text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] ${focusRing}`}
+                className={`ba-link-gravy group inline-flex min-h-[44px] shrink-0 items-center rounded-none text-[15px] font-medium uppercase tracking-[0.08em] text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] ${focusRing}`}
               >
-                <span className="border-b-2 border-[#163822] pb-1 transition-colors [@media(hover:hover)]:group-hover:border-[#0f2918]">
+                <span className="ba-link-text">
                   {showAll ? 'Show fewer places' : `Show all ${matches.length} places`}
                 </span>
               </button>
@@ -386,24 +409,27 @@ function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] 
   return (
     <Link
       href={place.href}
-      className={`ba-dark-topo group flex h-full flex-col overflow-hidden rounded-[5px] text-white shadow-[0_14px_34px_rgba(10,24,15,0.16)] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_22px_44px_rgba(10,24,15,0.24)] ${focusRing}`}
+      data-ba-kinetic-card="finder"
+      className={`ba-dark-topo ba-topo-surface ba-kinetic-card ba-kinetic-card--finder group flex h-full flex-col overflow-hidden rounded-[6px] text-white shadow-[0_14px_34px_rgba(10,24,15,0.16)] ${focusRing}`}
     >
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#132218]">
+      <div className="ba-kinetic-media relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#132218]">
         <Image
           src={place.image}
           alt={`${place.name}, ${place.location}`}
           fill
-          sizes="(min-width: 1024px) 420px, (min-width: 768px) 46vw, 94vw"
-          className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          sizes="(min-width: 1024px) 560px, (min-width: 768px) 52vw, 96vw"
+          className="object-cover"
         />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col p-6">
+      <div className="ba-kinetic-body relative flex min-w-0 flex-1 flex-col p-6">
+        <span aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--gold">
+          <ActionSymbol href={place.href} className="h-4 w-4 shrink-0" />
+        </span>
         <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#e2c25a]">{place.location}</p>
         <h3 className="ba-poster-display mt-2 text-[21px] leading-[1.18] text-white md:text-[23px]">
           {place.name}
         </h3>
-        <p className="mt-2.5 line-clamp-2 text-[15px] leading-[24px] text-white/85">{place.tagline}</p>
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Listed amenities">
+        <ul className="mt-3.5 flex flex-wrap gap-1.5" aria-label="Listed amenities">
           {chips.map((id) => (
             <li
               key={id}
@@ -417,16 +443,16 @@ function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] 
             </li>
           ))}
         </ul>
-        <div className="mt-auto pt-5">
-          <span className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-5 text-[12.5px] font-bold uppercase tracking-[0.1em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
-            <span>Explore Area</span>
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5"
-            >
-              &rarr;
-            </span>
-          </span>
+        <div className="ba-kinetic-reveal">
+          <div className="ba-kinetic-reveal-inner">
+            <p className="mt-3.5 line-clamp-2 text-[15px] leading-[24px] text-white/88">{place.tagline}</p>
+            <div className="pt-4">
+              <span className="ba-cta-gravy inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-5 text-[12.5px] font-bold uppercase tracking-[0.1em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
+                <span>Explore Area</span>
+                <ActionSymbol href={place.href} className="h-4 w-4 shrink-0" />
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </Link>

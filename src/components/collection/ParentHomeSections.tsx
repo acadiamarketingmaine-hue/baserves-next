@@ -152,7 +152,7 @@ export function PropertySpotlights() {
           revealing the white topographic contour canvas on the bottom-right corner. */}
       <div
         aria-hidden="true"
-        className="ba-dark-topo pointer-events-none absolute inset-y-4 inset-x-0 overflow-hidden lg:inset-y-6 lg:right-auto lg:w-[78%] lg:[clip-path:polygon(0_0,100%_0,74%_100%,0_100%)]"
+        className="ba-dark-topo ba-topo-surface pointer-events-none absolute inset-y-4 inset-x-0 overflow-hidden lg:inset-y-6 lg:right-auto lg:w-[78%] lg:[clip-path:polygon(0_0,100%_0,74%_100%,0_100%)]"
       >
         {activeSlide.image && (
           <Image
@@ -164,6 +164,7 @@ export function PropertySpotlights() {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-[#13291b]/95 via-[#173121]/88 to-[#173121]/80" />
+        <div className="ba-topo-veil absolute inset-0" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
@@ -178,9 +179,9 @@ export function PropertySpotlights() {
             </h2>
             <a
               href="#property-map-section"
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.11em] text-[#e2c25a] underline decoration-2 underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="ba-link-gravy inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.11em] text-[#e2c25a] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>Interactive Map</span>
+              <span className="ba-link-text">Interactive Map</span>
             </a>
           </div>
 
@@ -248,7 +249,7 @@ export function PropertySpotlights() {
                     <div className="mt-7">
                       <Link
                         href={slide.href}
-                        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       >
                         <span>Visit {slide.name}</span>
                         <ActionSymbol href={slide.href} className="h-4 w-4 shrink-0" />
@@ -357,18 +358,21 @@ export function PlanAndGuides() {
           <div className="mt-4">
             <Link
               href="/campground-planning-guide"
-              className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.1em] text-[#163822] underline decoration-2 underline-offset-4 transition-colors hover:text-[#0f2918]"
+              className="ba-link-gravy inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.1em] text-[#163822] transition-colors hover:text-[#0f2918]"
             >
-              <span>View All Guides</span>
+              <span className="ba-link-text">View All Guides</span>
               <ActionSymbol href="/campground-planning-guide" className="h-4 w-4 shrink-0" />
             </Link>
           </div>
         </div>
 
-        {/* Lead Guide: Niagara overlapping side-content photo + offset dark-forest-topo card */}
+        {/* Lead Guide: Niagara overlapping side-content photo + Yosemite asymmetric 28px breakout + dark-topo card */}
         {leadGuide && (
           <article className="relative">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[5px] bg-[#132218] shadow-[0_18px_44px_rgba(12,26,18,0.16)] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[470px] lg:w-[76%]">
+            <div
+              data-ba-breakout-photo="left"
+              className="relative aspect-[16/10] w-full overflow-hidden bg-[#132218] shadow-[0_18px_44px_rgba(12,26,18,0.16)] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[470px] lg:w-[76%]"
+            >
               <Image
                 src={leadGuide.image}
                 alt={leadGuide.alt}
@@ -378,7 +382,7 @@ export function PlanAndGuides() {
               />
             </div>
 
-            <div className="ba-dark-topo relative z-10 mx-3 -mt-10 rounded-[5px] p-7 text-white shadow-[0_24px_54px_rgba(10,24,15,0.26)] sm:mx-6 sm:p-9 lg:-mt-56 lg:ml-auto lg:mr-0 lg:w-[48%] lg:p-11">
+            <div className="ba-dark-topo ba-topo-surface relative z-10 mx-3 -mt-10 rounded-[5px] p-7 text-white shadow-[0_24px_54px_rgba(10,24,15,0.26)] sm:mx-6 sm:p-9 lg:-mt-56 lg:ml-auto lg:mr-0 lg:w-[48%] lg:p-11">
               <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#e2c25a]">
                 Featured Planning Guide
               </p>
@@ -391,7 +395,7 @@ export function PlanAndGuides() {
               <div className="mt-7">
                 <Link
                   href={leadGuide.href}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="ba-cta-gravy inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span>Read the Guide</span>
                   <ActionSymbol href={leadGuide.href} className="h-4 w-4 shrink-0" />
@@ -401,39 +405,50 @@ export function PlanAndGuides() {
           </article>
         )}
 
-        {/* Pair Guides: Niagara 2-column tall photo-top + centered dark-forest-topo tiles */}
+        {/* Pair Guides: Niagara 2-column tall photo-top + centered dark-forest-topo kinetic hover-reveal tiles */}
         <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 lg:mt-20 lg:gap-14">
           {pairGuides.map((guide) => (
             <article
               key={guide.href}
-              className="ba-dark-topo group flex flex-col overflow-hidden rounded-[5px] text-white shadow-[0_18px_44px_rgba(10,24,15,0.18)] transition-transform duration-300 [@media(hover:hover)]:hover:-translate-y-1"
+              data-ba-kinetic-card="guide"
+              className="ba-dark-topo ba-topo-surface ba-kinetic-card ba-kinetic-card--guide group flex flex-col overflow-hidden rounded-[6px] text-white shadow-[0_18px_44px_rgba(10,24,15,0.18)]"
             >
               <Link
                 href={guide.href}
                 className="flex h-full flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#132218]">
+                <div className="ba-kinetic-media relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#132218]">
                   <Image
                     src={guide.image}
                     alt={guide.alt}
                     fill
-                    sizes="(min-width: 1280px) 610px, (min-width: 768px) 48vw, 100vw"
-                    className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.04] motion-reduce:transition-none"
+                    sizes="(min-width: 1280px) 660px, (min-width: 768px) 52vw, 100vw"
+                    className="object-cover"
                   />
                 </div>
-                <div className="flex flex-1 flex-col items-center px-8 py-9 text-center md:px-10 md:py-10">
+                <div className="ba-kinetic-body relative flex flex-1 flex-col items-center px-8 py-8 text-center md:px-10 md:py-9">
+                  <span aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--gold">
+                    <ActionSymbol href={guide.href} className="h-4 w-4 shrink-0" />
+                  </span>
+                  <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#e2c25a]">
+                    Planning Guide
+                  </p>
                   <h3 className="ba-poster-display text-[23px] leading-[1.15] text-white md:text-[26px]">
                     {guide.title}
                   </h3>
-                  <p className="mt-4 max-w-md text-[16px] leading-[26px] text-white/90">
-                    {guide.body}
-                  </p>
-                  <span className="mt-auto pt-7">
-                    <span className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
-                      <span>Read the Guide</span>
-                      <ActionSymbol href={guide.href} className="h-4 w-4 shrink-0" />
-                    </span>
-                  </span>
+                  <div className="ba-kinetic-reveal w-full">
+                    <div className="ba-kinetic-reveal-inner flex flex-col items-center">
+                      <p className="mt-4 max-w-md text-[16px] leading-[26px] text-white/90">
+                        {guide.body}
+                      </p>
+                      <span className="pt-6">
+                        <span className="ba-cta-gravy inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
+                          <span>Read the Guide</span>
+                          <ActionSymbol href={guide.href} className="h-4 w-4 shrink-0" />
+                        </span>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </Link>
             </article>
@@ -501,9 +516,9 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
               href="https://www.facebook.com/canalbridgecampground"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.1em] text-[#163822] underline decoration-2 underline-offset-4 transition-colors hover:text-[#0f2918]"
+              className="ba-link-gravy inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.1em] text-[#163822] transition-colors hover:text-[#0f2918]"
             >
-              <span>Follow Our Parks</span>
+              <span className="ba-link-text">Follow Our Parks</span>
               <ActionSymbol href="https://www.facebook.com/canalbridgecampground" className="h-4 w-4 shrink-0" />
             </a>
           </div>
@@ -586,18 +601,18 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
                       href={post.permalink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-semibold text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                      className="ba-link-gravy inline-flex min-h-[44px] items-center gap-1.5 text-[14.5px] font-semibold text-[#163822] transition-colors [@media(hover:hover)]:hover:text-[#0f2918] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                     >
-                      <span>View Post</span>
+                      <span className="ba-link-text">View Post</span>
                       <ActionSymbol href={post.permalink} className="h-3.5 w-3.5 shrink-0" />
                     </a>
                     <a
                       href={post.profileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#4a544e] transition-colors [@media(hover:hover)]:hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                      className="ba-link-gravy inline-flex min-h-[44px] items-center gap-1 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#4a544e] transition-colors [@media(hover:hover)]:hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
                     >
-                      <span>Follow</span>
+                      <span className="ba-link-text">Follow</span>
                       <ActionSymbol href={post.profileUrl} className="h-3 w-3 shrink-0" />
                     </a>
                   </div>
@@ -623,7 +638,7 @@ export function UnifiedClosingBanner() {
       data-lk-closing=""
       data-ba-v2-section="closing"
       aria-labelledby="ba-v2-closing-heading"
-      className="ba-dark-topo relative isolate overflow-hidden text-white"
+      className="ba-dark-topo ba-topo-surface relative isolate overflow-hidden text-white"
     >
       <div className="absolute inset-0 z-0">
         <Image
@@ -642,6 +657,7 @@ export function UnifiedClosingBanner() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/25"
         />
+        <div aria-hidden="true" className="ba-topo-veil pointer-events-none absolute inset-0" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-6 sm:px-8 lg:px-12">
@@ -666,19 +682,19 @@ export function UnifiedClosingBanner() {
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link
               href="/experiences"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-8 text-[14px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="ba-cta-gravy inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-8 text-[14px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-colors duration-200 [@media(hover:hover)]:hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>Book Now</span>
               <ActionSymbol href="/experiences" className="h-4 w-4 shrink-0" />
             </Link>
             <a
               href="tel:+12073077903"
-              className="group inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-[16px]"
+              className="ba-link-gravy group inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-[16px]"
             >
               <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              <span className="border-b-2 border-white pb-1 leading-none transition-colors [@media(hover:hover)]:group-hover:border-[#c9a227]">
+              <span className="ba-link-text leading-none">
                 Call Us
               </span>
             </a>
@@ -705,9 +721,9 @@ export function UnifiedClosingBanner() {
               </p>
               <Link
                 href={item.href}
-                className="group mt-5 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.08em] text-[#e2c25a] transition-colors [@media(hover:hover)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="ba-link-gravy group mt-5 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold uppercase tracking-[0.08em] text-[#e2c25a] transition-colors [@media(hover:hover)]:hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <span className="border-b-2 border-[#c9a227] pb-1 leading-none transition-colors [@media(hover:hover)]:group-hover:border-white">
+                <span className="ba-link-text leading-none">
                   {item.label}
                 </span>
                 <ActionSymbol href={item.href} className="h-3.5 w-3.5 shrink-0" />
