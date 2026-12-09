@@ -58,9 +58,17 @@ html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-photo {
 /* Faint custom BA topographic contour SVG texture on deep-forest panel */
 html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-topo {
   background-color: #163822;
+  color: #ffffff;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none' stroke='%23ffffff' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M-40 52C76 14 176 96 318 58C446 24 540 84 680 42'/%3E%3Cpath d='M-40 132C94 88 212 180 356 138C486 98 566 158 680 120'/%3E%3Cpath d='M-40 226C108 176 238 274 388 228C516 188 584 246 680 212'/%3E%3Cpath d='M-40 314C122 268 262 348 412 308C532 276 594 330 680 298'/%3E%3Cpath d='M-40 182C112 142 224 226 374 184C502 148 576 204 680 170' stroke='%23c9a227' stroke-opacity='0.07'/%3E%3C/svg%3E");
   background-size: 640px 360px;
   background-position: right bottom;
+}
+
+/* Guarantee AAA crisp white text on the dark-forest metadata row */
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-meta,
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-meta li,
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-meta span {
+  color: rgba(255, 255, 255, 0.94);
 }
 
 /* Tactile Yosemite 4px pressed-lip gold primary CTA */

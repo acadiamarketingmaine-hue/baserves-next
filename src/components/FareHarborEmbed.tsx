@@ -390,7 +390,7 @@ export default function FareHarborEmbed({
                       <img
                         src={photo}
                         alt={item.title}
-                        loading={idx < 3 ? 'eager' : 'lazy'}
+                        loading={embedded || idx < 3 ? 'eager' : 'lazy'}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>

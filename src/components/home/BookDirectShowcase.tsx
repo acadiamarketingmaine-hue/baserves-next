@@ -315,10 +315,10 @@ function MichiganPropertyCard({
           <h3 className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#e8cb68]">
             {config.heading}
           </h3>
-          <h4 className="mt-2 text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-white md:text-[26px]">
+          <h3 className="mt-2 text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-white md:text-[26px]">
             {config.fallbackStayCountLabel}
-          </h4>
-          <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/82">
+          </h3>
+          <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/85">
             {config.fallbackSummary}
           </p>
 
@@ -333,7 +333,7 @@ function MichiganPropertyCard({
                   sourceUrl: propertyDirectUrl,
                 })
               }}
-              className="ba-bd-cta-gold inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 px-5 py-3 text-[13px] font-bold uppercase tracking-[0.09em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="ba-bd-cta-gold inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap px-4 py-3 text-[12px] font-bold uppercase tracking-[0.07em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2.5 sm:px-5 sm:text-[13px] sm:tracking-[0.09em]"
             >
               <span>Check Availability &amp; Book</span>
               <svg
@@ -490,16 +490,16 @@ function MichiganPropertyCard({
         </div>
 
         {/* Crisp Montserrat white unit title (zero mid-word truncation) */}
-        <h4 className="break-words text-[22px] font-medium leading-[1.22] tracking-[-0.015em] text-white sm:text-[25px]">
+        <h3 className="break-words text-[22px] font-medium leading-[1.22] tracking-[-0.015em] text-white sm:text-[25px]">
           {current.name}
-        </h4>
+        </h3>
 
         <p className="mt-2 text-[13.5px] leading-relaxed text-white/80">
           {featureLine}
         </p>
 
         {/* Clean SVG-icon metadata strip */}
-        <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-white/15 py-3 text-[13px] font-medium text-white/92">
+        <ul className="ba-bd-meta mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-white/15 py-3 text-[13px] font-medium text-white/95">
           <li className="inline-flex items-center gap-1.5">
             <svg
               className="h-4 w-4 shrink-0 text-[#e8cb68]"
@@ -550,7 +550,7 @@ function MichiganPropertyCard({
         <div className="mt-auto pt-6">
           <a
             href={unitUrl}
-            className="ba-bd-cta-gold inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 px-5 py-3 text-[13px] font-bold uppercase tracking-[0.09em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="ba-bd-cta-gold inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap px-4 py-3 text-[12px] font-bold uppercase tracking-[0.07em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2.5 sm:px-5 sm:text-[13px] sm:tracking-[0.09em]"
           >
             <span>Check Availability &amp; Book</span>
             <svg
@@ -699,7 +699,7 @@ export default function BookDirectShowcase() {
         {/* Header block: Delaware North market-leadership typography + gold trail marker */}
         <div className="mb-8 md:mb-10">
           <div className="mb-3 flex items-center gap-4">
-            <p className="inline-flex shrink-0 items-center gap-2 text-[13px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-[#163822] sm:text-[14px]">
+            <p className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase leading-[18px] tracking-[0.11em] text-[#163822] sm:shrink-0 sm:text-[13.5px] sm:tracking-[0.14em]">
               <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-[#c9a227]" />
               <span>Book Direct — Official Reservations</span>
             </p>
