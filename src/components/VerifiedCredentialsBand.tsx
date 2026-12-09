@@ -16,7 +16,7 @@ const PRIMARY_CREDENTIALS: CredentialEntry[] = [
   {
     id: 'sam-gov',
     category: 'Federal Contractor Registration',
-    headline: 'SAM.gov Active — UEI NKUFP2QR89N9 | CAGE 83WK3',
+    headline: 'SAM.gov Active — UEI\u00A0NKUFP2QR89N9 | CAGE\u00A083WK3',
     detail:
       'Active federal entity registration for BA Services, Inc. (1257 Hammond St, Bangor, ME 04401; established 2017).',
     registry: 'SAM.gov & U.S. SBA Small Business Search',
@@ -24,7 +24,7 @@ const PRIMARY_CREDENTIALS: CredentialEntry[] = [
   {
     id: 'sba-small-business',
     category: 'Small Business Status',
-    headline: 'SBA-Verified Small Business — NAICS 721211 & 561210',
+    headline: 'SBA-Verified Small Business — NAICS\u00A0721211\u00A0&\u00A0561210',
     detail:
       'Primary NAICS 721211 (RV Parks & Campgrounds) & 561210 (Facilities Support), verified small across 8 registered federal NAICS codes.',
     registry: 'U.S. SBA Small Business Search',
@@ -38,7 +38,7 @@ const OPERATIONAL_CREDENTIALS: CredentialEntry[] = [
     headline: 'USDA Forest Service Campground Concessionaire',
     detail:
       'Bankhead (AL), Hoosier (IN) & Monongahela (WV) National Forests across seven named Recreation.gov campground listings.',
-    registry: 'Federal Recreation.gov Facility Records',
+    registry: 'Recreation.gov Facility Registry',
   },
   {
     id: 'state-corporate-standing',
@@ -54,7 +54,7 @@ const OPERATIONAL_CREDENTIALS: CredentialEntry[] = [
     headline: '$2.5M+ Completed Federal Delivery Orders',
     detail:
       'Completed Federal Facility & Recreation Delivery Orders (U.S. Army Corps of Engineers, 2015–2024; 69 completed awards).',
-    registry: 'USAspending.gov Federal Award Records',
+    registry: 'USAspending.gov Award Records',
   },
 ]
 
@@ -86,7 +86,7 @@ export default function VerifiedCredentialsBand({
     <section
       id={id}
       data-ba-v2-section="verified-credentials"
-      className={`${surfaceClass} py-16 md:py-20`}
+      className={`${surfaceClass} scroll-mt-28 py-16 md:py-20`}
       aria-labelledby={`${id}-title`}
     >
       <div className="mx-auto max-w-[1290px] px-6">
@@ -118,7 +118,7 @@ export default function VerifiedCredentialsBand({
                   <h3 className="text-[12px] font-semibold uppercase leading-[16px] tracking-[0.14em] text-[#163822]">
                     {item.category}
                   </h3>
-                  <p className="mt-3 font-lake-serif text-[21px] font-medium leading-[1.3] tracking-[-0.01em] text-[#1c2520] tabular-nums md:text-[23px]">
+                  <p className="mt-3 font-lake-serif text-[20px] font-medium leading-[1.3] tracking-[-0.01em] text-[#1c2520] tabular-nums lg:text-[21px]">
                     {item.headline}
                   </p>
                   <p className="mt-2.5 text-[15px] leading-[1.6] text-[#323234]">
@@ -126,7 +126,7 @@ export default function VerifiedCredentialsBand({
                   </p>
                 </div>
                 <p className="mt-6 border-t border-[#d7ddd9] pt-3 text-[12px] font-medium tracking-[0.04em] text-[#4a544e]">
-                  Verified Source: {item.registry}
+                  Source: {item.registry}
                 </p>
               </article>
             ))}
@@ -151,7 +151,7 @@ export default function VerifiedCredentialsBand({
                   </p>
                 </div>
                 <p className="mt-6 border-t border-[#d7ddd9] pt-3 text-[12px] font-medium tracking-[0.04em] text-[#4a544e]">
-                  Verified Source: {item.registry}
+                  Source: {item.registry}
                 </p>
               </article>
             ))}
