@@ -59,7 +59,8 @@ export function CenterHero({ photo, title, cta, compact = false }: { photo: Phot
       }`}
     >
       <div data-lk-hero-img="" className="absolute inset-0 -z-10">
-        <Pic photo={photo} sizes="100vw" priority />
+        {/* On a phone the hero is taller than it is wide and the photo fills its height, so ask for the width that height needs. */}
+        <Pic photo={photo} sizes={compact ? '(max-width: 767px) 560px, 100vw' : '(max-width: 767px) 860px, 100vw'} priority />
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/45" />
       <div className="mx-auto max-w-[920px]">
