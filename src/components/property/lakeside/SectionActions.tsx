@@ -27,18 +27,37 @@ export default function SectionActions({ primary, secondary = [], align = 'left'
         align === 'center' ? 'justify-center text-center sm:justify-center' : ''
       } ${className}`}
     >
-      <a href={primary.url} {...externalProps(primary.url)} className={pillPrimary}>
+      <a
+        data-lk-action-primary=""
+        data-ba-trail-cta="forest"
+        href={primary.url}
+        {...externalProps(primary.url)}
+        className={pillPrimary}
+      >
         {primary.label}
         <ActionSymbol href={primary.url} v2Only className="h-4 w-4 shrink-0" />
       </a>
       {secondary.slice(0, 2).map((action) =>
         action.style === 'link' ? (
-          <a key={action.label} href={action.url} {...externalProps(action.url)} className={textLink}>
+          <a
+            key={action.label}
+            data-lk-action-link=""
+            href={action.url}
+            {...externalProps(action.url)}
+            className={textLink}
+          >
             {action.label}
             <ActionSymbol href={action.url} v2Only className="h-4 w-4 shrink-0" />
           </a>
         ) : (
-          <a key={action.label} href={action.url} {...externalProps(action.url)} className={pillGhost}>
+          <a
+            key={action.label}
+            data-lk-action-outline=""
+            data-ba-trail-cta="ghost"
+            href={action.url}
+            {...externalProps(action.url)}
+            className={pillGhost}
+          >
             {action.label}
             <ActionSymbol href={action.url} v2Only className="h-4 w-4 shrink-0" />
           </a>

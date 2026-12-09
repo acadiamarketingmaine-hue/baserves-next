@@ -41,16 +41,16 @@ const pillBase =
   'inline-flex min-h-[56px] items-center justify-center gap-2 rounded-full px-8 text-base font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out [@media(hover:hover)]:hover:shadow-[0_10px_24px_-14px_rgba(0,0,0,0.45)] motion-safe:[@media(hover:hover)]:hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
 
 /** Solid spruce pill, for paper backgrounds. */
-export const pillPrimary = `${pillBase} bg-lake-spruce text-lake-paper hover:bg-lake-spruce-dark focus-visible:outline-lake-spruce`
+export const pillPrimary = `${pillBase} ba-sf-cta ba-sf-cta--primary bg-lake-spruce text-lake-paper hover:bg-lake-spruce-dark focus-visible:outline-lake-spruce`
 
 /** Solid paper pill, for photo or spruce backgrounds. */
-export const pillLight = `${pillBase} bg-lake-paper text-lake-ink hover:bg-white focus-visible:outline-white`
+export const pillLight = `${pillBase} ba-sf-cta ba-sf-cta--light bg-lake-paper text-lake-ink hover:bg-white focus-visible:outline-white`
 
 /** Outlined pill, for photo or spruce backgrounds. */
-export const pillGhostLight = `${pillBase} border border-white/80 text-white hover:bg-white/10 focus-visible:outline-white`
+export const pillGhostLight = `${pillBase} ba-sf-cta ba-sf-cta--ghost-light border border-white/80 text-white hover:bg-white/10 focus-visible:outline-white`
 
 /** Outlined pill, for paper backgrounds. */
-export const pillGhost = `${pillBase} border border-lake-ink/40 text-lake-ink hover:bg-lake-ink/5 focus-visible:outline-lake-spruce`
+export const pillGhost = `${pillBase} ba-sf-cta ba-sf-cta--ghost border border-lake-ink/40 text-lake-ink hover:bg-lake-ink/5 focus-visible:outline-lake-spruce`
 
 /** Inline text link on paper. */
 export const textLink =

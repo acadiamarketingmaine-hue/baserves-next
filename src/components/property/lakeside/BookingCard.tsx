@@ -29,9 +29,15 @@ export default function BookingCard({ title, text, cta, phone, availabilityCue, 
           <span>{cue}</span>
         </p>
       )}
-      <p data-lk-booking-title="" className="font-lake-serif text-[32px] leading-[1.1]">{title}</p>
+      <p data-lk-booking-title="" data-ba-park-card-title="" className="font-lake-serif text-[32px] leading-[1.1]">{title}</p>
       {text && <p data-lk-booking-text="" className="mt-4 text-[15px] leading-[1.6] text-lake-mute">{text}</p>}
-      <a data-lk-booking-cta="" href={cta.url} {...externalProps(cta.url)} className={`${pillPrimary} mt-6 w-full`}>
+      <a
+        data-lk-booking-cta=""
+        data-ba-trail-cta="forest"
+        href={cta.url}
+        {...externalProps(cta.url)}
+        className={`${pillPrimary} mt-6 w-full`}
+      >
         {cta.label}
         <ActionSymbol href={cta.url} v2Only className="h-4 w-4 shrink-0" />
       </a>
