@@ -9,9 +9,8 @@ import { ReaderButton } from '@/components/reader'
 import { listedNewForests, withNewForestStates } from '@/data/new-forests'
 import { useBaV2 } from '@/lib/ba-preview'
 
-// The collection design preview (?v=2): loaded only when the switch is on.
+// The collection header: the live default, rendered on the server.
 const ParentHeader = dynamic(() => import('@/components/collection/ParentHeader'), {
-  ssr: false,
   loading: () => <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-[56px] bg-lake-ink xl:h-[80px]" />,
 })
 

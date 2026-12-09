@@ -46,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-ba-v2="1" suppressHydrationWarning>
       <head>
         {/* Webfonts. These were an `@import` at the top of globals.css, which
             made every page wait for our CSS, then discover the Google CSS, then
@@ -63,7 +63,7 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap"
         />
-        {/* Collection design preview switch (?v=2 on, ?v=1 off). See src/lib/ba-preview-script.ts. */}
+        {/* Design switch: the collection design is the default, ?v=1 shows the previous one. See src/lib/ba-preview-script.ts. */}
         <script dangerouslySetInnerHTML={{ __html: BA_V2_PREPAINT }} />
         <script dangerouslySetInnerHTML={{ __html: "if(!location.hash){try{history.scrollRestoration='manual';window.scrollTo(0,0)}catch(e){}}" }} />
         {/* Google tag (gtag.js) — GA4 pageviews and the phone-call conversion.

@@ -665,6 +665,13 @@ a[href^="tel:"] {
 html[data-ba-v2="1"] [data-ba-legacy] {
   display: none !important;
 }
+/* A browser that asked for the previous design (?v=1) has no mark on <html>:
+   keep the collection header and footer out of sight until its own header and
+   footer take over after hydration. */
+html:not([data-ba-v2="1"]) [data-ba-parent-header],
+html:not([data-ba-v2="1"]) [data-ba-parent-footer] {
+  display: none !important;
+}
 
 /* Collection header. Solid ink by default. At the top of a page that opens
    with a hero it sits on the photograph, with a soft scrim so the white menu

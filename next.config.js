@@ -67,14 +67,14 @@ const nextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
-        // Collection design preview (?v=2, then the ba_v=2 cookie): never indexed.
+        // The previous design (?v=1, then the ba_v=1 cookie): never indexed.
         source: '/:path*',
-        has: [{ type: 'query', key: 'v', value: '2' }],
+        has: [{ type: 'query', key: 'v', value: '1' }],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
         source: '/:path*',
-        has: [{ type: 'cookie', key: 'ba_v', value: '2' }],
+        has: [{ type: 'cookie', key: 'ba_v', value: '1' }],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {

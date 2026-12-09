@@ -4,10 +4,10 @@ import dynamic from 'next/dynamic'
 import type { ReactNode } from 'react'
 import { useBaV2 } from '@/lib/ba-preview'
 
-// The collection design preview (?v=2): loaded only when the switch is on.
-const ParentFooter = dynamic(() => import('./ParentFooter'), { ssr: false })
+// The collection footer: the live default, rendered on the server.
+const ParentFooter = dynamic(() => import('./ParentFooter'))
 
-/** Shows the current footer to everyone; swaps in the collection footer when the preview switch is on. */
+/** Shows the collection footer to everyone; a browser that asked for the previous design (?v=1) gets the previous footer. */
 export default function FooterGate({
   children,
   phoneHref,
