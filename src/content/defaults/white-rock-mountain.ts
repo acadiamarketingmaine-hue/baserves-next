@@ -18,7 +18,7 @@ import type { PropertyContent } from '../types'
  */
 export const whiteRockMountain: PropertyContent = {
   slug: 'white-rock-mountain',
-  name: 'White Rock Mountain',
+  name: 'White Rock Recreation Area',
   tagline: 'Lodge, cabins and campground on a mountaintop in the Ozarks',
   locationLine: 'Boston Mountain Ranger District, Arkansas',
   summary:
@@ -78,6 +78,11 @@ export const whiteRockMountain: PropertyContent = {
       label: 'Book on Recreation.gov',
       url: 'https://www.recreation.gov/camping/campgrounds/255177',
       kind: 'booking',
+    },
+    shoresLakeLink: {
+      label: 'See Shores Lake Recreation Area',
+      url: '/ozark-st.francis-national-forest/shores-lake',
+      kind: 'internal',
     },
     footerBack: {
       label: 'Back to Ozark-St. Francis National Forests',

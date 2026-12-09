@@ -49,8 +49,13 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
   notices: [],
   ctas: {
     hero: {
-      label: 'See White Rock Mountain',
+      label: 'See White Rock Recreation Area',
       url: '/ozark-st.francis-national-forest/white-rock-mountain',
+      kind: 'internal',
+    },
+    shoresLakeLink: {
+      label: 'See Shores Lake Recreation Area',
+      url: '/ozark-st.francis-national-forest/shores-lake',
       kind: 'internal',
     },
     book: {
@@ -77,9 +82,9 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
       heading: 'Across the forests',
     },
     ourSite: {
-      heading: 'White Rock Mountain',
+      heading: 'White Rock Recreation Area',
       paragraphs: [
-        'White Rock Mountain Recreation Area is in the Boston Mountain Ranger District of the Ozark National Forest, 2,309 feet above sea level. The CCC built its stone lodge and three cabins in the 1930s, and there are nine campsites, a rim trail with overlooks, day-use parking and overnight parking for hikers on the Ozark Highlands Trail.',
+        'White Rock Recreation Area is in the Boston Mountain Ranger District of the Ozark National Forest, on White Rock Mountain, 2,309 feet above sea level. The CCC built its stone lodge and three cabins in the 1930s, and there are nine campsites, a rim trail with overlooks, day-use parking and overnight parking for hikers on the Ozark Highlands Trail.',
         'Weddings and photography at the overlook are arranged by email, and everything else is booked on Recreation.gov.',
       ],
       items: [
@@ -90,29 +95,71 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
             alt: 'A stone shelter on the White Rock Mountain rim at sunset, with the Ozark hills beyond',
           },
         },
+        {
+          key: 'lodge',
+          title: 'The Lodge',
+          meta: 'Sleeps 16',
+          body: 'A stone lodge with three bedrooms, a full kitchen, a living room with a wood stove and original CCC furnishings, and a patio with a grill and a fire pit.',
+        },
+        {
+          key: 'cabins',
+          title: 'The Cabins',
+          meta: 'Three cabins, sleeping 4 to 6',
+          body: 'Three stone cabins, each with a wood stove, a kitchen, a bathroom and its own patio. Cabin C is the cabin closest to the bluffs.',
+        },
+        {
+          key: 'campground',
+          title: 'The Campground',
+          meta: 'Nine sites',
+          body: 'Eight family sites and one group site, with tent pads, fire rings, grills and picnic tables. Sites have no electric or water hookups.',
+        },
       ],
     },
-    around: {
-      heading: 'Around the forests',
-      intro:
-        'Two more places to know about when planning a trip.',
+    shoresLake: {
+      heading: 'Shores Lake Recreation Area',
+      paragraphs: [
+        'Shores Lake Recreation Area is an 82-acre lake a few miles from White Rock, with a campground, a swim beach, fishing piers designed with wheelchair use in mind, a boat ramp and 28 family picnic units.',
+        'Campsites at Shores Lake are first come, first served, and the pavilion is available for group picnics by reservation.',
+      ],
       items: [
         {
-          key: 'blanchard',
-          title: 'Blanchard Springs Caverns',
-          body: 'The Forest Service office for the caverns is in Fifty-Six, Arkansas, and cavern tours are reserved on Recreation.gov.',
+          key: 'photo',
           photo: {
-            src: '/images/ozark-st-francis/mirror-lake.jpg',
-            alt: 'Mirror Lake, a green pond between wooded hills at Blanchard Springs in the Ozark National Forest',
+            src: '/images/ozark-st-francis/shores-lake-swim-beach.jpg',
+            alt: 'The swim beach and day use area at Shores Lake in the Ozark National Forest',
           },
         },
         {
-          key: 'shores',
-          title: 'Shores Lake',
-          body: 'A few miles from White Rock Mountain, with fishing, swimming, non-motorized boating and a pavilion that can be reserved.',
+          key: 'campground',
+          title: 'The Campground',
+          meta: 'First come, first served',
+          body: 'Single and double sites, some with electricity. Camping trailers are allowed, and there is no dump station.',
+        },
+        {
+          key: 'lake',
+          title: 'Swim Beach and Boat Ramp',
+          meta: 'No wake',
+          body: 'The beach is open from Memorial Day to Labor Day, and boating on the lake is under a no-wake restriction.',
+        },
+        {
+          key: 'pavilion',
+          title: 'Pavilion and Picnic Area',
+          meta: 'By reservation',
+          body: 'A fully accessible pavilion for group picnics, reserved in advance, and 28 family picnic units.',
+        },
+      ],
+    },
+    around: {
+      heading: 'Blanchard Springs Caverns',
+      paragraphs: [
+        'One more place to know about when planning a trip. The Forest Service office for the caverns is in Fifty-Six, Arkansas, and cavern tours are reserved on Recreation.gov.',
+      ],
+      items: [
+        {
+          key: 'photo',
           photo: {
-            src: '/images/ozark-st-francis/shores-lake-picnic-pavilion.jpg',
-            alt: 'A picnic pavilion near the water at Shores Lake in the Ozark National Forest',
+            src: '/images/ozark-st-francis/mirror-lake.jpg',
+            alt: 'Mirror Lake, a green pond between wooded hills at Blanchard Springs in the Ozark National Forest',
           },
         },
       ],
@@ -127,6 +174,7 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
           items: [
             'Most campgrounds on the Ozark-St. Francis National Forests are first come, first served.',
             'The Forest Service lists Cove Lake and White Rock as the reservable campgrounds, with cabins at both, all through Recreation.gov.',
+            'Campsites at Shores Lake are first come, first served.',
             'Blanchard Springs Caverns tour reservations are also made through Recreation.gov.',
           ],
         },
@@ -156,7 +204,7 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
     closingCta: {
       heading: 'Plan your trip',
       intro:
-        'White Rock Mountain has its own page with lodging, camping, trails and practical details.',
+        'White Rock and Shores Lake each have a page with lodging, camping, trails and practical details.',
     },
   },
 }

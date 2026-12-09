@@ -52,8 +52,10 @@ const NAV_LABELS: Record<string, string> = {
   goodToKnow: 'Good to Know',
   areas: 'Campgrounds',
   more: 'More Sites',
-  ourSite: 'White Rock Mountain',
-  around: 'Around the Forests',
+  ourSite: 'White Rock',
+  lake: 'On the Lake',
+  nearby: 'White Rock',
+  around: 'Blanchard Springs',
   landmarks: 'Landmarks',
   booking: 'Campgrounds & Booking',
   offices: 'Forest Service Offices',
@@ -230,6 +232,8 @@ export default function NewForestPage({ content, path }: { content: PropertyCont
             <div className={frame}>
               <Block id={key} section={section} items={section.items ?? []} />
               {key === 'ourSite' && <SectionActions className="mt-8 md:mt-10" primary={heroCta} />}
+              {/* A block can carry its own link: ctas.<sectionKey>Link. */}
+              {ctas[`${key}Link`] && <SectionActions className="mt-8 md:mt-10" primary={ctas[`${key}Link`]} />}
               {(key === 'goodToKnow' || key === 'offices') && ctas.forestService && (
                 <SectionActions className="mt-8 md:mt-10" primary={ctas.forestService} />
               )}

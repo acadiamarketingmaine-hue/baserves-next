@@ -38,6 +38,7 @@ export const NEW_FOREST_PATHS: readonly string[] = [
   '/allegheny-national-forest/day-use-pass',
   '/ozark-st.francis-national-forest',
   '/ozark-st.francis-national-forest/white-rock-mountain',
+  '/ozark-st.francis-national-forest/shores-lake',
   '/rogueriver-siskiyou-national-forest',
 ]
 
@@ -86,11 +87,12 @@ const NEW_FOREST_STATES: readonly NewForestState[] = [
     name: 'Ozark-St. Francis National Forests',
     href: '/ozark-st.francis-national-forest',
     image: '/images/ozark-st-francis/blanchard-springs.jpg',
-    blurb: 'White Rock Mountain',
+    blurb: 'White Rock and Shores Lake',
     tagline: 'Mountaintops of the Ozarks',
     description: 'More than 1.2 million acres across Arkansas, with a stone lodge, cabins and campsites on White Rock Mountain',
     children: [
-      { name: 'White Rock Mountain', href: '/ozark-st.francis-national-forest/white-rock-mountain', image: '/images/ozark-st-francis/white-rock-overlook-sunset.jpg' },
+      { name: 'White Rock Recreation Area', href: '/ozark-st.francis-national-forest/white-rock-mountain', image: '/images/ozark-st-francis/white-rock-overlook-sunset.jpg' },
+      { name: 'Shores Lake Recreation Area', href: '/ozark-st.francis-national-forest/shores-lake', image: '/images/ozark-st-francis/shores-lake-swim-beach.jpg' },
     ],
   },
   {

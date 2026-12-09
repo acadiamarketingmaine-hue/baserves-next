@@ -42,14 +42,19 @@ export const SIBLING_LINKS: Record<string, SiblingLink[]> = {
   '/bankhead-national-forest': [CLEAR_CREEK, CORINTH, CAT_CAMPING],
   '/hoosier-national-forest': [TIPSAW, HARDIN, CELINA],
   '/ozark-st.francis-national-forest': [
-    { label: 'White Rock Mountain', href: '/ozark-st.francis-national-forest/white-rock-mountain' },
+    { label: 'White Rock Recreation Area', href: '/ozark-st.francis-national-forest/white-rock-mountain' },
+    { label: 'Shores Lake Recreation Area', href: '/ozark-st.francis-national-forest/shores-lake' },
     CAT_HIKING,
-    CAT_DRIVES,
   ],
   '/ozark-st.francis-national-forest/white-rock-mountain': [
     { label: 'Ozark-St. Francis National Forest', href: '/ozark-st.francis-national-forest' },
+    { label: 'Shores Lake Recreation Area', href: '/ozark-st.francis-national-forest/shores-lake' },
     CAT_HIKING,
-    CAT_DRIVES,
+  ],
+  '/ozark-st.francis-national-forest/shores-lake': [
+    { label: 'Ozark-St. Francis National Forest', href: '/ozark-st.francis-national-forest' },
+    { label: 'White Rock Recreation Area', href: '/ozark-st.francis-national-forest/white-rock-mountain' },
+    CAT_HIKING,
   ],
   '/rogueriver-siskiyou-national-forest': [CAT_HIKING, CAT_DRIVES, CAT_CAMPING],
   '/allegheny-national-forest': [CAT_HIKING, CAT_DRIVES, CAT_CAMPING],
