@@ -12,7 +12,7 @@ function Stats({ stats }: { stats: Record<string, string | undefined> }) {
     <dl className="grid border-y border-lake-line" style={{ gridTemplateColumns: `repeat(${entries.length}, minmax(0, 1fr))` }}>
       {entries.map(([key, value], i) => (
         <div key={key} className={`px-3 py-3 first:pl-0 ${i > 0 ? 'border-l border-lake-line' : ''}`}>
-          <dd className="font-lake-serif text-[19px] leading-tight text-lake-spruce sm:text-[21px]">{value}</dd>
+          <dd className="font-lake-serif text-[19px] font-medium leading-tight text-lake-spruce sm:text-[21px]">{value}</dd>
           <dt className={`mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-lake-mute`}>{statLabel(key)}</dt>
         </div>
       ))}
@@ -77,7 +77,7 @@ export function StateDialog({ state, onClose }: { state: StateEntry; onClose: ()
             </Link>
             <div className="flex min-w-0 flex-col">
               <p className={`${dialogLabel} text-lake-ember`}>{p.tagline}</p>
-              <h4 className="mt-2 font-lake-serif text-[24px] leading-tight text-lake-ink sm:text-[28px]">{p.name}</h4>
+              <h4 className="mt-2 font-lake-serif text-[22px] font-medium leading-tight tracking-[-0.01em] text-lake-ink sm:text-[26px]">{p.name}</h4>
               <p className="mt-1.5 flex items-center gap-1.5 text-[14px] text-lake-mute">
                 <PinIcon className="h-4 w-4 shrink-0 text-lake-moss" />
                 {p.location}

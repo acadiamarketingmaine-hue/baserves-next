@@ -84,7 +84,7 @@ export default function CollectionDialog({ onClose, label, title, subtitle, mark
           {mark && <div className="relative hidden h-14 w-14 shrink-0 sm:block">{mark}</div>}
           <div className="min-w-0 flex-1">
             {label && <p className={`${dialogLabel} mb-1.5 text-[#e2c25a]`}>{label}</p>}
-            <h3 className="font-lake-serif text-[26px] leading-tight text-white sm:text-[34px]">{title}</h3>
+            <h3 className="font-lake-serif text-[26px] font-light leading-tight tracking-[-0.015em] text-white sm:text-[34px]">{title}</h3>
             {subtitle && <p className="mt-1 text-[14px] leading-snug text-white/80 sm:text-[15px]">{subtitle}</p>}
           </div>
           {aside}

@@ -108,9 +108,13 @@
    Strictly gated under html[data-ba-v2="1"] so ?v=1 stays untouched.
    ------------------------------------------------------------------ */
 
-/* Crisp white primary canvas and subtle cool alternating tint (#f5f6f5)
-   with hairline borders instead of warm cream everywhere. */
+/* Crisp white primary canvas, Delaware North geometric sans tokens, and
+   subtle cool alternating tint (#f5f6f5) with hairline borders instead of
+   warm cream and serif everywhere. */
 html[data-ba-v2="1"] [data-lakeside] {
+  --font-lake-serif: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  --font-lake-sans: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
   background-color: #ffffff;
 }
 html[data-ba-v2="1"] [data-lakeside] .bg-lake-paper {
@@ -172,7 +176,9 @@ html[data-ba-v2="1"] .lk-sticky--top {
   max-width: calc(100vw - 48px);
 }
 html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-name] {
-  font-size: 16px;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 500;
   letter-spacing: 0.01em;
   color: #1c2520;
   margin-right: 4px;
@@ -241,7 +247,7 @@ html[data-ba-v2="1"] .lk-sticky--bar [data-lk-sticky-phone]:hover {
 }
 
 /* Shared Lakeside inner photo hero (v2): Delaware North architectural proportions,
-   60px/65px light display serif, clean left scrim, and 0px BookingCard. */
+   60px/65px light geometric sans (Montserrat 300), clean left scrim, and 0px BookingCard. */
 html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] {
   min-height: 580px;
   align-items: center;
@@ -288,22 +294,25 @@ html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] [data-lk-hero-eyebrow
 }
 html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] [data-lk-hero-title] {
   margin-top: 10px;
-  font-size: 42px;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: clamp(34px, 9.2vw, 42px);
   line-height: 1.08;
   font-weight: 300;
-  letter-spacing: -0.015em;
+  font-style: normal;
+  letter-spacing: -0.02em;
   color: #ffffff;
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
 }
 html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] [data-lk-hero-subhead] {
   margin-top: 14px;
   max-width: 580px;
-  font-family: var(--font-lake-sans), system-ui, sans-serif;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
   font-size: 18px;
   line-height: 1.38;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.95);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
+  font-weight: 500;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 }
 html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] [data-lk-hero-subline] {
   margin-top: 10px;
@@ -384,6 +393,7 @@ html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] [data-lk-hero-card-wr
     font-size: 60px;
     line-height: 65px;
     font-weight: 300;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -432,10 +442,12 @@ html[data-ba-v2="1"] [data-lakeside] [data-lk-booking-card] [data-lk-booking-cue
   color: #163822;
 }
 html[data-ba-v2="1"] [data-lakeside] [data-lk-booking-card] [data-lk-booking-title] {
-  font-size: 27px;
-  line-height: 1.18;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 24px;
+  line-height: 1.22;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: -0.015em;
   color: #163822;
 }
 html[data-ba-v2="1"] [data-lakeside] [data-lk-booking-card] [data-lk-booking-text] {
@@ -480,4 +492,106 @@ html[data-ba-v2="1"] [data-lakeside] [data-lk-booking-card] [data-lk-booking-pho
   .lk-lightbox-photo {
     animation: lk-fade-in 0.2s ease both;
   }
+}
+
+/* ------------------------------------------------------------------
+   Lakeside v2 Delaware North Typography (Montserrat geometric sans).
+   Scoped strictly to html[data-ba-v2="1"] so ?v=1 stays on Source Serif 4.
+   ------------------------------------------------------------------ */
+html[data-ba-v2="1"] .lk-serif,
+html[data-ba-v2="1"] .lk-h1,
+html[data-ba-v2="1"] .lk-h2 {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-style: normal;
+}
+html[data-ba-v2="1"] .lk-h1,
+html[data-ba-v2="1"] .lk-h2 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+/* Allegheny CenterHero and other non-shared Lakeside photo heroes */
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-hero-section]:not([data-lk-shared-hero]):not([data-ba-v2-section]) [data-lk-hero-title] {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: clamp(36px, 5.2vw, 60px);
+  line-height: 1.08;
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.38);
+}
+
+/* Lakeside section H2s (SectionHeader, SplitFeature, HeritageBand, NewForestPage, Allegheny) */
+html[data-ba-v2="1"] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-v2-section]):not([data-lk-closing]) h2.font-lake-serif {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: clamp(32px, 3.6vw, 45px);
+  line-height: 1.12;
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: -0.02em;
+}
+html[data-ba-v2="1"] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-v2-section]):not([data-lk-closing]) h2.font-lake-serif.text-lake-ink {
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-lakeside] section.bg-lake-spruce h2.font-lake-serif,
+html[data-ba-v2="1"] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]) h2.font-lake-serif.text-white {
+  color: #ffffff;
+}
+
+/* ClosingCta H2: light #163822 on mobile white canvas, crisp white on desktop photo/spruce */
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing] h2.font-lake-serif {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: clamp(34px, 4vw, 45px);
+  line-height: 1.12;
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: -0.02em;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing] h2.font-lake-serif:not(.text-white) {
+  color: #163822;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-lakeside] section[data-lk-closing] h2.font-lake-serif {
+    color: #ffffff;
+  }
+}
+
+/* Lakeside card, row, FAQ, and list H3 / H4 headings */
+html[data-ba-v2="1"] [data-lakeside] section:not([data-ba-v2-section]) :is(h3, h4).font-lake-serif {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: -0.01em;
+}
+html[data-ba-v2="1"] [data-lakeside] .lk-card h3.font-lake-serif,
+html[data-ba-v2="1"] [data-lakeside] [data-block] h3.font-lake-serif {
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.24;
+  color: #163822;
+}
+
+/* IntroFacts statement lead & fact strip values */
+html[data-ba-v2="1"] [data-lakeside] section:not([data-ba-v2-section]) p.font-lake-serif[data-reveal="up"] {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.32;
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: -0.015em;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-lakeside] section:not([data-ba-v2-section]) dl dd.font-lake-serif {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #163822;
+}
+
+/* Upright mosaic captions (no faux-oblique Montserrat) */
+html[data-ba-v2="1"] [data-lakeside] figcaption.font-lake-serif {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
 }

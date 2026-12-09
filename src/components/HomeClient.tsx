@@ -554,8 +554,8 @@ function PartnershipJourney() {
             <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
               Partnership Opportunities
             </p>
-            <h2 className="mb-5 font-lake-serif text-[40px] font-normal leading-[1.08] text-[#163822] md:text-[45px] md:leading-[50px]">
-              Your Success Is <span className="italic">Our Mission</span>
+            <h2 className="mb-5 font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+              Your Success Is Our Mission
             </h2>
             <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-lake-ink md:text-[20px]">
               We handle the complexities of recreation area management so you can focus on growth.
@@ -582,7 +582,7 @@ function PartnershipJourney() {
                     {step.icon}
                   </span>
                 </div>
-                <h3 className="mb-2 font-lake-serif text-[19px] leading-snug text-lake-ink">
+                <h3 className="mb-2 font-lake-serif text-[19px] font-medium leading-snug tracking-[-0.01em] text-lake-ink">
                   {step.title}
                 </h3>
                 <p className="text-sm leading-relaxed text-lake-mute">
@@ -597,7 +597,7 @@ function PartnershipJourney() {
             {/* Left: deep #163822 "The Numbers Speak" 2x2 stat grid */}
             <div className="flex flex-col justify-between rounded-none bg-[#163822] p-8 text-white lg:col-span-5">
               <div>
-                <h3 className="mb-1 font-lake-serif text-[26px] font-normal leading-tight text-white md:text-[30px]">
+                <h3 className="mb-1 font-lake-serif text-[26px] font-medium leading-tight tracking-[-0.01em] text-white md:text-[30px]">
                   The Numbers Speak
                 </h3>
                 <p className="mb-7 text-[15px] text-white/75">
@@ -629,7 +629,7 @@ function PartnershipJourney() {
             <div className="flex flex-col justify-between rounded-none border border-lake-line bg-white p-7 lg:col-span-7 lg:p-8">
               <div className="space-y-5">
                 <div className="border-l-2 border-[#163822] pl-5">
-                  <h4 className="mb-1 font-lake-serif text-[19px] leading-snug text-lake-ink">
+                  <h4 className="mb-1 font-lake-serif text-[19px] font-medium leading-snug tracking-[-0.01em] text-lake-ink">
                     Significant Cost Reduction
                   </h4>
                   <p className="text-[15px] leading-relaxed text-lake-mute">
@@ -638,7 +638,7 @@ function PartnershipJourney() {
                 </div>
 
                 <div className="border-l-2 border-[#163822] pl-5">
-                  <h4 className="mb-1 font-lake-serif text-[19px] leading-snug text-lake-ink">
+                  <h4 className="mb-1 font-lake-serif text-[19px] font-medium leading-snug tracking-[-0.01em] text-lake-ink">
                     Complete Peace of Mind
                   </h4>
                   <p className="text-[15px] leading-relaxed text-lake-mute">
@@ -647,7 +647,7 @@ function PartnershipJourney() {
                 </div>
 
                 <div className="border-l-2 border-[#163822] pl-5">
-                  <h4 className="mb-1 font-lake-serif text-[19px] leading-snug text-lake-ink">
+                  <h4 className="mb-1 font-lake-serif text-[19px] font-medium leading-snug tracking-[-0.01em] text-lake-ink">
                     5-Star Visitor Experiences
                   </h4>
                   <p className="text-[15px] leading-relaxed text-lake-mute">
@@ -989,7 +989,7 @@ function BookingWidgets() {
             <h3
               className={
                 v2
-                  ? 'mb-6 border-b border-lake-line pb-4 font-lake-serif text-[24px] font-normal leading-[30px] text-[#163822] md:text-[26px] md:leading-[32px]'
+                  ? 'mb-6 border-b border-lake-line pb-4 font-lake-serif text-[24px] font-medium leading-[30px] tracking-[-0.01em] text-[#163822] md:text-[26px] md:leading-[32px]'
                   : 'text-center font-lake-serif text-[22px] text-lake-ink mb-5'
               }
             >
@@ -1017,7 +1017,7 @@ function BookingWidgets() {
             <h3
               className={
                 v2
-                  ? 'mb-6 border-b border-lake-line pb-4 font-lake-serif text-[24px] font-normal leading-[30px] text-[#163822] md:text-[26px] md:leading-[32px]'
+                  ? 'mb-6 border-b border-lake-line pb-4 font-lake-serif text-[24px] font-medium leading-[30px] tracking-[-0.01em] text-[#163822] md:text-[26px] md:leading-[32px]'
                   : 'text-center font-lake-serif text-[22px] text-lake-ink mb-5'
               }
             >
@@ -1050,7 +1050,7 @@ function StatesGrid() {
               <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                 Browse by State
               </p>
-              <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.015em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+              <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
                 Outdoor Experiences &amp; Bookings By State
               </h2>
               <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
@@ -1475,9 +1475,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 </a>
               </div>
 
-              <h1 className="font-lake-serif text-[54px] font-light leading-[58px] tracking-[-0.015em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] lg:text-[60px] lg:leading-[65px]">
+              <h1 className="font-lake-serif text-[48px] font-light leading-[54px] tracking-[-0.02em] text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.35)] sm:text-[54px] sm:leading-[58px] lg:text-[60px] lg:leading-[65px]">
                 Find Your<br />
-                <span className="italic">Adventure.</span>
+                Adventure.
               </h1>
               <h2 className="mt-4 max-w-[580px] font-lake-sans text-[20px] font-medium leading-[28px] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] md:mt-5 md:text-[22px] md:leading-[30px]">
                 Parks and recreation areas, ready when you are.
@@ -1641,7 +1641,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   <ListenButton className="!border-lake-line !bg-white !px-3.5 !text-[12px] !font-medium !tracking-[0.1em] !text-[#163822] hover:!border-[#163822] hover:!bg-[#163822]/5" />
                 </div>
 
-                <h2 className="font-lake-serif text-[40px] font-normal leading-[42px] tracking-[-0.01em] text-[#163822] lg:text-[45px] lg:leading-[50px]">
+                <h2 className="font-lake-serif text-[36px] font-light leading-[40px] tracking-[-0.02em] text-[#163822] sm:text-[40px] sm:leading-[44px] lg:text-[45px] lg:leading-[50px]">
                   {COLLECTION_TAGLINE}
                 </h2>
 
@@ -1685,7 +1685,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                     <dt className="mt-2 text-[14px] font-medium uppercase leading-[18px] tracking-[0.12em] text-lake-mute">
                       {stat.label}
                     </dt>
-                    <dd className="font-lake-serif text-[36px] font-normal leading-[1.05] tracking-[-0.015em] text-[#163822] tabular-nums md:text-[45px] md:leading-[50px]">
+                    <dd className="font-lake-serif text-[36px] font-light leading-[1.05] tracking-[-0.02em] text-[#163822] tabular-nums md:text-[45px] md:leading-[50px]">
                       {statsVisible ? (
                         <AnimatedCounter
                           target={stat.target}
@@ -1772,7 +1772,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                   Featured Destinations
                 </p>
-                <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.015em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+                <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
                   Discover Our Recreation Areas
                 </h2>
                 <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
@@ -2107,7 +2107,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                   Our Locations
                 </p>
-                <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.015em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
+                <h2 className="font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
                   Find Us Across America
                 </h2>
                 <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
@@ -2188,7 +2188,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
                 State Department of Transportation Contracts
               </p>
-              <h2 className="mb-5 font-lake-serif text-[40px] font-normal leading-[1.08] text-[#163822] md:text-[45px] md:leading-[50px]">
+              <h2 className="mb-5 font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-[#163822] sm:text-[40px] md:text-[45px] md:leading-[50px]">
                 Rest Area Management
               </h2>
               <p className="border-l-2 border-[#163822] pl-5 text-[18px] font-medium leading-[28px] text-lake-ink md:text-[20px]">
@@ -2207,7 +2207,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                       <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                     </div>
                     <div>
-                      <h3 className="font-lake-serif text-[24px] leading-snug text-lake-ink transition-colors group-hover:text-[#163822]">
+                      <h3 className="font-lake-serif text-[24px] font-medium leading-snug tracking-[-0.01em] text-lake-ink transition-colors group-hover:text-[#163822]">
                         Iowa DOT
                       </h3>
                       <p className="text-xs font-medium uppercase tracking-[0.1em] text-lake-mute">
@@ -2236,7 +2236,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                       <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
                     </div>
                     <div>
-                      <h3 className="font-lake-serif text-[24px] leading-snug text-lake-ink transition-colors group-hover:text-[#163822]">
+                      <h3 className="font-lake-serif text-[24px] font-medium leading-snug tracking-[-0.01em] text-lake-ink transition-colors group-hover:text-[#163822]">
                         Utah DOT
                       </h3>
                       <p className="text-xs font-medium uppercase tracking-[0.1em] text-lake-mute">
@@ -2355,8 +2355,8 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <p className="mb-4 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-white/85">
                   Our Services
                 </p>
-                <h2 className="mb-6 font-lake-serif text-[40px] font-normal leading-[1.08] text-white md:text-[45px] md:leading-[50px]">
-                  Professional Recreation Area <span className="italic">Management</span>
+                <h2 className="mb-6 font-lake-serif text-[36px] font-light leading-[1.08] tracking-[-0.02em] text-white sm:text-[40px] md:text-[45px] md:leading-[50px]">
+                  Professional Recreation Area Management
                 </h2>
                 <p className="mb-8 border-l-2 border-white/60 pl-5 text-[18px] font-medium leading-[28px] text-white/90">
                   Beyond providing unforgettable outdoor experiences, we offer comprehensive management
@@ -2386,7 +2386,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                     <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-none border border-white/25 bg-white/10 text-white">
                       {service.icon}
                     </div>
-                    <h3 className="mb-2 font-lake-serif text-[20px] leading-snug text-white">
+                    <h3 className="mb-2 font-lake-serif text-[20px] font-medium leading-snug tracking-[-0.01em] text-white">
                       {service.title}
                     </h3>
                     <p className="text-[15px] leading-relaxed text-white/80">

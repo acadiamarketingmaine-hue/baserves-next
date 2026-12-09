@@ -713,6 +713,10 @@ html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-b
 /* Architectural v2 design tokens (Delaware North grammar in BA forest palette).
    Scoped strictly to html[data-ba-v2="1"] so ?v=1 stays untouched. */
 html[data-ba-v2="1"] {
+  --font-dn-sans: 'Montserrat', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-lake-serif: var(--font-dn-sans);
+  --font-lake-sans: var(--font-dn-sans);
+  --font-serif: var(--font-dn-sans);
   --ba-v2-brand: #163822;
   --ba-v2-brand-hover: #0f2918;
   --ba-v2-ink: #1c2520;
@@ -1098,9 +1102,11 @@ html[data-ba-v2="1"] [data-chat='head'] {
   padding: 14px 12px 14px 18px;
 }
 html[data-ba-v2="1"] [data-chat='head'] #assistant-panel-title {
-  font-family: var(--font-lake-serif, Georgia), Georgia, serif;
-  font-size: 19px;
-  font-weight: 400;
+  font-family: var(--font-dn-sans);
+  font-size: 18px;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: -0.01em;
   color: #fff;
 }
 html[data-ba-v2="1"] [data-chat='head'] #assistant-panel-title + p {
@@ -1170,8 +1176,9 @@ html[data-ba-v2="1"] [data-chat='tour-mark'] {
   color: #e2c25a;
 }
 html[data-ba-v2="1"] [data-chat='tour-card'] h3 {
-  font-family: var(--font-lake-serif, Georgia), Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-dn-sans);
+  font-weight: 500;
+  font-style: normal;
   color: #1c2520;
 }
 html[data-ba-v2="1"] [data-chat='primary'],
@@ -1269,9 +1276,11 @@ html[data-ba-v2="1"] [data-pdf-modal] > div > div:first-child {
 }
 html[data-ba-v2="1"] [data-pdf-modal] h2 {
   color: #fff;
-  font-family: var(--font-lake-serif, Georgia), Georgia, serif;
-  font-weight: 400;
-  font-size: 18px;
+  font-family: var(--font-dn-sans);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 17px;
+  letter-spacing: -0.01em;
 }
 html[data-ba-v2="1"] [data-pdf-modal] a,
 html[data-ba-v2="1"] [data-pdf-modal] button {
@@ -2995,4 +3004,168 @@ html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):no
   html[data-ba-v2="1"] [data-ba-guide-page] [data-ba-guide-photo-grid] a:hover img {
     transform: scale(1.03);
   }
+}
+
+/* ------------------------------------------------------------------
+   Delaware North Geometric Sans Typography System (v2 only)
+   Owner decision (John, Dec 10 2026 02:19): switch baserves.com v2
+   headings, display text, leads, body, nav, buttons, and modals from
+   serif to Montserrat (200/300/400/500/600/700). Strictly scoped under
+   html[data-ba-v2="1"] without !important on font-family so ?v=1 stays
+   on Playfair Display / Source Serif 4 / Inter and Reader Assist's
+   readable-font mode keeps winning cleanly.
+   ------------------------------------------------------------------ */
+html[data-ba-v2="1"] [data-lakeside],
+html[data-ba-v2="1"] [class*="__variable_"] {
+  --font-lake-serif: var(--font-dn-sans);
+  --font-lake-sans: var(--font-dn-sans);
+  --font-serif: var(--font-dn-sans);
+}
+
+html[data-ba-v2="1"] body {
+  font-family: var(--font-dn-sans);
+  font-weight: 400;
+}
+
+html[data-ba-v2="1"] :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-serif,
+  .font-display,
+  .font-lake-serif,
+  .font-lake-sans,
+  .lk-serif,
+  .lk-h1,
+  .lk-h2,
+  nav,
+  header,
+  footer,
+  button,
+  input,
+  select,
+  textarea,
+  [role="dialog"],
+  [data-pdf-modal],
+  [data-chat="panel"],
+  [data-chat="head"],
+  [data-chat="tour-card"],
+  [data-reader-pill],
+  .psw-cookie,
+  .psw-panel
+) {
+  font-family: var(--font-dn-sans);
+}
+
+/* All v2 headings stay upright (no italic serif flourishes or faux-oblique skew) */
+html[data-ba-v2="1"] :is(h1, h2, h3, h4, h5, h6),
+html[data-ba-v2="1"] :is(h1, h2, h3, h4, h5, h6) :is(.italic, em, i) {
+  font-family: var(--font-dn-sans);
+  font-style: normal;
+}
+
+/* Display H1 hierarchy (light 300, -0.02em tight tracking) */
+html[data-ba-v2="1"] [data-a11y-scale-root] h1 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] h1[data-ba-hero-title] {
+  font-size: clamp(34px, 9.2vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] h1[data-ba-hero-title] {
+    font-size: 52px;
+    line-height: 57px;
+  }
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] h1[data-ba-hero-title] {
+    font-size: 60px;
+    line-height: 65px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-inner-hero] h2[data-ba-hero-subhead] {
+  font-family: var(--font-dn-sans);
+  font-weight: 500;
+}
+html[data-ba-v2="1"] [data-ba-legal-h1] {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+/* Section H2 hierarchy (light 300, -0.02em, #163822 on light / #ffffff on dark) */
+html[data-ba-v2="1"] :is(
+  [data-ba-contact-routing],
+  [data-ba-contact-hq],
+  [data-ba-contact-faqs],
+  [data-ba-careers-mosaic],
+  [data-ba-careers-positions],
+  [data-ba-careers-steps],
+  [data-ba-careers-faq],
+  [data-ba-careers-apply]
+) h2.font-lake-serif,
+html[data-ba-v2="1"] [data-ba-careers-benefits] h2,
+html[data-ba-v2="1"] [data-ba-faq-head] h2.font-lake-serif,
+html[data-ba-v2="1"] [data-ba-pricing-page] section:not([data-ba-hero]):not([data-lk-closing]) h2.font-lake-serif,
+html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) h2.font-lake-serif,
+html[data-ba-v2="1"] [data-ba-contact-form-band] h2.font-lake-serif,
+html[data-ba-v2="1"] #contract-portfolio h2 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+html[data-ba-v2="1"] [data-ba-legal-prose] h2 {
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main section h2:is(.headline-lg, .headline-md, .font-serif, .font-display) {
+  font-size: clamp(34px, 4vw, 45px);
+  line-height: 1.11;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main section h2.text-lake-ink:is(.headline-lg, .headline-md) {
+  color: #163822;
+}
+
+/* Card, FAQ, slide, and subsection H3/H4 hierarchy (medium 500, crisp -0.01em) */
+html[data-ba-v2="1"] [data-ba-contact-routing-row] h3,
+html[data-ba-v2="1"] [data-ba-contact-faq-item] h3,
+html[data-ba-v2="1"] [data-ba-contact-form-band] h3.font-lake-serif,
+html[data-ba-v2="1"] [data-ba-careers-positions] ul h3,
+html[data-ba-v2="1"] [data-ba-careers-step-card] h3,
+html[data-ba-v2="1"] [data-ba-careers-faq] h3,
+html[data-ba-v2="1"] [data-ba-careers-paper-box] h3,
+html[data-ba-v2="1"] [data-ba-careers-apply] h3.font-lake-serif,
+html[data-ba-v2="1"] [data-ba-faq-item] h3,
+html[data-ba-v2="1"] [data-ba-pricing-showcase] h3,
+html[data-ba-v2="1"] [data-ba-pricing-how-grid] h3,
+html[data-ba-v2="1"] [data-ba-rate-board] h3,
+html[data-ba-v2="1"] [data-ba-pricing-other] h3,
+html[data-ba-v2="1"] [data-ba-pricing-faq-col] h3,
+html[data-ba-v2="1"] [data-ba-pricing-page] section[aria-label] a.group.rounded-md h3,
+html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) h3,
+html[data-ba-v2="1"] [data-ba-legal-prose] h3,
+html[data-ba-v2="1"] #contract-portfolio h3,
+html[data-ba-v2="1"] [data-a11y-scale-root] main section h3.font-serif {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+html[data-ba-v2="1"] [data-ba-rate-amount] {
+  font-weight: 500;
+}
+
+/* Editorial leads alongside 2px forest rule (Delaware North 18-20px wt 500) */
+html[data-ba-v2="1"] [data-ba-contact-lead],
+html[data-ba-v2="1"] [data-ba-faq-lead],
+html[data-ba-v2="1"] [data-ba-pricing-page] section:not([data-ba-hero]):not([data-lk-closing]) [data-reveal="up"] > p.text-lake-mute,
+html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) [data-reveal="up"] > p.text-lake-mute {
+  font-weight: 500;
+  color: #1c2520;
 }

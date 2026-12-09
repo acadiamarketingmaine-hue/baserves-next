@@ -47,7 +47,7 @@ const accentBlock =
 type DesktopMenu = 'services' | 'locations' | 'book' | null
 
 const navLink =
-  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent text-[14px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline-none xl:text-[15px] 2xl:text-[16px]'
+  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline-none xl:text-[14px] 2xl:text-[15px]'
 
 const navLinkActive = (isOpen: boolean) =>
   isOpen ? `${navLink} !border-[#c9a227] !text-[#e0be4c]` : navLink
@@ -218,7 +218,7 @@ export default function ParentHeader({
 
         {/* Primary uppercase nav — full 96px hit height, 4px gold bottom border on hover/focus/open, zero pipes or chevrons */}
         <nav aria-label="Main" className="hidden flex-1 items-stretch justify-center px-3 lg:flex xl:px-6">
-          <ul className="flex h-full items-stretch gap-4 xl:gap-6 min-[1400px]:gap-8 2xl:gap-10">
+          <ul className="flex h-full items-stretch gap-3 xl:gap-6 min-[1400px]:gap-8 2xl:gap-10">
             {topNavLinks
               .filter((l) => l.name === 'Home' || l.name === 'About')
               .map((l) => (
@@ -469,7 +469,7 @@ export default function ParentHeader({
               href={ctaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[14px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:inline-flex xl:px-3"
+              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:inline-flex xl:px-3 xl:text-[14px]"
             >
               {ctaLabel}
             </a>
@@ -1000,7 +1000,7 @@ export default function ParentHeader({
                         >
                           <div className="min-w-0 flex-1">
                             <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-lake-ember">{item.category}</span>
-                            <div className="mt-0.5 font-lake-serif text-[18px] leading-snug text-lake-ink">{item.title}</div>
+                            <div className="mt-0.5 font-lake-serif text-[18px] font-medium leading-snug text-lake-ink">{item.title}</div>
                             <p className="mt-0.5 truncate text-[13px] text-lake-mute">{item.description}</p>
                           </div>
                           <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-lake-mute transition-transform group-hover:translate-x-0.5 group-hover:text-lake-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
