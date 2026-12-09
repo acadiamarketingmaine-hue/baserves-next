@@ -58,13 +58,26 @@ const megaBarClasses = (isOpen: boolean) =>
     isOpen ? 'visible pointer-events-auto opacity-100' : 'invisible pointer-events-none opacity-0'
   }`
 
-function Thumb({ src, alt, size = 40 }: { src: string; alt: string; size?: number }) {
-  return (
-    <div className="relative shrink-0 overflow-hidden bg-lake-tint" style={{ width: size, height: size }}>
-      <Image src={src} alt={alt} fill sizes={`${size}px`} className="object-cover" />
-    </div>
-  )
+function filterSearchIndex(rawQuery: string) {
+  if (!rawQuery.trim()) return []
+  const terms = rawQuery.toLowerCase().split(/\s+/)
+  return searchIndex
+    .map((item) => {
+      const haystack = [item.title, item.description, ...item.keywords].join(' ').toLowerCase()
+      let score = 0
+      for (const term of terms) {
+        if (item.title.toLowerCase().includes(term)) score += 3
+        else if (item.keywords.some((k) => k.includes(term))) score += 2
+        else if (haystack.includes(term)) score += 1
+      }
+      return { ...item, score }
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8)
 }
+
+type MobileAccordion = 'services' | 'locations' | 'quick' | null
 
 export default function ParentHeader({
   ctaLabel = 'Log In',
@@ -78,6 +91,8 @@ export default function ParentHeader({
   phoneDisplay?: string
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [mobileSection, setMobileSection] = useState<MobileAccordion>(null)
+  const [mobileQuery, setMobileQuery] = useState('')
   const [openMenu, setOpenMenu] = useState<DesktopMenu>(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -96,26 +111,24 @@ export default function ParentHeader({
 
   useEffect(() => {
     setOpenMenu(null)
+    setMenuOpen(false)
   }, [pathname])
 
-  const results = useMemo(() => {
-    if (!query.trim()) return []
-    const terms = query.toLowerCase().split(/\s+/)
-    return searchIndex
-      .map((item) => {
-        const haystack = [item.title, item.description, ...item.keywords].join(' ').toLowerCase()
-        let score = 0
-        for (const term of terms) {
-          if (item.title.toLowerCase().includes(term)) score += 3
-          else if (item.keywords.some((k) => k.includes(term))) score += 2
-          else if (haystack.includes(term)) score += 1
-        }
-        return { ...item, score }
-      })
-      .filter((item) => item.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 8)
-  }, [query])
+  useEffect(() => {
+    if (!menuOpen) {
+      setMobileQuery('')
+      setMobileSection(null)
+      return
+    }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [menuOpen])
+
+  const results = useMemo(() => filterSearchIndex(query), [query])
+  const mobileResults = useMemo(() => filterSearchIndex(mobileQuery), [mobileQuery])
 
   useEffect(() => {
     if (searchOpen) setTimeout(() => searchInputRef.current?.focus(), 50)
@@ -481,7 +494,7 @@ export default function ParentHeader({
               aria-label="Book your adventure"
               aria-expanded={openMenu === 'book'}
               onClick={closeDesktopMenu}
-              className={`${accentBlock} inline-flex h-[44px] items-center justify-center whitespace-nowrap px-4 text-[13px] font-bold uppercase leading-none tracking-[0.08em] xl:px-5`}
+              className={`${accentBlock} inline-flex h-[38px] items-center justify-center whitespace-nowrap px-3.5 text-[12px] font-bold uppercase leading-none tracking-[0.08em] lg:h-[44px] lg:px-4 lg:text-[13px] xl:px-5`}
             >
               <span className="xl:hidden">Book</span>
               <span className="hidden xl:inline">Book Your Adventure</span>
@@ -524,130 +537,421 @@ export default function ParentHeader({
             type="button"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="inline-flex min-h-[44px] min-w-[48px] items-center justify-center text-white lg:hidden"
+            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center self-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:hidden"
           >
             <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
-              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
+            {menuOpen ? (
+              <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
+                <path d="M6 6l16 16M22 6L6 22" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 28 24" className="h-6 w-7" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="square">
+                <line x1="2" y1="8.5" x2="26" y2="8.5" />
+                <line x1="12" y1="15.5" x2="26" y2="15.5" />
+              </svg>
+            )}
           </button>
         </div>
       </div>
 
-      {/* Drawer */}
+      {/* Full-screen dark mobile navigation overlay (Delaware North pattern) */}
       <div
-        className={`fixed inset-0 z-50 lg:hidden ${menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'} transition-opacity duration-300`}
+        ref={drawerRef}
+        role="dialog"
+        aria-modal={menuOpen}
+        aria-label="Mobile menu"
         aria-hidden={!menuOpen}
         {...((!menuOpen ? { inert: '' } : {}) as Record<string, unknown>)}
+        className={`fixed inset-0 z-[70] flex flex-col bg-[#0d1310] text-white transition-opacity duration-200 lg:hidden ${
+          menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        }`}
       >
-        <div className="absolute inset-0 bg-black/50" onClick={closeMenu} />
-        <div
-          ref={drawerRef}
-          role="dialog"
-          aria-modal={menuOpen}
-          aria-label="Mobile menu"
-          className={`absolute right-0 top-0 flex h-full w-80 max-w-[88vw] flex-col bg-white text-lake-ink shadow-2xl transition-transform duration-300 ease-out ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
-        >
-          <div className="border-b-[3px] border-[#c9a227] bg-lake-ink text-white">
-            <div className="flex items-center justify-between px-5 py-3">
-              <Link href="/" aria-label="BA Services home" onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center bg-white px-3">
-                <Image src={COLLECTION_LOGO.src} alt="BA Services" width={120} height={40} className="h-8 w-auto" />
-              </Link>
-              <button ref={menuCloseRef} onClick={closeMenu} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-white/25 text-white transition-colors hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label="Close menu">
-                <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-            <div className="space-y-2 px-5 pb-4">
-              <a href={ctaHref} target="_blank" rel="noopener noreferrer" className={`${accentBlock} block w-full py-3 text-center text-[13px] font-extrabold uppercase tracking-[0.12em]`}>
-                {ctaLabel}
-              </a>
-              <a href={phoneHref} className="flex min-h-[44px] items-center justify-center gap-2 py-1.5 text-sm text-white/85">
-                <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                {phoneDisplay}
-              </a>
-            </div>
-          </div>
+        {/* Top row: transparent white logo left, thin large close button right */}
+        <div className="flex h-[72px] shrink-0 items-center justify-between px-5">
+          <Link
+            href="/"
+            aria-label="BA Services home"
+            onClick={() => setMenuOpen(false)}
+            className="flex min-h-[44px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <Image
+              src={COLLECTION_LOGO.src}
+              alt="BA Services"
+              width={180}
+              height={60}
+              className="h-[40px] w-auto mix-blend-screen [filter:invert(1)_grayscale(1)_brightness(2.4)]"
+            />
+          </Link>
+          <button
+            ref={menuCloseRef}
+            type="button"
+            onClick={closeMenu}
+            aria-label="Close menu"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
+              <path d="M6 6l16 16M22 6L6 22" />
+            </svg>
+          </button>
+        </div>
 
-          <div className="flex-1 overflow-y-auto">
-            <div className="px-5 py-3">
-              {topNavLinks.map((item) => (
-                <div key={item.name}>
-                  <Link href={item.href} onClick={() => setMenuOpen(false)} className="flex min-h-[48px] items-center border-b border-lake-line text-[13px] font-semibold uppercase tracking-[0.1em] text-lake-ink">
-                    {item.name}
-                  </Link>
-                  {item.name === 'Services' &&
-                    [...SERVICES, ...DOT].map((s) => (
-                      <Link key={s.href} href={s.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center border-b border-lake-line/60 pl-4 text-sm text-lake-mute">
-                        {s.name}
-                      </Link>
-                    ))}
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-lake-paper px-5 py-5">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Locations</p>
-              {locationsByState.map((group) => (
-                <div key={group.state}>
-                  <div className="flex items-center gap-2 pb-1 pt-3">
-                    <Image src={group.icon} alt={group.state} width={16} height={16} className="opacity-70" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-lake-ink">{group.state}</span>
-                  </div>
-                  {group.locations.map((loc) => (
-                    <div key={loc.href}>
-                      <Link href={loc.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center gap-3 py-1.5 pl-1 text-sm text-lake-ink">
-                        <Thumb src={loc.image} alt={loc.name} size={28} />
-                        {loc.name}
-                      </Link>
-                      {loc.children?.map((child) => (
-                        <Link key={child.href} href={child.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center gap-3 py-1 pl-6 text-sm text-lake-mute">
-                          <Thumb src={child.image} alt={child.name} size={20} />
-                          {child.name}
-                        </Link>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              ))}
-              <Link href="/experiences" onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center pt-3 text-[12.5px] font-bold uppercase tracking-[0.1em] text-lake-ink">
-                View All Locations &rarr;
-              </Link>
-            </div>
-
-            <div className="px-5 py-4">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lake-ember">Quick Links</p>
-              {secondaryNavLinks.map((item) =>
-                (item as { external?: boolean }).external ? (
-                  <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center text-sm text-lake-ink">
-                    {item.name}
-                  </a>
-                ) : (
-                  <Link key={item.name} href={item.href} onClick={() => setMenuOpen(false)} className="flex min-h-[44px] items-center text-sm text-lake-ink">
-                    {item.name}
-                  </Link>
-                ),
-              )}
-            </div>
-
-            <div className="px-5 pb-8 pt-2">
+        {/* Full-width white search bar */}
+        <div className="shrink-0 px-5 pb-5">
+          <div className="flex h-[48px] w-full items-center bg-white pl-4 pr-2 text-gray-900">
+            <input
+              type="search"
+              aria-label="Search the site"
+              placeholder="Search..."
+              value={mobileQuery}
+              onChange={(e) => setMobileQuery(e.target.value)}
+              className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-gray-900 placeholder:text-gray-500 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            />
+            {mobileQuery && (
               <button
-                onClick={() => {
-                  setMenuOpen(false)
-                  setTimeout(() => setSearchOpen(true), 200)
-                }}
-                className="flex min-h-[48px] w-full items-center gap-3 border border-lake-line bg-white px-4 py-3 text-sm text-lake-mute"
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setMobileQuery('')}
+                className="inline-flex h-[40px] w-[36px] shrink-0 items-center justify-center text-gray-500 transition-colors hover:text-gray-900"
               >
                 <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
                 </svg>
-                Search the site...
               </button>
-            </div>
+            )}
+            <span aria-hidden="true" className="inline-flex h-[40px] w-[36px] shrink-0 items-center justify-center text-gray-800">
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+              </svg>
+            </span>
           </div>
+        </div>
+
+        {/* Scrollable body: inline search results (when typing) + accordion navigation rows */}
+        <div className="flex-1 overflow-y-auto overscroll-contain">
+          {mobileQuery.trim() ? (
+            <div className="px-5 pb-6">
+              {mobileResults.length === 0 ? (
+                <p className="border-t border-white/15 py-6 text-center text-[15px] text-white/65">
+                  No results for &ldquo;{mobileQuery}&rdquo;
+                </p>
+              ) : (
+                <div className="divide-y divide-white/15 border-y border-white/15">
+                  {mobileResults.map((item) => (
+                    <button
+                      key={item.href}
+                      type="button"
+                      onClick={() => handleResultClick(item.href)}
+                      className="flex min-h-[56px] w-full items-center justify-between gap-3 py-3.5 text-left transition-colors hover:bg-white/5 focus-visible:bg-white/5 focus-visible:outline-none"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#c9a227]">
+                          {item.category}
+                        </span>
+                        <span className="mt-0.5 block text-[16px] font-medium leading-snug text-white">
+                          {item.title}
+                        </span>
+                        <span className="mt-0.5 block truncate text-[13px] text-white/65">
+                          {item.description}
+                        </span>
+                      </div>
+                      <svg aria-hidden="true" className="h-4 w-4 shrink-0 text-white/55" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="square" strokeWidth={1.75} d="M5 12h14m-5-5l5 5-5 5" />
+                      </svg>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <nav aria-label="Mobile navigation" className="divide-y divide-white/15 border-t border-white/15 px-5 pb-6">
+              {/* HOME */}
+              <Link
+                href="/"
+                onClick={() => setMenuOpen(false)}
+                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                  pathname === '/' ? 'text-[#e0be4c]' : 'text-white'
+                }`}
+              >
+                Home
+              </Link>
+
+              {/* ABOUT */}
+              <Link
+                href="/about"
+                onClick={() => setMenuOpen(false)}
+                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                  pathname === '/about' ? 'text-[#e0be4c]' : 'text-white'
+                }`}
+              >
+                About
+              </Link>
+
+              {/* SERVICES accordion */}
+              <div>
+                <div className="flex min-h-[60px] items-center justify-between gap-2">
+                  <Link
+                    href="/services"
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex min-h-[60px] flex-1 items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                      mobileSection === 'services' || pathname?.startsWith('/services') ? 'text-[#e0be4c]' : 'text-white'
+                    }`}
+                  >
+                    Services
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={mobileSection === 'services'}
+                    aria-controls="mobile-nav-services"
+                    aria-label={mobileSection === 'services' ? 'Collapse Services' : 'Expand Services'}
+                    onClick={() => setMobileSection((cur) => (cur === 'services' ? null : 'services'))}
+                    className={`inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                      mobileSection === 'services' ? 'text-[#e0be4c]' : 'text-white'
+                    }`}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5}>
+                      <line x1="3" y1="10" x2="17" y2="10" />
+                      {mobileSection !== 'services' && <line x1="10" y1="3" x2="10" y2="17" />}
+                    </svg>
+                  </button>
+                </div>
+                {mobileSection === 'services' && (
+                  <div id="mobile-nav-services" className="space-y-4 pb-5 pl-3 pt-1">
+                    <div>
+                      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
+                        Core Services
+                      </p>
+                      <div className="space-y-0.5">
+                        {SERVICES.map((s) => (
+                          <Link
+                            key={s.href}
+                            href={s.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="flex min-h-[44px] items-center text-[15px] text-white/90 transition-colors hover:text-[#e0be4c]"
+                          >
+                            {s.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
+                        Government · DOT Rest Areas
+                      </p>
+                      <div className="space-y-1">
+                        {DOT.map((d) => (
+                          <Link
+                            key={d.href}
+                            href={d.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="flex min-h-[44px] flex-col justify-center py-1 transition-colors hover:text-[#e0be4c]"
+                          >
+                            <span className="text-[15px] text-white/90">{d.name}</span>
+                            <span className="text-[12px] text-white/55">{d.sub}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-1 border-t border-white/10 pt-3">
+                      <Link
+                        href="/services"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex min-h-[44px] items-center text-[13px] font-semibold uppercase tracking-[0.1em] text-[#e0be4c]"
+                      >
+                        View All Services &rarr;
+                      </Link>
+                      <Link
+                        href="/contact?topic=partnership"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex min-h-[44px] items-center text-[13px] font-semibold uppercase tracking-[0.1em] text-white/90 hover:text-[#e0be4c]"
+                      >
+                        Partnership Inquiries
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* LOCATIONS accordion */}
+              <div>
+                <div className="flex min-h-[60px] items-center justify-between gap-2">
+                  <Link
+                    href="/experiences"
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex min-h-[60px] flex-1 items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                      mobileSection === 'locations' || pathname?.startsWith('/experiences') ? 'text-[#e0be4c]' : 'text-white'
+                    }`}
+                  >
+                    Locations
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={mobileSection === 'locations'}
+                    aria-controls="mobile-nav-locations"
+                    aria-label={mobileSection === 'locations' ? 'Collapse Locations' : 'Expand Locations'}
+                    onClick={() => setMobileSection((cur) => (cur === 'locations' ? null : 'locations'))}
+                    className={`inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                      mobileSection === 'locations' ? 'text-[#e0be4c]' : 'text-white'
+                    }`}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5}>
+                      <line x1="3" y1="10" x2="17" y2="10" />
+                      {mobileSection !== 'locations' && <line x1="10" y1="3" x2="10" y2="17" />}
+                    </svg>
+                  </button>
+                </div>
+                {mobileSection === 'locations' && (
+                  <div id="mobile-nav-locations" className="space-y-4 pb-5 pl-3 pt-1">
+                    {locationsByState.map((group) => (
+                      <div key={group.state}>
+                        <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#c9a227]">
+                          {group.state}
+                        </p>
+                        <div className="space-y-0.5">
+                          {group.locations.map((loc) => (
+                            <div key={loc.href}>
+                              <Link
+                                href={loc.href}
+                                onClick={() => setMenuOpen(false)}
+                                className="flex min-h-[44px] items-center text-[15px] font-medium text-white/95 transition-colors hover:text-[#e0be4c]"
+                              >
+                                {loc.name}
+                              </Link>
+                              {loc.children?.length ? (
+                                <div className="mb-1 ml-1 border-l border-white/15 pl-3.5">
+                                  {loc.children.map((child) => (
+                                    <Link
+                                      key={child.href}
+                                      href={child.href}
+                                      onClick={() => setMenuOpen(false)}
+                                      className="flex min-h-[44px] items-center text-[14px] text-white/75 transition-colors hover:text-white"
+                                    >
+                                      {child.name}
+                                    </Link>
+                                  ))}
+                                </div>
+                              ) : null}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                    <div className="border-t border-white/10 pt-3">
+                      <Link
+                        href="/experiences"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex min-h-[44px] items-center text-[13px] font-semibold uppercase tracking-[0.1em] text-[#e0be4c]"
+                      >
+                        View All Locations &rarr;
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* PRICING */}
+              <Link
+                href="/pricing"
+                onClick={() => setMenuOpen(false)}
+                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                  pathname === '/pricing' ? 'text-[#e0be4c]' : 'text-white'
+                }`}
+              >
+                Pricing
+              </Link>
+
+              {/* CAREERS */}
+              <Link
+                href="/careers"
+                onClick={() => setMenuOpen(false)}
+                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                  pathname === '/careers' ? 'text-[#e0be4c]' : 'text-white'
+                }`}
+              >
+                Careers
+              </Link>
+
+              {/* CONTACT US */}
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className={`flex min-h-[60px] items-center text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                  pathname === '/contact' ? 'text-[#e0be4c]' : 'text-white'
+                }`}
+              >
+                Contact Us
+              </Link>
+
+              {/* QUICK LINKS accordion */}
+              <div>
+                <button
+                  type="button"
+                  aria-expanded={mobileSection === 'quick'}
+                  aria-controls="mobile-nav-quick"
+                  onClick={() => setMobileSection((cur) => (cur === 'quick' ? null : 'quick'))}
+                  className={`flex min-h-[60px] w-full items-center justify-between gap-2 text-left text-[18px] font-normal uppercase tracking-[0.04em] transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] ${
+                    mobileSection === 'quick' ? 'text-[#e0be4c]' : 'text-white'
+                  }`}
+                >
+                  <span>Quick Links</span>
+                  <span className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.5}>
+                      <line x1="3" y1="10" x2="17" y2="10" />
+                      {mobileSection !== 'quick' && <line x1="10" y1="3" x2="10" y2="17" />}
+                    </svg>
+                  </span>
+                </button>
+                {mobileSection === 'quick' && (
+                  <div id="mobile-nav-quick" className="space-y-0.5 pb-4 pl-3">
+                    {secondaryNavLinks
+                      .filter((item) => item.name !== 'Pricing')
+                      .map((item) =>
+                        (item as { external?: boolean }).external ? (
+                          <a
+                            key={item.name}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex min-h-[44px] items-center text-[15px] text-white/90 transition-colors hover:text-[#e0be4c]"
+                          >
+                            {item.name}
+                          </a>
+                        ) : (
+                          <Link
+                            key={item.name}
+                            href={item.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="flex min-h-[44px] items-center text-[15px] text-white/90 transition-colors hover:text-[#e0be4c]"
+                          >
+                            {item.name}
+                          </Link>
+                        ),
+                      )}
+                  </div>
+                )}
+              </div>
+            </nav>
+          )}
+        </div>
+
+        {/* Bottom utility bar: full-width gold Log In + centered phone */}
+        <div className="mt-auto shrink-0 space-y-3 border-t border-white/15 px-5 py-5">
+          <a
+            href={ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${accentBlock} flex min-h-[48px] w-full items-center justify-center text-[13px] font-bold uppercase tracking-[0.12em]`}
+          >
+            {ctaLabel}
+          </a>
+          <a
+            href={phoneHref}
+            className="flex min-h-[44px] items-center justify-center gap-2 text-[14px] text-white/85 transition-colors hover:text-white"
+          >
+            <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            {phoneDisplay}
+          </a>
         </div>
       </div>
 
