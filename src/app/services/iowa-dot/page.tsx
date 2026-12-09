@@ -121,36 +121,39 @@ export default function IowaDotPage() {
       />
 
       <LakesideShell>
+        <div data-ba-dot-page="">
         {/* Hero */}
-        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
-          <div className="absolute inset-0">
+        <section data-ba-hero="" data-ba-inner-hero="photo" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+          <div data-ba-hero-media="" className="absolute inset-0">
             <Image src="/images/iowa-dot-collage-web.jpg" alt="Iowa DOT Rest Areas" fill sizes="100vw" priority className="object-cover opacity-30" />
           </div>
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <span className="badge bg-white/10 text-white mb-4">State DOT Contract</span>
-              <h1 className="font-lake-serif headline-xl text-white mb-6">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <span data-ba-hero-eyebrow="" className="badge bg-white/10 text-white mb-4">State DOT Contract</span>
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-6">
                 Iowa <span className="text-green-400">Rest Area</span> Management
               </h1>
-              <div className="mb-6">
-                <ListenButton variant="light" />
-              </div>
-              <p className="text-xl text-white/90 leading-relaxed">
+              <p data-ba-hero-subline="" className="text-xl text-white/90 leading-relaxed">
                 BA Services partners with the Iowa Department of Transportation to maintain safe, clean, and welcoming rest areas along the I-29 corridor in western Iowa.
               </p>
               <SectionBridge heading="Iowa rest area management" tone="light" />
+              <div data-ba-hero-cta-group="">
               <div className="mt-8">
                 <a href="tel:+12073077903" className={pillLight}>
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                   Call +1 207 307-7903
                 </a>
               </div>
+              <div className="mb-6">
+                <ListenButton variant="light" />
+              </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Stats */}
-        <section className="bg-lake-spruce-dark py-8">
+        <section data-ba-dot-stats="" className="bg-lake-spruce-dark py-8">
           <div className={frame}>
             <div className="flex flex-wrap justify-center gap-8 md:gap-16">
               {[
@@ -252,7 +255,7 @@ export default function IowaDotPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-20 bg-lake-spruce">
+        <section data-ba-dark-closing="" className="py-20 bg-lake-spruce">
           <div className={`${frame} text-center`}>
             <h2 className="font-lake-serif text-[36px] md:text-[44px] leading-[1.08] text-white mb-6">
               Interested in Our DOT Services?
@@ -273,6 +276,7 @@ export default function IowaDotPage() {
             </div>
           </div>
         </section>
+        </div>
       </LakesideShell>
 
       <Footer />

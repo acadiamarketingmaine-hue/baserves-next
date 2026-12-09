@@ -161,7 +161,7 @@ export default function AvailabilityCheck({ bookingUrl, phone, place, className 
   // the destination.
   if (!target) {
     return (
-      <div className={box}>
+      <div data-lk-availability="" className={box}>
         <fieldset>
           {legend}
           {fields}
@@ -173,7 +173,7 @@ export default function AvailabilityCheck({ bookingUrl, phone, place, className 
   }
 
   return (
-    <form method="get" action={target.action} className={box}>
+    <form data-lk-availability="" method="get" action={target.action} className={box}>
       <fieldset>
         {legend}
         {fields}

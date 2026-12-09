@@ -154,7 +154,7 @@ export default async function StateHubPage({ params }: { params: { state: string
   )
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-state-hub-page="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url={`/states/${group.slug}`}

@@ -667,7 +667,7 @@ export default async function CategoryPage({ params }: { params: { category: str
     category.ctaLabel ?? (params.category === 'campground-rentals' ? 'Reserve / Check Availability' : 'Explore & Reserve')
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-category-page="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url={`/experiences/categories/${params.category}`}

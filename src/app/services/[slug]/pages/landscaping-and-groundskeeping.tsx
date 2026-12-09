@@ -274,9 +274,10 @@ export default function LandscapingGroundskeepingPage() {
       />
 
       <LakesideShell>
+        <div data-ba-service-subpage="">
         {/* Band 1 — Hook */}
-        <section data-ba-hero="" className="relative overflow-hidden bg-lake-spruce pt-32 pb-20">
-          <div className="absolute inset-0">
+        <section data-ba-hero="" data-ba-inner-hero="photo" className="relative overflow-hidden bg-lake-spruce pt-32 pb-20">
+          <div data-ba-hero-media="" className="absolute inset-0">
             <Image
               src="/images/DSC_0103-2048x1365.jpg"
               alt="Forest understory and trail corridor at a BA Services recreation area"
@@ -285,19 +286,20 @@ export default function LandscapingGroundskeepingPage() {
               sizes="100vw"
               className="object-cover opacity-30"
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-black/40" />
+            <div data-ba-hero-scrim="" aria-hidden="true" className="absolute inset-0 bg-black/40" />
           </div>
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <span className="mb-4 inline-flex items-center rounded-full border border-white/30 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-white/90">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <span data-ba-hero-eyebrow="" className="mb-4 inline-flex items-center rounded-full border border-white/30 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-white/90">
                 Our Services
               </span>
-              <h1 className="font-lake-serif text-[44px] leading-[1.05] tracking-[-0.01em] text-white md:text-[64px]">
+              <h1 data-ba-hero-title="" className="font-lake-serif text-[44px] leading-[1.05] tracking-[-0.01em] text-white md:text-[64px]">
                 Landscaping & Groundskeeping
               </h1>
-              <p className="mt-6 text-xl leading-relaxed text-white/90">
+              <p data-ba-hero-subline="" className="mt-6 text-xl leading-relaxed text-white/90">
                 Trail corridors cleared to a safe tread, hazard trees out of the sight lines, eroding banks stabilized, and native plantings that make a recreation area look like the forest around it — maintained on a route, not on a promise.
               </p>
+              <div data-ba-hero-cta-group="">
               <div className="mt-6">
                 <ListenButton variant="light" />
               </div>
@@ -308,6 +310,7 @@ export default function LandscapingGroundskeepingPage() {
                 <a href="tel:+12073077903" className={pillGhostLight}>
                   Call +1 207 307-7903
                 </a>
+              </div>
               </div>
             </div>
           </div>
@@ -531,6 +534,7 @@ export default function LandscapingGroundskeepingPage() {
             { label: 'Preventive Maintenance & Repairs', href: '/services/preventive-maintenance-and-repairs' },
           ]}
         />
+        </div>
       </LakesideShell>
 
       <Footer />

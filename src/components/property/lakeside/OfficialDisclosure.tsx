@@ -38,7 +38,7 @@ const plus = (
  */
 export default function OfficialDisclosure({ label, title, intro, groups }: OfficialDisclosureProps) {
   return (
-    <section className="border-t border-lake-line bg-[#ECE7DC]">
+    <section data-lk-disclosure="" className="border-t border-lake-line bg-[#ECE7DC]">
       <div className={`${frame} py-10 md:py-14`}>
         <SmoothDetails
           className="group"

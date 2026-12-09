@@ -78,7 +78,7 @@ const categoryFaqs = [
 
 export default function CategoryIndexPage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-category-page="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/experiences/categories"

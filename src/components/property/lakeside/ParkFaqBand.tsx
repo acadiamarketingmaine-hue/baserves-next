@@ -37,6 +37,7 @@ export default function ParkFaqBand({
 
   return (
     <section
+      data-lk-faq-band=""
       aria-label={heading}
       className={`${tone === 'tint' ? bandTint : bandWhite} py-14 md:py-24 lg:py-[112px]`}
     >

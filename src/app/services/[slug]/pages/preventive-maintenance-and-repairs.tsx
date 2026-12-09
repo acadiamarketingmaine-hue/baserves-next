@@ -282,9 +282,10 @@ export default function PreventiveMaintenanceRepairsPage() {
       />
 
       <LakesideShell>
+        <div data-ba-service-subpage="">
         {/* Band 1 — Hero */}
-        <section data-ba-hero="" className="relative overflow-hidden bg-lake-spruce pt-32 pb-20">
-          <div className="absolute inset-0">
+        <section data-ba-hero="" data-ba-inner-hero="photo" className="relative overflow-hidden bg-lake-spruce pt-32 pb-20">
+          <div data-ba-hero-media="" className="absolute inset-0">
             <Image
               src="/images/Burlingame1-2048x1365.jpg"
               alt="BA Services recreation area at Burlingame State Park"
@@ -293,17 +294,18 @@ export default function PreventiveMaintenanceRepairsPage() {
               sizes="100vw"
               className="object-cover opacity-40"
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/55 to-black/70" />
+            <div data-ba-hero-scrim="" aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/55 to-black/70" />
           </div>
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <span className="badge bg-white/10 text-white mb-4">Our Services</span>
-              <h1 className="font-lake-serif headline-xl text-white mb-6">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <span data-ba-hero-eyebrow="" className="badge bg-white/10 text-white mb-4">Our Services</span>
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-6">
                 Preventive Maintenance &amp; Repairs
               </h1>
-              <p className="text-xl text-white/90 leading-relaxed mb-6">
+              <p data-ba-hero-subline="" className="text-xl text-white/90 leading-relaxed mb-6">
                 Scheduled inspections and repairs that catch a failing system before it becomes an emergency — so visitors never discover the problem first.
               </p>
+              <div data-ba-hero-cta-group="">
               <div className="mb-8">
                 <ListenButton variant="light" />
               </div>
@@ -314,6 +316,7 @@ export default function PreventiveMaintenanceRepairsPage() {
                 <a href="tel:+12073077903" className={pillGhostLight}>
                   Call +1 207 307-7903
                 </a>
+              </div>
               </div>
             </div>
           </div>
@@ -520,7 +523,7 @@ export default function PreventiveMaintenanceRepairsPage() {
                   The first month is inventory and baseline. Our crew walks every building, playground, dock, and utility on the property with a camera and a checklist, building the asset register that everything else hangs on. Each asset gets photographed, condition-noted, and entered into the work-order system. By the end of the month you have a complete picture of what you own, what condition it is in, and which items need attention before the season peaks. For agencies defining those responsibilities in a new agreement, the <Link href="/guides/park-and-rest-area-operations-maintenance-sla-guide" className={proseLink}>operations and maintenance SLA guide</Link> covers the inspection and reporting cadence. That baseline report is the document most agencies did not know they needed until they saw it.
                 </p>
                 <p className={body}>
-                  The second month is the first inspection cycle and the prioritized plan. Every system on the calendar gets its first documented pass — panels opened and checked, lines pressure-tested, playground surfacing measured, docks walked, life-safety devices verified. Findings are sorted into the tiers described above and returned to your office as a priced plan: what gets fixed now, what waits for the next visit, and what belongs in next year\u2019s capital budget. Nothing proceeds without your sign-off on priority and spend.
+                  The second month is the first inspection cycle and the prioritized plan. Every system on the calendar gets its first documented pass — panels opened and checked, lines pressure-tested, playground surfacing measured, docks walked, life-safety devices verified. Findings are sorted into the tiers described above and returned to your office as a priced plan: what gets fixed now, what waits for the next visit, and what belongs in next year’s capital budget. Nothing proceeds without your sign-off on priority and spend.
                 </p>
                 <p className={body}>
                   The third month is execution and the first report. Scheduled repairs begin on the recurring route, urgent findings move to the front of the queue, and the first monthly summary lands in your inbox — work orders closed, photos attached, open items listed with their tier and estimated cost. By day ninety the program is no longer a proposal; it is a routine with a paper trail, and the asset-condition history has started accumulating the trend data that makes capital planning possible.
@@ -557,6 +560,7 @@ export default function PreventiveMaintenanceRepairsPage() {
             { label: 'Landscaping & Groundskeeping', href: '/services/landscaping-and-groundskeeping' },
           ]}
         />
+        </div>
       </LakesideShell>
 
       <Footer />

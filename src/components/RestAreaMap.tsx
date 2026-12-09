@@ -63,7 +63,7 @@ interface RestAreaMapProps {
 
 export default function RestAreaMap({ restAreas, center, zoom, showRegionColors = false }: RestAreaMapProps) {
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+    <div data-ba-rest-area-map="" className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
       <MapContainer
         center={center}
         zoom={zoom}

@@ -3950,3 +3950,314 @@ html[data-ba-v2="1"] [data-ba-rfp-guide] #portfolio .grid > div.border-t p {
     color: #163822;
   }
 }
+
+/* ------------------------------------------------------------------
+   Company Inner Remaining Pages — Unit 2 (v2 only)
+   Covers /services/* (4 subpages + iowa-dot + utah-dot), /states/*,
+   /experiences/categories*, and shared Lakeside property primitives
+   (ParkFaqBand, OfficialDisclosure, AvailabilityCheck, IconChipList,
+   IntroFacts). Strictly scoped under html[data-ba-v2="1"].
+   ------------------------------------------------------------------ */
+
+/* Full-strength photo media inside wrapped hero media containers */
+html[data-ba-v2="1"] [data-a11y-scale-root] section[data-ba-inner-hero="photo"] [data-ba-hero-media] img {
+  opacity: 1;
+}
+
+/* 1. Service subpages (/services/[slug]) */
+html[data-ba-v2="1"] [data-ba-service-subpage] .aspect-\[21\/9\] {
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-ba-service-subpage] section:not([data-ba-hero]):not([data-lk-closing]) .grid > div[class*="rounded-md"][class*="border"] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-service-subpage] section:not([data-ba-hero]):not([data-lk-closing]) .grid > div[class*="rounded-md"][class*="border"] h3 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-service-subpage] section:not([data-ba-hero]):not([data-lk-closing]) .grid > div[class*="rounded-md"][class*="border"] p {
+  font-size: 16px;
+  line-height: 26px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-service-subpage] section:not([data-ba-hero]):not([data-lk-closing]) p.uppercase.text-lake-moss {
+  color: #163822;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+/* 2. State DOT pages (/services/iowa-dot & /services/utah-dot) + RestAreaMap */
+html[data-ba-v2="1"] [data-ba-dot-page] h1[data-ba-hero-title] span.text-green-400 {
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-dot-page] [data-ba-dot-stats] {
+  background-color: #122418;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+html[data-ba-v2="1"] [data-ba-dot-page] [data-ba-dot-stats] .text-2xl {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+html[data-ba-v2="1"] [data-ba-dot-page] [data-ba-dot-stats] .text-sm {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+html[data-ba-v2="1"] [data-ba-rest-area-map] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-ba-rest-area-map] > div:last-child {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #1c2520;
+  backdrop-filter: none;
+}
+html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) .grid > div[class*="rounded-md"][class*="border"] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) .grid > div[class*="rounded-md"][class*="border"] h3 {
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) span.rounded-full {
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) .grid span.rounded-full {
+  border: 1px solid #d7ddd9;
+  background-color: #f5f6f5;
+  color: #163822;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+}
+html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) .grid a.underline {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #163822;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: #163822;
+}
+
+/* 3. State hubs (/states/*) */
+html[data-ba-v2="1"] [data-ba-state-hub-page] #state-parks li.lk-card a.lk-zoom {
+  border-radius: 0;
+}
+html[data-ba-v2="1"] [data-ba-state-hub-page] #state-parks li.lk-card > p.uppercase {
+  color: #163822;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-state-hub-page] #state-parks li.lk-card a[class*="rounded-full"].bg-lake-spruce {
+  border-radius: 0;
+  background-color: #163822;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-ba-state-hub-page] #state-parks li.lk-card > div > a.underline {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #163822;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-state-hub-page] #state-parks > div > div.border-t {
+  border-top-color: #1c2520;
+}
+html[data-ba-v2="1"] [data-ba-state-hub-page] #state-parks > div > div.border-t h3 {
+  font-weight: 300;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-state-hub-page] #state-parks > div > div.border-t h4 {
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-state-hub-page] #state-parks > div > div.border-t h4 a {
+  color: #163822;
+  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(22, 56, 34, 0.45);
+}
+
+/* 4. Experience categories (/experiences/categories & /experiences/categories/*) */
+html[data-ba-v2="1"] [data-ba-category-page] section:not([data-lk-hero-section]):not([data-lk-closing]) .grid > div[class*="rounded-md"][class*="border"] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  background-color: #ffffff;
+  padding: 24px;
+}
+html[data-ba-v2="1"] [data-ba-category-page] section:not([data-lk-hero-section]):not([data-lk-closing]) .grid > div[class*="rounded-md"][class*="border"] h3 {
+  font-size: 20px;
+  line-height: 27px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-category-page] section:not([data-lk-hero-section]):not([data-lk-closing]) .grid > div[class*="rounded-md"][class*="border"] p {
+  font-size: 15.5px;
+  line-height: 26px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-category-page] .divide-y {
+  border-top: 1px solid #1c2520;
+  border-bottom: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-ba-category-page] .divide-y h3 {
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-ba-category-page] .divide-y p {
+  font-size: 17px;
+  line-height: 27px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-ba-category-page] a[href="/faq"] {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #163822;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: #163822;
+}
+
+/* 5. Shared Lakeside property primitives (all baserves.com property & park pages) */
+html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] dl > div {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] dt h3 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] dd {
+  font-size: 16.5px;
+  line-height: 27px;
+  color: #323234;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-disclosure] {
+  background-color: #f5f6f5;
+  border-top: 1px solid #d7ddd9;
+  border-bottom: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-disclosure] summary > span:first-child > span:first-child {
+  color: #163822;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-disclosure] summary > span:first-child > span:last-child {
+  color: #163822;
+  font-weight: 500;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-disclosure] svg {
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-lakeside] [data-lk-availability] {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  border-top: 3px solid #163822;
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-lakeside] [data-lk-availability] legend {
+  font-family: var(--font-dn-sans);
+  font-weight: 500;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-lakeside] [data-lk-availability] label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-lakeside] [data-lk-availability] :is(input, select) {
+  border-radius: 0;
+  border-color: #cbd5d1;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-availability] :is(button, a)[class*="rounded-full"] {
+  border-radius: 0;
+  background-color: #163822;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-lakeside] ul[data-lk-chip-list] > li {
+  border-radius: 0;
+  border: 1px solid #d7ddd9;
+  background-color: #ffffff;
+}
+html[data-ba-v2="1"] [data-lakeside] ul[data-lk-chip-list] > li > span.rounded-full {
+  border-radius: 0;
+  background-color: #f5f6f5;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-intro-facts] .lg\:col-span-4 h2 {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-intro-facts] dl {
+  border-top-color: #1c2520;
+  border-bottom-color: #d7ddd9;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-lk-intro-facts] dl dt {
+  color: #163822;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-state-hub-page] #state-parks li.lk-card a[class*="rounded-full"].bg-lake-spruce:hover,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-availability] :is(button, a)[class*="rounded-full"]:hover {
+    background-color: #0f2918;
+    color: #ffffff;
+  }
+  html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) .grid a.underline:hover,
+  html[data-ba-v2="1"] [data-ba-state-hub-page] #state-parks li.lk-card > div > a.underline:hover,
+  html[data-ba-v2="1"] [data-ba-state-hub-page] #state-parks > div > div.border-t h4 a:hover,
+  html[data-ba-v2="1"] [data-ba-category-page] a[href="/faq"]:hover {
+    color: #0f2918;
+    text-decoration-color: #1c2520;
+  }
+}

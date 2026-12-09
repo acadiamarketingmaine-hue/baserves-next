@@ -29,7 +29,7 @@ const isCountable = (value: string) => /^\d+$/.test(value)
 /** Label + lead, then a hairline-ruled row of facts. */
 export default function IntroFacts({ id, eyebrow, eyebrowRule = false, heading, lead, paragraphs = [], facts, children, showBridge = true }: IntroFactsProps) {
   return (
-    <section id={id} className={sectionPad}>
+    <section id={id} data-lk-intro-facts="" className={sectionPad}>
       <div className={frame}>
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
           <div data-reveal="up" className="lg:col-span-4 lg:pt-3">

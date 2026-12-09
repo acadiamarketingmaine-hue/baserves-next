@@ -21,7 +21,7 @@ export interface IconChipListProps {
  */
 export default function IconChipList({ items, className = '' }: IconChipListProps) {
   return (
-    <ul className={`flex flex-wrap gap-2.5 ${className}`}>
+    <ul data-lk-chip-list="" className={`flex flex-wrap gap-2.5 ${className}`}>
       {items.map((item) => (
         <li
           key={item}

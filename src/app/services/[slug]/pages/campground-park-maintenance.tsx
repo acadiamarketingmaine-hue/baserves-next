@@ -318,9 +318,10 @@ export default function CampgroundParkMaintenancePage() {
       />
 
       <LakesideShell>
+        <div data-ba-service-subpage="">
         {/* Band 1 — Hook */}
-        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
-          <div className="absolute inset-0">
+        <section data-ba-hero="" data-ba-inner-hero="photo" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+          <div data-ba-hero-media="" className="absolute inset-0">
             <Image
               src="/images/DSC_0001-2048x1365.jpg"
               alt="Campground and park maintenance work by BA Services"
@@ -331,12 +332,13 @@ export default function CampgroundParkMaintenancePage() {
             />
           </div>
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <span className="badge bg-white/10 text-white mb-4">Our Services</span>
-              <h1 className="font-lake-serif headline-xl text-white mb-6">Campground &amp; Park Maintenance</h1>
-              <p className="text-xl text-white/90 leading-relaxed mb-6">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <span data-ba-hero-eyebrow="" className="badge bg-white/10 text-white mb-4">Our Services</span>
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-6">Campground &amp; Park Maintenance</h1>
+              <p data-ba-hero-subline="" className="text-xl text-white/90 leading-relaxed mb-6">
                 From bathhouse fixtures to fire rings, roads, and water systems — the daily, seasonal, and emergency work that keeps a recreation area ready for the visitors who paid to be there.
               </p>
+              <div data-ba-hero-cta-group="">
               <div className="mb-8">
                 <ListenButton variant="light" />
               </div>
@@ -347,6 +349,7 @@ export default function CampgroundParkMaintenancePage() {
                 <a href="tel:+12073077903" className={pillGhostLight}>
                   Call +1 207 307-7903
                 </a>
+              </div>
               </div>
             </div>
           </div>
@@ -373,7 +376,7 @@ export default function CampgroundParkMaintenancePage() {
             </div>
             <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-x-12">
               <p className={body}>
-                Seen from above, a recreation area is a small city without a mayor: dozens of campsites arranged in loops, a bathhouse at the center of each cluster, a beach or boat ramp at the water\u2019s edge, a road network sized for RVs, and the forest pressing in on every boundary. Every square foot of that layout is maintained on a schedule somebody has to own. When that ownership lapses, the failures compound quietly — a leaky spigot becomes a sinkhole at a campsite, a soft shoulder becomes a stuck fire truck, a cracked boardwalk plank becomes a lawsuit.
+                Seen from above, a recreation area is a small city without a mayor: dozens of campsites arranged in loops, a bathhouse at the center of each cluster, a beach or boat ramp at the water’s edge, a road network sized for RVs, and the forest pressing in on every boundary. Every square foot of that layout is maintained on a schedule somebody has to own. When that ownership lapses, the failures compound quietly — a leaky spigot becomes a sinkhole at a campsite, a soft shoulder becomes a stuck fire truck, a cracked boardwalk plank becomes a lawsuit.
               </p>
               <p className={body}>
                 BA Services runs that ownership on sites across nine states, from U.S. Forest Service campgrounds in the Monongahela and Bankhead to state parks in Illinois and Missouri and recreation areas in Utah and West Virginia. The aerial view is the point: maintenance is not a list of repairs, it is the continuous condition of an entire property. Our crews treat it that way — every site has a named local manager, a written plan, and a record that shows what was done, when, and by whom.
@@ -395,7 +398,7 @@ export default function CampgroundParkMaintenancePage() {
               eyebrow="How We Work"
               eyebrowRule
               heading="The Risk We Are Hired to Remove"
-              intro="A park or recreation-area manager does not budget for maintenance in the abstract. They carry one specific exposure: deferred work compounds. A fixture left dripping through a season rots a subfloor; a failed retaining edge becomes a washout after one storm; a bathhouse out of order during a holiday weekend becomes a one-star week on the agency\u2019s books. Our whole operating model is built to intercept that compounding before it reaches an inspection or an injury."
+              intro="A park or recreation-area manager does not budget for maintenance in the abstract. They carry one specific exposure: deferred work compounds. A fixture left dripping through a season rots a subfloor; a failed retaining edge becomes a washout after one storm; a bathhouse out of order during a holiday weekend becomes a one-star week on the agency’s books. Our whole operating model is built to intercept that compounding before it reaches an inspection or an injury."
             />
             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {steps.map((step) => (
@@ -445,7 +448,7 @@ export default function CampgroundParkMaintenancePage() {
               </div>
               <div className="mt-10 max-w-3xl">
                 <p className={body}>
-                  For agencies weighing the change, the practical questions are usually the same three: who do we call, how fast do they answer, and what can we see. The answer to all three is the structure described here — a named manager with a phone number, a one-business-day acknowledgement on every work order, and a reporting package that arrives whether or not anyone asks for it. Maintenance is a trust purchase before it is a labor purchase, and the only way to make it auditable is to build the audit trail into the daily work rather than bolting it on at month\u2019s end.
+                  For agencies weighing the change, the practical questions are usually the same three: who do we call, how fast do they answer, and what can we see. The answer to all three is the structure described here — a named manager with a phone number, a one-business-day acknowledgement on every work order, and a reporting package that arrives whether or not anyone asks for it. Maintenance is a trust purchase before it is a labor purchase, and the only way to make it auditable is to build the audit trail into the daily work rather than bolting it on at month’s end.
                 </p>
               </div>
             </div>
@@ -492,10 +495,10 @@ export default function CampgroundParkMaintenancePage() {
                 None of this is exotic. It is the unglamorous daily work of keeping public facilities safe: knowing where the water main is before you open a wall, keeping an accessible route actually accessible, treating fire as the hazard it is, and putting every incident on paper the same day. When a Forest Service concession stands up to a program review or a state park survives a liability claim, it is the maintenance record — not the emergency response — that does the talking. For the deeper preventive side of this work, our <Link href="/services/preventive-maintenance-and-repairs" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Preventive Maintenance &amp; Repairs</Link> service goes further into scheduled system service.
               </p>
               <p className={body}>
-                There is also a coordination layer that only shows up on multi-jurisdiction sites. A Forest Service campground operates under a special-use permit with its own stipulations; a state park answers to a different agency\u2019s standards; a DOT rest area answers to a third. Our site plans carry the applicable requirements for each property — permit conditions, inspection checklists, reporting deadlines — and the crews work to the strictest applicable standard rather than the loosest. When requirements change mid-season, the plan changes with them, because a permit violation discovered at renewal is far more expensive than a checklist updated in June.
+                There is also a coordination layer that only shows up on multi-jurisdiction sites. A Forest Service campground operates under a special-use permit with its own stipulations; a state park answers to a different agency’s standards; a DOT rest area answers to a third. Our site plans carry the applicable requirements for each property — permit conditions, inspection checklists, reporting deadlines — and the crews work to the strictest applicable standard rather than the loosest. When requirements change mid-season, the plan changes with them, because a permit violation discovered at renewal is far more expensive than a checklist updated in June.
               </p>
               <p className={body}>
-                What lands on the agency\u2019s desk each month is just as standardized. The reporting package is assembled from the same four record types on every site, so a district office managing several properties reads them the same way: what was inspected, what was fixed, what is still open, and what is scheduled next. Formats are agreed during onboarding — spreadsheet, PDF, or a portal upload — because the point of the report is that the agency never has to chase us for data that should already exist.
+                What lands on the agency’s desk each month is just as standardized. The reporting package is assembled from the same four record types on every site, so a district office managing several properties reads them the same way: what was inspected, what was fixed, what is still open, and what is scheduled next. Formats are agreed during onboarding — spreadsheet, PDF, or a portal upload — because the point of the report is that the agency never has to chase us for data that should already exist.
               </p>
             </div>
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink md:mt-20`}>What the Reporting Package Contains</h3>
@@ -510,7 +513,7 @@ export default function CampgroundParkMaintenancePage() {
               eyebrow="Seasonal Scope"
               eyebrowRule
               heading="What a Season Looks Like on the Ground"
-              intro="Campground maintenance is not one job — it is a rotating set of jobs that change with the calendar, the weather, and the crowd. Here is the concrete scope a typical operating season covers, from the first morning round to the last winterization checklist — and the discipline that keeps each piece from becoming next year\u2019s emergency."
+              intro="Campground maintenance is not one job — it is a rotating set of jobs that change with the calendar, the weather, and the crowd. Here is the concrete scope a typical operating season covers, from the first morning round to the last winterization checklist — and the discipline that keeps each piece from becoming next year’s emergency."
             />
             <RuledRows rows={seasonRows} />
             <div className="mt-12 grid gap-6 md:grid-cols-2 md:gap-x-12">
@@ -552,6 +555,7 @@ export default function CampgroundParkMaintenancePage() {
             { label: 'Preventive Maintenance & Repairs', href: '/services/preventive-maintenance-and-repairs' },
           ]}
         />
+        </div>
       </LakesideShell>
 
       <Footer />

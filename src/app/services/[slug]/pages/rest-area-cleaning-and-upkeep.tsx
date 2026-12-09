@@ -317,9 +317,10 @@ export default function RestAreaCleaningUpkeepPage() {
       />
 
       <LakesideShell>
+        <div data-ba-service-subpage="">
         {/* Band 1 — Hook */}
-        <section data-ba-hero="" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
-          <div className="absolute inset-0">
+        <section data-ba-hero="" data-ba-inner-hero="photo" className="relative pt-32 pb-20 bg-lake-spruce overflow-hidden">
+          <div data-ba-hero-media="" className="absolute inset-0">
             <Image
               src="/images/monongahela/spruce-knob-panorama.jpg"
               alt="Spruce Knob panorama in the Monongahela National Forest — the kind of recreation landscape BA Services maintains"
@@ -328,17 +329,18 @@ export default function RestAreaCleaningUpkeepPage() {
               sizes="100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
+            <div data-ba-hero-scrim="" className="absolute inset-0 bg-black/55" aria-hidden="true" />
           </div>
           <div className={`relative z-10 ${frame}`}>
-            <div className="max-w-3xl">
-              <span className="badge bg-white/10 text-white mb-4">Our Services</span>
-              <h1 className="font-lake-serif headline-xl text-white mb-6">
+            <div data-ba-hero-copy="" className="max-w-3xl">
+              <span data-ba-hero-eyebrow="" className="badge bg-white/10 text-white mb-4">Our Services</span>
+              <h1 data-ba-hero-title="" className="font-lake-serif headline-xl text-white mb-6">
                 Rest Area Cleaning &amp; Upkeep
               </h1>
-              <p className="text-xl text-white/90 leading-relaxed mb-6">
+              <p data-ba-hero-subline="" className="text-xl text-white/90 leading-relaxed mb-6">
                 Sanitation and upkeep crews for forest restrooms, picnic grounds, and traveler rest stops — run on inspection logs, not guesswork.
               </p>
+              <div data-ba-hero-cta-group="">
               <div className="mb-8">
                 <ListenButton variant="light" />
               </div>
@@ -349,6 +351,7 @@ export default function RestAreaCleaningUpkeepPage() {
                 <a href={PHONE_TEL} className={pillGhostLight}>
                   Call {PHONE_DISPLAY}
                 </a>
+              </div>
               </div>
             </div>
           </div>
@@ -589,6 +592,7 @@ export default function RestAreaCleaningUpkeepPage() {
             { label: 'Campground & Park Maintenance', href: '/services/campground-park-maintenance' },
           ]}
         />
+        </div>
       </LakesideShell>
 
       <Footer />
