@@ -92,11 +92,21 @@ export default function ProSiteWidgets({
   const bannerRef = useRef<HTMLElement>(null);
 
   // Shared lift so the chat pill and accessibility buttons sit above the
-  // cookie banner instead of covering Accept All / Preferences.
+  // cookie banner instead of covering Accept All / Preferences. Publishes
+  // --ba-cookie-lift independently of --ba-bookbar-lift so dismissing cookies
+  // never clobbers the mobile booking bar lift, while keeping --ba-banner-lift
+  // synced as their CSS max() for backwards compatibility.
   useEffect(() => {
     const root = document.documentElement;
+    const syncCompositeBannerLift = () => {
+      const composite = 'max(var(--ba-cookie-lift, 0px), var(--ba-bookbar-lift, 0px))';
+      if (root.style.getPropertyValue('--ba-banner-lift') !== composite) {
+        root.style.setProperty('--ba-banner-lift', composite);
+      }
+    };
     if (!showConsent) {
-      root.style.setProperty('--ba-banner-lift', '0px');
+      root.style.setProperty('--ba-cookie-lift', '0px');
+      syncCompositeBannerLift();
       return;
     }
     const el = bannerRef.current;
@@ -104,11 +114,13 @@ export default function ProSiteWidgets({
     let lastVal = '';
     const apply = () => {
       const top = el.getBoundingClientRect().top;
-      const fromBottom = Math.ceil(window.innerHeight - top + 12);
+      const gap = window.innerWidth < 768 ? 10 : 12;
+      const fromBottom = Math.ceil(window.innerHeight - top + gap);
       const nextVal = `${Math.max(0, fromBottom)}px`;
       if (nextVal !== lastVal) {
         lastVal = nextVal;
-        root.style.setProperty('--ba-banner-lift', nextVal);
+        root.style.setProperty('--ba-cookie-lift', nextVal);
+        syncCompositeBannerLift();
       }
     };
     apply();
@@ -122,7 +134,8 @@ export default function ProSiteWidgets({
       ro.disconnect();
       mo.disconnect();
       window.removeEventListener('resize', rafApply);
-      root.style.setProperty('--ba-banner-lift', '0px');
+      root.style.setProperty('--ba-cookie-lift', '0px');
+      syncCompositeBannerLift();
     };
   }, [showConsent, customizeConsent]);
 
@@ -715,12 +728,12 @@ export default function ProSiteWidgets({
         .psw-trigger-wrap {
           position: fixed;
           z-index: 9990;
-          bottom: max(20px, var(--ba-banner-lift, 0px));
+          bottom: max(calc(20px + env(safe-area-inset-bottom, 0px)), var(--ba-cookie-lift, 0px), var(--ba-bookbar-lift, 0px), var(--ba-banner-lift, 0px));
           ${position === 'left' ? 'left: 18px;' : 'right: 18px;'}
           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
         @media (max-width: 767px) {
-          .psw-trigger-wrap { bottom: max(${mobileBottomOffset}px, var(--ba-bookbar-lift, 0px), var(--ba-banner-lift, 0px)); ${position === 'left' ? 'left: 12px;' : 'right: 12px;'} }
+          .psw-trigger-wrap { bottom: max(calc(${mobileBottomOffset}px + env(safe-area-inset-bottom, 0px)), var(--ba-cookie-lift, 0px), var(--ba-bookbar-lift, 0px), var(--ba-banner-lift, 0px)); ${position === 'left' ? 'left: 12px;' : 'right: 12px;'} }
         }
         .psw-trigger {
           width: 44px;

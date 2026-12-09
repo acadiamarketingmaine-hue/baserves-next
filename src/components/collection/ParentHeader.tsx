@@ -41,12 +41,12 @@ const MANAGED = [
 
 /** The accent for the booking CTA (BA's existing gold, ink text on it is 6.6:1). */
 const accentBlock =
-  'bg-[#c9a227] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+  'bg-[#c9a227] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]'
 
 type DesktopMenu = 'services' | 'locations' | 'book' | null
 
 const navLink =
-  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]/65 xl:text-[14px] 2xl:text-[15px]'
+  'inline-flex h-full items-center whitespace-nowrap border-b-4 border-transparent text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:border-[#c9a227] hover:text-[#e0be4c] focus-visible:border-[#c9a227] focus-visible:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#c9a227] xl:text-[14px] 2xl:text-[15px]'
 
 const navLinkActive = (isHighlighted: boolean) =>
   isHighlighted ? `${navLink} !border-[#c9a227] !text-[#e0be4c]` : navLink
@@ -241,7 +241,7 @@ export default function ParentHeader({
     <header data-ba-parent-header="" className="fixed inset-x-0 top-0 z-50 bg-lake-ink text-white shadow-[0_1px_0_rgba(255,255,255,0.1)]">
       <div className="relative flex h-[72px] items-stretch lg:h-[96px]">
         {/* Wordmark, top left — pure white directly on dark bar, no white box or halo */}
-        <Link href="/" aria-label="BA Services home" className="flex shrink-0 items-center pl-4 pr-3 lg:pl-6 xl:pl-10 min-[1400px]:pl-14 2xl:pl-20">
+        <Link href="/" aria-label="BA Services home" className="my-auto flex shrink-0 items-center py-1 pl-4 pr-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:pl-6 xl:pl-10 min-[1400px]:pl-14 2xl:pl-20">
           <Image src={COLLECTION_LOGO.src} alt="BA Services" width={180} height={60} className="h-[40px] w-auto mix-blend-screen [filter:invert(1)_grayscale(1)_brightness(2.4)] lg:h-[44px] xl:h-[50px] min-[1400px]:h-[54px]" priority />
         </Link>
 
@@ -494,7 +494,7 @@ export default function ParentHeader({
         {/* Right side: Listen, Search, Log In, refined vertically centered Book CTA */}
         <div className="ml-auto flex shrink-0 items-stretch gap-1 pr-2 lg:ml-0 lg:gap-2 lg:pr-6 xl:pr-10 min-[1400px]:pr-12">
           <div className="flex items-center gap-0.5 lg:gap-1">
-            <ReaderButton compact className="!text-white hover:!text-[#e0be4c]" />
+            <ReaderButton compact className="!text-white hover:!text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]" />
             <button
               type="button"
               aria-label="Search"
@@ -502,7 +502,7 @@ export default function ParentHeader({
                 setOpenMenu(null)
                 setSearchOpen(true)
               }}
-              className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
             >
               <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
@@ -512,7 +512,7 @@ export default function ParentHeader({
               href={ctaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a227] lg:inline-flex xl:px-3 xl:text-[14px]"
+              className="hidden h-[44px] items-center whitespace-nowrap px-2 text-[12.5px] font-medium uppercase leading-none tracking-[0.04em] text-white/95 transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:inline-flex xl:px-3 xl:text-[14px]"
             >
               {ctaLabel}
             </a>
@@ -580,7 +580,7 @@ export default function ParentHeader({
             type="button"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center self-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:hidden"
+            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center self-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:hidden"
           >
             <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
             {menuOpen ? (
@@ -616,7 +616,7 @@ export default function ParentHeader({
             href="/"
             aria-label="BA Services home"
             onClick={() => setMenuOpen(false)}
-            className="flex min-h-[44px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            className="flex min-h-[44px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
           >
             <Image
               src={COLLECTION_LOGO.src}
@@ -631,7 +631,7 @@ export default function ParentHeader({
             type="button"
             onClick={closeMenu}
             aria-label="Close menu"
-            className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            className="inline-flex h-[44px] w-[44px] items-center justify-center text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227]"
           >
             <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
               <path d="M6 6l16 16M22 6L6 22" />

@@ -733,15 +733,33 @@ html[data-ba-v2="1"] .lk-sticky--bar {
   border-radius: 0;
 }
 
-/* Mobile chat dock clears both --ba-bookbar-lift and --ba-banner-lift so it
-   never collides with the mobile StickyBooking bar when the cookie banner is
-   closed (ProSiteWidgets resets --ba-banner-lift to 0px). */
-@media (max-width: 767px) {
+/* Chat dock & Reader Assist clear --ba-cookie-lift and --ba-bookbar-lift
+   independently across all breakpoints so dismissing cookies never drops
+   Chat onto StickyBooking. On >=768px the cookie banner is right-docked, so
+   left-docked Reader Assist clears --ba-bookbar-lift without jumping into
+   left-aligned hero CTAs at 1024x768. */
+html[data-ba-v2="1"] [data-assistant-dock] {
+  bottom: max(
+    calc(12px + env(safe-area-inset-bottom, 0px)),
+    var(--ba-cookie-lift, 0px),
+    var(--ba-bookbar-lift, 0px)
+  );
+}
+@media (min-width: 640px) {
   html[data-ba-v2="1"] [data-assistant-dock] {
     bottom: max(
-      calc(0.5rem + env(safe-area-inset-bottom, 0px)),
-      var(--ba-bookbar-lift, 0px),
-      var(--ba-banner-lift, 0px)
+      calc(16px + env(safe-area-inset-bottom, 0px)),
+      var(--ba-cookie-lift, 0px),
+      var(--ba-bookbar-lift, 0px)
+    );
+  }
+}
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] .psw-trigger-wrap {
+    bottom: max(
+      calc(12px + env(safe-area-inset-bottom, 0px)),
+      var(--ba-cookie-lift, 0px),
+      var(--ba-bookbar-lift, 0px)
     );
   }
 }
@@ -1080,16 +1098,21 @@ html[data-ba-v2="1"] [data-chat='launcher']:hover {
   border-color: #c9a227;
 }
 html[data-ba-v2="1"] [data-chat='launcher']:focus-visible {
-  outline-color: #c9a227;
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(28, 37, 32, 0.85);
 }
 html[data-ba-v2="1"] [data-chat='hint'] {
   border-radius: 0;
-  background: #fff;
+  border: 1px solid #d7ddd9;
+  background: #ffffff;
+  color: #1c2520;
+  font-family: var(--font-dn-sans);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 4px 14px rgba(20, 30, 24, 0.1);
 }
 html[data-ba-v2="1"] [data-chat='panel'] {
   border-radius: 0;
@@ -1334,12 +1357,12 @@ html[data-ba-v2="1"] .lk-lightbox > div:first-child > p {
   letter-spacing: 0.18em;
 }
 
-/* While the phone menu drawer or the search overlay is open, the floating
-   chat and Reader Assist buttons step aside instead of sitting on top of it.
-   Scope the search check to the desktop search overlay input (type="text") so
-   the closed mobile drawer's always-mounted type="search" input does not hide
-   the floaters at rest. */
-html[data-ba-v2="1"]:has([aria-label='Mobile menu'][aria-modal='true'], input[type='text'][aria-label='Search the site']) :is([data-assistant-dock], .psw-trigger-wrap) {
+/* While the phone menu drawer or the desktop search overlay is open, the
+   floating chat, Reader Assist, cookie banner, and sticky booking bar step
+   aside cleanly. Scoped strictly to explicit data-ba-menu-open /
+   data-ba-search-open attributes on ParentHeader so closed inputs never hide
+   mandatory controls. */
+html[data-ba-v2="1"]:has([data-ba-menu-open='true'], [data-ba-search-open='true']) :is([data-assistant-dock], .psw-trigger-wrap, .psw-cookie, .lk-sticky) {
   visibility: hidden;
 }
 
@@ -2300,30 +2323,30 @@ html[data-ba-v2="1"] [data-ba-legal-h1] {
   margin-bottom: 20px;
 }
 html[data-ba-v2="1"] [data-ba-legal-listen] {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-legal-listen] button[data-reader-skip][class*="rounded-full"][class*="min-h-["] {
   border-radius: 0;
-  border: 0;
-  background-color: transparent;
-  padding: 0;
+  border: 1px solid #d7ddd9;
+  background-color: #ffffff;
+  padding: 0 16px;
   min-height: 44px;
   text-align: left;
   color: #163822;
-  font-size: 13px;
+  font-family: var(--font-dn-sans);
+  font-size: 12px;
+  line-height: 1;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 6px;
-  text-decoration-color: rgba(22, 56, 34, 0.55);
+  text-decoration: none;
   box-shadow: none;
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-legal-listen] button[data-reader-skip][class*="rounded-full"][class*="min-h-["][aria-pressed="true"] {
   background-color: #163822;
+  border-color: #163822;
   color: #ffffff;
-  padding: 0 14px;
+  padding: 0 16px;
   text-decoration: none;
 }
 html[data-ba-v2="1"] [data-ba-legal-updated] {
@@ -2959,12 +2982,13 @@ html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):no
 /* Hover refinements guarded for fine pointers only (zero sticky hover on touch) */
 @media (hover: hover) and (pointer: fine) {
   html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-legal-listen] button[data-reader-skip][class*="rounded-full"][class*="min-h-["]:hover {
-    background-color: transparent;
+    background-color: #f5f6f5;
+    border-color: #163822;
     color: #0f2918;
-    text-decoration-color: #1c2520;
   }
   html[data-ba-v2="1"] [data-a11y-scale-root] [data-ba-legal-listen] button[data-reader-skip][class*="rounded-full"][class*="min-h-["][aria-pressed="true"]:hover {
     background-color: #0f2918;
+    border-color: #0f2918;
     color: #ffffff;
   }
   html[data-ba-v2="1"] [data-ba-legal-prose] :is(p, li) a:hover,
@@ -3173,11 +3197,8 @@ html[data-ba-v2="1"] [data-ba-guide-page] section:not([data-lk-hero-section]):no
   color: #1c2520;
 }
 
-/* Company Shell Polish (v2 only): explicit overlay attributes hide floaters,
-   keyboard focus-visible rings on mobile accordion sub-links, and 0px footer mini-map. */
-html[data-ba-v2="1"]:has([data-ba-menu-open='true'], [data-ba-search-open='true']) :is([data-assistant-dock], .psw-trigger-wrap) {
-  visibility: hidden;
-}
+/* Company Shell Polish (v2 only): keyboard focus-visible rings on mobile
+   accordion sub-links, and 0px footer mini-map. */
 html[data-ba-v2="1"] [data-ba-parent-header] [id^="mobile-nav-"] a:focus-visible {
   outline: 2px solid #c9a227;
   outline-offset: 2px;
@@ -4927,20 +4948,25 @@ html[data-ba-v2="1"]:has([data-ba-v2-section="hero"]) .lk-sticky--top {
   display: none !important;
 }
 
-/* Floating widget & Cookie Preferences coordination */
+/* Floating widget & Cookie Preferences coordination (Design Unit 1 — v2 only) */
 html[data-ba-v2="1"]:has([data-pro-cookie]) [data-chat='hint'] {
   opacity: 0 !important;
   pointer-events: none !important;
 }
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   html[data-ba-v2="1"] [data-chat='hint'] {
     opacity: 0 !important;
     pointer-events: none !important;
   }
 }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html[data-ba-v2="1"]:has(.lk-sticky--top[data-lk-sticky-dock="bottom"][data-shown="true"]) [data-chat='hint'] {
+    display: none !important;
+  }
+}
 @media (min-width: 768px) {
   html[data-ba-v2="1"] .psw-trigger-wrap {
-    bottom: max(16px, var(--ba-bookbar-lift, 0px)) !important;
+    bottom: max(calc(16px + env(safe-area-inset-bottom, 0px)), var(--ba-bookbar-lift, 0px)) !important;
   }
 }
 @media (max-width: 767px) {
@@ -4950,12 +4976,12 @@ html[data-ba-v2="1"]:has([data-pro-cookie]) [data-chat='hint'] {
     bottom: max(0px, var(--ba-bookbar-lift, 0px)) !important;
     width: 100% !important;
     max-width: none !important;
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
-    font-size: 12px !important;
-    line-height: 1.38 !important;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
   }
   html[data-ba-v2="1"] .psw-cookie > div {
-    gap: 8px !important;
+    gap: 6px !important;
   }
   html[data-ba-v2="1"] .psw-cookie > div > div:first-child strong {
     display: inline !important;
@@ -4968,12 +4994,179 @@ html[data-ba-v2="1"]:has([data-pro-cookie]) [data-chat='hint'] {
   }
   html[data-ba-v2="1"] .psw-cookie .psw-btn-primary,
   html[data-ba-v2="1"] .psw-cookie .psw-btn-ghost {
-    min-height: 44px !important;
-    padding: 0 9px !important;
+    position: relative;
+    min-height: 40px !important;
+    padding: 0 10px !important;
     font-size: 10.5px !important;
-    letter-spacing: 0.05em !important;
+    letter-spacing: 0.06em !important;
     white-space: nowrap !important;
   }
+  html[data-ba-v2="1"] .psw-cookie .psw-btn-primary::after,
+  html[data-ba-v2="1"] .psw-cookie .psw-btn-ghost::after {
+    content: '';
+    position: absolute;
+    inset: -3px 0;
+  }
+}
+@media (max-width: 359px) {
+  html[data-ba-v2="1"] .psw-cookie .psw-btn-primary,
+  html[data-ba-v2="1"] .psw-cookie .psw-btn-ghost {
+    padding: 0 7px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.04em !important;
+  }
+}
+
+/* Unified ListenButton v2 chrome (0px corners, 44px min-height, 1px hairline,
+   12px uppercase 0.08em Montserrat across all light & dark surfaces) */
+html[data-ba-v2="1"] [data-a11y-scale-root] button[data-ba-listen][class*="rounded-full"],
+html[data-ba-v2="1"] button[data-ba-listen] {
+  border-radius: 0;
+  min-height: 44px;
+  border-width: 1px;
+  border-style: solid;
+  padding: 0 16px;
+  font-family: var(--font-dn-sans);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: none;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] button[data-ba-listen="default"][class*="rounded-full"],
+html[data-ba-v2="1"] button[data-ba-listen="default"] {
+  background-color: #ffffff;
+  border-color: #d7ddd9;
+  color: #163822;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] button[data-ba-listen="default"][class*="rounded-full"][aria-pressed="true"],
+html[data-ba-v2="1"] button[data-ba-listen="default"][aria-pressed="true"] {
+  background-color: #163822;
+  border-color: #163822;
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] button[data-ba-listen="light"][class*="rounded-full"],
+html[data-ba-v2="1"] button[data-ba-listen="light"] {
+  background-color: rgba(12, 20, 15, 0.32);
+  border-color: rgba(255, 255, 255, 0.56);
+  color: #ffffff;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] button[data-ba-listen="light"][class*="rounded-full"][aria-pressed="true"],
+html[data-ba-v2="1"] button[data-ba-listen="light"][aria-pressed="true"] {
+  background-color: #c9a227;
+  border-color: #c9a227;
+  color: #1c2520;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] button[data-ba-listen="default"][class*="rounded-full"]:hover,
+  html[data-ba-v2="1"] button[data-ba-listen="default"]:hover {
+    background-color: #f5f6f5;
+    border-color: #163822;
+    color: #0f2918;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] button[data-ba-listen="default"][class*="rounded-full"][aria-pressed="true"]:hover,
+  html[data-ba-v2="1"] button[data-ba-listen="default"][aria-pressed="true"]:hover {
+    background-color: #0f2918;
+    border-color: #0f2918;
+    color: #ffffff;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] button[data-ba-listen="light"][class*="rounded-full"]:hover,
+  html[data-ba-v2="1"] button[data-ba-listen="light"]:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+}
+
+/* Sitewide high-contrast keyboard :focus-visible rings (v2 only — WCAG 2.4.7)
+   Light surfaces use 2px solid #163822; dark headers, heroes, footers, dark
+   bands, panels, and cookie chrome use 2px solid #c9a227 (offset 2px). */
+html[data-ba-v2="1"] :where(
+  a,
+  button,
+  summary,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="tab"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid #163822;
+  outline-offset: 2px;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form :is(
+  input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='submit']):not([tabindex='-1']),
+  select,
+  textarea
+):focus-visible {
+  outline: 2px solid #163822;
+  outline-offset: 2px;
+}
+html[data-ba-v2="1"] :is(
+  [data-ba-parent-header],
+  [data-ba-parent-footer],
+  [data-lk-hero-section],
+  [data-ba-hero],
+  [data-ba-v2-section="hero"],
+  [data-ba-v2-section="properties"],
+  [data-ba-v2-section="closing"],
+  [data-lk-closing],
+  .bg-lake-ink,
+  .bg-lake-spruce,
+  .section-dark,
+  [data-pro-cookie],
+  .psw-panel,
+  [data-reader-pill],
+  [data-chat="head"],
+  [data-chat="tour-bar"],
+  .lk-lightbox,
+  [data-ba-forest-jumpnav]
+) :where(
+  a,
+  button,
+  summary,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="tab"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible,
+html[data-ba-v2="1"] [data-pdf-modal] > div > div:first-child :where(a, button):focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}
+/* Full-height 96px top-nav links keep all four focus edges inside the header. */
+html[data-ba-v2="1"] [data-ba-parent-header] nav[aria-label="Main"] > ul > li > a:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: -4px;
+}
+/* Light islands inside dark containers restore forest-green focus contrast. */
+html[data-ba-v2="1"] :is(
+  [data-lk-booking-card],
+  [data-lk-closing-availability],
+  [data-ba-search-open="true"]
+) :where(
+  a,
+  button,
+  summary,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="tab"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid #163822;
+  outline-offset: 2px;
+}
+html[data-ba-v2="1"] .psw-trigger:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(28, 37, 32, 0.85);
 }
 
 /* Architectural 0px overrides for injected escape.baserves.com widget.js */

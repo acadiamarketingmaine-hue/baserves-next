@@ -1,10 +1,14 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import type { Cta } from '@/content'
 import { useBaV2 } from '@/lib/ba-preview'
 import Arrow from './Arrow'
 import { externalProps, telHref } from './styles'
+
+/** Non-property corporate routes where ParentHeader already pins the booking CTA. */
+const CORPORATE_V2_NO_STICKY_PATHS = new Set(['/', '/about', '/pricing', '/contact', '/careers'])
 
 export interface StickyBookingProps {
   /** Short name shown in the desktop pill, e.g. "Long Lake". */
@@ -46,6 +50,8 @@ const BAR_LIFT_V2 = 'calc(68px + env(safe-area-inset-bottom, 0px))'
  */
 export default function StickyBooking({ name, cta, phone, mobileBar = true }: StickyBookingProps) {
   const isV2 = useBaV2()
+  const pathname = usePathname()
+  const suppressDesktopV2 = isV2 && (!mobileBar || CORPORATE_V2_NO_STICKY_PATHS.has(pathname || ''))
   const [desktopShown, setDesktopShown] = useState(false)
   const [phoneShown, setPhoneShown] = useState(false)
   const [isMobileViewport, setIsMobileViewport] = useState(false)
@@ -65,7 +71,9 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
     const hero = document.querySelector('[data-lk-hero-section], [data-ba-hero]')
     const closing = document.querySelector('[data-lk-closing]')
 
-    // Desktop pill: after the hero, never over the closing band.
+    // Desktop bar: after the hero, never over the closing band (and in v2,
+    // never over the footer or on corporate pages where ParentHeader already
+    // displays BOOK YOUR ADVENTURE permanently at top-right).
     // Mobile bar: in v2, stays hidden over the hero at y=0 (matching desktop)
     // and steps aside at the closing band or footer; in ?v=1, keeps the
     // original always-on-until-footer behavior.
@@ -73,7 +81,8 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
     let atClosing = false
     let atFooter = false
 
-    const syncDesktop = () => setDesktopShown(pastHero && !atClosing)
+    const syncDesktop = () =>
+      setDesktopShown(!suppressDesktopV2 && pastHero && !atClosing && (!isV2 || !atFooter))
     const syncPhone = () =>
       setPhoneShown(mobileBar && (isV2 ? pastHero && !atClosing && !atFooter : !atFooter))
 
@@ -100,18 +109,20 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
       footerIo?.disconnect()
       footerIo = new IntersectionObserver(([e]) => {
         atFooter = e.isIntersecting
+        syncDesktop()
         syncPhone()
       })
       footerIo.observe(el)
     }
 
-    if (mobileBar) {
+    if (mobileBar || (isV2 && !suppressDesktopV2)) {
       const initialFooter = findFooter()
       if (initialFooter) {
         attachFooter(initialFooter)
+        syncDesktop()
         syncPhone()
       } else {
-        if (!isV2) {
+        if (!isV2 && mobileBar) {
           atFooter = true
           syncPhone()
         }
@@ -120,6 +131,7 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
           if (nextFooter) {
             atFooter = false
             attachFooter(nextFooter)
+            syncDesktop()
             syncPhone()
             footerMo?.disconnect()
           }
@@ -177,30 +189,34 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
       cleanupScroll?.()
       window.removeEventListener('resize', measure)
     }
-  }, [mobileBar, isV2])
+  }, [mobileBar, isV2, suppressDesktopV2])
 
   // Publish the bar's height so other fixed controls (chat assistant, reader
-  // assist toggle) clear it, and clear it again when the bar is gone.
+  // assist toggle) clear it, and clear it again when the bar is gone. Keeps
+  // --ba-bookbar-lift independent from --ba-cookie-lift so dismissing cookies
+  // never drops Chat onto the mobile booking bar.
   useEffect(() => {
     const root = document.documentElement
     const activeLift = isV2 ? phoneShown && isMobileViewport : phoneShown
     const liftValue = isV2 ? BAR_LIFT_V2 : BAR_LIFT_V1
-    const hasCookieBanner = () => Boolean(document.querySelector('[data-pro-cookie]'))
+    const compositeBannerLift = 'max(var(--ba-cookie-lift, 0px), var(--ba-bookbar-lift, 0px))'
 
     if (activeLift) {
       root.style.setProperty('--ba-bookbar-lift', liftValue)
-      if (!isV2 || !hasCookieBanner()) {
-        root.style.setProperty('--ba-banner-lift', liftValue)
-      }
+      root.style.setProperty('--ba-banner-lift', isV2 ? compositeBannerLift : liftValue)
     } else {
       root.style.removeProperty('--ba-bookbar-lift')
-      if (!isV2 || !hasCookieBanner()) {
+      if (isV2) {
+        root.style.setProperty('--ba-banner-lift', compositeBannerLift)
+      } else if (!document.querySelector('[data-pro-cookie]')) {
         root.style.removeProperty('--ba-banner-lift')
       }
     }
     return () => {
       root.style.removeProperty('--ba-bookbar-lift')
-      if (!isV2 || !hasCookieBanner()) {
+      if (isV2) {
+        root.style.setProperty('--ba-banner-lift', compositeBannerLift)
+      } else if (!document.querySelector('[data-pro-cookie]')) {
         root.style.removeProperty('--ba-banner-lift')
       }
     }
@@ -208,14 +224,17 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true }: St
 
   // inert keeps a hidden bar out of the tab order (React 18 passes it through as an attribute).
   const hiddenProps = (shown: boolean) => (shown ? {} : { 'aria-hidden': true, inert: '' }) as Record<string, unknown>
+  const desktopVisible = !suppressDesktopV2 && desktopShown
 
   return (
     <>
-      {/* Desktop: right-aligned booking bar under the header. */}
+      {/* Desktop: right-aligned bar under the header in ?v=1; in v2 hidden on
+          corporate pages and docked cleanly at bottom-center on stay pages. */}
       <div
-        data-shown={desktopShown}
-        {...hiddenProps(desktopShown)}
-        style={{ top }}
+        data-shown={desktopVisible}
+        data-lk-sticky-dock={isV2 ? (suppressDesktopV2 ? 'hidden' : 'bottom') : undefined}
+        {...hiddenProps(desktopVisible)}
+        style={isV2 ? undefined : { top }}
         className="lk-sticky lk-sticky--top fixed right-6 z-40 hidden items-center gap-1 rounded-full bg-lake-paper/[0.97] py-1.5 pl-5 pr-1.5 text-lake-ink shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] ring-1 ring-lake-line md:flex"
       >
         <span data-lk-sticky-name="" className="mr-2 font-lake-serif text-[18px] leading-none">{name}</span>

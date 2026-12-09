@@ -164,32 +164,76 @@ html[data-ba-v2="1"] [data-lakeside] :is(li, span)[class*="rounded-full"][class*
   border-radius: 0;
 }
 
-/* StickyBooking v2: desktop right-aligned architectural bar + mobile 0px bar. */
+/* StickyBooking v2: hidden on non-property corporate pages (ParentHeader already
+   pins BOOK YOUR ADVENTURE at top-right) and docked cleanly at bottom-center on
+   property/stay pages so it never occludes right-column prose or carousel arrows. */
+html[data-ba-v2="1"] .lk-sticky--top[data-lk-sticky-dock="hidden"] {
+  display: none !important;
+}
 html[data-ba-v2="1"] .lk-sticky--top {
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
   border-radius: 0;
   background-color: #ffffff;
-  border: 1px solid rgba(28, 37, 32, 0.14);
+  border: 1px solid #d7ddd9;
+  border-top: 2px solid #163822;
   --tw-ring-shadow: 0 0 #0000;
-  box-shadow: 0 8px 24px -10px rgba(20, 30, 24, 0.18);
-  padding: 6px 6px 6px 18px;
+  box-shadow: 0 12px 32px -12px rgba(20, 30, 24, 0.24);
+  padding: 6px 6px 6px 16px;
   gap: 8px;
-  max-width: calc(100vw - 48px);
+  max-width: min(520px, calc(100vw - 180px));
+}
+html[data-ba-v2="1"] .lk-sticky--top[data-shown='false'] {
+  transform: translate(-50%, 16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-ba-v2="1"] .lk-sticky--top[data-shown='false'] {
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  html[data-ba-v2="1"]:has([data-pro-cookie]) .lk-sticky--top[data-lk-sticky-dock="bottom"] {
+    bottom: max(16px, var(--ba-cookie-lift, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"]:has([data-pro-cookie]) .lk-sticky--top[data-lk-sticky-dock="bottom"] {
+    left: 76px;
+    transform: none;
+    max-width: min(440px, calc(100vw - 588px));
+  }
+  html[data-ba-v2="1"]:has([data-pro-cookie]) .lk-sticky--top[data-lk-sticky-dock="bottom"][data-shown='false'] {
+    transform: translateY(16px);
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  html[data-ba-v2="1"]:has([data-pro-cookie]) .lk-sticky--top[data-lk-sticky-dock="bottom"][data-shown='false'] {
+    transform: none;
+  }
 }
 html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-name] {
   font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: #1c2520;
-  margin-right: 4px;
-  max-width: 240px;
+  margin-right: 2px;
+  max-width: 196px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+@media (max-width: 1279px) {
+  html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-name] {
+    max-width: 156px;
+  }
+}
 html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-phone] {
   border-radius: 0;
-  border: 1px solid rgba(28, 37, 32, 0.18);
+  border: 1px solid #d7ddd9;
   background-color: #ffffff;
   color: #163822;
 }
@@ -202,11 +246,12 @@ html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-cta] {
   background-color: #163822;
   color: #ffffff;
   min-height: 44px;
-  padding-inline: 18px;
-  font-size: 14px;
-  font-weight: 500;
+  padding-inline: 16px;
+  font-size: 12.5px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 html[data-ba-v2="1"] .lk-sticky--top [data-lk-sticky-cta]:hover {
   background-color: #0f2918;

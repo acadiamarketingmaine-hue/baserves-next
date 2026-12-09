@@ -30,6 +30,7 @@ export default function ListenButton({ variant = 'default', className = '' }: Li
     <button
       type="button"
       data-reader-skip=""
+      data-ba-listen={variant}
       onClick={onClick}
       aria-pressed={active}
       aria-label={label}
