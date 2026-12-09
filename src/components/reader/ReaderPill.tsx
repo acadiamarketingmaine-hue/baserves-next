@@ -25,7 +25,7 @@ export default function ReaderPill() {
 
   return (
     <div data-reader-skip="" style={{ top }} className="fixed inset-x-0 z-40 flex justify-center px-4">
-      <div className="flex max-w-full items-center gap-1 rounded-full bg-white/[0.98] py-1.5 pl-2 pr-3 text-gray-800 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] ring-1 ring-black/10">
+      <div data-reader-pill="" className="flex max-w-full items-center gap-1 rounded-full bg-white/[0.98] py-1.5 pl-2 pr-3 text-gray-800 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] ring-1 ring-black/10">
         <button
           type="button"
           onClick={status === 'playing' ? pause : resume}
