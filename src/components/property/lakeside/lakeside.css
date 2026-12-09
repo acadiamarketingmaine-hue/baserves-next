@@ -393,6 +393,15 @@ html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] [data-lk-hero-card-wr
     padding-right: 6rem !important;
     gap: 3rem;
   }
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] [data-lk-hero-copy] {
+    max-width: 736px;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] [data-lk-hero-title] {
+    max-width: 680px;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-shared-hero] [data-lk-hero-actions] {
+    gap: 12px 20px;
+  }
 }
 
 /* BookingCard v2: razor-sharp 0px corners, crisp white/95 panel, 2px top
