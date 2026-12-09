@@ -26,7 +26,9 @@ import {
   RECGOV_CAMPGROUND_ORDER,
 } from '@/lib/recreation-gov'
 import { BURLINGAME_FACILITY } from '@/lib/reserve-america'
+import { getParkGalleryByPath, mergeGallerySlides } from '@/lib/park-galleries'
 import CalendarDateField from '@/components/ui/CalendarDateField'
+import ModalPhotoSlideshow from '@/components/ui/ModalPhotoSlideshow'
 import RecreationGovModalView, { prefetchRecGovCampground } from './RecreationGovModalView'
 import ReserveAmericaModalView, { prefetchReserveAmerica } from './ReserveAmericaModalView'
 import './unified-booking.css'
@@ -278,6 +280,7 @@ export default function UnifiedBookingModal() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
   const [quantities, setQuantities] = useState<Record<string, number>>({})
   const [photoIdx, setPhotoIdx] = useState(0)
+  const [ubmLightboxReq, setUbmLightboxReq] = useState<{ index: number; nonce: number } | null>(null)
   const [filterChip, setFilterChip] = useState<string>('all')
 
   // Top bar popovers
@@ -1672,8 +1675,11 @@ export default function UnifiedBookingModal() {
               {/* Mobile Step 2 compact summary header so calendar & times appear immediately at top on phone */}
               {step === 2 && (
                 <div className="flex items-center gap-3 rounded-[10px] border border-[#e5e7eb] bg-[#f8faf9] p-3 lg:hidden">
-                  <div
-                    className={`h-12 w-16 shrink-0 overflow-hidden rounded-[8px] border border-[#e5e7eb] ${
+                  <button
+                    type="button"
+                    onClick={() => setUbmLightboxReq({ index: 0, nonce: Date.now() })}
+                    aria-label={`Open photo gallery for ${activeItem?.title || parkMeta.name}`}
+                    className={`h-12 w-16 shrink-0 cursor-zoom-in overflow-hidden rounded-[8px] border border-[#e5e7eb] ${
                       isPassArt ? 'bg-white p-1' : 'bg-[#eef1ef]'
                     }`}
                   >
@@ -1683,7 +1689,7 @@ export default function UnifiedBookingModal() {
                       alt={activeItem?.title || parkMeta.name}
                       className={isPassArt ? 'h-full w-full object-contain' : 'h-full w-full object-cover'}
                     />
-                  </div>
+                  </button>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[14px] font-semibold text-[#1c2520]">
                       {activeItem ? activeItem.title : parkMeta.name}
@@ -1695,64 +1701,27 @@ export default function UnifiedBookingModal() {
                 </div>
               )}
 
-              {/* LEFT COLUMN (~42% — 5 of 12 cols): Rounded 16:10 photo + bold title + 2-3 paragraphs + helper links */}
+              {/* LEFT COLUMN (~42% — 5 of 12 cols): Interactive slideshow + full-screen lightbox + title + copy */}
               <div className={`${step === 2 ? 'hidden lg:flex' : 'flex'} flex-col lg:col-span-5`}>
-                <div
-                  className={`relative aspect-[16/10] max-h-[185px] w-full overflow-hidden rounded-[12px] border border-[#e5e7eb]/80 lg:max-h-none ${
-                    isPassArt ? 'bg-white p-3' : 'bg-[#f3f4f6]'
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={currentPhoto}
-                    alt={activeItem?.title || parkMeta.name}
-                    className={
-                      isPassArt
-                        ? 'h-full w-full object-contain'
-                        : 'h-full w-full object-cover'
-                    }
-                  />
-
-                  {activePhotos.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        aria-label="Previous photo"
-                        onClick={() => setPhotoIdx((i) => (i - 1 + activePhotos.length) % activePhotos.length)}
-                        className="absolute left-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
-                      >
-                        <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-                        </svg>
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Next photo"
-                        onClick={() => setPhotoIdx((i) => (i + 1) % activePhotos.length)}
-                        className="absolute right-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
-                      >
-                        <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                        </svg>
-                      </button>
-                      <div className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1">
-                        {activePhotos.slice(0, 6).map((_, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            aria-label={`View photo ${idx + 1}`}
-                            onClick={() => setPhotoIdx(idx)}
-                            className={`h-1.5 rounded-full transition-all ${
-                              idx === photoIdx % activePhotos.length
-                                ? 'w-4 bg-white'
-                                : 'w-1.5 bg-white/55 hover:bg-white/85'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
+                <ModalPhotoSlideshow
+                  slides={
+                    isPassArt
+                      ? [{ src: currentPhoto, caption: activeItem?.title || parkMeta.name }]
+                      : mergeGallerySlides(
+                          [
+                            activePhotos.map((src) => ({ src, caption: activeItem?.title || parkMeta.name })),
+                            getParkGalleryByPath(parkMeta.parkPath),
+                          ],
+                          14,
+                        )
+                  }
+                  title={activeItem?.title || parkMeta.name}
+                  aspectClassName="aspect-[16/10] max-h-[210px] lg:max-h-none"
+                  roundedClassName="rounded-[12px]"
+                  fit={isPassArt ? 'contain' : 'cover'}
+                  showThumbnails={!isPassArt}
+                  externalLightboxRequest={ubmLightboxReq}
+                />
 
                 {/* Offering Title directly below photo */}
                 <h2 className="mt-5 text-[19px] font-semibold leading-snug text-[#1c2520] md:text-[20px]">

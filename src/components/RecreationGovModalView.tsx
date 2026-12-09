@@ -4,7 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ExternalLinkIcon } from '@/components/ActionSymbol'
 import CalendarDateField from '@/components/ui/CalendarDateField'
+import ModalPhotoSlideshow from '@/components/ui/ModalPhotoSlideshow'
 import { BURLINGAME_FACILITY } from '@/lib/reserve-america'
+import { getRecGovFacilityGallery, mergeGallerySlides } from '@/lib/park-galleries'
 import {
   RECGOV_CAMPGROUNDS,
   RECGOV_CAMPGROUND_ORDER,
@@ -194,6 +196,7 @@ export default function RecreationGovModalView({
   const [showAllSites, setShowAllSites] = useState(false)
   const [photoErrorUrl, setPhotoErrorUrl] = useState<string | null>(null)
   const [copiedNotice, setCopiedNotice] = useState<string | null>(null)
+  const [lightboxReq, setLightboxReq] = useState<{ index: number; nonce: number } | null>(null)
 
   const scrollAreaRef = useRef<HTMLDivElement>(null)
 
@@ -491,6 +494,22 @@ export default function RecreationGovModalView({
     if (catalogStats.maxRv > 0) b.push(`Pads up to ${catalogStats.maxRv} ft`)
     return b
   }, [selectedSite, overnightCatalogCount, loops.length, catalogStats])
+
+  const gallerySlides = useMemo(() => {
+    const selectedLead = selectedSite?.photo
+      ? [{ src: selectedSite.photo, caption: formatSiteHeading(selectedSite) }]
+      : []
+    const localGallery = getRecGovFacilityGallery(facilityId)
+    const fallbackLead =
+      campground?.heroPhoto || knownMeta?.fallbackPhoto
+        ? [{ src: campground?.heroPhoto || knownMeta?.fallbackPhoto || '/images/clear-creek-swimming.jpg', caption: displayName }]
+        : []
+    const liveSiteSlides = (campground?.campsites ?? [])
+      .filter((s) => Boolean(s.photo))
+      .slice(0, 10)
+      .map((s) => ({ src: s.photo!, caption: `${formatSiteHeading(s)} · ${displayName}` }))
+    return mergeGallerySlides([selectedLead, localGallery, fallbackLead, liveSiteSlides], 14)
+  }, [selectedSite, facilityId, campground, knownMeta, displayName])
 
   return (
     <>
@@ -926,7 +945,12 @@ export default function RecreationGovModalView({
         {/* Mobile Step 2 compact summary header so live sites + CTA appear immediately on phone */}
         {step === 2 && (
           <div className="flex items-center gap-3 rounded-[10px] border border-[#e5e7eb] bg-[#f8faf9] p-3 lg:hidden">
-            <div className="h-12 w-16 shrink-0 overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-[#eef1ef]">
+            <button
+              type="button"
+              onClick={() => setLightboxReq({ index: 0, nonce: Date.now() })}
+              aria-label={`Open photos for ${selectedSite ? formatSiteHeading(selectedSite) : displayName}`}
+              className="h-12 w-16 shrink-0 cursor-zoom-in overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-[#eef1ef]"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={displayPhoto}
@@ -934,7 +958,7 @@ export default function RecreationGovModalView({
                 onError={() => setPhotoErrorUrl(displayPhoto)}
                 className="h-full w-full object-cover"
               />
-            </div>
+            </button>
             <div className="min-w-0 flex-1">
               <p className="truncate text-[14px] font-semibold text-[#1c2520]">
                 {selectedSite
@@ -949,23 +973,22 @@ export default function RecreationGovModalView({
           </div>
         )}
 
-        {/* LEFT COLUMN (lg:col-span-5): Rounded 16:10 photo + bold title + structured hookup/RV specs + helper links */}
+        {/* LEFT COLUMN (lg:col-span-5): Interactive slideshow + full-screen lightbox + title + specs */}
         <div className={`${step === 2 ? 'hidden lg:flex' : 'flex'} flex-col lg:col-span-5`}>
-          <div className="relative aspect-[16/10] max-h-[195px] w-full overflow-hidden rounded-[12px] border border-[#e5e7eb]/80 bg-[#f3f4f6] lg:max-h-none">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={displayPhoto}
-              src={displayPhoto}
-              alt={selectedSite ? `${formatSiteDisplayName(selectedSite.site)} at ${displayName}` : displayName}
-              onError={() => setPhotoErrorUrl(displayPhoto)}
-              className="h-full w-full object-cover"
-            />
-            {selectedSite && (
-              <span className="absolute bottom-2.5 left-2.5 rounded-[6px] bg-[#163822]/90 px-2.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
-                {formatSiteHeading(selectedSite)}
-              </span>
-            )}
-          </div>
+          <ModalPhotoSlideshow
+            slides={gallerySlides}
+            title={selectedSite ? formatSiteHeading(selectedSite) : displayName}
+            aspectClassName="aspect-[16/10] max-h-[210px] lg:max-h-none"
+            roundedClassName="rounded-[12px]"
+            externalLightboxRequest={lightboxReq}
+            overlayBottomLeft={
+              selectedSite ? (
+                <span className="inline-block rounded-[6px] bg-[#163822]/90 px-2.5 py-1 text-[11.5px] font-semibold text-white backdrop-blur-sm">
+                  {formatSiteHeading(selectedSite)}
+                </span>
+              ) : undefined
+            }
+          />
 
           {selectedSite ? (
             <>
@@ -1419,6 +1442,27 @@ export default function RecreationGovModalView({
                               : 'border-[#e5e7eb] bg-white'
                           }`}
                         >
+                          {site.photo && (
+                            <button
+                              type="button"
+                              aria-label={`View photo of ${formatSiteHeading(site)}`}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                setSelectedSiteId(site.campsiteId)
+                                setCopiedNotice(null)
+                                setLightboxReq({ index: 0, nonce: Date.now() })
+                              }}
+                              className="group/thumb relative h-14 w-[72px] shrink-0 cursor-zoom-in overflow-hidden rounded-[8px] border border-[#e5e7eb] bg-[#132218]"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={site.photo}
+                                alt={formatSiteHeading(site)}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-200 group-hover/thumb:scale-105"
+                              />
+                            </button>
+                          )}
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <p className="text-[15px] font-semibold leading-snug text-[#1c2520]">

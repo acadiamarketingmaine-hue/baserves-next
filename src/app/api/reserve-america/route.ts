@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import rawBurlingameUnits from '@/data/burlingame-units.json'
 import {
   BURLINGAME_FACILITY,
   buildReserveAmericaSearchUrl,
@@ -17,14 +18,26 @@ const CHROME_HEADERS = {
   'Accept-Language': 'en-US,en;q=0.9',
 }
 
-const IMAGE_HEADERS = {
-  'User-Agent': CHROME_HEADERS['User-Agent'],
-  Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
-  'Accept-Language': 'en-US,en;q=0.9',
-}
-
 const CACHE_TTL_MS = 10 * 60 * 1000
 const searchCache = new Map<string, { expiresAt: number; payload: ReserveAmericaSearchResponse }>()
+
+interface CompactBurlingameUnit {
+  id: string
+  n: string
+  l: string
+  t: string
+  c: 'cabin' | 'standard' | 'tent' | 'shelter'
+  a: number
+  d: string | null
+  v: number | null
+}
+
+function localPhotoForCategory(category: ReserveAmericaSite['category']): string {
+  if (category === 'cabin') return '/images/burlingame-cabin.png'
+  if (category === 'shelter') return '/images/burlingame-picnic-area.png'
+  if (category === 'tent') return '/images/burlingame-lakefront.png'
+  return '/images/Burlingame1-2048x1365.jpg'
+}
 
 function classifyCategory(siteType: string, icon: string): ReserveAmericaSite['category'] {
   const s = `${siteType} ${icon}`.toLowerCase()
@@ -34,53 +47,38 @@ function classifyCategory(siteType: string, icon: string): ReserveAmericaSite['c
   return 'standard'
 }
 
-function buildFallbackPayload(checkIn: string, checkOut: string, nights: number): ReserveAmericaSearchResponse {
+function buildSnapshotPayload(checkIn: string, checkOut: string, nights: number): ReserveAmericaSearchResponse {
   const prefillUrl = buildReserveAmericaSearchUrl({ checkIn, checkOut })
-  const cabinLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T']
-  const fallbackSites: ReserveAmericaSite[] = [
-    ...cabinLetters.map((letter, idx) => ({
-      siteId: String(1978 + idx),
-      name: `Cabin ${letter}`,
-      loop: idx < 10 ? 'FISH CAMP' : 'LEGIONTOWN',
-      siteType: 'Cabin',
-      category: 'cabin' as const,
+  const units = rawBurlingameUnits as CompactBurlingameUnit[]
+  const loopSet = new Set<string>()
+  let cabins = 0
+  let standard = 0
+  let tent = 0
+  let shelter = 0
+
+  const sites: ReserveAmericaSite[] = units.map((u) => {
+    loopSet.add(u.l)
+    if (u.c === 'cabin') cabins++
+    else if (u.c === 'tent') tent++
+    else if (u.c === 'shelter') shelter++
+    else standard++
+
+    return {
+      siteId: u.id,
+      name: u.n,
+      loop: u.l,
+      siteType: u.t,
+      category: u.c,
       available: false,
       availStatus: 'CHECK_RESERVEAMERICA',
-      adaAccessible: false,
-      drivewayEntry: 'Back-In',
-      maxVehicleLength: 25,
-      photoUrl: null,
-      minRate: '$60.00',
-    })),
-    {
-      siteId: '1495',
-      name: '200',
-      loop: '200 AREA',
-      siteType: 'Standard',
-      category: 'standard',
-      available: false,
-      availStatus: 'CHECK_RESERVEAMERICA',
-      adaAccessible: false,
-      drivewayEntry: 'Back-In',
-      maxVehicleLength: 40,
-      photoUrl: null,
-      minRate: '$18.00',
-    },
-    {
-      siteId: '1496',
-      name: '201',
-      loop: '200 AREA',
-      siteType: 'Standard',
-      category: 'standard',
-      available: false,
-      availStatus: 'CHECK_RESERVEAMERICA',
-      adaAccessible: false,
-      drivewayEntry: 'Back-In',
-      maxVehicleLength: 35,
-      photoUrl: null,
-      minRate: '$18.00',
-    },
-  ]
+      adaAccessible: u.a === 1,
+      drivewayEntry: u.d,
+      maxVehicleLength: u.v,
+      photoUrl: localPhotoForCategory(u.c),
+      minRate: u.c === 'cabin' ? '$60.00' : '$18.00',
+    }
+  })
+
   return {
     facilityId: BURLINGAME_FACILITY.id,
     name: BURLINGAME_FACILITY.name,
@@ -98,27 +96,16 @@ function buildFallbackPayload(checkIn: string, checkOut: string, nights: number)
     ],
     checkInTime: '1:00 PM',
     checkOutTime: '11:00 AM',
-    loops: [
-      '200 AREA',
-      '300 AREA',
-      '400 AREA',
-      '500 AREA',
-      'EM AREA',
-      'FISH CAMP',
-      'LEGIONTOWN',
-      'MAIN CAMP',
-      'MILLS CAMP',
-      'NEW CAMP',
-    ],
+    loops: Array.from(loopSet).sort((a, b) => a.localeCompare(b)),
     counts: {
-      total: 709,
+      total: sites.length,
       available: 0,
-      cabins: 20,
-      standard: 598,
-      tent: 90,
-      shelter: 1,
+      cabins,
+      standard,
+      tent,
+      shelter,
     },
-    sites: fallbackSites,
+    sites,
     prefillUrl,
     fromFallback: true,
     fetchedAt: new Date().toISOString(),
@@ -249,7 +236,6 @@ function parseReserveAmericaHtml(
     const category = classifyCategory(siteType, icon)
     const available = genMap.get('available') === 'true'
     const availStatus = availMap.get('campsiteAvailabType') || (available ? 'AVAILABLE' : 'NOT_AVAILABLE')
-    const hasImage = Boolean(genMap.get('image'))
     const rawLen = keyMap.get('Max Vehicle Length') || keyMap.get('109')
     const maxVehicleLength = rawLen && Number.isFinite(Number(rawLen)) ? Number(rawLen) : null
     const drivewayEntry = keyMap.get('Driveway Entry') || keyMap.get('13') || null
@@ -271,12 +257,11 @@ function parseReserveAmericaHtml(
       adaAccessible: genMap.get('accessible') === 'true',
       drivewayEntry,
       maxVehicleLength,
-      photoUrl: hasImage && /^\d{1,8}$/.test(siteId) ? `/api/reserve-america?action=photo&sid=${siteId}` : null,
+      photoUrl: localPhotoForCategory(category),
       minRate: rateById.get(siteId) ?? (category === 'cabin' ? '$60.00' : defaultRate),
     })
   }
 
-  // Sort: available first, then cabins, then loop + numeric/alpha site label
   sites.sort((a, b) => {
     if (a.available !== b.available) return a.available ? -1 : 1
     if (a.category === 'cabin' && b.category !== 'cabin') return -1
@@ -316,34 +301,6 @@ function parseReserveAmericaHtml(
 
 export async function GET(request: Request) {
   const url = new URL(request.url)
-  const action = url.searchParams.get('action') || 'search'
-
-  if (action === 'photo') {
-    const sid = (url.searchParams.get('sid') || '').trim()
-    if (!/^\d{1,8}$/.test(sid)) {
-      return NextResponse.redirect(new URL('/images/Burlingame1-2048x1365.jpg', request.url))
-    }
-    try {
-      const upstream = await fetch(
-        `https://www.reserveamerica.com/webphotos/RI/pid252711/sid${sid}/0/540x360.jpg`,
-        { headers: IMAGE_HEADERS, signal: AbortSignal.timeout(6000) },
-      )
-      if (!upstream.ok) {
-        return NextResponse.redirect(new URL('/images/Burlingame1-2048x1365.jpg', request.url))
-      }
-      const bytes = await upstream.arrayBuffer()
-      return new NextResponse(bytes, {
-        status: 200,
-        headers: {
-          'Content-Type': upstream.headers.get('content-type') || 'image/jpeg',
-          'Cache-Control': 'public, max-age=86400, s-maxage=604800',
-        },
-      })
-    } catch {
-      return NextResponse.redirect(new URL('/images/Burlingame1-2048x1365.jpg', request.url))
-    }
-  }
-
   const defaults = getDefaultReserveAmericaDates()
   const rawIn = url.searchParams.get('checkIn') || defaults.checkIn
   const rawOut = url.searchParams.get('checkOut') || defaults.checkOut
@@ -363,7 +320,7 @@ export async function GET(request: Request) {
     const targetUrl = buildReserveAmericaSearchUrl({ checkIn, checkOut })
     const res = await fetch(targetUrl, {
       headers: CHROME_HEADERS,
-      signal: AbortSignal.timeout(9000),
+      signal: AbortSignal.timeout(8000),
     })
     if (res.ok) {
       const html = await res.text()
@@ -376,11 +333,11 @@ export async function GET(request: Request) {
       }
     }
   } catch {
-    // Graceful fallback below
+    // Fall back cleanly to complete 709-unit verified snapshot below
   }
 
-  const fallback = buildFallbackPayload(checkIn, checkOut, nights)
+  const fallback = buildSnapshotPayload(checkIn, checkOut, nights)
   return NextResponse.json(fallback, {
-    headers: { 'Cache-Control': 'public, max-age=60' },
+    headers: { 'Cache-Control': 'public, max-age=300' },
   })
 }

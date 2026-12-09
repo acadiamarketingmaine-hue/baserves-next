@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ExternalLinkIcon } from '@/components/ActionSymbol'
 import CalendarDateField from '@/components/ui/CalendarDateField'
+import ModalPhotoSlideshow from '@/components/ui/ModalPhotoSlideshow'
+import { BURLINGAME_GALLERY, mergeGallerySlides } from '@/lib/park-galleries'
 import {
   BURLINGAME_FACILITY,
   buildReserveAmericaSearchUrl,
@@ -101,6 +103,7 @@ export default function ReserveAmericaModalView({
   const [availableOnly, setAvailableOnly] = useState(false)
   const [showAll, setShowAll] = useState(false)
   const [selectedSite, setSelectedSite] = useState<ReserveAmericaSite | null>(null)
+  const [lightboxReq, setLightboxReq] = useState<{ index: number; nonce: number } | null>(null)
   const [data, setData] = useState<ReserveAmericaSearchResponse | null>(() => {
     return raClientCache.get(`${checkIn}:${checkOut}`) ?? null
   })
@@ -152,6 +155,18 @@ export default function ReserveAmericaModalView({
       checkOut: datesValid ? checkOut : addDaysIso(checkIn, 2),
     })
   }, [selectedSite, checkIn, checkOut, datesValid])
+
+  const burlingameSlides = useMemo(() => {
+    const selectedLead = selectedSite?.photoUrl
+      ? [
+          {
+            src: selectedSite.photoUrl,
+            caption: `${/^\d/.test(selectedSite.name) ? `Site ${selectedSite.name}` : selectedSite.name} · ${selectedSite.loop}`,
+          },
+        ]
+      : []
+    return mergeGallerySlides([selectedLead, BURLINGAME_GALLERY], 12)
+  }, [selectedSite])
 
   return (
     <div data-ra-modal-view="" className="flex h-full min-h-0 flex-1 flex-col bg-white">
@@ -272,27 +287,27 @@ export default function ReserveAmericaModalView({
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#f8faf9]"
       >
         <div className="grid grid-cols-1 gap-5 p-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-6 md:p-6">
-          {/* Left Column: Park Hero, Details & ReserveAmerica Info */}
+          {/* Left Column: Park Hero Slideshow + Lightbox, Details & ReserveAmerica Info */}
           <div className="space-y-4">
-            <div className="overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-white shadow-sm">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#132218]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={BURLINGAME_FACILITY.fallbackPhoto}
-                  alt={BURLINGAME_FACILITY.name}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <span className="inline-block rounded-[4px] bg-[#c9a227] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#132218]">
-                    {data?.counts.total ?? 709} Units &middot; {data?.counts.cabins ?? 20} Rustic Cabins
-                  </span>
-                  <p className="mt-1.5 text-[13px] font-medium text-white/95">
-                    {BURLINGAME_FACILITY.location}
-                  </p>
-                </div>
-              </div>
-              <div className="space-y-3 p-4">
+            <div className="overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-white p-3.5 shadow-sm">
+              <ModalPhotoSlideshow
+                slides={burlingameSlides}
+                title={BURLINGAME_FACILITY.name}
+                aspectClassName="aspect-[16/10]"
+                roundedClassName="rounded-[10px]"
+                externalLightboxRequest={lightboxReq}
+                overlayBottomLeft={
+                  <div className="text-white">
+                    <span className="inline-block rounded-[4px] bg-[#c9a227] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#132218]">
+                      {data?.counts.total ?? 709} Units &middot; {data?.counts.cabins ?? 20} Rustic Cabins
+                    </span>
+                    <p className="mt-1 text-[12.5px] font-medium text-white/95">
+                      {BURLINGAME_FACILITY.location}
+                    </p>
+                  </div>
+                }
+              />
+              <div className="mt-3.5 space-y-3 px-0.5">
                 <p className="text-[13.5px] leading-[1.6] text-[#374151]">
                   Explore all {data?.counts.total ?? 709} campsites and {data?.counts.cabins ?? 20} rustic cabins across
                   Burlingame&apos;s {data?.loops.length ?? 10} camping areas, pick your stay dates, and complete your
@@ -501,12 +516,20 @@ export default function ReserveAmericaModalView({
                               : 'border-[#e5e7eb] bg-white hover:border-[#163822]/55'
                           }`}
                         >
-                          <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[6px] bg-[#132218]">
+                          <div
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              setSelectedSite(site)
+                              setLightboxReq({ index: 0, nonce: Date.now() })
+                            }}
+                            title={`Zoom ${displayName} photo`}
+                            className="relative h-16 w-20 shrink-0 cursor-zoom-in overflow-hidden rounded-[6px] bg-[#132218]"
+                          >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={site.photoUrl || BURLINGAME_FACILITY.fallbackPhoto}
                               alt={displayName}
-                              loading="lazy"
+                              loading="eager"
                               className="h-full w-full object-cover"
                             />
                           </div>

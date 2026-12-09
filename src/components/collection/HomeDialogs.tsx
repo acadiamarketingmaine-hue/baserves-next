@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
+import ModalPhotoSlideshow from '@/components/ui/ModalPhotoSlideshow'
+import { getParkGalleryByPath } from '@/lib/park-galleries'
 import { resolvePropertyBookingUrl } from '@/lib/property-booking-links'
 import CollectionDialog, { PinIcon, dialogLabel } from './CollectionDialog'
 
@@ -90,21 +92,15 @@ export function StateDialog({ state, onClose }: { state: StateEntry; onClose: ()
               key={p.name}
               className="grid gap-5 px-5 py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-8 sm:px-8 sm:py-7"
             >
-              <Link
-                href={p.href}
-                onClick={onClose}
-                tabIndex={-1}
-                aria-hidden="true"
-                className="group relative block aspect-[16/10] overflow-hidden rounded-[6px] bg-[#132218] sm:aspect-[4/3]"
-              >
-                <Image
-                  src={p.image}
-                  alt={p.name}
-                  fill
-                  sizes="(min-width: 640px) 400px, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              <div className="w-full">
+                <ModalPhotoSlideshow
+                  slides={getParkGalleryByPath(p.href, p.image)}
+                  title={p.name}
+                  aspectClassName="aspect-[16/10] sm:aspect-[4/3]"
+                  roundedClassName="rounded-[6px]"
+                  showThumbnails={false}
                 />
-              </Link>
+              </div>
               <div className="flex min-w-0 flex-col">
                 <p className={`${dialogLabel} text-[#163822]`}>{p.tagline}</p>
                 <h4 className="ba-poster-display mt-1.5 text-[20px] font-extrabold uppercase leading-[1.18] tracking-[0.01em] text-[#162b1d] sm:text-[23px]">
@@ -177,8 +173,13 @@ export function QuickViewDialog({ place, onClose }: { place: QuickViewEntry; onC
   return (
     <CollectionDialog onClose={onClose} label={place.tagline} title={place.name} width="max-w-4xl">
       <div className="grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
-        <div className="relative aspect-[16/10] bg-[#132218] sm:aspect-auto sm:min-h-[420px]">
-          <Image src={place.image} alt={place.name} fill sizes="(min-width: 640px) 448px, 100vw" className="object-cover" />
+        <div className="flex flex-col justify-center bg-[#f4f7f5] p-4 sm:p-5">
+          <ModalPhotoSlideshow
+            slides={getParkGalleryByPath(parkHref, place.image)}
+            title={place.name}
+            aspectClassName="aspect-[16/10] sm:aspect-[4/3]"
+            roundedClassName="rounded-[8px]"
+          />
         </div>
         <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-7">
           <p className="flex items-center gap-1.5 text-[13.5px] font-semibold uppercase tracking-[0.08em] text-[#163822]">
