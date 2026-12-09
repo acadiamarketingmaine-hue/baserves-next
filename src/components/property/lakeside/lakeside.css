@@ -521,8 +521,9 @@ html[data-ba-v2="1"] [data-lakeside] section[data-lk-hero-section]:not([data-lk-
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.38);
 }
 
-/* Lakeside section H2s (SectionHeader, SplitFeature, HeritageBand, NewForestPage, Allegheny) */
-html[data-ba-v2="1"] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-v2-section]):not([data-lk-closing]) h2.font-lake-serif {
+/* Lakeside section H2s (SectionHeader, SplitFeature, HeritageBand, NewForestPage, Allegheny)
+   Exclude [data-ba-legal-page] so legal prose H2s keep their 26px/30px Delaware North scale. */
+html[data-ba-v2="1"] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-v2-section]):not([data-lk-closing]):not([data-ba-legal-page]) h2.font-lake-serif {
   font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
   font-size: clamp(32px, 3.6vw, 45px);
   line-height: 1.12;
@@ -530,7 +531,7 @@ html[data-ba-v2="1"] [data-lakeside] section:not([data-lk-hero-section]):not([da
   font-style: normal;
   letter-spacing: -0.02em;
 }
-html[data-ba-v2="1"] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-v2-section]):not([data-lk-closing]) h2.font-lake-serif.text-lake-ink {
+html[data-ba-v2="1"] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-v2-section]):not([data-lk-closing]):not([data-ba-legal-page]) h2.font-lake-serif.text-lake-ink {
   color: #163822;
 }
 html[data-ba-v2="1"] [data-lakeside] section.bg-lake-spruce h2.font-lake-serif,
@@ -562,6 +563,10 @@ html[data-ba-v2="1"] [data-lakeside] section:not([data-ba-v2-section]) :is(h3, h
   font-weight: 500;
   font-style: normal;
   letter-spacing: -0.01em;
+}
+html[data-ba-v2="1"] [data-lakeside] [data-ba-contact-hq-item] h3 {
+  font-weight: 600;
+  letter-spacing: 0.12em;
 }
 html[data-ba-v2="1"] [data-lakeside] .lk-card h3.font-lake-serif,
 html[data-ba-v2="1"] [data-lakeside] [data-block] h3.font-lake-serif {
