@@ -171,9 +171,9 @@ export default function ParentHeader({
   return (
     <header data-ba-parent-header="" className="fixed inset-x-0 top-0 z-50 bg-lake-ink text-white shadow-[0_1px_0_rgba(255,255,255,0.1)]">
       <div className="relative flex h-[72px] items-stretch lg:h-[96px]">
-        {/* Wordmark, top left — pure white directly on dark bar, no white box */}
+        {/* Wordmark, top left — pure white directly on dark bar, no white box or halo */}
         <Link href="/" aria-label="BA Services home" className="flex shrink-0 items-center pl-4 pr-3 lg:pl-6 xl:pl-10 min-[1400px]:pl-14 2xl:pl-20">
-          <Image src={COLLECTION_LOGO.src} alt="BA Services" width={180} height={60} className="h-[40px] w-auto brightness-0 invert lg:h-[44px] xl:h-[50px] min-[1400px]:h-[54px]" priority />
+          <Image src={COLLECTION_LOGO.src} alt="BA Services" width={180} height={60} className="h-[40px] w-auto mix-blend-screen [filter:invert(1)_grayscale(1)_brightness(2.4)] lg:h-[44px] xl:h-[50px] min-[1400px]:h-[54px]" priority />
         </Link>
 
         {/* Primary uppercase nav — full 96px hit height, 4px gold bottom border on hover/focus/open, zero pipes or chevrons */}
