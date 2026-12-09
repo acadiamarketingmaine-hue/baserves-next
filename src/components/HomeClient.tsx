@@ -9,7 +9,8 @@ import Footer from '@/components/Footer'
 import { KayakIcon, CampIcon, CarIcon, HikeIcon, BuildingIcon } from '@/components/Icons'
 import { rotateFeatured } from '@/lib/featured-rotation'
 import { ListenButton } from '@/components/reader'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
+import { resolvePropertyBookingUrl } from '@/lib/property-booking-links'
 import { useReducedMotion } from '@/components/a11y'
 import { LakesideShell, SectionActions, Eyebrow, bandPaper, bandTint, pillLight, pillGhostLight, pillPrimary, StickyBooking } from '@/components/property/lakeside'
 
@@ -1893,16 +1894,22 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   transition: isDragging ? 'none' : 'transform 500ms cubic-bezier(0.4, 0, 0.2, 1)',
                 }}
               >
-                {featuredLocations.map((location) => (
-                  <button
+                {featuredLocations.map((location) => {
+                  const parkHref = `/${location.slug.replace(/^\//, '')}`
+                  const bookingUrl = resolvePropertyBookingUrl(parkHref)
+                  return (
+                  <article
                     key={location.name}
-                    type="button"
                     data-ba-kinetic-card="recreation"
-                    onClick={() => setSelectedLocation(location)}
-                    className="ba-kinetic-card ba-kinetic-card--rec group flex flex-shrink-0 cursor-pointer flex-col overflow-hidden rounded-[6px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white text-left shadow-[0_10px_28px_rgba(12,26,18,0.06)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                    className="ba-kinetic-card ba-kinetic-card--rec group flex flex-shrink-0 flex-col overflow-hidden rounded-[6px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white text-left shadow-[0_10px_28px_rgba(12,26,18,0.06)]"
                     style={{ width: `calc((100% - ${(cardsPerView - 1) * 20}px) / ${cardsPerView})` }}
                   >
-                    <div className="ba-kinetic-media relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#132218]">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedLocation(location)}
+                      aria-label={`Quick view ${location.name}`}
+                      className="ba-kinetic-media relative block aspect-[16/10] w-full shrink-0 cursor-pointer overflow-hidden bg-[#132218] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822]"
+                    >
                       <Image
                         src={location.image}
                         alt={location.name}
@@ -1917,10 +1924,10 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                           {location.tagline}
                         </span>
                       </div>
-                    </div>
+                    </button>
                     <div className="ba-kinetic-body relative flex w-full min-w-0 flex-1 flex-col p-6">
                       <span aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--forest">
-                        <ActionSymbol forceModal className="h-4 w-4 shrink-0" />
+                        <ActionSymbol href={bookingUrl ?? parkHref} className="h-4 w-4 shrink-0" />
                       </span>
                       <div className="mb-2 flex flex-wrap gap-x-2 gap-y-1">
                         {location.features.slice(0, 4).map((feature, idx, arr) => (
@@ -1931,7 +1938,13 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                         ))}
                       </div>
                       <h3 className="ba-poster-display mb-1.5 text-[20px] leading-[1.2] text-[#162b1d] transition-colors [@media(hover:hover)]:group-hover:text-[#163822] md:text-[22px]">
-                        {location.name}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedLocation(location)}
+                          className="cursor-pointer text-left text-inherit hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                        >
+                          {location.name}
+                        </button>
                       </h3>
                       <div className="mb-3 flex items-center gap-1.5 text-[13px] font-medium text-[#4b564f]">
                         <svg className="h-4 w-4 shrink-0 text-[#163822]" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24" aria-hidden="true">
@@ -1945,9 +1958,27 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                           <p className="mb-3.5 text-[14.5px] leading-[23px] text-[#323234]">
                             {location.description}
                           </p>
-                          <div className="mb-3.5 inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.1em] text-[#163822]">
-                            <span>Quick View Details</span>
-                            <ActionSymbol forceModal className="h-3.5 w-3.5 shrink-0" />
+                          <div className="mb-3.5 flex flex-wrap items-center gap-3">
+                            {bookingUrl && (
+                              <a
+                                href={bookingUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Book ${location.name}`}
+                                className="ba-cta-gravy inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-4 text-[12.5px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1f4e30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                              >
+                                <ModalBookingLabel href={bookingUrl} fallback="Book" variant="book" />
+                                <ActionSymbol href={bookingUrl} className="h-3.5 w-3.5 shrink-0" />
+                              </a>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => setSelectedLocation(location)}
+                              className="ba-link-gravy inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.09em] text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                            >
+                              <span className="ba-link-text">Quick View</span>
+                              <ActionSymbol forceModal className="h-3.5 w-3.5 shrink-0" />
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -1965,8 +1996,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                         ))}
                       </div>
                     </div>
-                  </button>
-                ))}
+                  </article>
+                  )
+                })}
               </div>
             </div>
 

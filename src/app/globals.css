@@ -6218,9 +6218,9 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
 }
 /* Sitewide Lakeside editorial links get the same left-to-right animated draw */
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
-  a[data-lk-card-link],
+  a[data-lk-card-link]:not(.ba-link-gravy):not([data-lk-card-book]),
   a[data-ba-state-hub-link],
-  a[data-ba-state-explore],
+  a[data-ba-state-explore]:not(.ba-link-gravy),
   a[data-ba-svc-view-link],
   [data-lk-split-copy] a.inline-flex.underline
 ) {
@@ -6228,9 +6228,9 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
   text-decoration: none;
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
-  a[data-lk-card-link],
+  a[data-lk-card-link]:not(.ba-link-gravy):not([data-lk-card-book]),
   a[data-ba-state-hub-link],
-  a[data-ba-state-explore],
+  a[data-ba-state-explore]:not(.ba-link-gravy),
   a[data-ba-svc-view-link],
   [data-lk-split-copy] a.inline-flex.underline
 )::before {
@@ -6244,9 +6244,9 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
   opacity: 0.38;
 }
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
-  a[data-lk-card-link],
+  a[data-lk-card-link]:not(.ba-link-gravy):not([data-lk-card-book]),
   a[data-ba-state-hub-link],
-  a[data-ba-state-explore],
+  a[data-ba-state-explore]:not(.ba-link-gravy),
   a[data-ba-svc-view-link],
   [data-lk-split-copy] a.inline-flex.underline
 )::after {
@@ -6265,9 +6265,9 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
 @media (hover: hover) and (pointer: fine) {
   html[data-ba-v2="1"] .ba-link-gravy:is(:hover, :focus-visible) .ba-link-text::after,
   html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
-    a[data-lk-card-link],
+    a[data-lk-card-link]:not(.ba-link-gravy):not([data-lk-card-book]),
     a[data-ba-state-hub-link],
-    a[data-ba-state-explore],
+    a[data-ba-state-explore]:not(.ba-link-gravy),
     a[data-ba-svc-view-link],
     [data-lk-split-copy] a.inline-flex.underline
   ):is(:hover, :focus-visible)::after {
@@ -6348,6 +6348,488 @@ html[data-ba-v2="1"].a11y-reduce-motion [data-a11y-scale-root] [data-lakeside] l
 }
 html[data-ba-v2="1"].a11y-reduce-motion .ba-kinetic-card .ba-kinetic-reveal,
 html[data-ba-v2="1"].a11y-reduce-motion [data-a11y-scale-root] [data-lakeside] li.lk-card[data-ba-location-card] [data-ba-location-reveal] {
+  grid-template-rows: 1fr !important;
+  opacity: 1 !important;
+}
+
+
+/* ==========================================================================
+   Global Kinetic Card Interaction UI + CalendarDateField Single-Ring Focus
+   Scoped strictly under html[data-ba-v2="1"] — leaves ?v=1 100% untouched.
+   Extends the LocationCard interaction language (3px top accent bar lighting
+   up gold on hover, -6px lift, 1.045 photo zoom, floating 42px circular seam
+   badge, desktop sliding hover-reveal drawer, crisp BOOK + animated EXPLORE)
+   globally to StatesDirectoryClient, /states/[state], CardRow photo cards,
+   RelatedParksBand, RvGroupFinderClient, BookDirectShowcase, and TileGrid.
+   ========================================================================== */
+
+/* CalendarDateField: suppress double OS/global focus outlines on trigger button */
+html[data-ba-v2="1"] button[data-ba-cal-trigger],
+html[data-ba-v2="1"] button[data-ba-cal-trigger]:focus,
+html[data-ba-v2="1"] button[data-ba-cal-trigger]:focus-visible {
+  outline: none !important;
+}
+
+/* Global kinetic reveal drawer baseline (100% open on touch / mobile) */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  [data-ba-state-reveal],
+  [data-lk-card-reveal],
+  [data-ba-related-reveal]
+) {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  [data-ba-state-reveal-inner],
+  [data-lk-card-reveal-inner],
+  [data-ba-related-reveal-inner]
+) {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Floating seam badge hidden on touch/coarse devices */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  [data-ba-state-badge],
+  [data-lk-card-badge],
+  [data-ba-related-badge],
+  [data-ba-rv-badge]
+) {
+  display: none;
+}
+
+/* Global architectural white photo-card shell across State, CardRow, RelatedParks, RV Finder */
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card],
+  li.lk-card[data-lk-card-item="photo"],
+  article[data-ba-related-park-card],
+  li[data-ba-rv-card]
+) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid #d6dfd9;
+  border-top: 3px solid #163822;
+  background-color: #ffffff;
+  box-shadow: 0 10px 28px rgba(12, 26, 18, 0.06);
+  padding-bottom: 0;
+}
+
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] [data-ba-state-media],
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-media],
+  article[data-ba-related-park-card] [data-ba-related-media],
+  li[data-ba-rv-card] [data-ba-rv-media]
+) {
+  border-radius: 0 !important;
+  clip-path: none !important;
+  flex-shrink: 0;
+  background-color: #132218;
+}
+
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] [data-ba-state-content],
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-content],
+  article[data-ba-related-park-card] [data-ba-related-content],
+  li[data-ba-rv-card] [data-ba-rv-content]
+) {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+  background-color: #ffffff;
+}
+
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] [data-ba-state-meta],
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-meta],
+  article[data-ba-related-park-card] [data-ba-related-meta],
+  li[data-ba-rv-card] [data-ba-rv-meta]
+) {
+  margin-top: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #163822;
+}
+
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] [data-ba-state-card-title],
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-title],
+  article[data-ba-related-park-card] [data-ba-related-title],
+  li[data-ba-rv-card] [data-ba-rv-title]
+) {
+  margin-top: 8px;
+  font-family: var(--font-ba-poster, 'Lexend', 'Montserrat', sans-serif);
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #162b1d;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] [data-ba-state-card-title],
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-title],
+  article[data-ba-related-park-card] [data-ba-related-title],
+  li[data-ba-rv-card] [data-ba-rv-title]
+) a {
+  text-decoration: none;
+  color: inherit;
+}
+
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] [data-ba-state-card-body],
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-body],
+  article[data-ba-related-park-card] [data-ba-related-body]
+) {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 24px;
+  color: #343a36;
+}
+
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] [data-ba-state-card-actions],
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-actions],
+  article[data-ba-related-park-card] [data-ba-related-actions],
+  li[data-ba-rv-card] [data-ba-rv-actions]
+) {
+  margin-top: 0;
+  padding-top: 16px;
+  gap: 12px 18px;
+}
+
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] a[data-ba-state-reserve],
+  li.lk-card[data-lk-card-item="photo"] a[data-lk-card-book],
+  article[data-ba-related-park-card] a[data-ba-related-book],
+  li[data-ba-rv-card] [data-ba-rv-book]
+) {
+  border-radius: 5px;
+  min-height: 44px;
+  padding: 0 18px;
+  background-color: #163822;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] a[data-ba-state-explore],
+  li.lk-card[data-lk-card-item="photo"] a[data-lk-card-link]:not([data-lk-card-book]),
+  article[data-ba-related-park-card] a[data-ba-related-explore],
+  li[data-ba-rv-card] a[data-ba-rv-explore]
+) {
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #163822;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+
+/* Preserve rich dark-forest-topo surface on property microsite CardRow & RelatedParks cards */
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-lk-card-item="photo"],
+  article[data-ba-related-park-card]
+) {
+  border-color: rgba(255, 255, 255, 0.14);
+  border-top: 3px solid #c9a227;
+  background-color: #173121;
+  box-shadow: 0 14px 34px rgba(10, 24, 15, 0.18);
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-content],
+  article[data-ba-related-park-card] [data-ba-related-content]
+) {
+  background-color: #173121;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.2'%3E%3Cpath d='M-40 120C140 50 280 190 480 125C680 60 770 185 940 120'/%3E%3Cpath d='M-40 275C160 205 310 345 520 275C715 210 800 330 940 275'/%3E%3Cpath d='M-40 445C175 375 340 510 555 440C745 380 820 490 940 445'/%3E%3C/svg%3E");
+  background-size: 900px 600px;
+  color: #ffffff;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-meta],
+  article[data-ba-related-park-card] [data-ba-related-meta]
+) {
+  color: #e2c25a !important;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-title],
+  article[data-ba-related-park-card] [data-ba-related-title]
+) {
+  color: #ffffff !important;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-body],
+  article[data-ba-related-park-card] [data-ba-related-body]
+) {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-lk-card-item="photo"] a[data-lk-card-book],
+  article[data-ba-related-park-card] a[data-ba-related-book]
+) {
+  background-color: #c9a227 !important;
+  color: #132218 !important;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-lk-card-item="photo"] a[data-lk-card-link]:not([data-lk-card-book]),
+  article[data-ba-related-park-card] a[data-ba-related-explore]
+) {
+  color: #e2c25a !important;
+}
+/* Reset older padding rule that added double horizontal padding to CardRow children */
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lk-card-row] > li[data-lk-card-item="photo"] > [data-lk-card-content] {
+  padding-inline: 22px;
+}
+
+/* Desktop fine-pointer kinetic lift, photo zoom, gold top accent & floating seam badge */
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card],
+    li.lk-card[data-lk-card-item="photo"],
+    article[data-ba-related-park-card],
+    li[data-ba-rv-card]
+  ) {
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms ease;
+    will-change: transform;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card],
+    li.lk-card[data-lk-card-item="photo"],
+    article[data-ba-related-park-card],
+    li[data-ba-rv-card]
+  ):is(:hover, :focus-within) {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 52px -12px rgba(10, 24, 15, 0.3), 0 8px 20px -6px rgba(10, 24, 15, 0.14);
+    border-color: #163822;
+    border-top-color: #c9a227;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card] [data-ba-state-media] img,
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-media] img,
+    article[data-ba-related-park-card] [data-ba-related-media] img,
+    li[data-ba-rv-card] [data-ba-rv-media] img
+  ) {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card],
+    li.lk-card[data-lk-card-item="photo"],
+    article[data-ba-related-park-card],
+    li[data-ba-rv-card]
+  ):is(:hover, :focus-within) :is(
+    [data-ba-state-media] img,
+    [data-lk-card-media] img,
+    [data-ba-related-media] img,
+    [data-ba-rv-media] img
+  ) {
+    transform: scale(1.045);
+  }
+
+  /* Floating 42x42 circular seam badge */
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    [data-ba-state-badge],
+    [data-lk-card-badge],
+    [data-ba-related-badge],
+    [data-ba-rv-badge]
+  ) {
+    position: absolute;
+    top: -21px;
+    right: 18px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
+    pointer-events: none;
+    background-color: #163822;
+    color: #e2c25a;
+    border: 2px solid #ffffff;
+    opacity: 0;
+    transform: translateY(8px) scale(0.84);
+    transition:
+      opacity 260ms ease,
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease;
+    box-shadow: 0 8px 20px rgba(10, 24, 15, 0.28);
+  }
+
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] [data-lakeside] :is(
+    [data-lk-card-badge],
+    [data-ba-related-badge]
+  ) {
+    background-color: #c9a227;
+    color: #132218;
+    border: 2px solid #ffffff;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card],
+    li.lk-card[data-lk-card-item="photo"],
+    article[data-ba-related-park-card],
+    li[data-ba-rv-card]
+  ):is(:hover, :focus-within) :is(
+    [data-ba-state-badge],
+    [data-lk-card-badge],
+    [data-ba-related-badge],
+    [data-ba-rv-badge]
+  ) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Also lift & zoom TileGrid cards nicely */
+  html[data-ba-v2="1"] article[data-ba-tile-card]:is(:hover, :focus-within) {
+    border-color: #163822;
+    border-top-color: #c9a227;
+  }
+}
+
+/* Desktop fine-pointer uniform-height sliding hover-reveal drawer (zero row jump) */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  html[data-ba-v2="1"] .ba-kinetic-card--finder {
+    height: 516px;
+  }
+  html[data-ba-v2="1"] .ba-kinetic-card--tile {
+    height: 468px;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card],
+    li.lk-card[data-lk-card-item="photo"],
+    article[data-ba-related-park-card]
+  ) {
+    height: 468px;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card] [data-ba-state-media],
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-media],
+    article[data-ba-related-park-card] [data-ba-related-media]
+  ) {
+    aspect-ratio: auto !important;
+    flex: 1 1 0%;
+    min-height: 152px;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card] [data-ba-state-content],
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-content],
+    article[data-ba-related-park-card] [data-ba-related-content]
+  ) {
+    flex: 0 0 auto;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card] [data-ba-state-reveal],
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-reveal],
+    article[data-ba-related-park-card] [data-ba-related-reveal]
+  ) {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card],
+    li.lk-card[data-lk-card-item="photo"],
+    article[data-ba-related-park-card]
+  ):is(:hover, :focus-within) :is(
+    [data-ba-state-reveal],
+    [data-lk-card-reveal],
+    [data-ba-related-reveal]
+  ) {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  /* Clamp very long multi-sentence CardRow / State descriptions inside fixed-height desktop drawer */
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card] [data-ba-state-card-body],
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-body]
+  ) {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Reduced motion & Reader Assist "Stop animations": open all drawers, zero transforms */
+@media (prefers-reduced-motion: reduce) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card],
+    li.lk-card[data-lk-card-item="photo"],
+    article[data-ba-related-park-card],
+    li[data-ba-rv-card]
+  ) {
+    height: auto !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card] [data-ba-state-media],
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-media],
+    article[data-ba-related-park-card] [data-ba-related-media]
+  ) {
+    flex: 0 0 auto !important;
+    aspect-ratio: 3 / 2 !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] :is(
+    [data-ba-state-reveal],
+    [data-lk-card-reveal],
+    [data-ba-related-reveal]
+  ) {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+html[data-ba-v2="1"].a11y-reduce-motion [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card],
+  li.lk-card[data-lk-card-item="photo"],
+  article[data-ba-related-park-card],
+  li[data-ba-rv-card]
+) {
+  height: auto !important;
+  transform: none !important;
+}
+html[data-ba-v2="1"].a11y-reduce-motion [data-a11y-scale-root] [data-lakeside] :is(
+  li.lk-card[data-ba-state-card] [data-ba-state-media],
+  li.lk-card[data-lk-card-item="photo"] [data-lk-card-media],
+  article[data-ba-related-park-card] [data-ba-related-media]
+) {
+  flex: 0 0 auto !important;
+  aspect-ratio: 3 / 2 !important;
+}
+html[data-ba-v2="1"].a11y-reduce-motion [data-a11y-scale-root] [data-lakeside] :is(
+  [data-ba-state-reveal],
+  [data-lk-card-reveal],
+  [data-ba-related-reveal]
+) {
   grid-template-rows: 1fr !important;
   opacity: 1 !important;
 }

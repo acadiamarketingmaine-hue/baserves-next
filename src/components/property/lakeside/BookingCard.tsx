@@ -1,5 +1,5 @@
 import type { Cta } from '@/content'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { externalProps, pillPrimary, telHref } from './styles'
 
 export interface BookingCardProps {
@@ -38,7 +38,7 @@ export default function BookingCard({ title, text, cta, phone, availabilityCue, 
         {...externalProps(cta.url)}
         className={`${pillPrimary} mt-6 w-full`}
       >
-        {cta.label}
+        <ModalBookingLabel href={cta.url} fallback={cta.label} variant="book-now" />
         <ActionSymbol href={cta.url} v2Only className="h-4 w-4 shrink-0" />
       </a>
       {phone && (

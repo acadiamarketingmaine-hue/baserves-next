@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { Eyebrow, bandPaper, pillGhost } from '@/components/property/lakeside'
 import { useBaV2 } from '@/lib/ba-preview'
+import { resolvePropertyBookingUrl } from '@/lib/property-booking-links'
 import {
   FACETS,
   buildPlaces,
@@ -406,13 +407,18 @@ export default function CampsiteFinder({
 
 function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] }) {
   const chips = [...place.facets].sort((a, b) => Number(picked.includes(b)) - Number(picked.includes(a))).slice(0, 3)
+  const bookingUrl = resolvePropertyBookingUrl(place.href)
   return (
-    <Link
-      href={place.href}
+    <article
       data-ba-kinetic-card="finder"
-      className={`ba-dark-topo ba-topo-surface ba-kinetic-card ba-kinetic-card--finder group flex h-full flex-col overflow-hidden rounded-[6px] text-white shadow-[0_14px_34px_rgba(10,24,15,0.16)] ${focusRing}`}
+      className="ba-dark-topo ba-topo-surface ba-kinetic-card ba-kinetic-card--finder group flex h-full flex-col overflow-hidden rounded-[6px] border border-white/15 border-t-[3px] border-t-[#c9a227] text-white shadow-[0_14px_34px_rgba(10,24,15,0.18)]"
     >
-      <div className="ba-kinetic-media relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#132218]">
+      <Link
+        href={place.href}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="ba-kinetic-media relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#132218]"
+      >
         <Image
           src={place.image}
           alt={`${place.name}, ${place.location}`}
@@ -420,14 +426,19 @@ function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] 
           sizes="(min-width: 1024px) 560px, (min-width: 768px) 52vw, 96vw"
           className="object-cover"
         />
-      </div>
+      </Link>
       <div className="ba-kinetic-body relative flex min-w-0 flex-1 flex-col p-6">
         <span aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--gold">
-          <ActionSymbol href={place.href} className="h-4 w-4 shrink-0" />
+          <ActionSymbol href={bookingUrl ?? place.href} className="h-4 w-4 shrink-0" />
         </span>
         <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#e2c25a]">{place.location}</p>
         <h3 className="ba-poster-display mt-2 text-[21px] leading-[1.18] text-white md:text-[23px]">
-          {place.name}
+          <Link
+            href={place.href}
+            className="text-white no-underline transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {place.name}
+          </Link>
         </h3>
         <ul className="mt-3.5 flex flex-wrap gap-1.5" aria-label="Listed amenities">
           {chips.map((id) => (
@@ -446,16 +457,31 @@ function PlaceCardV2({ place, picked }: { place: FinderPlace; picked: FacetId[] 
         <div className="ba-kinetic-reveal">
           <div className="ba-kinetic-reveal-inner">
             <p className="mt-3.5 line-clamp-2 text-[15px] leading-[24px] text-white/88">{place.tagline}</p>
-            <div className="pt-4">
-              <span className="ba-cta-gravy inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-5 text-[12.5px] font-bold uppercase tracking-[0.1em] text-[#132218] transition-colors [@media(hover:hover)]:group-hover:bg-[#dcb83a]">
-                <span>Explore Area</span>
+            <div className="flex flex-wrap items-center gap-3 pt-4">
+              {bookingUrl && (
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Book ${place.name}`}
+                  className="ba-cta-gravy inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-5 text-[12.5px] font-bold uppercase tracking-[0.1em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <ModalBookingLabel href={bookingUrl} fallback="Book" variant="book" />
+                  <ActionSymbol href={bookingUrl} className="h-3.5 w-3.5 shrink-0" />
+                </a>
+              )}
+              <Link
+                href={place.href}
+                className="ba-link-gravy inline-flex min-h-[42px] items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.09em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span className="ba-link-text">Explore Area</span>
                 <ActionSymbol href={place.href} className="h-4 w-4 shrink-0" />
-              </span>
+              </Link>
             </div>
           </div>
         </div>
       </div>
-    </Link>
+    </article>
   )
 }
 

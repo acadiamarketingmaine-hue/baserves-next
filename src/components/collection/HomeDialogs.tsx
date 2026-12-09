@@ -2,18 +2,28 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import CollectionDialog, { ArrowRight, PinIcon, dialogGold, dialogLabel } from './CollectionDialog'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
+import { resolvePropertyBookingUrl } from '@/lib/property-booking-links'
+import CollectionDialog, { PinIcon, dialogLabel } from './CollectionDialog'
 
 const statLabel = (key: string) => key.replace(/([A-Z])/g, ' $1')
 
 function Stats({ stats }: { stats: Record<string, string | undefined> }) {
   const entries = Object.entries(stats).filter((e): e is [string, string] => e[1] !== undefined)
+  if (!entries.length) return null
   return (
-    <dl className="grid border-y border-lake-line" style={{ gridTemplateColumns: `repeat(${entries.length}, minmax(0, 1fr))` }}>
+    <dl
+      className="grid overflow-hidden rounded-[6px] border border-[#d6dfd9] bg-[#f8faf9]"
+      style={{ gridTemplateColumns: `repeat(${entries.length}, minmax(0, 1fr))` }}
+    >
       {entries.map(([key, value], i) => (
-        <div key={key} className={`px-3 py-3 first:pl-0 ${i > 0 ? 'border-l border-lake-line' : ''}`}>
-          <dd className="font-lake-serif text-[19px] font-medium leading-tight text-lake-spruce sm:text-[21px]">{value}</dd>
-          <dt className={`mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-lake-mute`}>{statLabel(key)}</dt>
+        <div key={key} className={`px-3.5 py-3 ${i > 0 ? 'border-l border-[#d6dfd9]' : ''}`}>
+          <dd className="ba-poster-display text-[19px] font-extrabold leading-tight text-[#163822] sm:text-[22px]">
+            {value}
+          </dd>
+          <dt className="mt-1 text-[10.5px] font-bold uppercase tracking-[0.11em] text-[#4b564f]">
+            {statLabel(key)}
+          </dt>
         </div>
       ))}
     </dl>
@@ -21,11 +31,14 @@ function Stats({ stats }: { stats: Record<string, string | undefined> }) {
 }
 
 function Tags({ items }: { items: string[] }) {
+  if (!items.length) return null
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-2">
+    <ul className="flex flex-wrap gap-2">
       {items.map((t) => (
-        <li key={t} className="flex items-center gap-2 text-[14px] text-lake-ink">
-          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[#c9a227]" />
+        <li
+          key={t}
+          className="inline-flex items-center rounded-[4px] border border-[#d6dfd9] bg-[#f4f7f5] px-2.5 py-1 text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#163822]"
+        >
           {t}
         </li>
       ))}
@@ -51,7 +64,7 @@ export type StateEntry = {
   properties: StateProperty[]
 }
 
-/** The "By State" dialog in the collection design. Same content as before. */
+/** The "By State" dialog updated to BA Services v2 rounded modal styling with live Book Now CTAs. */
 export function StateDialog({ state, onClose }: { state: StateEntry; onClose: () => void }) {
   const many = state.properties.length > 1
   return (
@@ -63,40 +76,83 @@ export function StateDialog({ state, onClose }: { state: StateEntry; onClose: ()
       mark={<Image src={state.icon} alt={state.name} fill sizes="56px" className="object-contain brightness-0 invert opacity-85" />}
       aside={
         state.logo && state.logo !== state.icon && !state.logo.includes('michigan-dnr') ? (
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-white p-1.5 sm:h-16 sm:w-16">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[6px] bg-white p-1.5 sm:h-16 sm:w-16">
             <Image src={state.logo} alt={`${state.name} mark`} width={56} height={56} className="h-full w-full object-contain" />
           </div>
         ) : null
       }
     >
-      <ul className="divide-y divide-lake-line">
-        {state.properties.map((p) => (
-          <li key={p.name} className="grid gap-5 px-5 py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-8 sm:px-10 sm:py-8">
-            <Link href={p.href} onClick={onClose} tabIndex={-1} aria-hidden="true" className="group relative block aspect-[16/10] overflow-hidden bg-lake-tint sm:aspect-[4/3]">
-              <Image src={p.image} alt={p.name} fill sizes="(min-width: 640px) 400px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-            </Link>
-            <div className="flex min-w-0 flex-col">
-              <p className={`${dialogLabel} text-lake-ember`}>{p.tagline}</p>
-              <h4 className="mt-2 font-lake-serif text-[22px] font-medium leading-tight tracking-[-0.01em] text-lake-ink sm:text-[26px]">{p.name}</h4>
-              <p className="mt-1.5 flex items-center gap-1.5 text-[14px] text-lake-mute">
-                <PinIcon className="h-4 w-4 shrink-0 text-lake-moss" />
-                {p.location}
-              </p>
-              <div className="mt-4">
-                <Stats stats={p.stats} />
+      <ul className="divide-y divide-[#e5eae7]">
+        {state.properties.map((p) => {
+          const bookingUrl = resolvePropertyBookingUrl(p.href)
+          return (
+            <li
+              key={p.name}
+              className="grid gap-5 px-5 py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-8 sm:px-8 sm:py-7"
+            >
+              <Link
+                href={p.href}
+                onClick={onClose}
+                tabIndex={-1}
+                aria-hidden="true"
+                className="group relative block aspect-[16/10] overflow-hidden rounded-[6px] bg-[#132218] sm:aspect-[4/3]"
+              >
+                <Image
+                  src={p.image}
+                  alt={p.name}
+                  fill
+                  sizes="(min-width: 640px) 400px, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </Link>
+              <div className="flex min-w-0 flex-col">
+                <p className={`${dialogLabel} text-[#163822]`}>{p.tagline}</p>
+                <h4 className="ba-poster-display mt-1.5 text-[20px] font-extrabold uppercase leading-[1.18] tracking-[0.01em] text-[#162b1d] sm:text-[23px]">
+                  <Link href={p.href} onClick={onClose} className="transition-colors hover:text-[#163822]">
+                    {p.name}
+                  </Link>
+                </h4>
+                <p className="mt-1.5 flex items-center gap-1.5 text-[14px] font-medium text-[#4b564f]">
+                  <PinIcon className="h-4 w-4 shrink-0 text-[#163822]" />
+                  {p.location}
+                </p>
+                <div className="mt-4">
+                  <Stats stats={p.stats} />
+                </div>
+                <div className="mt-4">
+                  <Tags items={p.activities} />
+                </div>
+                <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-auto sm:pt-6">
+                  {bookingUrl && (
+                    <a
+                      href={bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => onClose()}
+                      aria-label={`Book ${p.name}`}
+                      className="ba-cta-gravy inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-6 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1f4e30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:flex-initial"
+                    >
+                      <ModalBookingLabel href={bookingUrl} fallback="Book Now" variant="book-now" />
+                      <ActionSymbol href={bookingUrl} className="h-4 w-4 shrink-0" />
+                    </a>
+                  )}
+                  <Link
+                    href={p.href}
+                    onClick={onClose}
+                    className={`inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[5px] px-5 text-[13px] font-bold uppercase tracking-[0.09em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:flex-initial ${
+                      bookingUrl
+                        ? 'border border-[#163822]/35 bg-white text-[#163822] hover:border-[#163822] hover:bg-[#f4f7f5]'
+                        : 'bg-[#c9a227] text-[#132218] hover:bg-[#dcb83a]'
+                    }`}
+                  >
+                    <span>Explore Property</span>
+                    <ActionSymbol href={p.href} className="h-4 w-4 shrink-0" />
+                  </Link>
+                </div>
               </div>
-              <div className="mt-4">
-                <Tags items={p.activities} />
-              </div>
-              <div className="mt-6 sm:mt-auto sm:pt-6">
-                <Link href={p.href} onClick={onClose} className={`${dialogGold} w-full sm:w-auto`}>
-                  View Details
-                  <ArrowRight />
-                </Link>
-              </div>
-            </div>
-          </li>
-        ))}
+            </li>
+          )
+        })}
       </ul>
     </CollectionDialog>
   )
@@ -113,30 +169,54 @@ export type QuickViewEntry = {
   slug: string
 }
 
-/** The property quick view in the collection design. Same content as before. */
+/** The property quick view dialog updated to BA Services v2 rounded modal styling with live Book Now CTA. */
 export function QuickViewDialog({ place, onClose }: { place: QuickViewEntry; onClose: () => void }) {
+  const parkHref = `/${place.slug.replace(/^\//, '')}`
+  const bookingUrl = resolvePropertyBookingUrl(parkHref)
+
   return (
     <CollectionDialog onClose={onClose} label={place.tagline} title={place.name} width="max-w-4xl">
-      <div className="grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="relative aspect-[16/10] bg-lake-tint sm:aspect-auto sm:min-h-[420px]">
+      <div className="grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+        <div className="relative aspect-[16/10] bg-[#132218] sm:aspect-auto sm:min-h-[420px]">
           <Image src={place.image} alt={place.name} fill sizes="(min-width: 640px) 448px, 100vw" className="object-cover" />
         </div>
-        <div className="flex flex-col px-5 py-6 sm:px-9 sm:py-8">
-          <p className="flex items-center gap-1.5 text-[14px] text-lake-mute">
-            <PinIcon className="h-4 w-4 shrink-0 text-lake-moss" />
+        <div className="flex flex-col px-5 py-6 sm:px-8 sm:py-7">
+          <p className="flex items-center gap-1.5 text-[13.5px] font-semibold uppercase tracking-[0.08em] text-[#163822]">
+            <PinIcon className="h-4 w-4 shrink-0 text-[#163822]" />
             {place.location}
           </p>
-          <p className="mt-3 text-[16px] leading-relaxed text-lake-ink">{place.description}</p>
+          <p className="mt-3 text-[15.5px] leading-[1.65] text-[#2c332e]">{place.description}</p>
           <div className="mt-5">
             <Tags items={place.features} />
           </div>
           <div className="mt-5">
             <Stats stats={place.stats} />
           </div>
-          <div className="mt-6 sm:mt-auto sm:pt-6">
-            <Link href={`/${place.slug}`} onClick={onClose} className={`${dialogGold} w-full`}>
-              Go to Property
-              <ArrowRight />
+          <div className="mt-6 flex flex-col gap-3 sm:mt-auto sm:flex-row sm:items-center sm:pt-6">
+            {bookingUrl && (
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => onClose()}
+                aria-label={`Book ${place.name}`}
+                className="ba-cta-gravy inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[5px] bg-[#163822] px-6 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#1f4e30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+              >
+                <ModalBookingLabel href={bookingUrl} fallback="Book Now" variant="book-now" />
+                <ActionSymbol href={bookingUrl} className="h-4 w-4 shrink-0" />
+              </a>
+            )}
+            <Link
+              href={parkHref}
+              onClick={onClose}
+              className={`inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-[5px] px-5 text-[13px] font-bold uppercase tracking-[0.09em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] ${
+                bookingUrl
+                  ? 'border border-[#163822]/35 bg-white text-[#163822] hover:border-[#163822] hover:bg-[#f4f7f5]'
+                  : 'bg-[#c9a227] text-[#132218] hover:bg-[#dcb83a]'
+              }`}
+            >
+              <span>Explore Property</span>
+              <ActionSymbol href={parkHref} className="h-4 w-4 shrink-0" />
             </Link>
           </div>
         </div>

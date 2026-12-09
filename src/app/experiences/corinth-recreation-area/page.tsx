@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 // Matches the Corinth Recreation Area entry in src/components/PropertyMap.tsx
 // — the only place this property's coordinates are published. Never invent a pair.
 const COORDS = { lat: 34.15, lng: -87.15 }
-const BOOK = { label: 'Book on Recreation.gov', url: 'https://www.recreation.gov/camping/campgrounds/232423', kind: 'booking' as const }
+const BOOK = { label: 'Book Now', url: 'https://www.recreation.gov/camping/campgrounds/232423', kind: 'booking' as const }
 
 const stats = [
   { key: 'full-hookup', value: '52', label: 'Full-Hookup Sites' },
@@ -61,7 +61,7 @@ const campingLoops = [
 const dayUseFeatures = [
   { key: 'swimming', title: 'Swimming Beach', body: 'Designated swimming area with dressing rooms and warm showers. Swim at your own risk — no lifeguard on duty.' },
   { key: 'boat-ramp', title: 'Double-Lane Boat Ramp', body: 'Launch watercraft on Lewis Smith Lake. Excellent fishing for Kentucky Spotted Bass and Hybrid Striped Bass.' },
-  { key: 'pavilion', title: 'Group Pavilion', body: 'Reservable 100-person pavilion perfect for reunions, weddings, and group events. Reserve through Recreation.gov.' },
+  { key: 'pavilion', title: 'Group Pavilion', body: 'Reservable 100-person pavilion perfect for reunions, weddings, and group events. Reserve online.' },
   { key: 'picnic', title: 'Picnic Sites', body: '29 first-come, first-served picnic sites in a shaded lakeside setting.' },
   { key: 'bobwhite', title: 'Bobwhite Trail', body: '1.3-mile hiking trail through the forest. Interpretive programs hosted during the summer.' },
   { key: 'bathhouses', title: 'Bathhouses', body: 'Four bathhouses with warm showers serve the camping areas. Day-use visitors have access to dressing rooms.' },
@@ -141,7 +141,7 @@ export default function CorinthPage() {
           subline="A modern, state-of-the-art campground on the shores of Lewis Smith Lake with full-hookup sites, a swimming beach, and the scenic Bobwhite Trail."
           booking={{
             title: 'Corinth Recreation Area',
-            text: 'Camping is first come, first serve — no reservations required. The pavilion can be reserved through Recreation.gov.',
+            text: 'Check live campsite availability and reserve your site or group pavilion online.',
             cta: BOOK,
           }}
         />
@@ -195,7 +195,7 @@ export default function CorinthPage() {
                 },
                 {
                   key: 'reservations',
-                  body: 'Camping is by reservation only through Recreation.gov. Check-in begins at 2:00 p.m., and check-out is no later than 12:00 p.m.',
+                  body: 'Camping is by advance online reservation only. Check-in begins at 2:00 p.m., and check-out is no later than 12:00 p.m.',
                 },
               ]}
             />

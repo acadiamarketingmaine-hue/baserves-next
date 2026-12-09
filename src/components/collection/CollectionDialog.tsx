@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, type ReactNode } from 'react'
 import { lakeSans, lakeSerif } from '@/components/property/lakeside/fonts'
+import { OPEN_UNIFIED_BOOKING_EVENT } from '@/lib/unified-booking'
 
 /**
- * The collection design's dialog shell (v2 only). One family for every
- * dialog on baserves.com: square panel, ink header band with a small gold
- * caps label and a serif title, a square close control, and a body that
- * scrolls under a fixed header. On phones it opens as a full-height sheet.
- * Sits above the floating widgets (they are z 9988 to 9990).
+ * BA Services v2 dialog shell: rounded architectural panel, deep forest-topo
+ * header band with gold 3px crest accent and bold Lexend display title,
+ * 5px-rounded controls, and a body that scrolls cleanly under the header.
+ * Auto-closes cleanly if the live UnifiedBookingModal is launched from inside.
  */
 export const dialogGold =
-  'inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#c9a227] px-6 text-[13px] font-bold uppercase tracking-[0.1em] text-lake-ink transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-ink'
+  'inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-6 text-[13px] font-bold uppercase tracking-[0.1em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
 
 export const dialogLabel = 'text-[11px] font-semibold uppercase tracking-[0.18em]'
 
@@ -62,9 +62,16 @@ export default function CollectionDialog({ onClose, label, title, subtitle, mark
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onCloseRef.current()
     }
+    const onOpenBooking = () => {
+      onCloseRef.current()
+    }
     document.addEventListener('keydown', onKey)
+    window.addEventListener(OPEN_UNIFIED_BOOKING_EVENT, onOpenBooking)
+    window.addEventListener('ba:unified-booking-opened', onOpenBooking)
     return () => {
       document.removeEventListener('keydown', onKey)
+      window.removeEventListener(OPEN_UNIFIED_BOOKING_EVENT, onOpenBooking)
+      window.removeEventListener('ba:unified-booking-opened', onOpenBooking)
       root.style.overflow = prevOverflow
       opener?.focus?.({ preventScroll: true })
     }
@@ -72,20 +79,20 @@ export default function CollectionDialog({ onClose, label, title, subtitle, mark
 
   return (
     <div className={`${lakeSerif.variable} ${lakeSans.variable} fixed inset-0 z-[10000] flex items-stretch justify-center font-lake-sans sm:items-center sm:p-6`} onClick={onClose}>
-      <div className="absolute inset-0 bg-lake-ink/75 motion-safe:animate-[baDialogFade_200ms_ease-out]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[#0d1c13]/75 backdrop-blur-[2px] motion-safe:animate-[baDialogFade_200ms_ease-out]" aria-hidden="true" />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={typeof title === 'string' ? title : undefined}
-        className={`relative flex h-[100dvh] w-full flex-col bg-white shadow-[0_24px_60px_rgba(0,0,0,0.35)] motion-safe:animate-[baDialogRise_240ms_ease-out] sm:h-auto sm:max-h-[88vh] ${width}`}
+        className={`relative flex h-[100dvh] w-full flex-col overflow-hidden border border-[#163822]/20 bg-white shadow-[0_28px_72px_rgba(8,22,13,0.42)] motion-safe:animate-[baDialogRise_240ms_ease-out] sm:h-auto sm:max-h-[88vh] sm:rounded-[10px] ${width}`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-center gap-4 border-b-[3px] border-[#c9a227] bg-lake-ink py-4 pl-5 pr-3 text-white sm:gap-6 sm:py-6 sm:pl-10 sm:pr-5">
+        <div className="ba-dark-topo flex shrink-0 items-center gap-4 border-b-[3px] border-[#c9a227] bg-[#163822] py-4 pl-5 pr-4 text-white sm:gap-6 sm:py-5 sm:pl-8 sm:pr-6">
           {mark && <div className="relative hidden h-14 w-14 shrink-0 sm:block">{mark}</div>}
           <div className="min-w-0 flex-1">
-            {label && <p className={`${dialogLabel} mb-1.5 text-[#e2c25a]`}>{label}</p>}
-            <h3 className="font-lake-serif text-[26px] font-light leading-tight tracking-[-0.015em] text-white sm:text-[34px]">{title}</h3>
-            {subtitle && <p className="mt-1 text-[14px] leading-snug text-white/80 sm:text-[15px]">{subtitle}</p>}
+            {label && <p className={`${dialogLabel} mb-1 text-[#e2c25a]`}>{label}</p>}
+            <h3 className="ba-poster-display text-[22px] font-extrabold uppercase leading-[1.15] tracking-[0.01em] text-white sm:text-[28px]">{title}</h3>
+            {subtitle && <p className="mt-1 text-[14px] leading-snug text-white/85 sm:text-[15px]">{subtitle}</p>}
           </div>
           {aside}
           <button
@@ -93,10 +100,10 @@ export default function CollectionDialog({ onClose, label, title, subtitle, mark
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center self-start border border-white/25 text-white transition-colors hover:border-white hover:bg-white hover:text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:self-center"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center self-start rounded-[5px] border border-white/25 bg-white/10 text-white transition-colors hover:border-white/60 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:self-center"
           >
             <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="square" strokeWidth={2} d="M6 6l12 12M18 6L6 18" />
+              <path strokeLinecap="round" strokeWidth={2} d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
         </div>

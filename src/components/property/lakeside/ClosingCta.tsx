@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Cta, Photo } from '@/content'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import TerrainDivider from '@/components/superfusion/TerrainDivider'
 import AvailabilityCheck from './AvailabilityCheck'
 import SectionBridge from './SectionBridge'
@@ -83,11 +83,11 @@ export default function ClosingCta({
         )}
         <div data-lk-closing-actions="" className="mt-8 flex flex-col items-stretch gap-3 md:flex-row md:items-center md:justify-center md:gap-4">
           <a href={primary.url} {...externalProps(primary.url)} data-lk-closing-primary="mobile" className={`${pillPrimary} md:hidden`}>
-            {primary.label}
+            <ModalBookingLabel href={primary.url} fallback={primary.label} variant="book-now" />
             <ActionSymbol href={primary.url} v2Only className="h-4 w-4 shrink-0" />
           </a>
           <a href={primary.url} {...externalProps(primary.url)} data-lk-closing-primary="desktop" className={`${pillLight} hidden md:inline-flex`}>
-            {primary.label}
+            <ModalBookingLabel href={primary.url} fallback={primary.label} variant="book-now" />
             <ActionSymbol href={primary.url} v2Only className="h-4 w-4 shrink-0" />
           </a>
           {phone && (

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Cta, Photo } from '@/content'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { externalProps, eyebrow as eyebrowClass, h3, textLink } from '@/components/property/lakeside'
 
 export interface LocationCardProps {
@@ -25,6 +25,7 @@ export interface LocationCardProps {
  * so it reads as the same system.
  */
 export default function LocationCard({ photo, title, meta, body, exploreHref, book, sizes }: LocationCardProps) {
+  const hasRealBooking = book.kind === 'booking' && Boolean(book.url) && book.url !== exploreHref
   return (
     <li data-ba-location-card="" className="lk-card flex flex-col">
       <Link
@@ -48,15 +49,18 @@ export default function LocationCard({ photo, title, meta, body, exploreHref, bo
           <div data-ba-location-reveal-inner="">
             {body && <p data-ba-location-body="" className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{body}</p>}
             <div data-ba-location-actions="" className="mt-4 flex flex-wrap items-center gap-3">
-              <a
-                href={book.url}
-                {...externalProps(book.url)}
-                data-ba-location-reserve=""
-                className="ba-cta-gravy inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-              >
-                <span>Reserve</span>
-                <ActionSymbol href={book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
-              </a>
+              {hasRealBooking && (
+                <a
+                  href={book.url}
+                  {...externalProps(book.url)}
+                  aria-label={`Book ${title}`}
+                  data-ba-location-reserve=""
+                  className="ba-cta-gravy inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  <ModalBookingLabel href={book.url} fallback="Reserve" variant="book" />
+                  <ActionSymbol href={book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
+                </a>
+              )}
               <Link href={exploreHref} data-ba-location-explore="" className={`ba-link-gravy ${textLink} min-h-[44px]`}>
                 <span className="ba-link-text">Explore</span>
                 <ActionSymbol href={exploreHref} v2Only className="h-4 w-4 shrink-0" />

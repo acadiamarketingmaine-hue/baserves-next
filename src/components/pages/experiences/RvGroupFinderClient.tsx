@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Cta } from '@/content'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { pillGhost, pillPrimary } from '@/components/property/lakeside'
 import {
   AMENITY_OPTIONS,
@@ -307,13 +308,19 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
       ) : (
         <ul className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {matches.map((park) => {
-            const isExternal = park.book.kind === 'booking' && /^https?:\/\//.test(park.book.url)
+            const hasRealBooking = park.book.kind === 'booking' && Boolean(park.book.url) && park.book.url !== park.href
+            const isExternal = hasRealBooking && /^https?:\/\//.test(park.book.url)
             return (
               <li
                 key={park.id}
+                data-ba-rv-card=""
                 className="flex h-full flex-col overflow-hidden rounded-2xl border border-lake-line bg-white transition-shadow hover:shadow-md"
               >
-                <Link href={park.href} className={`group relative block aspect-[16/10] w-full overflow-hidden bg-lake-paper ${focusRing}`}>
+                <Link
+                  href={park.href}
+                  data-ba-rv-media=""
+                  className={`group relative block aspect-[16/10] w-full overflow-hidden bg-lake-paper ${focusRing}`}
+                >
                   <Image
                     src={park.image}
                     alt={park.imageAlt}
@@ -326,11 +333,14 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
                   </span>
                 </Link>
 
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-lake-moss">
+                <div data-ba-rv-content="" className="relative flex flex-1 flex-col p-5">
+                  <span data-ba-v2-only="" data-ba-rv-badge="" aria-hidden="true">
+                    <ActionSymbol href={hasRealBooking ? park.book.url : park.href} className="h-4 w-4 shrink-0" />
+                  </span>
+                  <p data-ba-rv-meta="" className="text-xs font-semibold uppercase tracking-[0.12em] text-lake-moss">
                     {park.location}
                   </p>
-                  <h3 className="mt-1.5 font-lake-serif text-[21px] leading-snug text-lake-ink">
+                  <h3 data-ba-rv-title="" className="mt-1.5 font-lake-serif text-[21px] leading-snug text-lake-ink">
                     <Link
                       href={park.href}
                       className={`hover:text-lake-spruce transition-colors ${focusRing}`}
@@ -384,29 +394,36 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
                   </div>
 
                   {/* Card Actions */}
-                  <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-lake-line pt-4">
+                  <div data-ba-rv-actions="" className="mt-5 flex flex-wrap items-center gap-3 border-t border-lake-line pt-4">
                     {isExternal ? (
                       <a
                         href={park.book.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-lake-spruce px-4 text-center text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark ${focusRing}`}
+                        aria-label={`Book ${park.name}`}
+                        data-ba-rv-book=""
+                        className={`ba-cta-gravy inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-lake-spruce px-4 text-center text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark ${focusRing}`}
                       >
-                        {park.book.label}
+                        <ModalBookingLabel href={park.book.url} fallback={park.book.label} variant="book" />
+                        <ActionSymbol href={park.book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
                       </a>
-                    ) : (
+                    ) : hasRealBooking ? (
                       <Link
                         href={park.book.url}
-                        className={`inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-lake-spruce px-4 text-center text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark ${focusRing}`}
+                        data-ba-rv-book=""
+                        className={`ba-cta-gravy inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-lake-spruce px-4 text-center text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark ${focusRing}`}
                       >
-                        {park.book.label}
+                        <ModalBookingLabel href={park.book.url} fallback={park.book.label} variant="book" />
+                        <ActionSymbol href={park.book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
                       </Link>
-                    )}
+                    ) : null}
                     <Link
                       href={park.href}
-                      className={`inline-flex min-h-[44px] items-center justify-center rounded-full border border-lake-line bg-white px-4 text-[14px] font-medium text-lake-ink transition-colors hover:border-lake-spruce hover:text-lake-spruce ${focusRing}`}
+                      data-ba-rv-explore=""
+                      className={`ba-link-gravy inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-lake-line bg-white px-4 text-[14px] font-medium text-lake-ink transition-colors hover:border-lake-spruce hover:text-lake-spruce ${focusRing}`}
                     >
-                      Park Details
+                      <span className="ba-link-text">Explore</span>
+                      <ActionSymbol href={park.href} v2Only className="h-4 w-4 shrink-0" />
                     </Link>
                   </div>
                 </div>

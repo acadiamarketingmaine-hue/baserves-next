@@ -35,7 +35,7 @@ export const alleghenyNationalForest: PropertyContent = {
     'The Allegheny National Forest is in the northwest corner of Pennsylvania. It was established in 1923, covers more than half a million acres, and carries the Forest Service motto "Land of Many Uses."',
     'The Forest Service counts more than 200 miles of hiking trails, 53 miles of cross-country ski trails and 18 miles of interpretive trails, along with over a hundred miles of trails designated for off-highway vehicles.',
     'Several of the recreation areas below sit on the Allegheny Reservoir and Kinzua Bay, including Willow Bay, Dewdrop, Kiasutha and Red Bridge. Buckaloons is on the Allegheny River, and Hearts Content protects a stand of old white pine, hemlock and beech.',
-    'BA Services takes over the concession on January 1, 2027. The campgrounds and cabins that take reservations link to their Recreation.gov pages below. The others are first come, first served.',
+    'BA Services takes over the concession on January 1, 2027. The campgrounds and cabins that take reservations can be booked online below. The others are first come, first served.',
   ],
   features: [
     'Camping',
@@ -65,7 +65,7 @@ export const alleghenyNationalForest: PropertyContent = {
       kind: 'internal',
     },
     recreationGov: {
-      label: 'Find a site on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/search?q=Allegheny%20National%20Forest',
       kind: 'booking',
     },
@@ -90,7 +90,7 @@ export const alleghenyNationalForest: PropertyContent = {
     areas: {
       heading: 'Campgrounds and cabins you can reserve',
       intro:
-        'Reserve these sites on Recreation.gov. Some sites at Hearts Content and Tracy Ridge are first come, first served.',
+        'Check live dates and reserve these sites online. Some sites at Hearts Content and Tracy Ridge are first come, first served.',
       items: [
         {
           key: 'buckaloons',
@@ -228,7 +228,7 @@ export const alleghenyNationalForest: PropertyContent = {
           key: 'reservations',
           title: 'How do I reserve?',
           items: [
-            'Reservable campgrounds and cabins are booked on Recreation.gov, or by phone at 1-877-444-6777.',
+            'Reservable campgrounds and cabins can be booked online, or by phone at 1-877-444-6777.',
             'The boat-in and hike-in campgrounds, Kelly Pines and Minister Creek are first come, first served.',
             'The boat-in and hike-in campgrounds have vault toilets, no drinking water and no boat docks.',
           ],
@@ -247,7 +247,7 @@ export const alleghenyNationalForest: PropertyContent = {
     closingCta: {
       heading: 'Plan your trip',
       intro:
-        'Find a campsite or a cabin on Recreation.gov, or explore the campgrounds on this page.',
+        'Check live campsite and cabin availability online, or explore the campgrounds on this page.',
     },
   },
 }

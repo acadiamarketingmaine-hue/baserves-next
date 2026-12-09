@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Cta } from '@/content'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import Arrow from '@/components/property/lakeside/Arrow'
 import { externalProps, eyebrow as eyebrowClass, h3, textLink } from '@/components/property/lakeside'
 
@@ -135,7 +135,9 @@ export default function StatesDirectoryClient({ groups }: { groups: StateGroup[]
             )}
 
             <ul data-ba-state-grid="" className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-              {group.destinations.map((dest) => (
+              {group.destinations.map((dest) => {
+                const hasRealBooking = dest.book.kind === 'booking' && Boolean(dest.book.url) && dest.book.url !== dest.href
+                return (
                 <li key={dest.href} data-ba-state-card="" className="lk-card flex flex-col">
                   <Link
                     href={dest.href}
@@ -151,38 +153,50 @@ export default function StatesDirectoryClient({ groups }: { groups: StateGroup[]
                       className="object-cover"
                     />
                   </Link>
-                  <p data-ba-state-meta="" className={`${eyebrowClass} mt-5 text-lake-moss`}>{dest.meta}</p>
-                  <h3 data-ba-state-card-title="" className="mt-2 font-serif text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-lake-ink">
-                    <Link
-                      href={dest.href}
-                      className="hover:underline hover:decoration-lake-line hover:underline-offset-4"
-                    >
-                      {dest.name}
-                    </Link>
-                  </h3>
-                  <p data-ba-state-card-body="" className="mt-2.5 text-[15px] leading-[1.6] text-lake-mute">
-                    {dest.description}
-                  </p>
-                  <div data-ba-state-card-actions="" className="mt-4 flex flex-wrap items-center gap-3 pt-1">
-                    {dest.book.kind === 'booking' && (
-                      <a
-                        href={dest.book.url}
-                        {...externalProps(dest.book.url)}
-                        aria-label={`Reserve ${dest.name}`}
-                        data-ba-state-reserve=""
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                  <div data-ba-state-content="" className="flex flex-1 flex-col">
+                    <span data-ba-v2-only="" data-ba-state-badge="" aria-hidden="true">
+                      <ActionSymbol href={hasRealBooking ? dest.book.url : dest.href} className="h-4 w-4 shrink-0" />
+                    </span>
+                    <p data-ba-state-meta="" className={`${eyebrowClass} mt-5 text-lake-moss`}>{dest.meta}</p>
+                    <h3 data-ba-state-card-title="" className="mt-2 font-serif text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-lake-ink">
+                      <Link
+                        href={dest.href}
+                        className="hover:underline hover:decoration-lake-line hover:underline-offset-4"
                       >
-                        Reserve
-                        <ActionSymbol href={dest.book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
-                      </a>
-                    )}
-                    <Link href={dest.href} data-ba-state-explore="" className={`${textLink} min-h-[44px]`}>
-                      {dest.ctaLabel ?? `Explore ${dest.book.kind === 'booking' ? '' : 'this destination'}`.trim()}
-                      <Arrow className="h-4 w-4" />
-                    </Link>
+                        {dest.name}
+                      </Link>
+                    </h3>
+                    <div data-ba-state-reveal="">
+                      <div data-ba-state-reveal-inner="">
+                        <p data-ba-state-card-body="" className="mt-2.5 text-[15px] leading-[1.6] text-lake-mute">
+                          {dest.description}
+                        </p>
+                        <div data-ba-state-card-actions="" className="mt-4 flex flex-wrap items-center gap-3 pt-1">
+                          {hasRealBooking && (
+                            <a
+                              href={dest.book.url}
+                              {...externalProps(dest.book.url)}
+                              aria-label={`Book ${dest.name}`}
+                              data-ba-state-reserve=""
+                              className="ba-cta-gravy inline-flex min-h-[44px] items-center gap-2 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                            >
+                              <ModalBookingLabel href={dest.book.url} fallback="Reserve" variant="book" />
+                              <ActionSymbol href={dest.book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
+                            </a>
+                          )}
+                          <Link href={dest.href} data-ba-state-explore="" className={`ba-link-gravy ${textLink} min-h-[44px]`}>
+                            <span className="ba-link-text">
+                              {dest.ctaLabel ?? `Explore ${hasRealBooking ? '' : 'this destination'}`.trim()}
+                            </span>
+                            <ActionSymbol href={dest.href} v2Only className="h-4 w-4 shrink-0" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </li>
-              ))}
+                )
+              })}
             </ul>
           </div>
         ))}

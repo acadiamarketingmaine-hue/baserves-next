@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import type { Cta } from '@/content'
 import { useBaV2 } from '@/lib/ba-preview'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel, isLiveBookingModalHref } from '@/components/ActionSymbol'
 import { externalProps, telHref } from './styles'
 
 function isCorporatePhone(phone?: string): boolean {
@@ -288,7 +288,7 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true, v2Mo
           {...externalProps(href)}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-lake-spruce px-5 text-[15px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
         >
-          {cta.label}
+          <ModalBookingLabel href={href} fallback={cta.label} variant="book-now" />
           <ActionSymbol href={href} v2Only className="lk-nudge h-4 w-4 shrink-0" />
         </a>
       </div>
@@ -312,7 +312,9 @@ export default function StickyBooking({ name, cta, phone, mobileBar = true, v2Mo
             {...externalProps(href)}
             className="inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-lake-spruce px-4 text-[15px] font-semibold text-lake-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
           >
-            <span className="min-w-0 truncate">{isV2 ? cta.label : 'Book Your Stay'}</span>
+            <span className="min-w-0 truncate">
+              {isV2 ? (isLiveBookingModalHref(href) ? 'Book Now' : cta.label) : 'Book Your Stay'}
+            </span>
             <ActionSymbol href={href} v2Only className="h-4 w-4 shrink-0" />
           </a>
           {effectivePhone && (

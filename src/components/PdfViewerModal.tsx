@@ -126,16 +126,19 @@ export default function PdfViewerModal() {
       aria-modal="true"
       aria-label={activePdf.title}
       data-pdf-modal="open"
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[10010] flex items-center justify-center bg-[#0d1c13]/78 p-3 backdrop-blur-[2px] sm:p-6"
       onClick={() => setActivePdf(null)}
     >
       <div
-        className="relative flex h-[85vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl"
+        className="relative flex h-[86vh] w-full max-w-5xl flex-col overflow-hidden rounded-[10px] border border-[#163822]/25 bg-white shadow-[0_28px_72px_rgba(8,22,13,0.42)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-gray-50 px-4 py-3 sm:px-5">
+        <div className="ba-dark-topo flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-[#c9a227] bg-[#163822] px-4 py-3.5 text-white sm:px-6">
           <div className="min-w-0 flex-1 pr-2">
-            <h2 className="truncate text-sm font-semibold text-gray-900 sm:text-base">
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#e2c25a]">
+              Park Resource PDF
+            </p>
+            <h2 className="ba-poster-display truncate text-[16px] font-extrabold uppercase leading-tight text-white sm:text-[20px]">
               {activePdf.title}
             </h2>
           </div>
@@ -144,7 +147,7 @@ export default function PdfViewerModal() {
               href={activePdf.url}
               download={activePdf.filename}
               data-pdf-direct="true"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1a472a] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#13351f] sm:text-sm"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] bg-[#c9a227] px-4 py-2 text-[12px] font-bold uppercase tracking-[0.09em] text-[#132218] transition-colors hover:bg-[#dcb83a]"
             >
               <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -156,7 +159,7 @@ export default function PdfViewerModal() {
               target="_blank"
               rel="noopener noreferrer"
               data-pdf-direct="true"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-gray-800 transition-colors hover:bg-gray-100 sm:text-sm"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[5px] border border-white/25 bg-white/10 px-3.5 py-2 text-[12px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:border-white/50 hover:bg-white/20"
             >
               Open in New Tab
             </a>
@@ -164,7 +167,7 @@ export default function PdfViewerModal() {
               type="button"
               onClick={() => setActivePdf(null)}
               aria-label="Close PDF viewer"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-950"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[5px] border border-white/25 bg-white/10 text-white transition-colors hover:border-white/50 hover:bg-white/20"
             >
               <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

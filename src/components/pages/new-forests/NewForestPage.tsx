@@ -93,7 +93,7 @@ function Block({ id, section, items }: { id: string; section: Section; items: Bl
           showBridge={false}
           items={cards.map((c) => ({
             ...c,
-            linkLabel: c.href?.includes('recreation.gov') ? 'Reserve on Recreation.gov' : undefined,
+            linkLabel: c.href?.includes('recreation.gov') ? 'Book' : undefined,
           }))}
         />
       )}
@@ -102,7 +102,7 @@ function Block({ id, section, items }: { id: string; section: Section; items: Bl
           showBridge={false}
           rows={rows.map((r) => ({
             ...r,
-            linkLabel: r.href?.includes('recreation.gov') ? 'Reserve on Recreation.gov' : undefined,
+            linkLabel: r.href?.includes('recreation.gov') ? 'Book' : undefined,
           }))}
         />
       )}

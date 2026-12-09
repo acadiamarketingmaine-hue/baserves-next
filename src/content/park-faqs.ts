@@ -9,7 +9,7 @@ export const PARK_FAQS: Record<string, ParkFaqItem[]> = {
     {
       question: 'Which recreation areas in Hoosier National Forest can I reserve?',
       answer:
-        'BA Services manages three developed recreation areas in Hoosier National Forest: Hardin Ridge on Monroe Lake, Indian-Celina Lakes in Perry County, and Tipsaw Lake Recreation Area. Each offers online campsite reservations through Recreation.gov.',
+        'BA Services manages three developed recreation areas in Hoosier National Forest: Hardin Ridge on Monroe Lake, Indian-Celina Lakes in Perry County, and Tipsaw Lake Recreation Area. Each offers online campsite reservations right from this site.',
     },
     {
       question: 'When is Hoosier National Forest open for camping and day use?',

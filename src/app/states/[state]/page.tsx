@@ -10,6 +10,7 @@ import { ORIGIN } from '@/lib/schema'
 import { getPropertyContent, type Cta } from '@/content'
 import { STATE_EXTRA_CAMPGROUNDS, STATE_HUBS, stateHubBySlug } from '@/content/state-directory'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import Arrow from '@/components/property/lakeside/Arrow'
 import {
   Breadcrumb,
@@ -212,10 +213,13 @@ export default async function StateHubPage({ params }: { params: { state: string
               } in ${group.name}, each with its own campsites, cabins, and amenities.`}
             />
             <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
-              {cards.map((card) => (
-                <li key={card.href} className="lk-card flex flex-col">
+              {cards.map((card) => {
+                const hasRealBooking = card.book.kind === 'booking' && Boolean(card.book.url) && card.book.url !== card.href
+                return (
+                <li key={card.href} data-ba-state-card="" className="lk-card flex flex-col">
                   <Link
                     href={card.href}
+                    data-ba-state-media=""
                     className="lk-zoom relative block aspect-[3/2] overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
                   >
                     <Image
@@ -227,47 +231,59 @@ export default async function StateHubPage({ params }: { params: { state: string
                       className="object-cover"
                     />
                   </Link>
-                  <p className={`${eyebrowClass} mt-5 text-lake-moss`}>{card.meta}</p>
-                  <h3 className={`${h3} mt-2 text-[24px] text-lake-ink md:text-[26px]`}>
-                    <Link
-                      href={card.href}
-                      className="hover:underline hover:decoration-lake-line hover:underline-offset-4"
-                    >
-                      {card.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-[1.6] text-lake-mute">{card.description}</p>
-                  {card.season && (
-                    <p className="mt-3 text-[14px] leading-[1.5] text-lake-mute">
-                      <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-lake-moss">
-                        Season
-                      </span>{' '}
-                      {card.season}
-                    </p>
-                  )}
-                  <div className="mt-4 flex flex-wrap items-center gap-3 pt-1">
-                    {card.book.kind === 'booking' && (
-                      <a
-                        href={card.book.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Reserve ${card.name}`}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                  <div data-ba-state-content="" className="flex flex-1 flex-col">
+                    <span data-ba-v2-only="" data-ba-state-badge="" aria-hidden="true">
+                      <ActionSymbol href={hasRealBooking ? card.book.url : card.href} className="h-4 w-4 shrink-0" />
+                    </span>
+                    <p data-ba-state-meta="" className={`${eyebrowClass} mt-5 text-lake-moss`}>{card.meta}</p>
+                    <h3 data-ba-state-card-title="" className={`${h3} mt-2 text-[24px] text-lake-ink md:text-[26px]`}>
+                      <Link
+                        href={card.href}
+                        className="hover:underline hover:decoration-lake-line hover:underline-offset-4"
                       >
-                        Reserve
-                        <Arrow className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                    <Link
-                      href={card.href}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                    >
-                      Explore park
-                      <Arrow className="h-4 w-4" />
-                    </Link>
+                        {card.name}
+                      </Link>
+                    </h3>
+                    <div data-ba-state-reveal="">
+                      <div data-ba-state-reveal-inner="">
+                        <p data-ba-state-card-body="" className="mt-2.5 text-[15px] leading-[1.6] text-lake-mute">{card.description}</p>
+                        {card.season && (
+                          <p className="mt-2 text-[13.5px] leading-[1.45] text-lake-mute">
+                            <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-lake-moss">
+                              Season
+                            </span>{' '}
+                            {card.season}
+                          </p>
+                        )}
+                        <div data-ba-state-card-actions="" className="mt-4 flex flex-wrap items-center gap-3 pt-1">
+                          {hasRealBooking && (
+                            <a
+                              href={card.book.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Book ${card.name}`}
+                              data-ba-state-reserve=""
+                              className="ba-cta-gravy inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                            >
+                              <ModalBookingLabel href={card.book.url} fallback="Reserve" variant="book" />
+                              <ActionSymbol href={card.book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
+                            </a>
+                          )}
+                          <Link
+                            href={card.href}
+                            data-ba-state-explore=""
+                            className="ba-link-gravy inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                          >
+                            <span className="ba-link-text">Explore park</span>
+                            <ActionSymbol href={card.href} v2Only className="h-4 w-4 shrink-0" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </li>
-              ))}
+                )
+              })}
             </ul>
 
             {/* Campgrounds that sit under their forest's page, listed as text */}

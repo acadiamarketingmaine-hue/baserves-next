@@ -135,6 +135,8 @@ export interface BookingModalLaunchDetail {
   parkId?: UnifiedParkId
   /** Numeric Recreation.gov campground facility ID (e.g. "231990" Clear Creek). */
   recFacilityId?: string
+  /** ReserveAmerica facility ID (e.g. "252711" Burlingame State Park). */
+  raFacilityId?: string
   category?: string
   itemId?: string
   unitSlug?: string
@@ -413,11 +415,23 @@ export function parseBookingTargetUrl(url: URL): BookingModalLaunchDetail | null
     }
   }
 
-  // 3. recreation.gov/camping/campgrounds/<facilityId>...
+  // 3. recreation.gov/camping/campgrounds/<facilityId>... or /search?entity_id=... / ?q=Allegheny|Ozark
   if (/(^|\.)recreation\.gov$/i.test(host)) {
     const cgMatch = path.match(/^\/camping\/campgrounds\/(\d{4,12})(?:\/.*)?$/i)
-    if (cgMatch) {
-      const recFacilityId = cgMatch[1]
+    let recFacilityId: string | null = cgMatch ? cgMatch[1] : null
+
+    if (!recFacilityId && /^\/search\/?$/i.test(path)) {
+      const entityId = (url.searchParams.get('entity_id') || '').trim()
+      if (/^\d{4,12}$/.test(entityId)) {
+        recFacilityId = entityId
+      } else {
+        const q = (url.searchParams.get('q') || '').toLowerCase()
+        if (q.includes('allegheny')) recFacilityId = '232003'
+        else if (q.includes('ozark') || q.includes('white rock')) recFacilityId = '255177'
+      }
+    }
+
+    if (recFacilityId) {
       const rawIn =
         url.searchParams.get('checkIn') ||
         url.searchParams.get('checkin') ||
@@ -441,6 +455,32 @@ export function parseBookingTargetUrl(url: URL): BookingModalLaunchDetail | null
         checkIn,
         checkOut,
         guests,
+        sourceUrl: url.toString(),
+      }
+    }
+  }
+
+  // 4. reserveamerica.com (Burlingame State Park RI / 252711)
+  if (/(^|\.)reserveamerica\.com$/i.test(host)) {
+    const isBurlingame =
+      /\/burlingame-state-park\/RI\/252711/i.test(path) ||
+      (url.searchParams.get('contractCode')?.toUpperCase() === 'RI' &&
+        /^(252711|254200)$/.test(url.searchParams.get('parkId') || ''))
+    if (isBurlingame) {
+      const rawIn = url.searchParams.get('arrivalDate') || url.searchParams.get('arv')
+      const rawLen = Number(url.searchParams.get('lengthOfStay') || url.searchParams.get('lsy') || '')
+      const checkIn = parseRecGovDateParam(rawIn)
+      let checkOut: string | undefined
+      if (checkIn && Number.isFinite(rawLen) && rawLen > 0 && rawLen <= 14) {
+        const ms = Date.parse(`${checkIn}T12:00:00Z`)
+        if (Number.isFinite(ms)) {
+          checkOut = new Date(ms + rawLen * 86_400_000).toISOString().slice(0, 10)
+        }
+      }
+      return {
+        raFacilityId: '252711',
+        checkIn,
+        checkOut,
         sourceUrl: url.toString(),
       }
     }

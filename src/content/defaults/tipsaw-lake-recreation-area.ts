@@ -78,17 +78,17 @@ export const tipsawLakeRecreationArea: PropertyContent = {
       kind: 'internal',
     },
     hero: {
-      label: 'Reserve on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/232114',
       kind: 'booking',
     },
     sidebar: {
-      label: 'Reserve on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/232114',
       kind: 'booking',
     },
     footer: {
-      label: 'Reserve on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/232114',
       kind: 'booking',
     },

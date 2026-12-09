@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ExternalLinkIcon } from '@/components/ActionSymbol'
+import CalendarDateField from '@/components/ui/CalendarDateField'
+import { BURLINGAME_FACILITY } from '@/lib/reserve-america'
 import {
   RECGOV_CAMPGROUNDS,
   RECGOV_CAMPGROUND_ORDER,
@@ -138,6 +140,7 @@ export interface RecreationGovModalViewProps {
   onClose: () => void
   onSwitchToDirectPark: (parkId: UnifiedParkId, category?: string) => void
   onSwitchToRecFacility: (facilityId: string) => void
+  onSwitchToRaFacility?: (facilityId: string) => void
 }
 
 export default function RecreationGovModalView({
@@ -149,6 +152,7 @@ export default function RecreationGovModalView({
   onClose,
   onSwitchToDirectPark,
   onSwitchToRecFacility,
+  onSwitchToRaFacility,
 }: RecreationGovModalViewProps) {
   const knownMeta = RECGOV_CAMPGROUNDS[facilityId]
   const defaultDates = useMemo(() => getDefaultRecGovDates(), [])
@@ -720,6 +724,26 @@ export default function RecreationGovModalView({
               )
             })}
 
+            {onSwitchToRaFacility && (
+              <>
+                <div className="my-2 border-t border-[#e5e7eb]" />
+                <p className="px-3 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                  Rhode Island State Parks (ReserveAmerica)
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setParkMenuOpen(false)
+                    onSwitchToRaFacility(BURLINGAME_FACILITY.id)
+                  }}
+                  className="flex w-full flex-col rounded-[8px] px-3 py-2 text-left text-[#1c2520] transition-colors hover:bg-[#f5f6f5]"
+                >
+                  <span className="text-[13.5px] font-semibold leading-snug">{BURLINGAME_FACILITY.name}</span>
+                  <span className="text-[11.5px] text-[#6b7280]">{BURLINGAME_FACILITY.location}</span>
+                </button>
+              </>
+            )}
+
             <div className="my-2 border-t border-[#e5e7eb]" />
             <p className="px-3 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
               Direct BA Services Booking
@@ -1099,41 +1123,46 @@ export default function RecreationGovModalView({
                     )}
                   </div>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <label className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
-                      <span>Check-In</span>
-                      <input
-                        type="date"
-                        data-recgov-checkin=""
+                    <div className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
+                      <label htmlFor="recgov-checkin-btn" className="cursor-pointer">
+                        Check-In
+                      </label>
+                      <CalendarDateField
+                        id="recgov-checkin-btn"
+                        dataAttr="data-recgov-checkin"
+                        ariaLabel="Check-In date"
                         min="2027-01-01"
                         value={checkIn}
-                        onChange={(e) => {
-                          const v = e.target.value
+                        rangeStart={checkIn}
+                        rangeEnd={datesValid ? checkOut : undefined}
+                        onChange={(v) => {
                           if (!v) return
                           setCheckIn(v)
                           if (checkOut <= v) {
                             setCheckOut(addDaysIso(v, 3))
                           }
                         }}
-                        className="h-11 rounded-[8px] border border-[#d1d5db] bg-white px-3 text-[16px] font-medium text-[#1c2520] focus:border-[#163822] focus:outline-none md:text-[15px]"
                       />
-                    </label>
-                    <label className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
-                      <span>Check-Out</span>
-                      <input
-                        type="date"
-                        data-recgov-checkout=""
+                    </div>
+                    <div className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
+                      <label htmlFor="recgov-checkout-btn" className="cursor-pointer">
+                        Check-Out
+                      </label>
+                      <CalendarDateField
+                        id="recgov-checkout-btn"
+                        dataAttr="data-recgov-checkout"
+                        ariaLabel="Check-Out date"
                         min={addDaysIso(checkIn, 1)}
                         value={checkOut}
-                        onChange={(e) => {
-                          if (e.target.value) setCheckOut(e.target.value)
+                        rangeStart={checkIn}
+                        rangeEnd={datesValid ? checkOut : undefined}
+                        isRangeEnd
+                        invalid={!datesValid}
+                        onChange={(v) => {
+                          if (v) setCheckOut(v)
                         }}
-                        className={`h-11 rounded-[8px] border bg-white px-3 text-[16px] font-medium text-[#1c2520] focus:outline-none md:text-[15px] ${
-                          datesValid
-                            ? 'border-[#d1d5db] focus:border-[#163822]'
-                            : 'border-[#b91c1c] focus:border-[#b91c1c]'
-                        }`}
                       />
-                    </label>
+                    </div>
                   </div>
                 </div>
 

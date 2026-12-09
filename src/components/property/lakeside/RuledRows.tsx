@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { Photo } from '@/content'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import SectionBridge from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass } from './styles'
 
@@ -55,7 +55,7 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3', showBr
             {row.badge && <p data-lk-ruled-badge="" className={`${eyebrowClass} mt-3 text-lake-ember`}>{row.badge}</p>}
             {row.href && row.linkLabel && (
               <span data-lk-ruled-link="" className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-lake-ink group-hover:underline group-hover:underline-offset-4">
-                {row.linkLabel}
+                <ModalBookingLabel href={row.href} fallback={row.linkLabel} variant="book" />
                 <ActionSymbol href={row.href} v2Only className="lk-nudge h-4 w-4 shrink-0" />
               </span>
             )}

@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 // the only place this property's coordinates are published. Never invent a pair.
 const COORDS = { lat: 41.38, lng: -71.72 }
 const PHONE = '(401) 322-7337'
-const RESERVE = { label: 'Reserve Burlingame', url: 'https://www.reserveamerica.com/explore/burlingame-state-park/RI/252711/overview', kind: 'booking' as const }
+const RESERVE = { label: 'Book Now', url: 'https://www.reserveamerica.com/explore/burlingame-state-park/RI/252711/overview', kind: 'booking' as const }
 
 const stats = [
   { key: 'campsites', value: '755', label: 'Campsites' },

@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import type { Photo } from '@/content'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel, isLiveBookingModalHref } from '@/components/ActionSymbol'
+import { resolvePropertyBookingUrl } from '@/lib/property-booking-links'
 import SectionBridge from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass, h3 } from './styles'
 
@@ -38,41 +39,129 @@ const sizes = {
   4: '(min-width: 1440px) 294px, (min-width: 1024px) 22vw, (min-width: 768px) 45vw, 100vw',
 }
 
-/** A row of photo cards: photo, serif title, one sentence, "Learn more". */
+/** A row of photo or text cards; photo cards wear the global v2 kinetic hover-reveal interaction UI. */
 export default function CardRow({ items, columns = 3, shape = 'tall', showBridge = true }: CardRowProps) {
   return (
     <ul data-lk-card-row="" data-lk-card-cols={String(columns)} className={`grid gap-x-6 gap-y-12 ${cols[columns]}`}>
-      {items.map((item) => (
-        <li key={item.key} data-reveal="card" data-lk-card-item={item.photo ? 'photo' : 'text'} className="lk-card flex flex-col">
-          {item.photo && (
-            <div
-              data-reveal="wipe"
-              data-lk-card-media=""
-              className={`lk-zoom relative overflow-hidden rounded-md ${shape === 'tall' ? 'aspect-[350/240] md:aspect-[4/5]' : 'aspect-[3/2]'}`}
-            >
-              <Image src={item.photo.src} alt={item.photo.alt} fill loading="eager" sizes={sizes[columns]} className="object-cover" />
+      {items.map((item) => {
+        const directModal = item.href ? isLiveBookingModalHref(item.href) : false
+        const mappedBookUrl = item.href && !directModal ? resolvePropertyBookingUrl(item.href) : null
+        const badgeHref = mappedBookUrl ?? item.href
+
+        if (!item.photo) {
+          return (
+            <li key={item.key} data-reveal="card" data-lk-card-item="text" className="lk-card flex flex-col">
+              {item.meta && <p data-lk-card-meta="" className={`${eyebrowClass} mt-6 text-lake-moss`}>{item.meta}</p>}
+              {item.title && (
+                <h3 data-lk-card-title="" className={`${h3} ${item.meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>{item.title}</h3>
+              )}
+              {item.body && <p data-lk-card-body="" className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{item.body}</p>}
+              {showBridge && item.title && typeof item.body === 'string' && item.body.length >= 180 ? <SectionBridge heading={item.title} /> : null}
+              {item.href && (
+                <a
+                  href={item.href}
+                  {...externalProps(item.href)}
+                  data-lk-card-link=""
+                  className="mt-3 inline-flex min-h-[44px] w-fit items-center gap-1.5 text-[15px] font-medium text-lake-ink hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  <ModalBookingLabel href={item.href} fallback={item.linkLabel ?? 'Learn more'} variant="book" />
+                  {item.title && <span className="sr-only">: {item.title}</span>}
+                  <ActionSymbol href={item.href} v2Only className="lk-nudge h-4 w-4 shrink-0" />
+                </a>
+              )}
+            </li>
+          )
+        }
+
+        const mediaCls = `lk-zoom relative block overflow-hidden rounded-md ${
+          shape === 'tall' ? 'aspect-[350/240] md:aspect-[4/5]' : 'aspect-[3/2]'
+        }`
+
+        return (
+          <li key={item.key} data-reveal="card" data-lk-card-item="photo" className="lk-card flex flex-col">
+            {item.href && !directModal ? (
+              <a
+                href={item.href}
+                {...externalProps(item.href)}
+                data-reveal="wipe"
+                data-lk-card-media=""
+                tabIndex={-1}
+                aria-hidden="true"
+                className={mediaCls}
+              >
+                <Image src={item.photo.src} alt={item.photo.alt} fill loading="eager" sizes={sizes[columns]} className="object-cover" />
+              </a>
+            ) : (
+              <div data-reveal="wipe" data-lk-card-media="" className={mediaCls}>
+                <Image src={item.photo.src} alt={item.photo.alt} fill loading="eager" sizes={sizes[columns]} className="object-cover" />
+              </div>
+            )}
+
+            <div data-lk-card-content="" className="flex flex-1 flex-col">
+              {badgeHref && (
+                <span data-ba-v2-only="" data-lk-card-badge="" aria-hidden="true">
+                  <ActionSymbol href={badgeHref} className="h-4 w-4 shrink-0" />
+                </span>
+              )}
+              {item.meta && <p data-lk-card-meta="" className={`${eyebrowClass} mt-6 text-lake-moss`}>{item.meta}</p>}
+              {item.title && (
+                <h3 data-lk-card-title="" className={`${h3} ${item.meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>
+                  {item.href && !directModal ? (
+                    <a href={item.href} {...externalProps(item.href)} className="hover:underline hover:decoration-lake-line hover:underline-offset-4">
+                      {item.title}
+                    </a>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
+              )}
+
+              <div data-lk-card-reveal="">
+                <div data-lk-card-reveal-inner="">
+                  {item.body && <p data-lk-card-body="" className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{item.body}</p>}
+                  {showBridge && item.title && typeof item.body === 'string' && item.body.length >= 180 ? <SectionBridge heading={item.title} /> : null}
+                  {(item.href || mappedBookUrl) && (
+                    <div data-lk-card-actions="" className="mt-4 flex flex-wrap items-center gap-3">
+                      {mappedBookUrl && (
+                        <a
+                          href={mappedBookUrl}
+                          {...externalProps(mappedBookUrl)}
+                          aria-label={item.title ? `Book ${item.title}` : 'Book'}
+                          data-ba-v2-only=""
+                          data-lk-card-book=""
+                          className="ba-cta-gravy inline-flex min-h-[42px] items-center gap-1.5 rounded-[5px] bg-lake-spruce px-5 text-[13px] font-bold uppercase tracking-[0.1em] text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                        >
+                          <ModalBookingLabel href={mappedBookUrl} fallback="Book" variant="book" />
+                          <ActionSymbol href={mappedBookUrl} className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                      )}
+                      {item.href && (
+                        <a
+                          href={item.href}
+                          {...externalProps(item.href)}
+                          data-lk-card-link=""
+                          data-lk-card-book={directModal ? '' : undefined}
+                          className={
+                            directModal
+                              ? 'ba-cta-gravy inline-flex min-h-[44px] w-fit items-center gap-1.5 text-[15px] font-medium text-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce'
+                              : 'ba-link-gravy inline-flex min-h-[44px] w-fit items-center gap-1.5 text-[15px] font-medium text-lake-ink hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce'
+                          }
+                        >
+                          <span className={directModal ? undefined : 'ba-link-text'}>
+                            <ModalBookingLabel href={item.href} fallback={item.linkLabel ?? 'Learn more'} variant="book" />
+                          </span>
+                          {item.title && <span className="sr-only">: {item.title}</span>}
+                          <ActionSymbol href={item.href} v2Only className="lk-nudge h-4 w-4 shrink-0" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
-          )}
-          {item.meta && <p data-lk-card-meta="" className={`${eyebrowClass} mt-6 text-lake-moss`}>{item.meta}</p>}
-          {item.title && (
-            <h3 data-lk-card-title="" className={`${h3} ${item.meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>{item.title}</h3>
-          )}
-          {item.body && <p data-lk-card-body="" className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{item.body}</p>}
-          {showBridge && item.title && typeof item.body === 'string' && item.body.length >= 180 ? <SectionBridge heading={item.title} /> : null}
-          {item.href && (
-            <a
-              href={item.href}
-              {...externalProps(item.href)}
-              data-lk-card-link=""
-              className="mt-3 inline-flex min-h-[44px] w-fit items-center gap-1.5 text-[15px] font-medium text-lake-ink hover:underline hover:underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-            >
-              {item.linkLabel ?? 'Learn more'}
-              {item.title && <span className="sr-only">: {item.title}</span>}
-              <ActionSymbol href={item.href} v2Only className="lk-nudge h-4 w-4 shrink-0" />
-            </a>
-          )}
-        </li>
-      ))}
+          </li>
+        )
+      })}
     </ul>
   )
 }

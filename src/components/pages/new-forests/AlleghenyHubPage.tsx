@@ -43,7 +43,7 @@ export default function AlleghenyHubPage() {
     {
       key: 'campgrounds',
       title: 'Campgrounds and cabins',
-      body: 'Reserve these sites on Recreation.gov.',
+      body: 'Check live campsite dates and reserve online.',
       photo: photoOf('willow-bay', 'areas')!,
       cta: { label: 'See the campgrounds', url: '#campgrounds', kind: 'internal' },
     },
@@ -70,7 +70,7 @@ export default function AlleghenyHubPage() {
       meta: i.meta,
       body: i.body!,
       photo: i.photo,
-      cta: i.href ? { label: 'Reserve on Recreation.gov', url: i.href, kind: 'booking' } : undefined,
+      cta: i.href ? { label: 'Book', url: i.href, kind: 'booking' } : undefined,
     }))
 
   return (

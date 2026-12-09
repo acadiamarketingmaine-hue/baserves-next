@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import type { Cta } from '@/content'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 
 export interface PropertyBrand {
   name: string
@@ -57,9 +58,10 @@ export default function PropertyHeader({ brand, links, cta }: { brand: PropertyB
         <div className="ml-auto flex items-stretch lg:ml-6">
           <a
             href={cta.url}
-            className="inline-flex min-h-[44px] items-center bg-lake-ember px-5 text-[13px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#7d4220] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:px-8 md:text-[14px]"
+            className="inline-flex min-h-[44px] items-center gap-2 bg-lake-ember px-5 text-[13px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#7d4220] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:px-8 md:text-[14px]"
           >
-            {cta.label}
+            <ModalBookingLabel href={cta.url} fallback={cta.label} variant="book-now" />
+            <ActionSymbol href={cta.url} v2Only className="h-4 w-4 shrink-0" />
           </a>
           <button
             type="button"

@@ -65,7 +65,7 @@ export const shoresLake: PropertyContent = {
       kind: 'internal',
     },
     hero: {
-      label: 'View on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/10158852',
       kind: 'external',
     },
@@ -162,7 +162,7 @@ export const shoresLake: PropertyContent = {
       heading: 'White Rock Recreation Area',
       paragraphs: [
         'White Rock Recreation Area is a few miles up the road, 2,309 feet above sea level. The Civilian Conservation Corps built its stone lodge and three cabins in the 1930s, and there are nine campsites and a rim trail with overlooks.',
-        'The lodge, the cabins and the campsites at White Rock are reserved on Recreation.gov.',
+        'The lodge, the cabins and the campsites at White Rock can be booked online.',
       ],
       items: [
         {
@@ -212,7 +212,7 @@ export const shoresLake: PropertyContent = {
     },
     closingCta: {
       heading: 'Plan your trip',
-      intro: 'Campsites are first come, first served. See the campground on Recreation.gov before you go.',
+      intro: 'Campsites are first come, first served. Check live campground details online before you go.',
     },
   },
 }

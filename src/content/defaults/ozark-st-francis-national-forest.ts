@@ -30,7 +30,7 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
   paragraphs: [
     'The Ozark-St. Francis National Forests cover more than 1.2 million acres across Arkansas. The Ozark National Forest, mostly in the northwest of the state, covers more than a million acres in the Boston Mountains and at the southern end of the Springfield Plateau. Its forest is mostly upland oak and hickory, with scattered pine.',
     'The St. Francis National Forest is a separate forest of more than 20,000 acres on the east central edge of the state. The Forest Service says it is the only place in the National Forest System where the public can experience the Mississippi River from the shoreline.',
-    'On these forests most campgrounds are first come, first served. White Rock Mountain is one of the places where sites, cabins and a lodge are reserved on Recreation.gov, and it is where BA Services takes over the concession on January 1, 2027.',
+    'On these forests most campgrounds are first come, first served. White Rock Mountain is one of the places where sites, cabins and a lodge can be booked online, and it is where BA Services takes over the concession on January 1, 2027.',
   ],
   features: [
     'Boston Mountains',
@@ -59,7 +59,7 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
       kind: 'internal',
     },
     book: {
-      label: 'Book on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/255177',
       kind: 'booking',
     },
@@ -85,7 +85,7 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
       heading: 'White Rock Recreation Area',
       paragraphs: [
         'White Rock Recreation Area is in the Boston Mountain Ranger District of the Ozark National Forest, on White Rock Mountain, 2,309 feet above sea level. The CCC built its stone lodge and three cabins in the 1930s, and there are nine campsites, a rim trail with overlooks, day-use parking and overnight parking for hikers on the Ozark Highlands Trail.',
-        'Weddings and photography at the overlook are arranged by email, and everything else is booked on Recreation.gov.',
+        'Weddings and photography at the overlook are arranged by email, and everything else can be booked online.',
       ],
       items: [
         {
@@ -164,7 +164,7 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
     around: {
       heading: 'Blanchard Springs Caverns',
       paragraphs: [
-        'One more place to know about when planning a trip. The Forest Service office for the caverns is in Fifty-Six, Arkansas, and cavern tours are reserved on Recreation.gov.',
+        'One more place to know about when planning a trip. The Forest Service office for the caverns is in Fifty-Six, Arkansas, and cavern tours are reserved online.',
       ],
       items: [
         {
@@ -185,9 +185,9 @@ export const ozarkStFrancisNationalForest: PropertyContent = {
           title: 'Which campgrounds can be reserved?',
           items: [
             'Most campgrounds on the Ozark-St. Francis National Forests are first come, first served.',
-            'The Forest Service lists Cove Lake and White Rock as the reservable campgrounds, with cabins at both, all through Recreation.gov.',
+            'The Forest Service lists Cove Lake and White Rock as the reservable campgrounds, with cabins at both, all bookable online.',
             'Campsites at Shores Lake are first come, first served.',
-            'Blanchard Springs Caverns tour reservations are also made through Recreation.gov.',
+            'Blanchard Springs Caverns tour reservations are also made online.',
           ],
         },
         {

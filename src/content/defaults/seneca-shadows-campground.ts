@@ -64,17 +64,17 @@ export const senecaShadowsCampground: PropertyContent = {
       kind: 'internal',
     },
     hero: {
-      label: 'Reserve on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/232095',
       kind: 'booking',
     },
     reserve: {
-      label: 'Reserve on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/232095',
       kind: 'booking',
     },
     footer: {
-      label: 'Reserve on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/232095',
       kind: 'booking',
     },
@@ -94,7 +94,7 @@ export const senecaShadowsCampground: PropertyContent = {
     closingCta: {
       heading: 'Ready to Visit?',
       intro:
-        'Reservations are managed through Recreation.gov. Book your campsite today and experience the Monongahela National Forest.',
+        'Check live campsite dates and availability online. Book your campsite today and experience the Monongahela National Forest.',
     },
   },
 }

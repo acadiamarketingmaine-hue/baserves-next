@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import type { Cta, Photo } from '@/content'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { externalProps, frame, pillLight, pillPrimary } from '@/components/property/lakeside'
 
 /*
@@ -44,7 +45,8 @@ function Button({ cta, light = false, className = '' }: { cta: Cta; light?: bool
   const isHash = cta.url.startsWith('#')
   return (
     <a href={cta.url} {...(isHash ? {} : externalProps(cta.url))} className={`${light ? pillLight : pillPrimary} ${className}`}>
-      {cta.label}
+      <ModalBookingLabel href={cta.url} fallback={cta.label} variant="book-now" />
+      <ActionSymbol href={cta.url} v2Only className="h-4 w-4 shrink-0" />
     </a>
   )
 }
@@ -142,8 +144,8 @@ export function TileGrid({ id, heading, tiles }: { id?: string; heading: string;
         </h2>
         <div className="grid gap-6 md:grid-cols-2 md:gap-8">
           {tiles.map((t) => (
-            <article key={t.key} data-reveal="card" className="flex flex-col overflow-hidden rounded-md bg-white shadow-[0_10px_40px_-24px_rgba(0,0,0,0.35)]">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-lake-paper">
+            <article key={t.key} data-reveal="card" data-ba-tile-card="" className="ba-kinetic-card ba-kinetic-card--tile group flex flex-col overflow-hidden rounded-[6px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white shadow-[0_10px_28px_rgba(12,26,18,0.06)]">
+              <div className="ba-kinetic-media relative aspect-[16/9] w-full overflow-hidden bg-lake-paper">
                 {t.own ? (
                   // The pass art is only 480px wide, so it is shown no larger than that.
                   <div className="relative mx-auto h-full w-full max-w-[480px]">
@@ -153,11 +155,18 @@ export function TileGrid({ id, heading, tiles }: { id?: string; heading: string;
                   <Pic photo={t.photo} sizes="(min-width: 768px) 50vw, 100vw" />
                 )}
               </div>
-              <div className="flex flex-1 flex-col items-center px-6 py-8 text-center md:px-10">
+              <div className="ba-kinetic-body relative flex flex-1 flex-col items-center px-6 py-8 text-center md:px-10">
+                <span data-ba-v2-only="" aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--forest">
+                  <ActionSymbol href={t.cta.url} className="h-4 w-4 shrink-0" />
+                </span>
                 <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{t.title}</h3>
-                <p className={`${copy} mt-3 max-w-[440px]`}>{t.body}</p>
-                <div className="mt-auto pt-6">
-                  <Button cta={t.cta} />
+                <div className="ba-kinetic-reveal w-full">
+                  <div className="ba-kinetic-reveal-inner flex flex-col items-center">
+                    <p className={`${copy} mt-3 max-w-[440px]`}>{t.body}</p>
+                    <div className="mt-auto pt-6">
+                      <Button cta={t.cta} />
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>

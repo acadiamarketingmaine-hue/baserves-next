@@ -26,7 +26,7 @@ export const whiteRockMountain: PropertyContent = {
   seo: {
     title: 'White Rock Mountain Recreation Area | BA Services',
     description:
-      'Stay at White Rock Mountain in the Arkansas Ozarks: a stone lodge, three cabins, nine campsites and overlook trails. Reserve on Recreation.gov.',
+      'Stay at White Rock Mountain in the Arkansas Ozarks: a stone lodge, three cabins, nine campsites and overlook trails. Book online.',
   },
   hero: {
     src: '/images/ozark-st-francis/white-rock-overlook-sunset.jpg',
@@ -36,7 +36,7 @@ export const whiteRockMountain: PropertyContent = {
   paragraphs: [
     'On top of White Rock Mountain, the Civilian Conservation Corps built a large stone lodge and three rustic stone cabins in the 1930s. A volunteer group, the Friends of White Rock, began renovating them in 1987, and they were restored by 1991. The mountain is named for the lichen on its sheer bluffs, which looks white from a distance.',
     'The grounds are open year round. The recreation area is about 58 acres, with a lodge, three cabins, a nine-site primitive campground, picnic sites, a day-use overlook and overnight parking for hikers on the Ozark Highlands Trail.',
-    'BA Services takes over the White Rock Mountain concession on January 1, 2027. The lodge, the cabins and the campsites are reserved on Recreation.gov.',
+    'BA Services takes over the White Rock Mountain concession on January 1, 2027. The lodge, the cabins and the campsites can be booked online.',
   ],
   features: [
     'Hiking',
@@ -65,17 +65,17 @@ export const whiteRockMountain: PropertyContent = {
       kind: 'internal',
     },
     hero: {
-      label: 'Book on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/255177',
       kind: 'booking',
     },
     reserve: {
-      label: 'Book on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/255177',
       kind: 'booking',
     },
     footer: {
-      label: 'Book on Recreation.gov',
+      label: 'Book Now',
       url: 'https://www.recreation.gov/camping/campgrounds/255177',
       kind: 'booking',
     },
@@ -97,7 +97,7 @@ export const whiteRockMountain: PropertyContent = {
     lodging: {
       heading: 'The lodge and three cabins',
       intro:
-        'All four buildings are stone, built by the CCC and heated by wood stoves. Each is booked as a whole on Recreation.gov.',
+        'All four buildings are stone, built by the CCC and heated by wood stoves. Each is booked online as a whole unit.',
       items: [
         {
           key: 'lodge',
@@ -202,12 +202,12 @@ export const whiteRockMountain: PropertyContent = {
       paragraphs: [
         'Weddings are held at the overlook, and every wedding must be registered ahead of time. Email BA Services with your name and contact information, the number of guests, the number of vehicles and two preferred dates.',
         'The Sunset Pavilion is the ceremony site. It has no electricity and no running water, and it is open to the public at all times. For a reception, the lodge patio is comfortable for up to 30 guests, and only 16 can stay overnight. Bring battery packs for lights, because generators are not allowed.',
-        'Commercial photography needs a permit, scheduled at least two weeks ahead by email, with proof of liability insurance. Lodge and cabin stays are booked separately on Recreation.gov.',
+        'Commercial photography needs a permit, scheduled at least two weeks ahead by email, with proof of liability insurance. Lodge and cabin stays are booked separately online.',
       ],
     },
     goodToKnow: {
       heading: 'Good to know',
-      intro: 'Practical answers for planning a stay. Recreation.gov shows the current terms for each booking.',
+      intro: 'Practical answers for planning a stay. Live availability and current terms are shown when you book.',
       items: [
         {
           key: 'pets',
@@ -233,9 +233,9 @@ export const whiteRockMountain: PropertyContent = {
           key: 'reservations',
           title: 'How do I reserve?',
           items: [
-            'The lodge, the three cabins and the nine campsites are reserved on Recreation.gov.',
-            'Reservations on Recreation.gov have a two-night minimum.',
-            'Rates, check-in times and cancellation terms are shown on Recreation.gov when you book.',
+            'The lodge, the three cabins and the nine campsites can be booked online.',
+            'Advance online reservations have a two-night minimum.',
+            'Rates, check-in times and cancellation terms are shown when you book.',
           ],
         },
         {
@@ -271,7 +271,7 @@ export const whiteRockMountain: PropertyContent = {
     closingCta: {
       heading: 'Plan your stay',
       intro:
-        'Reserve the lodge, a cabin or a campsite on Recreation.gov. Weddings and photography are arranged by email.',
+        'Book the lodge, a cabin or a campsite online. Weddings and photography are arranged by email.',
     },
   },
 }

@@ -8,6 +8,24 @@ import { REDUCE_MOTION_EVENT } from '@/components/a11y'
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
+// Tracks client-side route transitions across LakesideShell mounts so
+// ScrollTrigger never restores a previous page's scroll offset (e.rec) when
+// navigating back to `/` or another route.
+let hasMountedOnce = false
+
+function snapScrollTopInstant(html: HTMLElement) {
+  const prevBehavior = html.style.scrollBehavior
+  html.style.scrollBehavior = 'auto'
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+  } catch {
+    window.scrollTo(0, 0)
+  }
+  html.scrollTop = 0
+  if (document.body) document.body.scrollTop = 0
+  html.style.scrollBehavior = prevBehavior
+}
+
 /** Forces every Lakeside motion target to its landed/final state and kills
  * whatever GSAP was mid-flight — used when "Stop animations" is switched ON
  * while already on the page (the initial-mount case is handled above, by
@@ -86,6 +104,7 @@ export default function LakesideMotion() {
     // ~2.5s after mount instead of leaving it at opacity 0 forever. In the
     // healthy case `setupOk` is set synchronously, well before 2.5s, so this
     // is a no-op and normal scroll-reveal behavior is untouched.
+    let alive = true
     let setupOk = false
     const failsafeTimer = window.setTimeout(() => {
       if (setupOk) return
@@ -95,6 +114,15 @@ export default function LakesideMotion() {
 
     try {
       gsap.registerPlugin(ScrollTrigger, SplitText)
+
+      // Wipe GSAP's cross-route scroll memory so ScrollTrigger.refresh() never
+      // snaps a newly mounted route back down to the previous page's scrollY.
+      ScrollTrigger.clearScrollMemory('manual')
+      if (hasMountedOnce && !window.location.hash) {
+        snapScrollTopInstant(html)
+        ScrollTrigger.clearScrollMemory('manual')
+      }
+      hasMountedOnce = true
 
       const q = <T extends HTMLElement = HTMLElement>(sel: string) =>
         Array.from(root.querySelectorAll<T>(sel))
@@ -309,7 +337,11 @@ export default function LakesideMotion() {
     )
 
       // Swapped-in web fonts can move trigger positions.
-      document.fonts?.ready.then(() => ScrollTrigger.refresh())
+      document.fonts?.ready.then(() => {
+        if (!alive) return
+        ScrollTrigger.clearScrollMemory('manual')
+        ScrollTrigger.refresh()
+      })
 
       setupOk = true
     } catch (err) {
@@ -320,9 +352,11 @@ export default function LakesideMotion() {
     }
 
     return () => {
+      alive = false
       window.clearTimeout(failsafeTimer)
       splits.forEach((s) => s.revert())
       mm.revert()
+      ScrollTrigger.clearScrollMemory('manual')
       root.classList.remove('lk-armed')
       delete root.dataset.motion
     }

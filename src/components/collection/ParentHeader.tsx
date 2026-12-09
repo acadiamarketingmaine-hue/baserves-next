@@ -290,6 +290,35 @@ function CorporateParentHeader({
     else router.push(href)
   }
 
+  const handleGoHome = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      setOpenMenu(null)
+      setMenuOpen(false)
+      setSearchOpen(false)
+      if (typeof window === 'undefined') return
+      const html = document.documentElement
+      const prev = html.style.scrollBehavior
+      html.style.scrollBehavior = 'auto'
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+      } catch {
+        window.scrollTo(0, 0)
+      }
+      html.scrollTop = 0
+      if (document.body) document.body.scrollTop = 0
+      requestAnimationFrame(() => {
+        html.style.scrollBehavior = prev
+      })
+      if (pathname === '/') {
+        e.preventDefault()
+        if (window.location.hash) {
+          window.history.replaceState(null, '', '/')
+        }
+      }
+    },
+    [pathname],
+  )
+
   const managed = useMemo(
     () => [
       ...MANAGED,
@@ -333,6 +362,7 @@ function CorporateParentHeader({
         <Link
           href="/"
           aria-label="BA Services home"
+          onClick={handleGoHome}
           className="my-auto flex shrink-0 items-center py-1 pr-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
         >
           <Image
@@ -925,7 +955,7 @@ function CorporateParentHeader({
           <Link
             href="/"
             aria-label="BA Services home"
-            onClick={() => setMenuOpen(false)}
+            onClick={handleGoHome}
             className="flex min-h-[44px] items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
           >
             <Image src={COLLECTION_LOGO.src} alt="BA Services" width={180} height={60} className="h-[42px] w-auto" />

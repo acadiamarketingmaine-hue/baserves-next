@@ -433,11 +433,12 @@ export default function SeasonalTripPopup() {
             href={passHref}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Book 2027 Day-Use Passes"
             onClick={() => dismiss(true)}
             data-ba-trip-cta="passes"
             className="ba-tp-pass"
           >
-            <span>2027 Day-Use Passes &mdash; $65</span>
+            <span>Book Now</span>
             <ActionSymbol href={passHref} className="ba-tp-arrow h-4 w-4 shrink-0" />
           </a>
         )}

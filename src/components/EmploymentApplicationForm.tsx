@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import TurnstileWidget from '@/components/TurnstileWidget'
+import CalendarDateField from '@/components/ui/CalendarDateField'
 import { RECREATION_SITES } from '@/data/managers'
 import { useBaV2 } from '@/lib/ba-preview'
 
@@ -314,7 +315,21 @@ export default function EmploymentApplicationForm() {
           </div>
           <div>
             <label htmlFor="app-f7" className={labelClass}>Date of Birth</label>
-            <input id="app-f7" autoComplete="bday" type="date" value={dateOfBirth} onChange={e => setDateOfBirth(e.target.value)} className={inputClass} />
+            {v2 ? (
+              <CalendarDateField
+                id="app-f7"
+                ariaLabel="Date of Birth"
+                value={dateOfBirth}
+                onChange={setDateOfBirth}
+                yearDropdown
+                yearMin={1935}
+                yearMax={new Date().getFullYear()}
+                allowClear
+                placeholder="Select date of birth"
+              />
+            ) : (
+              <input id="app-f7" autoComplete="bday" type="date" value={dateOfBirth} onChange={e => setDateOfBirth(e.target.value)} className={inputClass} />
+            )}
           </div>
           <div className="md:col-span-2">
             <label htmlFor="app-f8" className={labelClass}>Driver&apos;s License (State & Number)</label>
@@ -635,7 +650,18 @@ export default function EmploymentApplicationForm() {
             </div>
             <div>
               <label htmlFor="app-f45" className={labelClass}>Date <span className="text-red-600">*</span></label>
-              <input id="app-f45" type="date" required value={signatureDate} onChange={e => setSignatureDate(e.target.value)} className={inputClass} />
+              {v2 ? (
+                <CalendarDateField
+                  id="app-f45"
+                  ariaLabel="Signature date"
+                  required
+                  value={signatureDate}
+                  onChange={setSignatureDate}
+                  placeholder="Select date"
+                />
+              ) : (
+                <input id="app-f45" type="date" required value={signatureDate} onChange={e => setSignatureDate(e.target.value)} className={inputClass} />
+              )}
             </div>
           </div>
         </div>

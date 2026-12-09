@@ -21,6 +21,7 @@ import {
   frame,
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
+import { FAREHARBOR } from '@/data/fareharbor'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 
 // Only display verified property-specific local phone numbers (never BA corporate Bangor line).
@@ -52,7 +53,7 @@ Two vehicles are allowed per campsite, with overflow parking available at the en
       '/images/Canal-Bridge-Entrance-11-2048x1365.jpg',
       '/images/canal-bridge-bath-house.jpg',
     ],
-    bookingUrl: 'tel:+12079352286',
+    bookingUrl: FAREHARBOR.canalbridgeme.campsites,
   },
   'corinth-recreation-area': {
     name: 'Corinth Recreation Area',
@@ -101,7 +102,7 @@ The campground provides a variety of camping options from basic tent sites to fu
     description: 'Peaceful lakeside camping in southern Indiana',
     metaDescription: 'Indian-Celina Lakes in Hoosier National Forest: twin lakes, 59 campsites, shore fishing, and hiking in southern Indiana.',
     seoTitle: 'Indian-Celina Lakes Recreation Area & Camping | BA Services',
-    seoDescription: 'Indian-Celina Lakes Recreation Area in Hoosier National Forest, Indiana: twin lakes, 59 campsites, shore fishing, hiking and boating. Reserve on Recreation.gov.',
+    seoDescription: 'Indian-Celina Lakes Recreation Area in Hoosier National Forest, Indiana: twin lakes, 59 campsites, shore fishing, hiking and boating. Book online.',
     longDescription: `Indian-Celina Lakes Recreation Area offers a tranquil escape in the heart of Hoosier National Forest. These twin lakes provide excellent fishing opportunities for bass, bluegill, and catfish, while the surrounding forest offers scenic hiking trails.
 
 The campground features well-maintained sites with access to both lakes. Whether you prefer to spend your days fishing from the shore, paddling the calm waters, or exploring the forest trails, Indian-Celina Lakes provides a peaceful retreat from everyday life.`,
@@ -219,7 +220,7 @@ export default function ExperiencePage({ params }: { params: { slug: string } })
     value,
     label: humanizeStatKey(key),
   }))
-  const bookCta = { label: 'Book Your Stay', url: experience.bookingUrl, kind: 'booking' as const }
+  const bookCta = { label: 'Book Now', url: experience.bookingUrl, kind: 'booking' as const }
   const propertyPhone = EXPERIENCE_PHONES[params.slug]
   const galleryPhotos = (experience.gallery as string[]).map((src, i) => ({
     src,

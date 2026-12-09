@@ -56,6 +56,67 @@ export function classifyActionHref(
   return 'internal'
 }
 
+/**
+ * True strictly when clicking this href launches the live on-site booking modal
+ * (UnifiedBookingModal — Escape, FareHarbor, Recreation.gov, or ReserveAmerica).
+ * Returns false for .pdf downloads, internal links, and direct external links.
+ */
+export function isLiveBookingModalHref(
+  href: string | undefined,
+  opts?: { forceModal?: boolean; directExternal?: boolean },
+): boolean {
+  if (opts?.forceModal) return true
+  if (opts?.directExternal || !href) return false
+  const trimmed = href.trim()
+  if (
+    !trimmed ||
+    trimmed.startsWith('#') ||
+    trimmed.startsWith('tel:') ||
+    trimmed.startsWith('mailto:')
+  ) {
+    return false
+  }
+  try {
+    const resolved = new URL(trimmed, SITE_ORIGIN)
+    return parseBookingTargetUrl(resolved) !== null
+  } catch {
+    return false
+  }
+}
+
+export interface ModalBookingLabelProps {
+  href?: string
+  forceModal?: boolean
+  directExternal?: boolean
+  fallback: string
+  /** 'book-now' for primary/hero/dialog/sticky CTAs; 'book' for compact card/row triggers. */
+  variant?: 'book-now' | 'book'
+}
+
+/**
+ * Server-Component-safe label helper that enforces John's rule:
+ * anywhere there is a live booking modal in v2, display ONLY "Book" or
+ * "Book Now" (preserving legacy copy in `?v=1` untouched).
+ */
+export function ModalBookingLabel({
+  href,
+  forceModal = false,
+  directExternal = false,
+  fallback,
+  variant = 'book-now',
+}: ModalBookingLabelProps) {
+  if (!isLiveBookingModalHref(href, { forceModal, directExternal })) {
+    return <>{fallback}</>
+  }
+  const label = variant === 'book' ? 'Book' : 'Book Now'
+  return (
+    <>
+      <span data-ba-v2-only="">{label}</span>
+      <span data-ba-legacy="">{fallback}</span>
+    </>
+  )
+}
+
 export function ModalWindowIcon({ className = 'h-4 w-4 shrink-0' }: { className?: string }) {
   return (
     <svg

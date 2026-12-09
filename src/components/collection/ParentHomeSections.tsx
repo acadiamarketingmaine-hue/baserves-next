@@ -3,8 +3,9 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { locationsByState, searchIndex } from '@/components/Navigation'
+import { resolvePropertyBookingUrl } from '@/lib/property-booking-links'
 import type { SocialFeedPost } from '@/lib/social-feed'
 import { sisterGroups } from './collection-data'
 
@@ -223,7 +224,9 @@ export function PropertySpotlights() {
             style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
             className="flex w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           >
-            {slides.map((slide, i) => (
+            {slides.map((slide, i) => {
+              const bookingUrl = resolvePropertyBookingUrl(slide.href)
+              return (
               <li
                 key={slide.href}
                 aria-roledescription="slide"
@@ -246,12 +249,28 @@ export function PropertySpotlights() {
                         {slide.desc}
                       </p>
                     )}
-                    <div className="mt-7">
+                    <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                      {bookingUrl && (
+                        <a
+                          href={bookingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Book ${slide.name}`}
+                          className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        >
+                          <ModalBookingLabel href={bookingUrl} fallback="Book Now" variant="book-now" />
+                          <ActionSymbol href={bookingUrl} className="h-4 w-4 shrink-0" />
+                        </a>
+                      )}
                       <Link
                         href={slide.href}
-                        className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className={
+                          bookingUrl
+                            ? 'ba-link-gravy inline-flex min-h-[48px] items-center gap-2 rounded-[5px] border border-white/30 bg-white/10 px-5 text-[13px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:border-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+                            : 'ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+                        }
                       >
-                        <span>Visit {slide.name}</span>
+                        <span className={bookingUrl ? 'ba-link-text' : undefined}>Visit {slide.name}</span>
                         <ActionSymbol href={slide.href} className="h-4 w-4 shrink-0" />
                       </Link>
                     </div>
@@ -273,7 +292,8 @@ export function PropertySpotlights() {
                   </div>
                 </div>
               </li>
-            ))}
+              )
+            })}
           </ul>
         </div>
 

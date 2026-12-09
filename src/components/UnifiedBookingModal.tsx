@@ -25,7 +25,10 @@ import {
   RECGOV_CAMPGROUNDS,
   RECGOV_CAMPGROUND_ORDER,
 } from '@/lib/recreation-gov'
+import { BURLINGAME_FACILITY } from '@/lib/reserve-america'
+import CalendarDateField from '@/components/ui/CalendarDateField'
 import RecreationGovModalView, { prefetchRecGovCampground } from './RecreationGovModalView'
+import ReserveAmericaModalView, { prefetchReserveAmerica } from './ReserveAmericaModalView'
 import './unified-booking.css'
 
 /* --------------------------------------------------------------------------
@@ -263,6 +266,11 @@ export default function UnifiedBookingModal() {
     checkOut?: string
     guests?: number
   }>({})
+  const [raFacilityId, setRaFacilityId] = useState<string | null>(null)
+  const [raLaunchDates, setRaLaunchDates] = useState<{
+    checkIn?: string
+    checkOut?: string
+  }>({})
   const [parkId, setParkId] = useState<UnifiedParkId>('chief-noonday-outdoor-center')
   const [category, setCategory] = useState<string>('cabins')
   const [items, setItems] = useState<UnifiedCatalogItem[]>([])
@@ -388,9 +396,32 @@ export default function UnifiedBookingModal() {
   const openModalWithTarget = useCallback(
     (detail: BookingModalLaunchDetail) => {
       openerRef.current = document.activeElement as HTMLElement | null
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('ba:unified-booking-opened'))
+      }
+
+      // ReserveAmerica in-house Whitewater prefill mode (Burlingame State Park)
+      if (detail.raFacilityId) {
+        setRecFacilityId(null)
+        setRaFacilityId(detail.raFacilityId)
+        setRaLaunchDates({
+          checkIn: detail.checkIn,
+          checkOut: detail.checkOut,
+        })
+        setStep(1)
+        setParkMenuOpen(false)
+        setHelpOpen(false)
+        setCartOpen(false)
+        setIframeLoaded(false)
+        setSourceFallbackUrl(detail.sourceUrl ?? null)
+        setOpen(true)
+        void prefetchReserveAmerica(detail.checkIn, detail.checkOut)
+        return
+      }
 
       // Recreation.gov in-house Whitewater prefill mode
       if (detail.recFacilityId) {
+        setRaFacilityId(null)
         setRecFacilityId(detail.recFacilityId)
         setRecLaunchDates({
           checkIn: detail.checkIn,
@@ -408,6 +439,7 @@ export default function UnifiedBookingModal() {
         return
       }
 
+      setRaFacilityId(null)
       setRecFacilityId(null)
       const targetPark = detail.parkId ?? 'chief-noonday-outdoor-center'
       const cached = catalogCache.get(targetPark)
@@ -592,8 +624,8 @@ export default function UnifiedBookingModal() {
 
       const launch = parseBookingTargetUrl(resolved)
       if (!launch) return
-      // Keep ?v=1 legacy pages untouched for Recreation.gov links
-      if (launch.recFacilityId && document.documentElement.getAttribute('data-ba-v2') !== '1') {
+      // Keep ?v=1 legacy pages untouched for Recreation.gov & ReserveAmerica links
+      if ((launch.recFacilityId || launch.raFacilityId) && document.documentElement.getAttribute('data-ba-v2') !== '1') {
         return
       }
 
@@ -628,7 +660,7 @@ export default function UnifiedBookingModal() {
 
       const launch = parseBookingTargetUrl(resolved)
       if (!launch) return
-      if (launch.recFacilityId && document.documentElement.getAttribute('data-ba-v2') !== '1') {
+      if ((launch.recFacilityId || launch.raFacilityId) && document.documentElement.getAttribute('data-ba-v2') !== '1') {
         return
       }
       if (typeof form.checkValidity === 'function' && !form.checkValidity()) return
@@ -640,7 +672,7 @@ export default function UnifiedBookingModal() {
 
     const handleCustomOpen = (event: Event) => {
       const ce = event as CustomEvent<BookingModalLaunchDetail>
-      if (!ce.detail?.parkId && !ce.detail?.recFacilityId) return
+      if (!ce.detail?.parkId && !ce.detail?.recFacilityId && !ce.detail?.raFacilityId) return
       openModalWithTarget(ce.detail)
     }
 
@@ -1174,9 +1206,11 @@ export default function UnifiedBookingModal() {
     return parts.join(' · ')
   })()
 
-  const dialogLabel = recFacilityId
-    ? `${RECGOV_CAMPGROUNDS[recFacilityId]?.name || `Recreation.gov Campground #${recFacilityId}`} online reservations`
-    : `${parkMeta.name} online reservations`
+  const dialogLabel = raFacilityId
+    ? `${BURLINGAME_FACILITY.name} online reservations`
+    : recFacilityId
+      ? `${RECGOV_CAMPGROUNDS[recFacilityId]?.name || `Recreation.gov Campground #${recFacilityId}`} online reservations`
+      : `${parkMeta.name} online reservations`
 
   return (
     <div
@@ -1185,13 +1219,13 @@ export default function UnifiedBookingModal() {
       aria-label={dialogLabel}
       data-ubm-root="open"
       data-fh-modal="open"
-      className="fixed inset-0 z-[10001] flex items-stretch justify-center bg-black/55 p-0 backdrop-blur-[2px] md:items-center md:p-6"
+      className="fixed inset-0 z-[10020] flex items-stretch justify-center bg-black/55 p-0 backdrop-blur-[2px] md:items-center md:p-6"
       onClick={closeModal}
     >
       {/* Relative wrapper holds the floating desktop circular close button right above top-right corner (Whitewater spec) */}
       <div
         className={`relative flex h-[100dvh] w-full flex-col md:mt-6 md:min-h-[600px] md:w-[94vw] md:max-w-[1140px] ${
-          !recFacilityId && step === 3 ? 'md:h-[85vh]' : 'md:h-auto md:max-h-[86vh]'
+          !recFacilityId && !raFacilityId && step === 3 ? 'md:h-[85vh]' : 'md:h-auto md:max-h-[86vh]'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -1213,10 +1247,29 @@ export default function UnifiedBookingModal() {
         <div
           data-ubm-shell=""
           className={`relative flex h-full w-full flex-col overflow-hidden bg-white shadow-[0_25px_70px_rgba(0,0,0,0.35)] md:min-h-[600px] md:rounded-[16px] ${
-            !recFacilityId && step === 3 ? 'md:h-[85vh]' : 'md:max-h-[86vh]'
+            !recFacilityId && !raFacilityId && step === 3 ? 'md:h-[85vh]' : 'md:max-h-[86vh]'
           }`}
         >
-          {recFacilityId ? (
+          {raFacilityId ? (
+            <ReserveAmericaModalView
+              key={raFacilityId}
+              facilityId={raFacilityId}
+              initialCheckIn={raLaunchDates.checkIn}
+              initialCheckOut={raLaunchDates.checkOut}
+              sourceUrl={sourceFallbackUrl}
+              onClose={closeModal}
+              onSwitchToDirectPark={(nextPark, nextCategory) => {
+                setRaFacilityId(null)
+                handleSelectParkOrCategory(nextPark, nextCategory)
+              }}
+              onSwitchToRecFacility={(nextFacilityId) => {
+                setRaFacilityId(null)
+                setRecLaunchDates({})
+                setSourceFallbackUrl(`https://www.recreation.gov/camping/campgrounds/${nextFacilityId}`)
+                setRecFacilityId(nextFacilityId)
+              }}
+            />
+          ) : recFacilityId ? (
             <RecreationGovModalView
               key={recFacilityId}
               facilityId={recFacilityId}
@@ -1233,6 +1286,13 @@ export default function UnifiedBookingModal() {
                 setRecLaunchDates({})
                 setSourceFallbackUrl(`https://www.recreation.gov/camping/campgrounds/${nextFacilityId}`)
                 setRecFacilityId(nextFacilityId)
+              }}
+              onSwitchToRaFacility={(nextRaId) => {
+                setRecFacilityId(null)
+                setRaLaunchDates({})
+                setSourceFallbackUrl(BURLINGAME_FACILITY.directOverviewUrl)
+                setRaFacilityId(nextRaId)
+                void prefetchReserveAmerica()
               }}
             />
           ) : (
@@ -1406,6 +1466,24 @@ export default function UnifiedBookingModal() {
                     </button>
                   )
                 })}
+                <div className="my-2 border-t border-[#e5e7eb]" />
+                <p className="px-3 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                  Rhode Island State Parks (ReserveAmerica)
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setParkMenuOpen(false)
+                    setRaLaunchDates({})
+                    setSourceFallbackUrl(BURLINGAME_FACILITY.directOverviewUrl)
+                    setRaFacilityId(BURLINGAME_FACILITY.id)
+                    void prefetchReserveAmerica()
+                  }}
+                  className="flex w-full flex-col rounded-[8px] px-3 py-2 text-left text-[#1c2520] transition-colors hover:bg-[#f5f6f5]"
+                >
+                  <span className="text-[13.5px] font-semibold leading-snug">{BURLINGAME_FACILITY.name}</span>
+                  <span className="text-[11.5px] text-[#6b7280]">{BURLINGAME_FACILITY.location}</span>
+                </button>
                 <div className="my-2 border-t border-[#e5e7eb]" />
                 <p className="px-3 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
                   National Forest Campgrounds (Recreation.gov)
@@ -2122,14 +2200,18 @@ export default function UnifiedBookingModal() {
                     {activeItem?.engine === 'escape' && (
                       <div className="space-y-3">
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                          <label className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
-                            <span>Check-in (2027)</span>
-                            <input
-                              type="date"
+                          <div className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
+                            <label htmlFor="ubm-escape-checkin" className="cursor-pointer">
+                              Check-in (2027)
+                            </label>
+                            <CalendarDateField
+                              id="ubm-escape-checkin"
+                              ariaLabel="Check-in date"
                               min="2027-01-01"
                               value={checkIn}
-                              onChange={(e) => {
-                                const v = e.target.value
+                              rangeStart={checkIn}
+                              rangeEnd={checkOut > checkIn ? checkOut : undefined}
+                              onChange={(v) => {
                                 if (!v) return
                                 setCheckIn(v)
                                 const parts = v.split('-').map(Number)
@@ -2139,21 +2221,25 @@ export default function UnifiedBookingModal() {
                                 }
                                 if (checkOut <= v) setCheckOut(addDaysIso(v, 2))
                               }}
-                              className="h-11 rounded-[8px] border border-[#d1d5db] bg-white px-3 text-[15px] font-medium text-[#1c2520] focus:border-[#163822] focus:outline-none"
                             />
-                          </label>
-                          <label className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
-                            <span>Check-out (2027)</span>
-                            <input
-                              type="date"
+                          </div>
+                          <div className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
+                            <label htmlFor="ubm-escape-checkout" className="cursor-pointer">
+                              Check-out (2027)
+                            </label>
+                            <CalendarDateField
+                              id="ubm-escape-checkout"
+                              ariaLabel="Check-out date"
                               min={addDaysIso(checkIn, 1)}
                               value={checkOut}
-                              onChange={(e) => {
-                                if (e.target.value) setCheckOut(e.target.value)
+                              rangeStart={checkIn}
+                              rangeEnd={checkOut > checkIn ? checkOut : undefined}
+                              isRangeEnd
+                              onChange={(v) => {
+                                if (v) setCheckOut(v)
                               }}
-                              className="h-11 rounded-[8px] border border-[#d1d5db] bg-white px-3 text-[15px] font-medium text-[#1c2520] focus:border-[#163822] focus:outline-none"
                             />
-                          </label>
+                          </div>
                           <div className="flex flex-col gap-1 text-[12.5px] font-semibold text-[#374151]">
                             <span>Guests (max {activeItem.capacity})</span>
                             <div
@@ -2317,19 +2403,21 @@ export default function UnifiedBookingModal() {
                     {activeItem?.engine === 'escape-pass' && (
                       <div className="space-y-4">
                         <div className="grid grid-cols-1 gap-4 rounded-[12px] border border-[#e5e7eb] bg-white p-5 sm:grid-cols-2">
-                          <label className="flex flex-col gap-1.5 text-[13px] font-semibold text-[#374151]">
-                            <span>2027 Season Start Date</span>
-                            <input
-                              type="date"
+                          <div className="flex flex-col gap-1.5 text-[13px] font-semibold text-[#374151]">
+                            <label htmlFor="ubm-pass-date" className="cursor-pointer">
+                              2027 Season Start Date
+                            </label>
+                            <CalendarDateField
+                              id="ubm-pass-date"
+                              ariaLabel="2027 Season Start Date"
                               min="2027-01-01"
                               max="2027-12-31"
                               value={passDate}
-                              onChange={(e) => {
-                                if (e.target.value) setPassDate(e.target.value)
+                              onChange={(v) => {
+                                if (v) setPassDate(v)
                               }}
-                              className="h-11 rounded-[8px] border border-[#d1d5db] bg-white px-3 text-[15px] font-medium text-[#1c2520] focus:border-[#163822] focus:outline-none"
                             />
-                          </label>
+                          </div>
                           <div className="flex flex-col gap-1.5 text-[13px] font-semibold text-[#374151]">
                             <span>Number of Passes</span>
                             <div

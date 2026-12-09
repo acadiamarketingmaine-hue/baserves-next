@@ -254,7 +254,10 @@ function MichiganPropertyCard({
         <div className="ba-bd-media relative aspect-[16/10] w-full animate-pulse bg-[#21472e]">
           <div className="absolute right-4 top-4 h-7 w-32 bg-[#c9a227]/65" />
         </div>
-        <div className="ba-bd-topo flex flex-1 flex-col p-6 md:p-7">
+        <div className="ba-bd-topo relative flex flex-1 flex-col p-6 md:p-7">
+          <span aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--gold">
+            <ActionSymbol forceModal className="h-4 w-4 shrink-0" />
+          </span>
           <div className="mb-4 flex items-start justify-between gap-4">
             <div>
               <h3 className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#e8cb68]">
@@ -283,7 +286,7 @@ function MichiganPropertyCard({
   if (!current || status === 'error') {
     const propertyDirectUrl = `https://escape.baserves.com/${config.parkSlug}`
     return (
-      <article id={config.widgetId} className="ba-bd-card flex flex-col">
+      <article id={config.widgetId} data-ba-bd-card="" className="ba-bd-card ba-kinetic-card group flex flex-col">
         <a
           href={propertyDirectUrl}
           onClick={(e) => {
@@ -294,7 +297,7 @@ function MichiganPropertyCard({
               sourceUrl: propertyDirectUrl,
             })
           }}
-          className="ba-bd-media relative block aspect-[16/10] w-full overflow-hidden bg-[#102919]"
+          className="ba-bd-media ba-kinetic-media relative block aspect-[16/10] w-full overflow-hidden bg-[#102919]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -312,7 +315,10 @@ function MichiganPropertyCard({
           </span>
         </a>
 
-        <div className="ba-bd-topo flex flex-1 flex-col p-6 md:p-7">
+        <div className="ba-bd-topo relative flex flex-1 flex-col p-6 md:p-7">
+          <span aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--gold">
+            <ActionSymbol forceModal className="h-4 w-4 shrink-0" />
+          </span>
           <h3 className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#e8cb68]">
             {config.heading}
           </h3>
@@ -334,44 +340,19 @@ function MichiganPropertyCard({
                   sourceUrl: propertyDirectUrl,
                 })
               }}
-              className="ba-bd-cta-gold inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap px-4 py-3 text-[12px] font-bold uppercase tracking-[0.07em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2.5 sm:px-5 sm:text-[13px] sm:tracking-[0.09em]"
+              className="ba-bd-cta-gold ba-cta-gravy inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-[5px] px-4 py-3 text-[12px] font-bold uppercase tracking-[0.07em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2.5 sm:px-5 sm:text-[13px] sm:tracking-[0.09em]"
             >
-              <span>Check Availability &amp; Book</span>
-              <svg
-                className="ba-bd-arrow h-4 w-4 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.2}
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
+              <span>Book Now</span>
+              <ActionSymbol forceModal className="ba-bd-arrow h-4 w-4 shrink-0" />
             </a>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <a
-                href={propertyDirectUrl}
-                className="ba-bd-secondary-link inline-flex min-h-[44px] items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e8cb68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cb68]"
-              >
-                <span className="ba-bd-secondary-label">Browse All Stays</span>
-                <svg
-                  className="ba-bd-arrow h-3.5 w-3.5 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-
               <Link
                 href={config.propertyHref}
-                className="inline-flex min-h-[44px] items-center text-[12px] font-medium uppercase tracking-[0.08em] text-white/75 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="ba-link-gravy ba-bd-secondary-link inline-flex min-h-[44px] items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e8cb68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cb68]"
               >
-                Property Guide
+                <span className="ba-link-text">Explore Property</span>
+                <ActionSymbol href={config.propertyHref} className="ba-bd-arrow h-3.5 w-3.5 shrink-0" />
               </Link>
             </div>
           </div>
@@ -393,15 +374,16 @@ function MichiganPropertyCard({
   return (
     <article
       id={config.widgetId}
+      data-ba-bd-card=""
       onKeyDown={handleCardKeyDown}
-      className="ba-bd-card flex flex-col"
+      className="ba-bd-card ba-kinetic-card group flex flex-col"
       aria-label={`${config.heading} live reservations`}
     >
       {/* Full-bleed 16:10 high-res Tigris unit photo with Yosemite 24px top-right corner */}
       <a
         href={unitUrl}
-        aria-label={`Check availability for ${current.name} at ${config.heading}`}
-        className="ba-bd-media relative block aspect-[16/10] w-full overflow-hidden bg-[#102919] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
+        aria-label={`Book ${current.name} at ${config.heading}`}
+        className="ba-bd-media ba-kinetic-media relative block aspect-[16/10] w-full overflow-hidden bg-[#102919] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -435,7 +417,10 @@ function MichiganPropertyCard({
       </a>
 
       {/* Deep-forest topographic lower panel */}
-      <div className="ba-bd-topo flex flex-1 flex-col p-6 md:p-7">
+      <div className="ba-bd-topo relative flex flex-1 flex-col p-6 md:p-7">
+        <span aria-hidden="true" className="ba-kinetic-badge ba-kinetic-badge--gold">
+          <ActionSymbol href={unitUrl} className="h-4 w-4 shrink-0" />
+        </span>
         {/* Top row: Property H3 + tabular stay counter + crisp 44x44 square carousel arrows */}
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -551,27 +536,30 @@ function MichiganPropertyCard({
         <div className="mt-auto pt-6">
           <a
             href={unitUrl}
-            className="ba-bd-cta-gold inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-[5px] px-4 py-3 text-[12px] font-bold uppercase tracking-[0.07em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2.5 sm:px-5 sm:text-[13px] sm:tracking-[0.09em]"
+            aria-label={`Book ${current.name} at ${config.heading}`}
+            className="ba-bd-cta-gold ba-cta-gravy inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-[5px] px-4 py-3 text-[12px] font-bold uppercase tracking-[0.07em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2.5 sm:px-5 sm:text-[13px] sm:tracking-[0.09em]"
           >
-            <span>Check Availability &amp; Book</span>
+            <span>Book Now</span>
             <ActionSymbol href={unitUrl} className="ba-bd-arrow h-4 w-4 shrink-0" />
           </a>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <a
-              href={browseAllUrl}
-              className="ba-bd-secondary-link inline-flex min-h-[44px] items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e8cb68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cb68]"
-            >
-              <span className="ba-bd-secondary-label">Browse All {total} Stays</span>
-              <ActionSymbol href={browseAllUrl} className="ba-bd-arrow h-3.5 w-3.5 shrink-0" />
-            </a>
-
             <Link
               href={config.propertyHref}
-              className="inline-flex min-h-[44px] items-center text-[12px] font-medium uppercase tracking-[0.09em] text-white/75 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="ba-link-gravy ba-bd-secondary-link inline-flex min-h-[44px] items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-white/95 transition-colors hover:text-[#e8cb68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cb68]"
             >
-              Park Details
+              <span className="ba-link-text">Explore Property</span>
+              <ActionSymbol href={config.propertyHref} className="ba-bd-arrow h-3.5 w-3.5 shrink-0" />
             </Link>
+
+            <a
+              href={browseAllUrl}
+              aria-label={`Book any of ${total} stays at ${config.heading}`}
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.09em] text-white/85 transition-colors hover:text-[#e8cb68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span>Book</span>
+              <ActionSymbol href={browseAllUrl} className="h-3.5 w-3.5 shrink-0" />
+            </a>
           </div>
         </div>
       </div>

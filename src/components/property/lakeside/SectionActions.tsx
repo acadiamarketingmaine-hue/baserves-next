@@ -1,5 +1,5 @@
 import type { Cta } from '@/content'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { externalProps, pillGhost, pillPrimary, textLink } from './styles'
 
 export interface SectionActionsProps {
@@ -31,10 +31,11 @@ export default function SectionActions({ primary, secondary = [], align = 'left'
         data-lk-action-primary=""
         data-ba-trail-cta="forest"
         href={primary.url}
+        aria-label={primary.label.replace(/\s+(on|through)\s+(Recreation\.gov|ReserveAmerica)/i, '')}
         {...externalProps(primary.url)}
         className={pillPrimary}
       >
-        {primary.label}
+        <ModalBookingLabel href={primary.url} fallback={primary.label} variant="book-now" />
         <ActionSymbol href={primary.url} v2Only className="h-4 w-4 shrink-0" />
       </a>
       {secondary.slice(0, 2).map((action) =>
@@ -43,10 +44,11 @@ export default function SectionActions({ primary, secondary = [], align = 'left'
             key={action.label}
             data-lk-action-link=""
             href={action.url}
+            aria-label={action.label.replace(/\s+(on|through)\s+(Recreation\.gov|ReserveAmerica)/i, '')}
             {...externalProps(action.url)}
             className={textLink}
           >
-            {action.label}
+            <ModalBookingLabel href={action.url} fallback={action.label} variant="book" />
             <ActionSymbol href={action.url} v2Only className="h-4 w-4 shrink-0" />
           </a>
         ) : (
@@ -55,10 +57,11 @@ export default function SectionActions({ primary, secondary = [], align = 'left'
             data-lk-action-outline=""
             data-ba-trail-cta="ghost"
             href={action.url}
+            aria-label={action.label.replace(/\s+(on|through)\s+(Recreation\.gov|ReserveAmerica)/i, '')}
             {...externalProps(action.url)}
             className={pillGhost}
           >
-            {action.label}
+            <ModalBookingLabel href={action.url} fallback={action.label} variant="book" />
             <ActionSymbol href={action.url} v2Only className="h-4 w-4 shrink-0" />
           </a>
         ),

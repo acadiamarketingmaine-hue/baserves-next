@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 // Matches the Clear Creek Recreation Area entry in src/components/PropertyMap.tsx
 // — the only place this property's coordinates are published. Never invent a pair.
 const COORDS = { lat: 34.27, lng: -87.33 }
-const BOOK = { label: 'Book on Recreation.gov', url: 'https://www.recreation.gov/camping/campgrounds/231990', kind: 'booking' as const }
+const BOOK = { label: 'Book Now', url: 'https://www.recreation.gov/camping/campgrounds/231990', kind: 'booking' as const }
 
 const stats = [
   { key: 'campsites', value: '102', label: 'Campsites' },
@@ -177,7 +177,7 @@ export default function ClearCreekPage() {
             secondary={[{ label: 'Get directions', url: mapsUrl(COORDS.lat, COORDS.lng), kind: 'external' }]}
           />
           <p className="mt-4 text-sm text-lake-mute">
-            Reserve your campsite at Clear Creek Recreation Area through Recreation.gov. Bankhead Ranger District: (205) 489-5111
+            Reserve your campsite at Clear Creek Recreation Area online. Bankhead Ranger District: (205) 489-5111
           </p>
         </IntroFacts>
 
@@ -190,7 +190,7 @@ export default function ClearCreekPage() {
                 The campground is organized into four paved loops and includes 102 RV campsites, including 32 double sites and 11 pull-through sites. All campsites are level and spacious, with paved parking spurs, picnic tables, fire rings, and lantern posts. Each site provides water service and both 30-amp and 50-amp electrical hookups. Single sites accommodate up to six people and two vehicles, while double sites can accommodate up to twelve people and four vehicles.
               </p>
               <p className={body}>
-                Two reservable group camping areas accommodate up to 25 tent campers each and share access to bathhouse facilities. Camping is by reservation only through Recreation.gov. An entry-controlled entrance station with an electronic gate manages campground access. Visitors are required to pack out trash from campsites and dispose of it in designated dumpsters located near the dump station. Check-in begins at 2:00 p.m., check-out is no later than 12:00 p.m., and Clear Creek opens on the second Friday of March and closes October 31st.
+                Two reservable group camping areas accommodate up to 25 tent campers each and share access to bathhouse facilities. Camping is by advance online reservation only. An entry-controlled entrance station with an electronic gate manages campground access. Visitors are required to pack out trash from campsites and dispose of it in designated dumpsters located near the dump station. Check-in begins at 2:00 p.m., check-out is no later than 12:00 p.m., and Clear Creek opens on the second Friday of March and closes October 31st.
               </p>
             </div>
             <IconChipList className="mt-10" items={siteAmenities} />

@@ -1,11 +1,13 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { ReaderButton } from '@/components/reader'
-import ActionSymbol from '@/components/ActionSymbol'
+import ActionSymbol, { isLiveBookingModalHref } from '@/components/ActionSymbol'
 import { locationsByState, searchIndex } from '@/components/Navigation'
+import { COLLECTION_LOGO } from './collection-data'
 import type { PropertyMicrositeConfig } from '@/data/property-microsites'
 
 /**
@@ -72,6 +74,7 @@ function filterSearchIndex(rawQuery: string) {
 
 function buildPillars(config: PropertyMicrositeConfig, ctaHref: string): MenuPillar[] {
   const isExternalBook = /^https?:\/\//.test(config.bookHref)
+  const bookLinkLabel = isLiveBookingModalHref(config.bookHref) ? 'Book Now' : config.bookLabel
 
   if (config.href === '/washington-state-park') {
     return [
@@ -81,7 +84,7 @@ function buildPillars(config: PropertyMicrositeConfig, ctaHref: string): MenuPil
         href: '#lodging',
         links: [
           { label: 'Cabins & Lodging', href: '#lodging' },
-          { label: 'Reserve Online', href: config.bookHref, external: isExternalBook },
+          { label: isLiveBookingModalHref(config.bookHref) ? 'Book Now' : 'Reserve Online', href: config.bookHref, external: isExternalBook },
           { label: 'Pricing & Rates', href: '/pricing' },
           { label: 'My Reservations', href: ctaHref, external: true },
         ],
@@ -123,7 +126,7 @@ function buildPillars(config: PropertyMicrositeConfig, ctaHref: string): MenuPil
       href: firstHalf[0]?.href ?? config.href,
       links: [
         ...firstHalf,
-        { label: config.bookLabel, href: config.bookHref, external: isExternalBook },
+        { label: bookLinkLabel, href: config.bookHref, external: isExternalBook },
       ],
     },
     {
@@ -285,6 +288,27 @@ export default function PropertyMicrositeHeader({
     else router.push(href)
   }
 
+  const handleGoHome = useCallback(() => {
+    setParksOpen(false)
+    setOpenPillar(null)
+    setMenuOpen(false)
+    setSearchOpen(false)
+    if (typeof window === 'undefined') return
+    const html = document.documentElement
+    const prev = html.style.scrollBehavior
+    html.style.scrollBehavior = 'auto'
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+    } catch {
+      window.scrollTo(0, 0)
+    }
+    html.scrollTop = 0
+    if (document.body) document.body.scrollTop = 0
+    requestAnimationFrame(() => {
+      html.style.scrollBehavior = prev
+    })
+  }, [])
+
   const isExternalBook = /^https?:\/\//.test(config.bookHref)
 
   return (
@@ -293,25 +317,44 @@ export default function PropertyMicrositeHeader({
       data-ba-property-header="1"
       className="fixed inset-x-0 top-0 z-50 bg-white text-[#1a1818] shadow-[0_2px_14px_rgba(0,0,0,0.08)]"
     >
-      {/* TIER 1: Thin 32px Top "← Back to Main Site" Collection Bar */}
+      {/* TIER 1: 38px Top Collection Strip with Flush-Left BA Services Logo + Back Icon + "Main Site" */}
       <div
         data-ba-dark-panel="1"
-        className="relative z-20 h-[32px] bg-[#163822] text-white"
+        className="relative z-20 flex h-[38px] w-full items-stretch bg-[#163822] text-white"
       >
-        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 xl:px-14">
+        <Link
+          href="/"
+          onClick={handleGoHome}
+          data-ba-main-site-tab=""
+          aria-label="Back to BA Services Main Site"
+          className="group inline-flex h-full shrink-0 items-center gap-2 border-b border-r border-[#d8e0db] bg-[#f5f7f6] px-3 text-[#163822] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#163822] sm:px-4"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.85}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-3.5 w-3.5 shrink-0 text-[#163822] transition-transform duration-150 group-hover:-translate-x-0.5"
+          >
+            <path d="M13 8H3M7 4L3 8l4 4" />
+          </svg>
+          <Image
+            src={COLLECTION_LOGO.src}
+            alt="BA Services"
+            width={78}
+            height={26}
+            className="h-[21px] w-auto shrink-0 object-contain sm:h-[23px]"
+          />
+          <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.09em] text-[#163822] sm:text-[11.5px]">
+            Main Site
+          </span>
+        </Link>
+
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <Link
-              href="/"
-              className="group inline-flex h-[32px] items-center gap-1.5 whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.09em] text-white transition-colors hover:text-[#e2c25a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227]"
-            >
-              <span aria-hidden="true" className="inline-block transition-transform duration-150 group-hover:-translate-x-0.5">
-                &larr;
-              </span>
-              <span>Back to Main Site</span>
-            </Link>
-
-            <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-white/25" />
-
             <div ref={parksHostRef} className="static sm:relative">
               <button
                 type="button"
@@ -321,7 +364,7 @@ export default function PropertyMicrositeHeader({
                   setOpenPillar(null)
                   setParksOpen((v) => !v)
                 }}
-                className={`inline-flex h-[32px] items-center gap-1 whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] ${
+                className={`inline-flex h-[38px] items-center gap-1 whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c9a227] ${
                   parksOpen ? 'text-[#e2c25a]' : 'text-white/90 hover:text-[#e2c25a]'
                 }`}
               >
@@ -340,7 +383,7 @@ export default function PropertyMicrositeHeader({
               {parksOpen && (
                 <div
                   id="ba-all-parks-switcher"
-                  className="fixed inset-x-0 top-[32px] z-[65] max-h-[calc(100vh-48px)] overflow-y-auto border-b border-[#e5eae7] bg-white text-[#1a1818] shadow-[0_22px_48px_rgba(16,28,20,0.16)]"
+                  className="fixed inset-x-0 top-[38px] z-[65] max-h-[calc(100vh-48px)] overflow-y-auto border-b border-[#e5eae7] bg-white text-[#1a1818] shadow-[0_22px_48px_rgba(16,28,20,0.16)]"
                 >
                   <div className="mx-auto max-w-[1320px] px-6 py-7 lg:px-12">
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#e5eae7] pb-4">
@@ -355,7 +398,7 @@ export default function PropertyMicrositeHeader({
                       <div className="flex flex-wrap items-center gap-3">
                         <Link
                           href="/"
-                          onClick={() => setParksOpen(false)}
+                          onClick={handleGoHome}
                           className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] border border-[#163822] px-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#163822] transition-colors hover:bg-[#163822] hover:text-white"
                         >
                           &larr; Main Site
@@ -437,8 +480,8 @@ export default function PropertyMicrositeHeader({
         </div>
       </div>
 
-      {/* TIER 2: Crisp White Niagara Falls / Grand Canyon Playful Park Header */}
-      <div className="relative z-10 h-[66px] bg-white lg:h-[88px]">
+      {/* TIER 2: Crisp White Niagara Falls / Grand Canyon Playful Park Header (38+62=100px mobile, 38+82=120px desktop) */}
+      <div className="relative z-10 h-[62px] bg-white lg:h-[82px]">
         <div className="mx-auto flex h-full w-full max-w-[1440px] items-stretch px-4 sm:px-6 lg:px-10 xl:px-14">
           {/* Left: Playful National-Park typographic destination wordmark (zero clip-art icons) */}
           <Link
@@ -638,19 +681,42 @@ export default function PropertyMicrositeHeader({
           menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <div className="flex h-[32px] shrink-0 items-center justify-between bg-[#163822] px-5 text-white">
+        <div className="flex h-[38px] shrink-0 items-stretch justify-between bg-[#163822] pr-4 text-white">
           <Link
             href="/"
-            onClick={() => setMenuOpen(false)}
-            className="inline-flex h-[32px] items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-white"
+            onClick={handleGoHome}
+            data-ba-main-site-tab=""
+            aria-label="Back to BA Services Main Site"
+            className="inline-flex h-full items-center gap-2 border-r border-[#d8e0db] bg-[#f5f7f6] px-3 text-[#163822]"
           >
-            &larr; Back to Main Site
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.85}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-3.5 w-3.5 shrink-0 text-[#163822]"
+            >
+              <path d="M13 8H3M7 4L3 8l4 4" />
+            </svg>
+            <Image
+              src={COLLECTION_LOGO.src}
+              alt="BA Services"
+              width={72}
+              height={24}
+              className="h-[20px] w-auto shrink-0 object-contain"
+            />
+            <span className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#163822]">
+              Main Site
+            </span>
           </Link>
           <a
             href={ctaHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/90"
+            className="inline-flex items-center text-[11px] font-semibold uppercase tracking-[0.08em] text-white/90"
           >
             My Reservations
           </a>
