@@ -280,7 +280,7 @@ export function WidgetTapTargets() {
   return (
     <style>{`
       .psw-cookie .psw-ui { min-height: 44px; }
-      .psw-cookie a { display: inline-flex; align-items: center; min-height: 44px; }
+      .psw-cookie a { display: inline-block; padding: 13px 2px; margin: -13px 0; }
     `}</style>
   )
 }
