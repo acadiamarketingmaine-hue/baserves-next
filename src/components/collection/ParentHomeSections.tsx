@@ -8,7 +8,6 @@ import { locationsByState, searchIndex } from '@/components/Navigation'
 import { resolvePropertyBookingUrl } from '@/lib/property-booking-links'
 import type { SocialFeedPost } from '@/lib/social-feed'
 import { sisterGroups } from './collection-data'
-import PhoneFold from '@/components/home/PhoneFold'
 
 /**
  * Home page sections for the v2 collection design:
@@ -410,11 +409,9 @@ export function PlanAndGuides() {
               <h3 className="ba-poster-display mt-2.5 text-[24px] leading-[1.15] text-white sm:text-[28px] lg:text-[30px]">
                 {leadGuide.title}
               </h3>
-              <PhoneFold tone="dark">
-                <p className="mt-4 text-[16px] leading-[26px] text-white/90">
-                  {leadGuide.body}
-                </p>
-              </PhoneFold>
+              <p className="mt-4 text-[16px] leading-[26px] text-white/90">
+                {leadGuide.body}
+              </p>
               <div className="mt-7">
                 <Link
                   href={leadGuide.href}
@@ -429,7 +426,7 @@ export function PlanAndGuides() {
         )}
 
         {/* Pair Guides: Niagara 2-column tall photo-top + centered dark-forest-topo kinetic hover-reveal tiles */}
-        <div data-ba-ph-swipe="" className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 lg:mt-20 lg:gap-14">
+        <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2 lg:mt-20 lg:gap-14">
           {pairGuides.map((guide) => (
             <article
               key={guide.href}
@@ -548,7 +545,7 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
           </div>
         </div>
 
-        <div data-ba-ph-swipe="" className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-7">
           {posts.map((post) => {
             const isLetterboxedLogoPost = post.image.includes('post-4')
             const heroSrc = isLetterboxedLogoPost ? '/images/canal-bridge/beach-1.jpg' : post.image

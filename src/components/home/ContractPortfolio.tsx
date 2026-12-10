@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { Eyebrow, SectionActions } from '@/components/property/lakeside'
 import Arrow from '@/components/property/lakeside/Arrow'
@@ -44,16 +43,6 @@ export default function ContractPortfolio({
         aria-labelledby="contract-portfolio-title"
       >
         <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
-          {/* Phones only: the section opens with a real photo of a BA-managed public land */}
-          <div className="relative mb-6 aspect-[16/10] w-full overflow-hidden bg-[#132218] md:hidden">
-            <Image
-              src="/images/services-hero.jpg"
-              alt="Boat dock on a forested lake at a public recreation area managed by BA Services"
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
-          </div>
           <div className="mx-auto mb-12 max-w-3xl text-center md:mb-14">
             <p className="mb-3 text-[13px] font-bold uppercase leading-[18px] tracking-[0.16em] text-[#163822]">
               Contract Portfolio
@@ -70,7 +59,7 @@ export default function ContractPortfolio({
             </p>
           </div>
 
-          <div data-ba-ph-groups="" className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {portfolio.groups.map((g) => (
               <article
                 key={g.id}
