@@ -646,6 +646,7 @@ function PartnershipJourney() {
 
             {/* Right: 3 crisp 2px-left-bordered benefit rows + CTA */}
             <div data-ba-ph-plain="" className="flex flex-col justify-between rounded-none border border-lake-line bg-white p-7 lg:col-span-7 lg:p-8">
+              <PhoneFold clip={176}>
               <div className="space-y-5">
                 <div className="border-l-2 border-[#163822] pl-5">
                   <h4 className="mb-1 font-lake-serif text-[19px] font-medium leading-snug tracking-[-0.01em] text-lake-ink">
@@ -674,6 +675,7 @@ function PartnershipJourney() {
                   </p>
                 </div>
               </div>
+              </PhoneFold>
 
               <div className="mt-7 border-t border-lake-line pt-6">
                 <Link

@@ -104,18 +104,18 @@
   }
 
   /* ---------- 3. Read more fold ---------- */
-  html[data-ba-v2='1'] .ba-ph-fold[data-open='0'] .ba-ph-fold__body > * {
+  html[data-ba-v2='1'] .ba-ph-fold[data-open='0']:not([data-clip]) .ba-ph-fold__body > * {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     line-clamp: 3;
     overflow: hidden;
   }
-  html[data-ba-v2='1'] .ba-ph-fold[data-open='0'][data-lines='2'] .ba-ph-fold__body > * {
+  html[data-ba-v2='1'] .ba-ph-fold[data-open='0'][data-lines='2']:not([data-clip]) .ba-ph-fold__body > * {
     -webkit-line-clamp: 2;
     line-clamp: 2;
   }
-  html[data-ba-v2='1'] .ba-ph-fold[data-open='0'][data-lines='4'] .ba-ph-fold__body > * {
+  html[data-ba-v2='1'] .ba-ph-fold[data-open='0'][data-lines='4']:not([data-clip]) .ba-ph-fold__body > * {
     -webkit-line-clamp: 4;
     line-clamp: 4;
   }
@@ -640,5 +640,63 @@
   }
   html[data-ba-v2='1'] section[data-ba-v2-section='experiences'] [data-ba-ph-swipe] > a {
     min-height: 210px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Swipe and chip rows: contain their own layout and paint. Without this the park-updates row widened
+     the phone layout viewport to 1036px (header controls pushed off screen, the featured carousel
+     switched to three cards). */
+  html[data-ba-v2='1'] [data-ba-ph-swipe],
+  html[data-ba-v2='1'] [data-ba-ph-chips] {
+    contain: layout paint;
+  }
+
+  /* Height fold for blocks of several items (Your success benefits) */
+  html[data-ba-v2='1'] .ba-ph-fold[data-clip][data-open='0'] .ba-ph-fold__body {
+    max-height: var(--ba-ph-clip, 180px);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent);
+    mask-image: linear-gradient(180deg, #000 62%, transparent);
+  }
+
+  /* Finder cards: keep the gold top rule, drop the box sides */
+  html[data-ba-v2='1'] section[data-ba-v2-section='plan-your-stay'] [data-ba-ph-swipe] article {
+    border-left-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+  }
+
+  /* Park updates: photo and text, no card box */
+  html[data-ba-v2='1'] section[data-ba-v2-section='updates'] [data-ba-ph-swipe] > article {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='updates'] [data-ba-ph-swipe] > article > a:first-child {
+    border: 0;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='updates'] [data-ba-ph-swipe] > article > div,
+  html[data-ba-v2='1'] section[data-ba-v2-section='updates'] [data-ba-ph-swipe] > article .p-5 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Scope accordion: contracts inside a group become hairline rows, not boxes inside a box */
+  html[data-ba-v2='1'] section[data-ba-v2-section='rest-areas'] [data-ba-svc-contract] {
+    border-width: 0 0 1px 0;
+  }
+
+  /* Public lands: the four groups swipe, each opening with its own photo */
+  html[data-ba-v2='1'] section[data-ba-v2-section='contract-portfolio'] [data-ba-ph-groups][data-ba-ph-swipe] {
+    --ba-ph-card: 84%;
+    gap: 18px;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='contract-portfolio'] [data-ba-ph-groups][data-ba-ph-swipe] > article {
+    padding: 0;
+    border: 0;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='contract-portfolio'] [data-ba-ph-group-photo] {
+    margin-bottom: 12px;
   }
 }

@@ -10,6 +10,14 @@ import type { FinderState } from '@/lib/campsite-finder'
 import { useBaV2 } from '@/lib/ba-preview'
 import CountUp from './CountUp'
 
+/** Phones only: each contract group opens with a real photo of a place in it. */
+const GROUP_PHOTO: Record<string, { src: string; alt: string }> = {
+  dot: { src: '/images/utah-welcome-sign-1600.jpg', alt: 'Welcome to Utah highway sign at a Utah DOT rest area managed by BA Services' },
+  'national-forest': { src: '/images/clear-creek-overview.jpg', alt: 'Clear Creek Recreation Area lake in Bankhead National Forest, managed by BA Services' },
+  'state-parks': { src: '/images/Meramec-State-Park-Overview-Image.jpg', alt: 'Meramec State Park in Missouri, managed by BA Services' },
+  municipal: { src: '/images/long-lake/lake.jpg', alt: 'Long Lake at Long Lake Outdoor Center in Michigan, managed by BA Services' },
+}
+
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce'
 
@@ -70,12 +78,23 @@ export default function ContractPortfolio({
             </p>
           </div>
 
-          <div data-ba-ph-groups="" className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div data-ba-ph-groups="" data-ba-ph-swipe="" className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {portfolio.groups.map((g) => (
               <article
                 key={g.id}
                 className="flex flex-col rounded-[5px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white/95 p-6 shadow-[0_10px_28px_rgba(12,26,18,0.06)]"
               >
+                {GROUP_PHOTO[g.id] && (
+                  <div data-ba-ph-group-photo="" className="relative aspect-[16/9] w-full overflow-hidden bg-[#132218] md:hidden">
+                    <Image
+                      src={GROUP_PHOTO[g.id].src}
+                      alt={GROUP_PHOTO[g.id].alt}
+                      fill
+                      sizes="(max-width: 767px) 80vw, 1px"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
                 <span className="self-start text-[11px] font-bold uppercase tracking-[0.14em] text-[#163822]">
                   {g.badge}
                 </span>
