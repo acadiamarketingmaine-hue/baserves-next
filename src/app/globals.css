@@ -849,22 +849,6 @@ html[data-ba-v2="1"] [data-assistant-dock] {
     );
   }
 }
-/* Reader Assist rides the home PLAN YOUR STAY bar the same way the chat does
-   (--ba-hero-dock-lift, set by HomeClient while that bar covers the bottom of
-   the viewport). Without it the left-docked button sat on the bar's "P" at
-   1024x768 and 1440x900. */
-@media (min-width: 768px) {
-  html[data-ba-v2="1"] .psw-trigger-wrap {
-    bottom: max(
-      calc(20px + env(safe-area-inset-bottom, 0px)),
-      var(--ba-cookie-lift, 0px),
-      var(--ba-bookbar-lift, 0px),
-      var(--ba-banner-lift, 0px),
-      var(--ba-hero-dock-lift, 0px)
-    );
-  }
-}
-
 /* Inner-page buttons follow Delaware North's restrained architectural grammar
    in BA brand colors: 0px corners, uppercase 14px medium tracking 0.08em,
    BA forest green (#163822) primary, crisp white (#ffffff) light buttons on
@@ -5100,9 +5084,13 @@ html[data-ba-v2="1"]:has([data-pro-cookie]) [data-chat='hint'] {
     pointer-events: none !important;
   }
 }
+/* >=768: the cookie banner is right-docked, so left-docked Reader Assist skips
+   --ba-cookie-lift, but it does ride the home PLAN YOUR STAY bar
+   (--ba-hero-dock-lift, set by HomeClient) the same way the chat does; without
+   it the button sat on the bar's "P" at 1024x768 and 1440x900. */
 @media (min-width: 768px) {
   html[data-ba-v2="1"] .psw-trigger-wrap {
-    bottom: max(calc(16px + env(safe-area-inset-bottom, 0px)), var(--ba-bookbar-lift, 0px)) !important;
+    bottom: max(calc(16px + env(safe-area-inset-bottom, 0px)), var(--ba-bookbar-lift, 0px), var(--ba-hero-dock-lift, 0px)) !important;
   }
 }
 @media (max-width: 767px) {
