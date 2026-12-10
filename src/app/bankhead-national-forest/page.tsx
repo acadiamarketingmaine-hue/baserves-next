@@ -30,7 +30,14 @@ import {
   eyebrow,
   frame,
   mapsUrl,
+  pillGhost,
+  pillPrimary,
+  externalProps,
 } from '@/components/property/lakeside'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
 
@@ -100,7 +107,7 @@ export default async function BankheadNationalForestPage() {
   const scopeOfWork = scopeItems.filter((c) => c.items)
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
@@ -148,6 +155,8 @@ export default async function BankheadNationalForestPage() {
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          phonePhoto={{ src: '/images/bankhead-forest-1600.jpg', alt: 'Historic photo from the early days of the Bankhead National Forest' }}
+          phoneFold
         >
           <IconChipList items={content.features} className="mt-8" />
           <ActivityCategoryLinks features={content.features} className="mt-6" />
@@ -163,16 +172,35 @@ export default async function BankheadNationalForestPage() {
         <section id="campgrounds" className={`${block} ${bandWhite} scroll-mt-28`}>
           <div className={frame}>
             <SectionHeader heading={sections.campgrounds.heading ?? 'Campgrounds'} intro={sections.campgrounds.intro} />
-            <CardRow
-              columns={2}
-              shape="wide"
-              items={campgrounds.map((c) => ({ key: c.key, title: c.title, meta: c.meta, body: c.body, photo: c.photo, href: c.href }))}
-            />
-            <SectionActions
-              className="mt-10"
-              primary={ctas.reserveClearCreek}
-              secondary={[{ ...ctas.reserveCorinth }]}
-            />
+            <PhoneSwipe count={campgrounds.length} label="campgrounds">
+              <CardRow
+                columns={2}
+                shape="wide"
+                items={campgrounds.map((c) => ({ key: c.key, title: c.title, meta: c.meta, body: c.body, photo: c.photo, href: c.href }))}
+              />
+            </PhoneSwipe>
+            <div data-ba-desktop-only="">
+              <SectionActions
+                className="mt-10"
+                primary={ctas.reserveClearCreek}
+                secondary={[{ ...ctas.reserveCorinth }]}
+              />
+            </div>
+            {/* Phones (v2): the same two Book buttons, each under its campground's name. */}
+            <div data-ba-phone-only="" data-ba-camp-pair="" data-ba-v2-only="">
+              {[
+                { name: 'Clear Creek', cta: ctas.reserveClearCreek, cls: pillPrimary, variant: 'book-now' as const },
+                { name: 'Corinth', cta: ctas.reserveCorinth, cls: pillGhost, variant: 'book' as const },
+              ].map(({ name, cta, cls, variant }) => (
+                <div key={name}>
+                  <p>{name}</p>
+                  <a href={cta.url} aria-label={`${cta.label}: ${name}`} {...externalProps(cta.url)} className={cls}>
+                    <ModalBookingLabel href={cta.url} fallback={cta.label} variant={variant} />
+                    <ActionSymbol href={cta.url} v2Only className="h-4 w-4 shrink-0" />
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -199,7 +227,9 @@ export default async function BankheadNationalForestPage() {
             seam and a second ember rule. */}
         <section id="birding" className={`${block} ${bandTint} pt-14 md:pt-24 lg:pt-[120px] scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/DSC_0110-2048x1365.jpg', alt: 'Hardwood woods along a trail in the Bankhead National Forest' }} />
             <SectionHeader eyebrow={sections.birding.intro} eyebrowRule heading={sections.birding.heading ?? 'Birding in the Bankhead'} />
+            <PhoneReadMore height={80}>
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
               <p className={body}>{sections.birding.paragraphs?.[0]}</p>
               <div className="grid gap-5">
@@ -215,11 +245,14 @@ export default async function BankheadNationalForestPage() {
                 </p>
               </div>
             </div>
+            </PhoneReadMore>
             <h3 className="mt-16 mb-6 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:mt-20 md:text-[32px]">
               {sections.birdingTrailSites.heading}
             </h3>
             <SectionBridge heading={sections.birdingTrailSites.heading ?? 'Birding trail sites'} />
-            <CardRow columns={4} items={birdingTrailSites.map((s) => ({ key: s.key, title: s.title, body: s.body }))} />
+            <PhoneSwipe count={birdingTrailSites.length} label="birding trail sites">
+              <CardRow columns={4} items={birdingTrailSites.map((s) => ({ key: s.key, title: s.title, body: s.body }))} />
+            </PhoneSwipe>
           </div>
         </section>
 

@@ -28,7 +28,10 @@ import {
   frame,
   mapsUrl,
   ParkFaqBand,
+  body,
 } from '@/components/property/lakeside'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import FareHarborEmbed from '@/components/FareHarborEmbed'
 import { FAREHARBOR } from '@/data/fareharbor'
@@ -84,7 +87,7 @@ export default async function WashingtonStateParkPage() {
   const scopeOfWork = scopeItems.filter((c) => c.items)
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
@@ -133,6 +136,8 @@ export default async function WashingtonStateParkPage() {
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          phonePhoto={content.gallery.find((g) => g.src.includes('thunderbird')) ?? cabinExterior}
+          phoneFold
         >
           <SectionActions
             className="mt-8 md:mt-10"
@@ -151,9 +156,17 @@ export default async function WashingtonStateParkPage() {
               eyebrow={content.sections.petroglyphs.heading}
               eyebrowRule
               heading="More Than 350 Ancient Carvings"
-              intro={content.sections.petroglyphs.paragraphs?.[0]}
               split={false}
+              className="!mb-0"
             />
+            {/* Same paragraph and spacing as the header's own intro; on phones it folds after three lines. */}
+            <div data-ba-petro-intro="" className="mb-8 md:mb-12">
+              <PhoneReadMore height={80}>
+                <p data-lk-section-intro="" className={`${body} mt-4 max-w-[720px] md:mt-6`}>
+                  {content.sections.petroglyphs.paragraphs?.[0]}
+                </p>
+              </PhoneReadMore>
+            </div>
           </div>
         </section>
 
@@ -161,14 +174,16 @@ export default async function WashingtonStateParkPage() {
         <section id="lodging" className={`py-14 md:py-24 lg:py-[120px] ${bandWhite} scroll-mt-36`}>
           <div className={frame}>
             <SectionHeader heading={content.sections.lodging.heading ?? 'Cabins & Lodging'} intro={content.sections.lodging.paragraphs?.[0]} />
-            <CardRow
-              columns={2}
-              shape="wide"
-              items={[
-                { key: 'exterior', title: 'Cabin Exterior', photo: cabinExterior },
-                { key: 'interior', title: 'Cabin Interior', photo: cabinInterior },
-              ]}
-            />
+            <PhoneSwipe count={2} label="cabin photos">
+              <CardRow
+                columns={2}
+                shape="wide"
+                items={[
+                  { key: 'exterior', title: 'Cabin Exterior', photo: cabinExterior },
+                  { key: 'interior', title: 'Cabin Interior', photo: cabinInterior },
+                ]}
+              />
+            </PhoneSwipe>
             <SectionActions className="mt-10" primary={content.ctas.sidebar} />
           </div>
         </section>
@@ -188,6 +203,7 @@ export default async function WashingtonStateParkPage() {
         <section id="recreation" className="py-14 md:py-24 lg:py-[120px] scroll-mt-36">
           <div className={frame}>
             <SectionHeader heading={content.sections.recreation.heading ?? 'Recreation'} intro={content.sections.recreation.intro} />
+            <PhoneSwipe count={4} label="recreation">
             <CardRow
               columns={4}
               items={[
@@ -197,6 +213,7 @@ export default async function WashingtonStateParkPage() {
                 { key: campStore.key, title: campStore.title, body: campStore.body, photo: campStore.photo },
               ]}
             />
+            </PhoneSwipe>
           </div>
         </section>
 
@@ -211,6 +228,7 @@ export default async function WashingtonStateParkPage() {
                 href: pdf.href,
                 linkLabel: 'Download PDF',
               }))}
+              phoneNoun="fish guides"
             />
           </div>
         </section>

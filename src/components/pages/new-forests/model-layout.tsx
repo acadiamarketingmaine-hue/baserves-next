@@ -3,6 +3,9 @@ import type { ReactNode } from 'react'
 import type { Cta, Photo } from '@/content'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { externalProps, frame, pillLight, pillPrimary } from '@/components/property/lakeside'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
 
 /*
  * The section pieces for the Allegheny National Forest page and its Day Use
@@ -260,37 +263,76 @@ export interface Row {
 }
 
 /** A centred heading between two hairlines, then rows: photo on the left, text and a button on the right. */
-export function RowSection({ id, heading, intro, rows, tinted = false }: { id: string; heading: string; intro?: string; rows: Row[]; tinted?: boolean }) {
+/**
+ * Phones (v2) only, optional: `phone="swipe"` turns the rows into one swipe
+ * row with the next entry peeking; `phone={{ visible, noun }}` shows that many
+ * rows, then "Show all". `phonePhoto` opens the section with a real photo.
+ * Without these props, and at 768px and up, the section renders as before.
+ */
+export function RowSection({
+  id,
+  heading,
+  intro,
+  rows,
+  tinted = false,
+  phone,
+  phonePhoto,
+}: {
+  id: string
+  heading: string
+  intro?: string
+  rows: Row[]
+  tinted?: boolean
+  phone?: 'swipe' | { visible: number; noun: string }
+  phonePhoto?: Photo
+}) {
+  const article = (r: Row) => (
+    <article key={r.key} data-reveal="card" data-ba-row-entry="" className={`grid items-center gap-6 md:gap-10 ${r.photo ? 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]' : 'mx-auto max-w-[760px]'}`}>
+      {r.photo && (
+        <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md">
+          <Pic photo={r.photo} sizes="(min-width: 768px) 42vw, 100vw" />
+        </div>
+      )}
+      <div>
+        {r.meta && <p className="text-xs font-medium uppercase tracking-[0.18em] text-lake-ember">{r.meta}</p>}
+        <h3 className="mt-2 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{r.title}</h3>
+        <p className={`${copy} mt-3`}>{r.body}</p>
+        {r.cta && (
+          <div className="mt-5">
+            <Button cta={r.cta} />
+          </div>
+        )}
+      </div>
+    </article>
+  )
+  const list = phone ? (
+    <ul role="list" data-ba-row-list="" className="space-y-10 md:space-y-14">
+      {rows.map((r) => (
+        <li key={r.key}>{article(r)}</li>
+      ))}
+    </ul>
+  ) : null
   return (
-    <section id={id} className={`scroll-mt-16 py-14 md:py-20 ${tinted ? 'bg-lake-tint' : ''}`}>
+    <section id={id} data-ba-row-section={phone ? '' : undefined} className={`scroll-mt-16 py-14 md:py-20 ${tinted ? 'bg-lake-tint' : ''}`}>
       <div className={frame}>
+        {phonePhoto && <PhoneLeadPhoto photo={phonePhoto} />}
         <div data-reveal="up" className="mb-10 flex items-center gap-5 md:mb-14">
           <span aria-hidden="true" className="h-px flex-1 bg-lake-line" />
           <h2 className="text-center font-lake-serif text-[28px] leading-[1.1] text-lake-ink md:text-[38px]">{heading}</h2>
           <span aria-hidden="true" className="h-px flex-1 bg-lake-line" />
         </div>
         {intro && <p className={`${copy} mx-auto -mt-4 mb-10 max-w-[680px] text-center md:-mt-6 md:mb-14`}>{intro}</p>}
-        <div className="space-y-10 md:space-y-14">
-          {rows.map((r) => (
-            <article key={r.key} data-reveal="card" className={`grid items-center gap-6 md:gap-10 ${r.photo ? 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]' : 'mx-auto max-w-[760px]'}`}>
-              {r.photo && (
-                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md">
-                  <Pic photo={r.photo} sizes="(min-width: 768px) 42vw, 100vw" />
-                </div>
-              )}
-              <div>
-                {r.meta && <p className="text-xs font-medium uppercase tracking-[0.18em] text-lake-ember">{r.meta}</p>}
-                <h3 className="mt-2 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{r.title}</h3>
-                <p className={`${copy} mt-3`}>{r.body}</p>
-                {r.cta && (
-                  <div className="mt-5">
-                    <Button cta={r.cta} />
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+        {phone === 'swipe' ? (
+          <PhoneSwipe count={rows.length} label={heading}>
+            {list}
+          </PhoneSwipe>
+        ) : phone ? (
+          <ShowAllList total={rows.length} visible={phone.visible} noun={phone.noun}>
+            {list}
+          </ShowAllList>
+        ) : (
+          <div className="space-y-10 md:space-y-14">{rows.map(article)}</div>
+        )}
       </div>
     </section>
   )

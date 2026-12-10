@@ -9,6 +9,7 @@ import { alleghenyNationalForest as content } from '@/content/defaults/allegheny
 import { alleghenyDayUsePass as pass, PASS_PATH } from '@/content/defaults/allegheny-day-use-pass'
 import { PHOTOS, PHOTO_CREDITS } from '@/content/defaults/allegheny-photos'
 import { LakesideShell, SectionActions, frame, h3 } from '@/components/property/lakeside'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
 import { ALLEGHENY_BRAND, ALLEGHENY_CONTACT, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
 import { AlleghenyFooterGate, AlleghenyHeaderGate } from './AlleghenyShellGate'
 import { PhotoCreditLine, WidgetTapTargets, AnglePanel, CardOnPhoto, CenterHero, CenterIntro, FullImage, RowSection, SubNav, TileGrid, type Row, type Tile } from './model-layout'
@@ -183,11 +184,20 @@ export default function AlleghenyHubPage() {
           ]}
         />
 
-        <RowSection id="campgrounds" heading={s.areas.heading!} intro={s.areas.intro} rows={rows('areas')} />
-        <RowSection id="more" heading={s.more.heading!} intro={s.more.intro} rows={rows('more')} tinted />
+        <RowSection id="campgrounds" heading={s.areas.heading!} intro={s.areas.intro} rows={rows('areas')} phone="swipe" />
+        <RowSection
+          id="more"
+          heading={s.more.heading!}
+          intro={s.more.intro}
+          rows={rows('more')}
+          tinted
+          phone={{ visible: 4, noun: 'places' }}
+          phonePhoto={{ src: '/images/allegheny/kelly-pines-campground.jpg', alt: 'Horse trailers and campers at Kelly Pines Campground in the Allegheny National Forest' }}
+        />
 
         <section id="good-to-know" className="scroll-mt-16 py-14 md:py-20">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/allegheny/willow-bay-boats.jpg', alt: 'Fishing boats on the Allegheny Reservoir near Willow Bay' }} />
             <div data-reveal="up" className="mb-10 flex items-center gap-5 md:mb-14">
               <span aria-hidden="true" className="h-px flex-1 bg-lake-line" />
               <h2 className="text-center font-lake-serif text-[28px] leading-[1.1] text-lake-ink md:text-[38px]">{s.goodToKnow.heading}</h2>
@@ -195,7 +205,7 @@ export default function AlleghenyHubPage() {
             </div>
             <div className="grid gap-6 md:grid-cols-2 md:gap-8">
               {(s.goodToKnow.items ?? []).map((group) => (
-                <div key={group.key} data-reveal="card" className="rounded-xl border border-lake-line bg-white/80 p-6 md:p-7">
+                <div key={group.key} data-reveal="card" data-ba-gtk-group="" className="rounded-xl border border-lake-line bg-white/80 p-6 md:p-7">
                   <h3 className={`${h3} text-lake-ink`}>{group.title}</h3>
                   <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-lake-moss">
                     {(group.items ?? []).map((line) => (

@@ -2,6 +2,8 @@ import Image from 'next/image'
 import type { Photo } from '@/content'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import SectionBridge from './SectionBridge'
+import ShowAllList from './ShowAllList'
+import './property-phone.css'
 import { externalProps, eyebrow as eyebrowClass } from './styles'
 
 export interface RuledRow {
@@ -33,14 +35,24 @@ export interface RuledRowsProps {
   as?: 'h3' | 'h4'
   /** Suppress the generic recreation-directory bridge on standalone pages. */
   showBridge?: boolean
+  /**
+   * Phones (v2) only: show this many rows, then a "Show all" button; every row
+   * stays in the HTML. Defaults to 4 for download lists (every row a
+   * "Download PDF" link) longer than four rows; 0 turns it off.
+   */
+  phoneVisible?: number
+  /** Word for the "Show all N …" button. */
+  phoneNoun?: string
 }
 
 /** Hairline-ruled rows: serif title, value on the right, one line of detail.
  * A row with an `image` gets a small rounded photo at its start — the accent
  * that makes each row read as its own thing, not just another line in a
  * list. */
-export default function RuledRows({ rows, twoUp = true, as: Title = 'h3', showBridge = true }: RuledRowsProps) {
-  return (
+export default function RuledRows({ rows, twoUp = true, as: Title = 'h3', showBridge = true, phoneVisible, phoneNoun = 'downloads' }: RuledRowsProps) {
+  const isDownloadList = rows.length > 0 && rows.every((r) => r.href && r.linkLabel === 'Download PDF')
+  const fold = phoneVisible ?? (isDownloadList ? 4 : 0)
+  const list = (
     <ul data-lk-ruled-rows="" data-lk-ruled-layout={twoUp ? 'two-up' : 'single'} className={`grid border-t border-lake-line ${twoUp ? 'md:grid-cols-2 md:gap-x-12' : ''}`}>
       {rows.map((row) => {
         const bridge =
@@ -105,5 +117,13 @@ export default function RuledRows({ rows, twoUp = true, as: Title = 'h3', showBr
         )
       })}
     </ul>
+  )
+  // Phones (v2): long lists show four rows, then "Show all".
+  return fold > 0 && rows.length > fold ? (
+    <ShowAllList total={rows.length} visible={fold} noun={phoneNoun}>
+      {list}
+    </ShowAllList>
+  ) : (
+    list
   )
 }

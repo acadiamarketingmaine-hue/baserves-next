@@ -1,0 +1,283 @@
+/*
+ * Park & forest property pages, phone space pass (v2 only, 767px and under).
+ * Desktop and ?v=1 are untouched: every visible rule sits inside the phone
+ * media query AND under html[data-ba-v2="1"]. Nothing leaves the DOM: copy
+ * folds behind "Read more", lists fold behind "Show all", boxes become plain
+ * text with hairlines, and real photos lead their sections.
+ */
+
+[data-ba-phone-lead],
+[data-ba-readmore-toggle],
+[data-lk-faq-toggle],
+[data-ba-phone-only] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* 1. A real photo opens the section, full width. */
+  html[data-ba-v2="1"] [data-ba-phone-lead] {
+    display: block;
+    position: relative;
+    aspect-ratio: 3 / 2;
+    margin-inline: -20px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: #e6ece8;
+  }
+  html[data-ba-v2="1"] [data-ba-phone-only] {
+    display: block;
+  }
+  html[data-ba-v2="1"] [data-ba-desktop-only] {
+    display: none !important;
+  }
+
+  /* 2. Long copy folds after about three lines; the rest opens in place. */
+  html[data-ba-v2="1"] [data-ba-readmore]:not([data-open]) > [data-ba-readmore-body] {
+    max-height: var(--ba-readmore-h, 84px);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+  }
+  html[data-ba-v2="1"] [data-ba-readmore-toggle],
+  html[data-ba-v2="1"] [data-ba-showall-toggle] {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #163822;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  html[data-ba-v2="1"] [data-ba-readmore-toggle]:focus-visible {
+    outline: 2px solid #163822;
+    outline-offset: 2px;
+  }
+
+  /* 3. Download lists: four rows, then "Show all" (rows stay in the HTML). */
+  html[data-ba-v2="1"] [data-ba-showall][data-ba-showall-visible="4"]:not([data-open]) > :is(ul, ol) > li:nth-child(n + 5) {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-showall] li[data-lk-ruled-item] > div {
+    padding-block: 14px !important;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-showall] [data-lk-ruled-title] {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-showall] [data-lk-ruled-body] {
+    margin-top: 4px !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-showall] [data-lk-ruled-link] {
+    margin-top: 6px !important;
+  }
+
+  /* 4. FAQ: question rows that open in place, hairlines instead of boxes. */
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] dl {
+    gap: 0 !important;
+    margin-top: 0 !important;
+    border-bottom: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] dl > div {
+    border: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] dt {
+    position: relative;
+    padding: 14px 44px 14px 0;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] dt h3 {
+    font-size: 18px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] [data-lk-faq-toggle] {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #163822;
+    cursor: pointer;
+  }
+  html[data-ba-v2="1"] [data-lk-faq-toggle] svg {
+    transition: transform 200ms ease;
+  }
+  html[data-ba-v2="1"] [data-open] > dt [data-lk-faq-toggle] svg {
+    transform: rotate(45deg);
+  }
+  html[data-ba-v2="1"] [data-lk-faq-toggle]:focus-visible {
+    outline: 2px solid #163822;
+    outline-offset: -2px;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] dl > div:not([data-open]) > dd {
+    display: none;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] dd {
+    margin-top: 0 !important;
+    padding-bottom: 16px;
+    font-size: 16px !important;
+    line-height: 26px !important;
+  }
+  html[data-ba-v2="1"] [data-lakeside] [data-lk-faq-band] [data-lk-actions] {
+    margin-top: 24px !important;
+  }
+
+  /* 5. Park pages: the intro's lead reads at phone size, the facts become one
+        plain line, chip lists become one scrolling row. */
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-intro-facts] [data-ba-readmore-body] > p:first-child {
+    font-size: 23px !important;
+    line-height: 30px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-intro-facts] [data-ba-readmore-body] > div {
+    margin-top: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-facts-grid] {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 24px !important;
+    padding: 14px 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-fact-cell] {
+    display: inline-flex !important;
+    flex-direction: row-reverse !important;
+    align-items: baseline !important;
+    justify-content: flex-end !important;
+    gap: 5px !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-fact-value] {
+    margin: 0 !important;
+    font-size: 17px !important;
+    line-height: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-fact-value] [data-count] {
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-fact-label] {
+    font-size: 11px !important;
+    letter-spacing: 0.12em !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-intro-facts] :is([data-lk-chip-list], ul[data-lk-icon-chips]) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-intro-facts] :is([data-lk-chip-list], ul[data-lk-icon-chips])::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-intro-facts] :is([data-lk-chip-list], ul[data-lk-icon-chips]) > li {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* 6. Bankhead campgrounds: each Book button carries its campground name. */
+  html[data-ba-v2="1"] [data-ba-camp-pair] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  html[data-ba-v2="1"] [data-ba-camp-pair] > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  html[data-ba-v2="1"] [data-ba-camp-pair] p {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #163822;
+  }
+  html[data-ba-v2="1"] [data-ba-camp-pair] a {
+    min-height: 48px !important;
+    padding-inline: 12px !important;
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  /* 7. Allegheny: swipe rows (space-y margins off inside a row) and plain
+        "Good to know" groups with hairlines instead of boxes. */
+  html[data-ba-v2="1"] [data-ba-swipe] > :is(ul, ol)[data-ba-row-list] > li {
+    margin-top: 0 !important;
+  }
+  html[data-ba-v2="1"] [data-ba-row-list] [data-ba-row-entry] {
+    gap: 14px !important;
+    align-items: start !important;
+  }
+  html[data-ba-v2="1"] [data-ba-row-list] [data-ba-row-entry] h3 {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+  }
+  html[data-ba-v2="1"] [data-ba-row-section] [data-ba-showall] > ul > li + li {
+    margin-top: 0 !important;
+    border-top: 1px solid #d7ddd9;
+    padding-top: 20px;
+  }
+  html[data-ba-v2="1"] [data-ba-row-section] [data-ba-showall] > ul > li {
+    padding-bottom: 20px;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #good-to-know [data-ba-gtk-group] {
+    border: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 18px 0 0 !important;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #good-to-know [data-ba-gtk-group] ~ [data-ba-gtk-group] {
+    margin-top: 0;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #good-to-know .grid:has(> [data-ba-gtk-group]) {
+    gap: 18px !important;
+  }
+}
+
+/* 8. Washington petroglyphs: the intro paragraph sits outside the section
+      header (so it can fold on phones) but keeps the header intro's v2 size
+      and spacing at every width. */
+html[data-ba-v2="1"] [data-lakeside] [data-ba-petro-intro] {
+  margin-top: 20px;
+}
+html[data-ba-v2="1"] [data-lakeside] [data-ba-petro-intro] [data-lk-section-intro] {
+  margin-top: 0;
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-petro-intro] [data-lk-section-intro] {
+    font-size: 19px;
+    line-height: 28px;
+    max-width: 720px;
+  }
+}

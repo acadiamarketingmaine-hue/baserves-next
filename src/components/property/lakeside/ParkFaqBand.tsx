@@ -2,6 +2,7 @@ import type { Cta } from '@/content'
 import SectionHeader from './SectionHeader'
 import SectionActions from './SectionActions'
 import SectionBridge from './SectionBridge'
+import ParkFaqRow from './ParkFaqRow'
 import { bandTint, bandWhite, body, frame, h3 } from './styles'
 
 export interface ParkFaqItem {
@@ -48,18 +49,16 @@ export default function ParkFaqBand({
         <SectionHeader eyebrow={eyebrow} eyebrowRule heading={heading} intro={intro} />
         <dl className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2 md:gap-8">
           {items.map((item) => (
-            <div
+            <ParkFaqRow
               key={item.question}
+              question={item.question}
               className="rounded-2xl border border-lake-line bg-lake-paper p-6 md:p-8"
+              titleClass={`${h3} text-[22px] md:text-[24px]`}
+              answerClass={`${body} mt-3`}
             >
-              <dt>
-                <h3 className={`${h3} text-[22px] md:text-[24px]`}>{item.question}</h3>
-              </dt>
-              <dd className={`${body} mt-3`}>
-                {item.answer}
-                {item.answer.length >= 180 ? <SectionBridge heading={item.question} /> : null}
-              </dd>
-            </div>
+              {item.answer}
+              {item.answer.length >= 180 ? <SectionBridge heading={item.question} /> : null}
+            </ParkFaqRow>
           ))}
         </dl>
         {cta && <SectionActions className="mt-10 md:mt-12" primary={cta} />}
