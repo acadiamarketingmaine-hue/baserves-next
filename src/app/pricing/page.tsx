@@ -419,6 +419,7 @@ export default function PricingPage() {
         <section data-ba-pricing-faq="" className={`py-16 md:py-20 ${bandWhite}`}>
           <div className={frame}>
             <div data-ba-pricing-faq-col="" className="max-w-3xl mx-auto">
+              <PhoneLeadPhoto photo={{ src: '/images/long-lake/lake.jpg', alt: 'Quiet shoreline and forest view at Long Lake Outdoor Center in Michigan' }} />
               <SectionHeader
                 heading="Pricing questions, answered"
                 intro="The questions our reservation team fields most, answered with the published figures."
