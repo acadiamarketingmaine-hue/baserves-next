@@ -431,6 +431,11 @@ function CorporateParentHeader({
                                     >
                                       {loc.name}
                                     </Link>
+                                    {loc.blurb ? (
+                                      <p data-ba-loc-blurb="" className="-mt-0.5 pb-1 text-[13px] leading-[18px] text-[#5a625b]">
+                                        {loc.blurb}
+                                      </p>
+                                    ) : null}
                                     {loc.children?.length ? (
                                       <div className="mt-1 space-y-0.5 border-l border-[#e1e6e2] pl-3">
                                         {loc.children.map((child) => (
@@ -1059,8 +1064,11 @@ function CorporateParentHeader({
                         <div className="space-y-0.5">
                           {group.locations.map((loc) => (
                             <div key={loc.href}>
-                              <Link href={loc.href} onClick={() => setMenuOpen(false)} className="flex min-h-[42px] items-center text-[15px] font-medium text-[#242020]">
-                                {loc.name}
+                              <Link href={loc.href} onClick={() => setMenuOpen(false)} className="flex min-h-[42px] flex-col justify-center py-1 text-[15px] font-medium text-[#242020]">
+                                <span>{loc.name}</span>
+                                {loc.blurb ? (
+                                  <span data-ba-loc-blurb="" className="text-[13px] font-normal leading-[18px] text-[#5a625b]">{loc.blurb}</span>
+                                ) : null}
                               </Link>
                               {loc.children?.length ? (
                                 <div className="ml-2 border-l border-[#dce2de] pl-3">
