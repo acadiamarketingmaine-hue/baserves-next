@@ -825,7 +825,8 @@ html[data-ba-v2="1"] [data-assistant-dock] {
   bottom: max(
     calc(12px + env(safe-area-inset-bottom, 0px)),
     var(--ba-cookie-lift, 0px),
-    var(--ba-bookbar-lift, 0px)
+    var(--ba-bookbar-lift, 0px),
+    var(--ba-hero-dock-lift, 0px)
   );
 }
 @media (min-width: 640px) {
@@ -833,7 +834,8 @@ html[data-ba-v2="1"] [data-assistant-dock] {
     bottom: max(
       calc(16px + env(safe-area-inset-bottom, 0px)),
       var(--ba-cookie-lift, 0px),
-      var(--ba-bookbar-lift, 0px)
+      var(--ba-bookbar-lift, 0px),
+      var(--ba-hero-dock-lift, 0px)
     );
   }
 }
