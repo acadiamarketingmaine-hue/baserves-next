@@ -5518,30 +5518,54 @@ html[data-ba-v2="1"] [data-ba-v2-section="featured-destinations"] button[aria-la
   width: 12px;
 }
 
-/* 3. Architectural 0px Leaflet maps, 44x44px zoom buttons & popups (/, /about, DOT pages) */
-html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) {
+/* 3. Architectural 0px Leaflet fallback maps (only when Leaflet renders; Google Maps National Explorer owns its own rounded controls) */
+html[data-ba-v2="1"] :is([data-ba-property-map="full"]:not([data-ba-national-explorer]), [data-ba-rest-area-map]) {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-html[data-ba-v2="1"] [data-ba-property-map="full"],
+html[data-ba-v2="1"] [data-ba-property-map="full"]:not([data-ba-national-explorer]),
 html[data-ba-v2="1"] [data-ba-rest-area-map] {
   border: 1px solid #d7ddd9;
   border-top: 2px solid #163822;
 }
-html[data-ba-v2="1"] #property-map-container > [data-ba-property-map="full"] {
+html[data-ba-v2="1"] #property-map-container > [data-ba-property-map="full"]:not([data-ba-national-explorer]) {
   border: 0;
 }
-html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-container {
+html[data-ba-v2="1"] :is([data-ba-property-map="full"]:not([data-ba-national-explorer]), [data-ba-rest-area-map]) .leaflet-container {
   border-radius: 0 !important;
   box-shadow: none !important;
   font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
 }
-html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) [class*="rounded-"],
-html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-zoom,
-html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-zoom a,
-html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-popup-content-wrapper,
-html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-popup-content-wrapper * {
+html[data-ba-v2="1"] :is([data-ba-property-map="full"]:not([data-ba-national-explorer]), [data-ba-rest-area-map]) [class*="rounded-"],
+html[data-ba-v2="1"] :is([data-ba-property-map="full"]:not([data-ba-national-explorer]), [data-ba-rest-area-map]) .leaflet-control-zoom,
+html[data-ba-v2="1"] :is([data-ba-property-map="full"]:not([data-ba-national-explorer]), [data-ba-rest-area-map]) .leaflet-control-zoom a,
+html[data-ba-v2="1"] :is([data-ba-property-map="full"]:not([data-ba-national-explorer]), [data-ba-rest-area-map]) .leaflet-popup-content-wrapper,
+html[data-ba-v2="1"] :is([data-ba-property-map="full"]:not([data-ba-national-explorer]), [data-ba-rest-area-map]) .leaflet-popup-content-wrapper * {
   border-radius: 0 !important;
+}
+
+/* 3b. Google Maps National Explorer workbench & Places Autocomplete dropdown */
+html[data-ba-v2="1"] [data-ba-national-explorer="1"] {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+}
+html[data-ba-v2="1"] .pac-container {
+  z-index: 10050 !important;
+  border-radius: 6px !important;
+  border: 1px solid #d6dfd9 !important;
+  box-shadow: 0 14px 36px rgba(10, 24, 15, 0.18) !important;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif) !important;
+  margin-top: 4px;
+}
+html[data-ba-v2="1"] .pac-item {
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  color: #162b1d !important;
+  border-top-color: #eef2ef !important;
+  cursor: pointer;
+}
+html[data-ba-v2="1"] .pac-item:hover,
+html[data-ba-v2="1"] .pac-item-selected {
+  background-color: #eef5f0 !important;
 }
 html[data-ba-v2="1"] :is([data-ba-property-map="full"], [data-ba-rest-area-map]) .leaflet-control-zoom {
   border: 1px solid #d7ddd9 !important;
@@ -5756,6 +5780,22 @@ html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mosaic] {
 html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mission] {
   background-color: #f5f6f5;
   border-top: 1px solid #d7ddd9;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mission] [data-ba-about-mission-grid] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.75rem;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mission] [data-ba-about-mission-grid] > div:first-child {
+  max-width: 58rem;
+}
+html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mission] [data-ba-about-map-wrap] {
+  aspect-ratio: auto;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #d6dfd9;
+  border-top: 3px solid #163822;
+  background-color: #ffffff;
+  box-shadow: 0 20px 52px rgba(10, 24, 15, 0.11);
 }
 
 /* /services: white Agency RFP FAQ band between tinted Credentials & tinted RelatedPages */

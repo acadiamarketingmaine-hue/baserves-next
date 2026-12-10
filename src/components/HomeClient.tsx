@@ -2222,7 +2222,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             </div>
             <div
               id="property-map-container"
-              className="h-[520px] overflow-hidden rounded-[5px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white shadow-[0_16px_40px_rgba(12,26,18,0.08)] transition-all duration-700 [&_.leaflet-container]:!shadow-none"
+              className="overflow-hidden rounded-[8px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white shadow-[0_20px_52px_rgba(10,24,15,0.11)] transition-all duration-700 [&_.leaflet-container]:!shadow-none"
             >
               <PropertyMap />
             </div>

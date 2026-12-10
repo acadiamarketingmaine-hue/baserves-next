@@ -228,7 +228,7 @@ export default function AboutPage() {
         {/* Band 3: Peak Interest & How We Operate */}
         <section data-ba-about-mission="" className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+            <div data-ba-about-mission-grid="" className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
               <div>
                 <Eyebrow label="Our Mission" rule className="mb-4" />
                 <h2 className={`${h2Class} text-lake-ink`}>How We Keep Public Recreation Areas Ready Every Day</h2>
@@ -268,7 +268,7 @@ export default function AboutPage() {
                   secondary={[{ label: 'Request Agency RFP', url: '/contact?topic=partnership', kind: 'internal' }]}
                 />
               </div>
-              <div className="relative aspect-square overflow-hidden rounded-md">
+              <div data-ba-about-map-wrap="" className="relative aspect-square overflow-hidden rounded-md">
                 <PropertyMap />
               </div>
             </div>

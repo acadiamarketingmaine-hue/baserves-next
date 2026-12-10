@@ -9,6 +9,7 @@ import { utahRestAreas } from '@/data/utah-rest-areas'
 import { iowaRestAreas } from '@/data/iowa-rest-areas'
 import { tourStops } from '@/data/property-tour'
 import { useBaV2 } from '@/lib/ba-preview'
+import NationalExplorerMap, { CompactGoogleOverviewMap } from '@/components/maps/NationalExplorerMap'
 
 const properties = [
   // Alabama
@@ -561,10 +562,15 @@ function ScrollZoomHandler({ onScrollAttempt }: { onScrollAttempt: () => void })
 
 export default function PropertyMap({ compact = false }: { compact?: boolean } = {}) {
   const v2 = useBaV2()
+  const [gmapsFallback, setGmapsFallback] = useState(false)
   const [showScrollMsg, setShowScrollMsg] = useState(false)
   const [tourMode, setTourMode] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const isMac = typeof navigator !== 'undefined' && /Mac/.test(navigator.userAgent)
+
+  const handleGmapsFallback = useCallback(() => {
+    setGmapsFallback(true)
+  }, [])
 
   const handleScrollAttempt = useCallback(() => {
     setShowScrollMsg(true)
@@ -572,9 +578,9 @@ export default function PropertyMap({ compact = false }: { compact?: boolean } =
     timeoutRef.current = setTimeout(() => setShowScrollMsg(false), 1500)
   }, [])
 
-  // Listen for tour start/end to expand map
+  // Listen for tour start/end to expand legacy Leaflet map
   useEffect(() => {
-    if (compact) return
+    if (compact || (v2 && !gmapsFallback)) return
     const onStart = () => setTourMode(true)
     const onEnd = () => setTourMode(false)
     window.addEventListener('assistant-tour-start', onStart)
@@ -583,7 +589,14 @@ export default function PropertyMap({ compact = false }: { compact?: boolean } =
       window.removeEventListener('assistant-tour-start', onStart)
       window.removeEventListener('assistant-tour-end', onEnd)
     }
-  }, [compact])
+  }, [compact, v2, gmapsFallback])
+
+  if (v2 && !gmapsFallback) {
+    if (compact) {
+      return <CompactGoogleOverviewMap onFallback={handleGmapsFallback} />
+    }
+    return <NationalExplorerMap onFallback={handleGmapsFallback} />
+  }
 
   if (compact) {
     return (
