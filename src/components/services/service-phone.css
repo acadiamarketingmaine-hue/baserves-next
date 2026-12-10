@@ -182,3 +182,125 @@
     margin-top: 20px;
   }
 }
+
+@media (max-width: 767px) {
+  /* 8. State DOT pages: the four figures sit on one line. */
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-stats] {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-stats] .flex {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-stats] .text-2xl {
+    font-size: 18px !important;
+    line-height: 24px !important;
+    white-space: nowrap;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-stats] .text-sm {
+    font-size: 11px !important;
+    line-height: 15px !important;
+    letter-spacing: 0.04em;
+  }
+
+  /* 9. Rest-area lists: hairline rows (name and direction, route, city; the
+        Directions link on the right). Regions show four, then "Show all". */
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list] {
+    display: block !important;
+    border-bottom: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list] > div {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    border: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 12px 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list] > div > :not(a) {
+    grid-column: 1;
+    margin: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list] > div > a {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list] > div > :first-child {
+    justify-content: flex-start !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list] h3 {
+    font-size: 16px !important;
+    line-height: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list] > div > :not(:first-child):not(a) {
+    margin-top: 2px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list] .space-y-1 > * + *,
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list] .space-y-2 > * + * {
+    margin-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-showall][data-ba-showall-visible="4"]:not([data-open]) > [data-ba-dot-list] > :nth-child(n + 5) {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-lakeside] section h2.text-\[26px\] {
+    font-size: 24px !important;
+  }
+
+  /* 10. Scope of services: a plain ruled list; each check list reads as one
+         line of text (every item stays in its list). */
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-scope] {
+    display: block !important;
+    border-bottom: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-scope] > div {
+    border: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 16px 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-scope] h3 {
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 4px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-scope] > div > p {
+    margin-bottom: 6px !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-scope] ul {
+    display: block !important;
+    font-size: 14px;
+    line-height: 22px;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-scope] ul > li {
+    display: inline !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 22px !important;
+    color: #4a544e !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-scope] ul > li > svg {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-scope] ul > li:not(:last-child)::after {
+    content: ' \00B7  ';
+    white-space: pre;
+    color: #163822;
+  }
+  /* The line after a folded lead waits too. */
+  html[data-ba-v2="1"] [data-ba-svc-fold]:not([data-open]) [data-ba-fold-lead] ~ p {
+    display: none !important;
+  }
+}

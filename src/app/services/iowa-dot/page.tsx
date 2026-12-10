@@ -17,6 +17,7 @@ import {
   pillLight,
   pillGhostLight,
 } from '@/components/property/lakeside'
+import ServicePhoneFold, { FoldBody } from '@/components/services/ServicePhoneFold'
 
 const RestAreaMap = dynamic(() => import('@/components/RestAreaMap'), { ssr: false })
 
@@ -105,7 +106,7 @@ const sowSections = [
 
 export default function IowaDotPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-ba-svc-phone="">
       <Navigation />
       <PageSchema
         url="/services/iowa-dot"
@@ -187,8 +188,11 @@ export default function IowaDotPage() {
         {/* Rest Areas List */}
         <section className="py-16 bg-lake-tint">
           <div className={frame}>
+            <div data-ba-svc-lead="">
+              <Image src="/images/iowa-dot-collage-web.jpg" alt="Iowa DOT rest area facilities managed by BA Services" fill sizes="(max-width: 767px) 100vw, 1px" className="object-cover" />
+            </div>
             <h2 className={`${h2Class} text-lake-ink mb-8`}>Managed Facilities</h2>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div data-ba-dot-list="" className="grid md:grid-cols-2 gap-6">
               {iowaRestAreas.map((ra) => (
                 <div key={`${ra.name}-${ra.direction}`} className="rounded-md border border-lake-line bg-white p-6">
                   <div className="flex items-start justify-between mb-4 gap-4">
@@ -223,16 +227,17 @@ export default function IowaDotPage() {
 
         {/* Statement of Work */}
         <section className="py-14 md:py-24 lg:py-[120px]">
-          <div className={frame}>
+          <ServicePhoneFold className={frame}>
             <div className="max-w-3xl mb-12">
               <Eyebrow label="Statement of Work" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>Scope of Services</h2>
-              <p className="text-lg text-lake-mute leading-relaxed">
+              <p data-ba-fold-lead="" className="text-lg text-lake-mute leading-relaxed">
                 BA Services provides comprehensive janitorial and facility support services for 2 interstate rest areas operated by the Iowa Department of Transportation, ensuring facilities remain clean, safe, fully operational, and welcoming to the traveling public.
               </p>
               <SectionBridge heading="Scope of Services" />
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <FoldBody>
+            <div data-ba-dot-scope="" className="grid md:grid-cols-2 gap-6">
               {sowSections.map((section) => (
                 <div key={section.title} className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[20px] text-lake-ink mb-2">{section.title}</h3>
@@ -251,7 +256,8 @@ export default function IowaDotPage() {
                 </div>
               ))}
             </div>
-          </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* CTA */}

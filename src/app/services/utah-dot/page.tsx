@@ -19,6 +19,8 @@ import {
   bandWhite,
   bandTint,
 } from '@/components/property/lakeside'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import ServicePhoneFold, { FoldBody } from '@/components/services/ServicePhoneFold'
 
 const RestAreaMap = dynamic(() => import('@/components/RestAreaMap'), { ssr: false })
 
@@ -142,7 +144,7 @@ export default function UtahDotPage() {
   }
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-ba-svc-phone="">
       <Navigation />
       <PageSchema
         url="/services/utah-dot"
@@ -236,12 +238,18 @@ export default function UtahDotPage() {
           return (
             <section key={region.id} className={`py-16 ${region.id % 2 === 0 ? bandTint : bandWhite}`}>
               <div className={frame}>
+                {region.id === 1 && (
+                  <div data-ba-svc-lead="">
+                    <Image src="/images/utah-welcome-sign-1600.jpg" alt="Welcome to Utah sign along a Utah highway" fill sizes="(max-width: 767px) 100vw, 1px" className="object-cover" />
+                  </div>
+                )}
                 <div className="flex items-center gap-3 mb-2">
                   <span className={`w-4 h-4 rounded-full ${regionColorClasses[region.id].dot}`} />
                   <h2 className="font-lake-serif text-[26px] text-lake-ink">{region.name}</h2>
                 </div>
                 <p className="text-lake-mute mb-8 max-w-3xl">{region.description}</p>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <ShowAllList total={areas.length} visible={4} noun="rest areas">
+                <div data-ba-dot-list="" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {areas.map((ra) => (
                     <div key={`${ra.name}-${ra.direction}`} className="rounded-md border border-lake-line bg-white p-5">
                       <div className="flex items-start justify-between mb-3 gap-2">
@@ -268,6 +276,7 @@ export default function UtahDotPage() {
                     </div>
                   ))}
                 </div>
+                </ShowAllList>
               </div>
             </section>
           )
@@ -275,15 +284,16 @@ export default function UtahDotPage() {
 
         {/* Scope of Work */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame}>
             <div className="max-w-3xl mb-12">
               <Eyebrow label="Statement of Work" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>Contract Scope of Services</h2>
-              <p className="text-lg text-lake-mute leading-relaxed">
+              <p data-ba-fold-lead="" className="text-lg text-lake-mute leading-relaxed">
                 BA Services provides comprehensive facility management, operations, and maintenance services for 28 UDOT Rest Areas, View Areas, and Welcome Centers across the state.
               </p>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <FoldBody>
+            <div data-ba-dot-scope="" className="grid md:grid-cols-2 gap-6">
               {scopeOfWork.map((category) => (
                 <div key={category.title} className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[20px] text-lake-ink mb-2">{category.title}</h3>
@@ -302,7 +312,8 @@ export default function UtahDotPage() {
                 </div>
               ))}
             </div>
-          </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* CTA */}
