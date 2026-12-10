@@ -8,6 +8,7 @@ import { og } from '@/lib/seo'
 import { ORIGIN } from '@/lib/schema'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ListenButton } from '@/components/reader'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 import {
   LakesideShell,
   ClosingCta,
@@ -78,6 +79,32 @@ const contactFaqs = [
   },
 ]
 
+/* Phone space (767px and under, v2 only): tighter ruled paths, plain ruled text instead of boxes. */
+const phoneCss = `
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-lakeside] section[data-lk-closing] h2.font-lake-serif { font-size: 34px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-lead] { font-size: 16px; line-height: 1.55; padding-left: 16px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-routing-row] { padding: 18px 0 14px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-routing-eyebrow] { margin-bottom: 6px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-routing-row] h3 { font-size: 21px; margin-bottom: 6px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-routing-row] > div > p:not([data-ba-contact-routing-eyebrow]) { font-size: 15px; line-height: 1.55; margin-bottom: 4px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-routing-links] { display: flex; flex-wrap: wrap; column-gap: 20px; row-gap: 0; margin-bottom: 2px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-routing-links] > li { margin-top: 0; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-lakeside] div[data-ba-contact-hq],
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-lakeside] div[data-ba-contact-hq].border-lake-line { margin-top: 40px; padding-top: 32px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-hq-grid] { background: transparent; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-hq-item] { padding: 14px 0; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-faqs-grid] { gap: 0; border-bottom: 1px solid #d7ddd9; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-faq-item] { padding: 8px 0; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-faq-item] h3 { font-size: 19px; margin-bottom: 0; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-faq-item] p { font-size: 15px; line-height: 1.6; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] section[data-ba-related-pages] { padding-top: 40px; padding-bottom: 40px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] section[data-ba-related-pages] .grid { margin-top: 20px; gap: 0; border-top: 1px solid #d7ddd9; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-lakeside] section[data-ba-related-pages] .grid > a.group.rounded-md { border: 0; border-bottom: 1px solid #d7ddd9; border-radius: 0; background: transparent; box-shadow: none; padding: 16px 0 4px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-lakeside] section[data-ba-related-pages] .grid > a.group.rounded-md > span:last-child { padding-top: 4px; }
+}
+`
+
 export const metadata = {
   title: { absolute: 'Contact BA Services | Bangor, Maine Office' },
   description: 'Reach BA Services for campground reservations, career opportunities, partnership inquiries, or rest area feedback. Call +1-207-307-7903 from Bangor, Maine.',
@@ -87,7 +114,8 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-ba-page="contact">
+      <style dangerouslySetInnerHTML={{ __html: phoneCss }} />
       <Navigation />
       <PageSchema
         url="/contact"
@@ -160,9 +188,9 @@ export default function ContactPage() {
         </section>
 
         {/* Band 2: Direct Park Reservation & Agency Paths */}
-        <section data-ba-contact-routing="" className={`py-14 md:py-20 ${bandTint}`}>
+        <section data-ba-contact-routing="" className={`py-10 md:py-20 ${bandTint}`}>
           <div className={frame}>
-            <div data-ba-contact-routing-head="" className="max-w-3xl mb-10">
+            <div data-ba-contact-routing-head="" className="max-w-3xl mb-6 md:mb-10">
               <Eyebrow label="Fast Routing" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>Choose the Fastest Path for Your Request</h2>
               <p data-ba-contact-lead="" className={bodyClass}>
@@ -210,8 +238,18 @@ export default function ContactPage() {
         </section>
 
         {/* Band 3: Peak Interest & Frictionless Inquiry Form */}
-        <section id="inquiry-form" data-ba-contact-form-band="" className="scroll-mt-28 py-14 md:py-24 lg:py-[112px]">
+        <section id="inquiry-form" data-ba-contact-form-band="" className="scroll-mt-28 pt-0 pb-10 md:py-24 lg:py-[112px]">
           <div data-ba-contact-form-inner="" className={`${frame} max-w-4xl`}>
+            {/* Phone only: one real photo above the form (hidden at 768px and up) */}
+            <div data-ba-phone-lead-photo="" className="relative -mx-5 mb-8 aspect-[16/9] overflow-hidden md:hidden">
+              <Image
+                src="/images/long-lake/weddings/lake-dock-wide.jpg"
+                alt="Dock on the lake at Long Lake Outdoor Center in Michigan, managed by BA Services"
+                fill
+                sizes="100vw"
+                className="object-cover"
+              />
+            </div>
             <Suspense fallback={<div className="text-center py-8 text-lake-mute">Loading...</div>}>
               <ContactForm />
             </Suspense>
@@ -257,18 +295,33 @@ export default function ContactPage() {
         </section>
 
         {/* Band 4: Authority & Common Questions */}
-        <section data-ba-contact-faqs="" className={`py-14 md:py-20 ${bandTint}`}>
+        <section data-ba-contact-faqs="" className={`pt-0 pb-10 md:py-20 ${bandTint}`}>
           <div className={frame}>
+            {/* Phone only: real photo opens the questions (hidden at 768px and up) */}
+            <div data-ba-phone-lead-photo="" className="relative -mx-5 mb-8 aspect-[16/9] overflow-hidden md:hidden">
+              <Image
+                src="/images/long-lake/lodge-porch.jpg"
+                alt="Lodge and picnic tables under the pines at Long Lake Outdoor Center in Michigan"
+                fill
+                sizes="100vw"
+                className="object-cover"
+              />
+            </div>
             <div className="max-w-3xl">
               <Eyebrow label="Common Questions" rule className="mb-4" />
-              <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Contact Questions</h2>
+              <h2 className={`${h2Class} text-lake-ink mb-8 max-md:mb-5`}>Frequently Asked Contact Questions</h2>
             </div>
             <div data-ba-contact-faqs-grid="" className="grid gap-6 md:grid-cols-2">
               {contactFaqs.map((item) => (
-                <div key={item.q} data-ba-contact-faq-item="" className="rounded-md border border-lake-line bg-white p-6">
-                  <h3 className="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2">{item.q}</h3>
-                  <p className="text-[15px] leading-[1.6] text-lake-mute">{item.a}</p>
-                </div>
+                <PhoneFaqItem
+                  key={item.q}
+                  q={item.q}
+                  itemProps={{ 'data-ba-contact-faq-item': '' }}
+                  className="rounded-md border border-lake-line bg-white p-6"
+                  headingClassName="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2"
+                  answerClassName="max-md:pb-3"
+                  a={<p className="text-[15px] leading-[1.6] text-lake-mute">{item.a}</p>}
+                />
               ))}
             </div>
           </div>

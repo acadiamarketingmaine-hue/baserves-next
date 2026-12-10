@@ -8,6 +8,7 @@ import { og } from '@/lib/seo'
 import { ORIGIN } from '@/lib/schema'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ListenButton } from '@/components/reader'
+import { PhoneFaqItem, PhoneReadMore } from '@/components/PhoneFold'
 import {
   LakesideShell,
   ClosingCta,
@@ -109,6 +110,49 @@ const aboutFaqs = [
   },
 ]
 
+/**
+ * Phone-only photo (767px and under) that opens a section full width before its words.
+ * Real BA photos from public/images only. Hidden at 768px and up, so desktop is unchanged.
+ */
+function PhoneLeadPhoto({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+  return (
+    <div data-ba-phone-lead-photo="" className={`relative -mx-5 overflow-hidden md:hidden ${className || ''} ${/aspect-/.test(className) ? '' : 'aspect-[3/2]'}`}>
+      <Image src={src} alt={alt} fill sizes="100vw" className="object-cover" />
+    </div>
+  )
+}
+
+/* Phone space (767px and under, v2 only): bands shown as plain ruled text instead of boxes. */
+const phoneCss = `
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-lk-closing] h2.font-lake-serif { font-size: 34px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-stats].py-16.bg-lake-spruce:has(> div > .grid.grid-cols-2.md\\:grid-cols-4) { padding-top: 20px; padding-bottom: 20px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-stats].py-16.bg-lake-spruce:has(> div > .grid.grid-cols-2.md\\:grid-cols-4) .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; border-bottom: 0; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-stats].py-16.bg-lake-spruce:has(> div > .grid.grid-cols-2.md\\:grid-cols-4) .grid > div,
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-stats].py-16.bg-lake-spruce:has(> div > .grid.grid-cols-2.md\\:grid-cols-4) .grid > div:nth-child(even) { padding: 2px 6px 2px 8px; border-bottom: 0; border-left: 1px solid rgba(255, 255, 255, 0.2); }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-stats].py-16.bg-lake-spruce:has(> div > .grid.grid-cols-2.md\\:grid-cols-4) .grid > div:first-child { border-left: 0; padding-left: 0; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-stats].py-16.bg-lake-spruce:has(> div > .grid.grid-cols-2.md\\:grid-cols-4) .grid > div > div:first-child { font-size: 26px; margin-bottom: 4px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-stats].py-16.bg-lake-spruce:has(> div > .grid.grid-cols-2.md\\:grid-cols-4) .grid > div > div:last-child { font-size: 10.5px; line-height: 1.3; letter-spacing: 0.02em; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-mosaic] { padding-bottom: 40px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-mission] [data-ba-about-mission-grid] { gap: 2rem; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-v2-section="verified-credentials"] { padding-top: 40px; padding-bottom: 40px; border-top: 0; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-v2-section="verified-credentials"] > div { padding-left: 20px; padding-right: 20px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-v2-section="verified-credentials"] > div > div:first-child { margin-bottom: 24px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-v2-section="verified-credentials"] h2 { font-size: 30px; line-height: 34px; margin-bottom: 16px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-v2-section="verified-credentials"] > div > div:last-child { border-left: 0; border-right: 0; border-bottom: 0; background: transparent; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-v2-section="verified-credentials"] article { padding: 20px 0; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-v2-section="verified-credentials"] article > p { margin-top: 12px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-v2-section="verified-credentials"] > div > div:last-child > div:last-child { background: transparent; padding: 16px 0 0; gap: 4px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-ba-about-value] { box-shadow: none; transform: none; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-ba-about-value-icon] svg { width: 22px; height: 22px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] [data-ba-about-value] h3.font-lake-serif { font-size: 19px; line-height: 25px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-related-pages] { padding-top: 40px; padding-bottom: 40px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-related-pages] .grid { margin-top: 20px; gap: 0; border-top: 1px solid #d7ddd9; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-related-pages] .grid > a.group.rounded-md { border: 0; border-bottom: 1px solid #d7ddd9; border-radius: 0; background: transparent; box-shadow: none; padding: 16px 0 4px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-related-pages] .grid > a.group.rounded-md > span:last-child { padding-top: 4px; }
+}
+`
+
 export const metadata = {
   title: { absolute: 'About BA Services | Campground and Park Management' },
   description: 'BA Services, Inc. manages 15+ campgrounds, national forests, state parks, and DOT rest areas across 9 states with 100+ team members.',
@@ -120,7 +164,8 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-ba-page="about">
+      <style dangerouslySetInnerHTML={{ __html: phoneCss }} />
       <Navigation />
       <PageSchema
         url="/about"
@@ -195,7 +240,7 @@ export default function AboutPage() {
         </section>
 
         {/* Band 2: Visual Awe & Scale Proof */}
-        <section className="py-16 bg-lake-spruce">
+        <section data-ba-about-stats="" className="py-16 bg-lake-spruce">
           <div className={frame}>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {stats.map((stat) => (
@@ -208,8 +253,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section data-ba-about-mosaic="" className="pt-14 md:pt-20">
-          <div className="mx-auto mb-8 w-full max-w-[1440px] px-5 md:mb-10 md:px-12 lg:px-24">
+        <section data-ba-about-mosaic="" className="pt-10 md:pt-20">
+          <div className="mx-auto mb-6 w-full max-w-[1440px] px-5 md:mb-10 md:px-12 lg:px-24">
             <div className="max-w-2xl">
               <Eyebrow label="Across Nine States" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>Public Lands Kept Ready for Every Season</h2>
@@ -226,42 +271,50 @@ export default function AboutPage() {
         </section>
 
         {/* Band 3: Peak Interest & How We Operate */}
-        <section data-ba-about-mission="" className="py-14 md:py-24 lg:py-[120px]">
+        <section data-ba-about-mission="" className="pt-10 pb-0 md:py-24 lg:py-[120px]">
           <div className={frame}>
             <div data-ba-about-mission-grid="" className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
               <div>
                 <Eyebrow label="Our Mission" rule className="mb-4" />
                 <h2 className={`${h2Class} text-lake-ink`}>How We Keep Public Recreation Areas Ready Every Day</h2>
-                <div className="mt-6 space-y-4">
+                <PhoneReadMore
+                  className="mt-6 space-y-4"
+                  more={
+                    <>
+                      <div className="space-y-4">
+                        <p className={bodyClass}>
+                          Our on-site teams handle reservations, groundskeeping, trail readiness, utility
+                          inspections, and visitor support across nine states so families arrive to clean
+                          sites, working amenities, and clear local guidance. Contracting officers reviewing
+                          a concession handover can start with the{' '}
+                          <Link href="/government-concession-rfp-partner-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">government concession RFP partner guide</Link>.
+                          {' '}See the <Link href="/guides/federal-recreation-concession-mobilization-transition-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">mobilization guide</Link> for the transition work behind season opening.
+                        </p>
+                        <p className={bodyClass}>
+                          Whether you are booking a lakeside cabin, launching a kayak, or stopping at a
+                          highway welcome center, we stand behind every stay and invite guests to{' '}
+                          <Link href="/leave-a-review" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">share your experience</Link> after visiting.
+                        </p>
+                      </div>
+                      <div className="mt-8 grid gap-4 sm:grid-cols-3 max-md:mt-6 max-md:grid-cols-1 max-md:gap-0 max-md:border-b max-md:border-lake-line">
+                        {operationSteps.map((item) => (
+                          <div key={item.step} className="rounded-md border border-lake-line bg-white p-4 max-md:rounded-none max-md:border-0 max-md:border-t max-md:bg-transparent max-md:px-0 max-md:py-4">
+                            <span className="text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                            <h3 className="mt-1 font-lake-serif text-[18px] leading-snug text-lake-ink">{item.title}</h3>
+                            <p className="mt-2 text-[14px] leading-[1.55] text-lake-mute">{item.description}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  }
+                >
                   <p className={bodyClass}>
                     Public lands thrive when daily operations match the beauty of the landscape.
                     BA Services partners with federal, state, and local agencies to deliver full-service
                     campground hosting, preventive facility maintenance, and responsive{' '}
                     <Link href="/services" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">recreation area management</Link>.
                   </p>
-                  <p className={bodyClass}>
-                    Our on-site teams handle reservations, groundskeeping, trail readiness, utility
-                    inspections, and visitor support across nine states so families arrive to clean
-                    sites, working amenities, and clear local guidance. Contracting officers reviewing
-                    a concession handover can start with the{' '}
-                    <Link href="/government-concession-rfp-partner-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">government concession RFP partner guide</Link>.
-                    {' '}See the <Link href="/guides/federal-recreation-concession-mobilization-transition-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">mobilization guide</Link> for the transition work behind season opening.
-                  </p>
-                  <p className={bodyClass}>
-                    Whether you are booking a lakeside cabin, launching a kayak, or stopping at a
-                    highway welcome center, we stand behind every stay and invite guests to{' '}
-                    <Link href="/leave-a-review" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">share your experience</Link> after visiting.
-                  </p>
-                </div>
-                <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                  {operationSteps.map((item) => (
-                    <div key={item.step} className="rounded-md border border-lake-line bg-white p-4">
-                      <span className="text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                      <h3 className="mt-1 font-lake-serif text-[18px] leading-snug text-lake-ink">{item.title}</h3>
-                      <p className="mt-2 text-[14px] leading-[1.55] text-lake-mute">{item.description}</p>
-                    </div>
-                  ))}
-                </div>
+                </PhoneReadMore>
                 <SectionActions
                   className="mt-8"
                   primary={{ label: 'Explore Locations', url: '/experiences', kind: 'internal' }}
@@ -272,6 +325,11 @@ export default function AboutPage() {
                 <PropertyMap />
               </div>
             </div>
+            <PhoneLeadPhoto
+              className="mt-10"
+              src="/images/monongahela/spruce-treetops.jpg"
+              alt="Red spruce treetops at Spruce Knob in Monongahela National Forest, West Virginia"
+            />
           </div>
         </section>
 
@@ -279,9 +337,14 @@ export default function AboutPage() {
         <VerifiedCredentialsBand id="verified-credentials" tone="white" />
 
         {/* Band 4: Local & Stewardship Proof */}
-        <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
+        <section className={`pt-0 pb-10 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
-            <div className="text-center mb-16">
+            <PhoneLeadPhoto
+              className="mb-8"
+              src="/images/long-lake/lake-through-trees.jpg"
+              alt="Lake seen through the trees at Long Lake Outdoor Center in Michigan"
+            />
+            <div className="text-center mb-8 md:mb-16">
               <Eyebrow label="Stewardship Standards" className="mb-4 flex flex-col items-center" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>What Guides Every Property We Manage</h2>
               <p className={`${bodyClass} max-w-2xl mx-auto`}>
@@ -290,14 +353,16 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-md:gap-0 max-md:border-b max-md:border-lake-line">
               {values.map((value) => (
-                <div key={value.title} className="lk-card rounded-md border border-lake-line bg-white p-8">
-                  <div className="w-16 h-16 rounded-full bg-lake-spruce/10 text-lake-spruce flex items-center justify-center mb-6">
+                <div key={value.title} data-ba-about-value="" className="lk-card rounded-md border border-lake-line bg-white p-8 max-md:flex max-md:items-start max-md:gap-4 max-md:rounded-none max-md:border-0 max-md:border-t max-md:bg-transparent max-md:px-0 max-md:py-5">
+                  <div data-ba-about-value-icon="" className="w-16 h-16 rounded-full bg-lake-spruce/10 text-lake-spruce flex items-center justify-center mb-6 max-md:mb-0 max-md:h-10 max-md:w-10 max-md:shrink-0">
                     {value.icon}
                   </div>
-                  <h3 className="font-lake-serif text-[22px] leading-tight text-lake-ink mb-3">{value.title}</h3>
-                  <p className="text-[15px] leading-[1.6] text-lake-mute">{value.description}</p>
+                  <div>
+                    <h3 className="font-lake-serif text-[22px] leading-tight text-lake-ink mb-3 max-md:mb-1.5 max-md:text-[19px]">{value.title}</h3>
+                    <p className="text-[15px] leading-[1.6] text-lake-mute">{value.description}</p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -305,18 +370,27 @@ export default function AboutPage() {
         </section>
 
         {/* Band 4b: Frequently Asked Questions */}
-        <section className="py-14 md:py-20 bg-white">
+        <section data-ba-about-faqs="" className="pt-0 pb-10 md:py-20 bg-white">
           <div className={frame}>
+            <PhoneLeadPhoto
+              className="mb-8 aspect-[16/9]"
+              src="/images/clear-creek-overview.jpg"
+              alt="Clear Creek Recreation Area entrance sign in Bankhead National Forest, Alabama"
+            />
             <div className="max-w-3xl">
               <Eyebrow label="Common Questions" rule className="mb-4" />
-              <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions About BA Services</h2>
+              <h2 className={`${h2Class} text-lake-ink mb-8 max-md:mb-5`}>Frequently Asked Questions About BA Services</h2>
             </div>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2 max-md:gap-0 max-md:border-b max-md:border-lake-line">
               {aboutFaqs.map((item) => (
-                <div key={item.q} className="rounded-md border border-lake-line bg-lake-paper/40 p-6">
-                  <h3 className="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2">{item.q}</h3>
-                  <p className="text-[15px] leading-[1.6] text-lake-mute">{item.a}</p>
-                </div>
+                <PhoneFaqItem
+                  key={item.q}
+                  q={item.q}
+                  className="rounded-md border border-lake-line bg-lake-paper/40 p-6 max-md:rounded-none max-md:border-0 max-md:border-t max-md:bg-transparent max-md:px-0 max-md:py-2"
+                  headingClassName="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2 max-md:mb-0 max-md:text-[18px]"
+                  answerClassName="max-md:pb-3"
+                  a={<p className="text-[15px] leading-[1.6] text-lake-mute">{item.a}</p>}
+                />
               ))}
             </div>
           </div>
