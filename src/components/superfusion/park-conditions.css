@@ -18,8 +18,10 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
   position: relative;
   z-index: 4;
   width: 100%;
-  background-color: rgba(249, 248, 244, 0.88);
-  border-top: 1px solid #d6dfd9;
+  /* Solid #ffffff continues the hero's white curve fill so the gold curve line is
+     the strip's only top edge (no double hairline seam under the hero). */
+  background-color: #ffffff;
+  border-top: 0;
   border-bottom: 1px solid #d6dfd9;
   font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
   color: #1c2520;
@@ -113,6 +115,15 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
   line-height: 1.35;
   color: #1c2520;
   font-variant-numeric: tabular-nums;
+}
+
+/* Season parts wrap as whole phrases (never "Jan / 1, 2027" orphans). */
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-part {
+  display: inline-block;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-sep {
+  color: #7a8a80;
 }
 
 html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-temp {
@@ -283,6 +294,11 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
     gap: 18px;
   }
 
+}
+
+/* Wide desktop (>= 1280px): room for the secondary on-page anchor without
+   squeezing the season string onto two lines at 1024–1279px. */
+@media (min-width: 1280px) {
   html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-anchor {
     display: inline-flex;
   }

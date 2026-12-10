@@ -338,7 +338,14 @@ export default function ParkLiveConditionsStrip() {
             <SeasonCalendarStrokeIcon />
             <div className="ba-pc-stack">
               <span className="ba-pc-eyebrow">Operating Season</span>
-              <span className="ba-pc-value">{entry.seasonLabel}</span>
+              <span className="ba-pc-value">
+                {entry.seasonLabel.split(' · ').map((part, i, all) => (
+                  <span key={part} className="ba-pc-part">
+                    {part}
+                    {i < all.length - 1 && <span className="ba-pc-sep">&nbsp;·</span>}
+                  </span>
+                ))}
+              </span>
             </div>
           </div>
         )}
