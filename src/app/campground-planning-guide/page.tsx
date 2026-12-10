@@ -21,6 +21,10 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
+import '@/components/property/lakeside/guide-phone.css'
 
 const TITLE = '7-State Campground Planning Guide | BA Services'
 const DESCRIPTION =
@@ -282,7 +286,7 @@ const planningFaqs = [
 
 export default function CampgroundPlanningGuidePage() {
   return (
-    <main data-ba-planning-hub="" className="min-h-screen">
+    <main data-ba-planning-hub="" data-ba-guide-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/campground-planning-guide"
@@ -332,6 +336,11 @@ export default function CampgroundPlanningGuidePage() {
           eyebrow="At a Glance"
           heading="Seven States of Lakes, Rivers, and Forest Campgrounds"
           lead="Whether you are launching a boat at sunrise, booking a family swimming beach weekend, or reserving a quiet fall cabin, every BA Services recreation area is staffed and maintained for a smooth stay."
+          phonePhoto={{
+            src: '/images/clear-creek-swimming.jpg',
+            alt: 'Swimming beach and shoreline at Clear Creek Recreation Area on Lewis Smith Lake',
+          }}
+          phoneFold
           facts={[
             { key: 'states', value: '7', label: 'States Covered' },
             { key: 'categories', value: '12', label: 'Activity Categories' },
@@ -369,111 +378,152 @@ export default function CampgroundPlanningGuidePage() {
         {/* Band 3: Peak Interest — Planning Steps & Seasonal Timing */}
         <section id="planning-steps" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/campsite1.jpg',
+                alt: 'Wooded campsite at Tipsaw Lake Recreation Area in Hoosier National Forest',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Step-by-Step Planning" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>How to Plan Your Stay in Four Steps</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {planningSteps.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={planningSteps.length} visible={2} noun="steps">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {planningSteps.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         <section id="seasonal-timing" className={`py-14 md:py-24 ${bandWhite} scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/long-lake/fall-foliage.jpg',
+                alt: 'Autumn foliage along the lake at Long Lake Outdoor Center in Michigan',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Seasonal Timing"
               heading="When to Visit Across All 7 States"
               intro={<>From early spring fishing in Alabama to crisp autumn foliage in West Virginia, Michigan, and Maine, timing your trip to the region makes every stay better, and our <Link href="/guides/campground-reservation-timing-peak-season-planning-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">reservation timing guide</Link> shows when to book.</>}
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {seasonalWindows.map((item) => (
-                <div key={item.season} className="rounded-xl border border-lake-line bg-lake-mist/40 p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.season}</h3>
-                  <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={seasonalWindows.length} visible={2} noun="seasons">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {seasonalWindows.map((item) => (
+                  <div key={item.season} className="rounded-xl border border-lake-line bg-lake-mist/40 p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.season}</h3>
+                    <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* 7-State Directory Quick Links */}
         <section id="parks-by-state" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/monongahela/spruce-knob-panorama.jpg',
+                alt: 'Mountain vista across Monongahela National Forest in West Virginia',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="7-State Directory"
               heading="Jump Straight to a State or Recreation Area"
               intro="Open any state hub or top recreation area page to view site counts, amenities, maps, and live availability."
             />
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {stateQuickLinks.map((group) => (
-                <div key={group.state} className="rounded-xl border border-lake-line bg-white p-6">
-                  <h3 className="font-lake-serif text-[22px] text-lake-ink">
-                    <Link
-                      href={group.href}
-                      className="hover:text-lake-spruce underline decoration-lake-line decoration-1 underline-offset-4"
-                    >
-                      {group.state}
-                    </Link>
-                  </h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {group.parks.map((park) => (
-                      <li key={park.href}>
-                        <Link
-                          href={park.href}
-                          className="text-[15px] text-lake-mute hover:text-lake-ink underline decoration-lake-line decoration-1 underline-offset-4"
-                        >
-                          {park.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={stateQuickLinks.length} visible={4} noun="states">
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {stateQuickLinks.map((group) => (
+                  <div key={group.state} className="rounded-xl border border-lake-line bg-white p-6">
+                    <h3 className="font-lake-serif text-[22px] text-lake-ink">
+                      <Link
+                        href={group.href}
+                        className="hover:text-lake-spruce underline decoration-lake-line decoration-1 underline-offset-4"
+                      >
+                        {group.state}
+                      </Link>
+                    </h3>
+                    <ul className="mt-4 space-y-2.5">
+                      {group.parks.map((park) => (
+                        <li key={park.href}>
+                          <Link
+                            href={park.href}
+                            className="text-[15px] text-lake-mute hover:text-lake-ink underline decoration-lake-line decoration-1 underline-offset-4"
+                          >
+                            {park.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Authority, Check-In Tips & AI-Ready FAQs */}
         <section id="check-in-tips" className={`py-14 md:py-20 ${bandWhite} scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/indian-celina/gatehouse.jpg',
+                alt: 'Staffed campground gatehouse at Indian-Celina Lakes Recreation Area in Indiana',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Before You Arrive"
               heading="Reservation & Check-In Tips"
               intro={<>A few practical checks before departure save time at the gatehouse and keep your first evening relaxed. Review our <Link href="/guides/national-forest-camping-etiquette-fire-safety" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">national forest camping etiquette and fire safety guide</Link> for burn-ban checks, bear-safe food storage, and quiet-hour rules.</>}
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {checkInTips.map((tip) => (
-                <div key={tip.title} className="rounded-xl border border-lake-line bg-white p-6">
-                  <h3 className="font-lake-serif text-[21px] text-lake-ink">{tip.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{tip.body}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={checkInTips.length} visible={2} noun="tips">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {checkInTips.map((tip) => (
+                  <div key={tip.title} className="rounded-xl border border-lake-line bg-white p-6">
+                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{tip.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{tip.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         <section id="planning-faq" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Canal-Bridge-Entrance-1-2048x1365.jpg',
+                alt: 'Pine-lined entrance road at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {planningFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

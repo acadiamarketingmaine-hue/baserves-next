@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -261,6 +264,11 @@ export default function MaineDayUseParksSwimmingBeachesPavilionsGuidePage() {
           eyebrow="Day-Use Recreation"
           heading="Sandy Beaches, Covered Pavilions, and Clear Parking Rules in One Guide"
           lead="Whether you are spending an afternoon swimming along the Saco River in Fryeburg, Maine or hosting a family picnic under a lakeside shelter, knowing entry pass options, pavilion reservations, and parking rules keeps your day relaxed from arrival to sunset."
+          phonePhoto={{
+            src: '/images/clear-creek-swimming.jpg',
+            alt: 'Sandy freshwater swimming beach at Clear Creek Recreation Area',
+          }}
+          phoneFold
           facts={[
             { key: 'day-use', value: '9 Parks', label: 'Day-Use & Picnic Areas' },
             { key: 'beaches', value: '10 Beaches', label: 'Freshwater Swim Areas' },
@@ -279,19 +287,27 @@ export default function MaineDayUseParksSwimmingBeachesPavilionsGuidePage() {
         {/* Band 3: Peak Interest & Concrete Mechanism */}
         <section id="day-use-essentials" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Corinth-Pavillion-2048x1365.jpg',
+                alt: 'Lakeside picnic pavilion and day-use grove at Corinth Recreation Area',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="How Day-Use Works" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>Day-Use Entry, Swimming Beaches, Pavilions &amp; Parking</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {dayUsePillars.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={dayUsePillars.length} visible={2} noun="essentials">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {dayUsePillars.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -320,36 +336,53 @@ export default function MaineDayUseParksSwimmingBeachesPavilionsGuidePage() {
         {/* Band 5: Deep Specifics & Practical Logistics */}
         <section id="passes-pavilions-parking-hours" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/shelter.jpg',
+                alt: 'Shaded picnic shelter and day-use lawn at Tipsaw Lake Recreation Area',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Before You Arrive"
               heading="Passes, Beach Safety, Pavilion Reservations &amp; Parking Hours"
               intro="Practical details to check before packing coolers, beach chairs, and picnic supplies for a day at the water."
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {logisticsDetails.map((item) => (
-                <div key={item.topic} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.topic}</h3>
-                  <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={logisticsDetails.length} visible={2} noun="topics">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {logisticsDetails.map((item) => (
+                  <div key={item.topic} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.topic}</h3>
+                    <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 6: Visible FAQs */}
         <section id="day-use-beaches-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge/beach-2.jpg',
+                alt: 'Calm Saco River swimming area at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

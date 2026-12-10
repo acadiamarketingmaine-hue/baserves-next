@@ -21,6 +21,10 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/national-forest-group-camping-pavilion-reservations'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -247,6 +251,11 @@ export default function NationalForestGroupCampingPavilionGuidePage() {
           eyebrow="At a glance"
           heading="Built for reunions, scout troops, and day-use gatherings"
           lead="Dedicated national forest group loops and lakeside pavilions keep your whole party together without stretching standard campsite limits."
+          phonePhoto={{
+            src: '/images/clear-creek-shelter.jpg',
+            alt: 'Covered group picnic shelter surrounded by pines at Clear Creek Recreation Area',
+          }}
+          phoneFold
           facts={[
             { key: 'group-sites', value: '25 – 40', label: 'Campers per dedicated group site' },
             { key: 'pavilions', value: '50 – 100', label: 'Guest capacity at forest pavilions' },
@@ -268,80 +277,107 @@ export default function NationalForestGroupCampingPavilionGuidePage() {
               heading="Real National Forest Group Camps & Lakeside Pavilions"
               intro="From shaded 100-person pavilions on Lewis Smith Lake to secluded mountain group loops in West Virginia, every site below is managed on-site by BA Services."
             />
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {showcaseAreas.map((photo) => (
-                <li key={photo.href}>
-                  <Link href={photo.href} className="group block">
-                    <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        width={photo.width}
-                        height={photo.height}
-                        sizes="(min-width: 1024px) 420px, 100vw"
-                        className="h-full w-full object-cover"
-                      />
-                    </span>
-                    <span className={`${link} mt-3 inline-flex min-h-11 items-center text-[15px] font-medium text-lake-ink`}>
-                      {photo.label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <PhoneSwipe count={showcaseAreas.length} label="group camp photos">
+              <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                {showcaseAreas.map((photo) => (
+                  <li key={photo.href}>
+                    <Link href={photo.href} className="group block">
+                      <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          width={photo.width}
+                          height={photo.height}
+                          sizes="(min-width: 1024px) 420px, 100vw"
+                          className="h-full w-full object-cover"
+                        />
+                      </span>
+                      <span className={`${link} mt-3 inline-flex min-h-11 items-center text-[15px] font-medium text-lake-ink`}>
+                        {photo.label}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </PhoneSwipe>
           </div>
         </section>
 
         <section id="group-reservation-essentials" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/shelter.jpg',
+                alt: 'Group picnic pavilion at Tipsaw Lake Recreation Area in Hoosier National Forest',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="How group reservations work"
               heading="Five Essentials for Group Camping & Pavilion Bookings"
               intro="Confirm these five details before you reserve so every car, cooler, tent, and picnic table fits smoothly on arrival day."
             />
-            <ol className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              {planningPillars.map((pillar, i) => (
-                <li key={pillar.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <Eyebrow label={String(i + 1).padStart(2, '0')} />
-                  <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{pillar.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{pillar.body}</p>
-                </li>
-              ))}
-            </ol>
+            <ShowAllList total={planningPillars.length} visible={4} noun="essentials">
+              <ol className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                {planningPillars.map((pillar, i) => (
+                  <li key={pillar.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <Eyebrow label={String(i + 1).padStart(2, '0')} />
+                    <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{pillar.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{pillar.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </ShowAllList>
           </div>
         </section>
 
         <section id="match-your-forest" className="py-14 md:py-24 scroll-mt-28">
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/meramec-state-park/overlook-pavilion.jpg',
+                alt: 'Overlook pavilion overlooking wooded hills at Meramec State Park',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Match group size to forest"
               heading="Where to Book by National Forest & Group Size"
               intro="Pick the forest area whose capacity, water access, and restroom setup fit your itinerary."
             />
-            <div className="grid grid-cols-1 gap-10">
-              {forestMatches.map((match) => (
-                <div key={match.title} className="max-w-3xl border-t border-lake-line pt-8">
-                  <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{match.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{match.body}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={forestMatches.length} visible={2} noun="forest options">
+              <div className="grid grid-cols-1 gap-10">
+                {forestMatches.map((match) => (
+                  <div key={match.title} className="max-w-3xl border-t border-lake-line pt-8">
+                    <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{match.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{match.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         <section id="group-camping-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/ozark-st-francis/shores-lake-picnic-pavilion.jpg',
+                alt: 'Lakeside picnic pavilion at Shores Lake in Ozark-St. Francis National Forests',
+              }}
+            />
             <div className="mx-auto max-w-3xl">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} mb-8 text-lake-ink`}>Group Camping &amp; Pavilion Reservation Questions</h2>
-              <div className="divide-y divide-lake-line border-b border-t border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-b border-t border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-[15px] leading-[1.65] text-lake-mute">

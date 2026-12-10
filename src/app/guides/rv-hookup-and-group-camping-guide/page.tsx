@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/rv-hookup-and-group-camping-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -377,6 +380,11 @@ export default function RvHookupAndGroupCampingGuidePage() {
           eyebrow="Before You Roll In"
           heading="Match Your Rig, Hookups, and Group Size to the Right Park"
           lead="Choosing the right campground starts with three practical checks: driveway length and turn radius, utility hookup tier, and whether your crew needs a dedicated group loop or adjoining RV pads."
+          phonePhoto={{
+            src: '/images/Corinth-Entrance-2048x1365.jpg',
+            alt: 'Entrance road to RV and campground loops at Corinth Recreation Area in Alabama',
+          }}
+          phoneFold
           facts={[
             { key: 'power', value: '30 / 50 Amp', label: 'Electric Pedestals' },
             { key: 'groups', value: 'Group Loops', label: 'Pavilions & Lodges' },
@@ -395,19 +403,27 @@ export default function RvHookupAndGroupCampingGuidePage() {
         {/* Band 3: Peak Interest — RV Hookup Tiers & Length Limits */}
         <section id="rv-hookups-and-lengths" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/campsite1.jpg',
+                alt: 'Paved RV and tent pad surrounded by forest at Tipsaw Lake Recreation Area',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="RV Hookups & Pad Lengths" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>RV Hookup Tiers &amp; Length Limits Explained</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {hookupTiers.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={hookupTiers.length} visible={2} noun="hookup tiers">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {hookupTiers.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -436,55 +452,80 @@ export default function RvHookupAndGroupCampingGuidePage() {
         {/* Band 4: Authority — Group Campsite Rules & Seasonal Windows */}
         <section id="group-camping-rules" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Corinth-Pavillion-2048x1365.jpg',
+                alt: 'Lakeside group picnic pavilion at Corinth Recreation Area in Bankhead National Forest',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Group Reservations"
               heading="Group Campsite Booking Rules &amp; Capacity Guidelines"
               intro={<>Planning a scout outing, family reunion, or multi-rig club trip is straightforward when everyone knows the site limits and check-in flow. Start by browsing our <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">recreation areas</Link>.</>}
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {groupRules.map((rule) => (
-                <div key={rule.title} className="rounded-xl border border-lake-line bg-white p-6">
-                  <h3 className="font-lake-serif text-[21px] text-lake-ink">{rule.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{rule.body}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={groupRules.length} visible={2} noun="guidelines">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {groupRules.map((rule) => (
+                  <div key={rule.title} className="rounded-xl border border-lake-line bg-white p-6">
+                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{rule.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{rule.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         <section id="seasonal-reservation-windows" className={`py-14 md:py-24 ${bandWhite} scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/long-lake/fall-foliage.jpg',
+                alt: 'Autumn trees reflecting across Long Lake Outdoor Center during shoulder season',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Booking Calendar"
               heading="Seasonal Reservation Windows Across 7 States"
               intro="Knowing when booking windows open—and when seasonal water lines turn on or shut off—helps you lock in the exact RV pad or group shelter you want."
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {seasonalWindows.map((item) => (
-                <div key={item.season} className="rounded-xl border border-lake-line bg-lake-mist/40 p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.season}</h3>
-                  <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={seasonalWindows.length} visible={2} noun="windows">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {seasonalWindows.map((item) => (
+                  <div key={item.season} className="rounded-xl border border-lake-line bg-lake-mist/40 p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.season}</h3>
+                    <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* AI-Ready FAQ */}
         <section id="rv-group-faq" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/clear-creek-shelter.jpg',
+                alt: 'Shaded group pavilion and picnic area at Clear Creek Recreation Area in Alabama',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

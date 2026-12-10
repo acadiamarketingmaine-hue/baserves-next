@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/maine-trail-hiking-wildlife-safety-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -314,6 +317,11 @@ export default function MaineTrailHikingWildlifeSafetyGuidePage() {
           eyebrow="Maine Public Lands & Trails"
           heading="Smart Preparation Turns Every Woodland Hike into a Better Day Outside"
           lead="From Western Maine river valleys near Fryeburg to forest loops across our seven-state park network, trails reward hikers who respect seasonal conditions, give wildlife room, and pack for shifting New England weather."
+          phonePhoto={{
+            src: '/images/bankhead-bicycle-trail-summer.jpg',
+            alt: 'Tree-lined forest trail corridor in a BA Services managed recreation area',
+          }}
+          phoneFold
           facts={[
             { key: 'trails', value: '800+ Miles', label: 'Trails Across BA Parks' },
             { key: 'states', value: '7 States', label: 'Operated from Bangor, ME' },
@@ -332,19 +340,27 @@ export default function MaineTrailHikingWildlifeSafetyGuidePage() {
         {/* Band 3: Peak Interest & Concrete Mechanism */}
         <section id="trail-safety-essentials" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/monongahela/spruce-treetops.jpg',
+                alt: 'High-elevation evergreen forest canopy along national forest hiking trails',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Four Trail Pillars" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>Seasonal Trail Etiquette, Leave No Trace &amp; Wildlife Safety</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {safetyPillars.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={safetyPillars.length} visible={2} noun="pillars">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {safetyPillars.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -373,36 +389,53 @@ export default function MaineTrailHikingWildlifeSafetyGuidePage() {
         {/* Band 5: Deep Specifics — Wildlife, Ticks, Water & Weather */}
         <section id="wildlife-water-weather-prep" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Bankhead-Waterfall.png',
+                alt: 'Woodland waterfall along public forest trails in a BA Services managed park',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Field Readiness"
               heading="Moose, Bear &amp; Tick Awareness, Water &amp; Weather Prep"
               intro={<>Practical habits every Maine hiker and camper should follow before stepping onto a forest trail or setting up camp. Browse the <Link href="/states/maine" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Maine recreation hub</Link> to pick a trailhead park.</>}
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {fieldProtocols.map((item) => (
-                <div key={item.topic} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.topic}</h3>
-                  <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={fieldProtocols.length} visible={2} noun="protocols">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {fieldProtocols.map((item) => (
+                  <div key={item.topic} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.topic}</h3>
+                    <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 6: Authority & AI-Ready FAQs */}
         <section id="trail-wildlife-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/hardin-ridge/overlook.jpg',
+                alt: 'Forested ridge overlook along public park trails',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

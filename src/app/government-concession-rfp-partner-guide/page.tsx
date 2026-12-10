@@ -19,6 +19,11 @@ import {
   frame,
   h2 as h2Class,
 } from '@/components/property/lakeside'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import { PhoneFaqItem } from '@/components/PhoneFold'
+import '@/components/property/lakeside/guide-phone.css'
 
 const PAGE_PATH = '/government-concession-rfp-partner-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -65,6 +70,10 @@ const mechanism = [
     id: 'transition',
     eyebrow: 'Concession transition',
     heading: 'The First Weeks of a Concession Handover',
+    photo: {
+      src: '/images/indian-celina/gatehouse.jpg',
+      alt: 'Staffed gatehouse at Indian-Celina Lakes Recreation Area in Hoosier National Forest',
+    },
     body: (
       <>
         When BA Services takes over a property from an agency, a prior contractor, or at the opening of a new concession, the first weeks run slower than steady state. An assessment crew photographs and grades every asset, the incoming manager shadows the outgoing manager where one exists, and the first monthly report is heavier because it sets the baseline. The company behind that handover is{' '}
@@ -76,6 +85,10 @@ const mechanism = [
     id: 'staffing',
     eyebrow: 'Staffing',
     heading: 'Hosts, Technicians, and Area Managers on the Property',
+    photo: {
+      src: '/images/canal-bridge/entrance.jpg',
+      alt: 'Entrance and check-in station at Canal Bridge Campground in Fryeburg, Maine',
+    },
     body: (
       <>
         Each managed property is staffed with on-site campground hosts, maintenance technicians, and area managers. BA Services recruits, trains, and supervises those crews, with paid on-site training for guest services, facility upkeep, and safety standards. The full operating list sits on the{' '}
@@ -87,6 +100,10 @@ const mechanism = [
     id: 'upkeep',
     eyebrow: 'Daily upkeep',
     heading: 'Morning Inspections Before the First Arrival',
+    photo: {
+      src: '/images/canal-bridge-bath-house.jpg',
+      alt: 'Maintained bathhouse facility at Canal Bridge Campground in Maine',
+    },
     body: (
       <>
         Hosts inspect campsites, cabins, bathhouses, and boat ramps every morning so arrivals are clean and stocked. Maintenance technicians take repairs and infrastructure. Daily inspection logs, work-order closures with photos, and incident reports roll into monthly condition summaries an agency can use in its own reporting. That maintenance standard is written out on{' '}
@@ -98,6 +115,10 @@ const mechanism = [
     id: 'fees',
     eyebrow: 'Fee collection',
     heading: 'Gatehouse Fees and Visitor Services',
+    photo: {
+      src: '/images/tipsaw-lake/entrance.jpg',
+      alt: 'Entrance road and fee station at Tipsaw Lake Recreation Area in Hoosier National Forest',
+    },
     body: (
       <>
         Fee collection and visitor services are part of the turnkey campground operation. The on-site host at the gatehouse is the person visitors meet for directions, a rule, or same-day help, and forest campgrounds that take reservations point guests to Recreation.gov where that is how the site is reserved. What an agency is billed, and what a visitor pays, stays in the contract documents rather than on this page.
@@ -108,6 +129,10 @@ const mechanism = [
     id: 'compliance',
     eyebrow: 'Safety and compliance',
     heading: 'Inspection Records the Agency Can Audit',
+    photo: {
+      src: '/images/iowa-dot-collage-web.jpg',
+      alt: 'Highway rest area and public facility upkeep operated by BA Services',
+    },
     body: (
       <>
         Crews work to documented inspection checklists, preventive maintenance schedules, and the federal or state standards of the contract they hold. The same record-keeping covers highway rest areas, where the work is restroom cleaning, trash, shelter care, and supply restocking. That scope is{' '}
@@ -142,7 +167,7 @@ const guideFaqs = [
 
 export default function GovernmentConcessionRfpPartnerGuidePage() {
   return (
-    <main data-ba-rfp-guide="" className="min-h-screen">
+    <main data-ba-rfp-guide="" data-ba-guide-phone="" className="min-h-screen">
       <Navigation />
 
       <PageSchema
@@ -206,20 +231,26 @@ export default function GovernmentConcessionRfpPartnerGuidePage() {
           eyebrow="Published scope"
           heading="Nine states, forest concessions, and DOT rest areas"
           lead="The portfolio below is the one already described on this site. No contract is added here that the property pages do not name."
+          phonePhoto={{
+            src: '/images/services-hero.jpg',
+            alt: 'Boat launch and forested lakefront at a BA Services managed recreation area',
+          }}
           facts={[
             { key: 'since', value: '2001', label: 'Operating public recreation sites' },
             { key: 'states', value: '9', label: 'States with campgrounds or rest areas' },
             { key: 'udot', value: '28', label: 'Utah DOT rest areas under contract' },
           ]}
         >
-          <p className="mt-8 text-[16px] leading-[1.65] text-lake-mute">
-            The nine states are Alabama, Indiana, Iowa, Maine, Michigan, Missouri, Rhode Island, Utah, and West Virginia. The directory of those states is{' '}
-            <Link href="/states" className={link}>states we operate in</Link>.
-          </p>
-          <p className="mt-4 text-[16px] leading-[1.65] text-lake-mute">
-            Campers looking for a site, rather than a contracting officer comparing a proposal, should start with{' '}
-            <Link href="/experiences" className={link}>recreation areas open to visitors</Link>.
-          </p>
+          <PhoneReadMore height={76}>
+            <p className="mt-8 text-[16px] leading-[1.65] text-lake-mute">
+              The nine states are Alabama, Indiana, Iowa, Maine, Michigan, Missouri, Rhode Island, Utah, and West Virginia. The directory of those states is{' '}
+              <Link href="/states" className={link}>states we operate in</Link>.
+            </p>
+            <p className="mt-4 text-[16px] leading-[1.65] text-lake-mute">
+              Campers looking for a site, rather than a contracting officer comparing a proposal, should start with{' '}
+              <Link href="/experiences" className={link}>recreation areas open to visitors</Link>.
+            </p>
+          </PhoneReadMore>
         </IntroFacts>
 
         <section id="portfolio" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
@@ -230,37 +261,41 @@ export default function GovernmentConcessionRfpPartnerGuidePage() {
               heading="Where the Federal, State, and DOT Work Sits"
               intro="Each line is a concession or rest-area contract named on the matching property or service page."
             />
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/corinth-boat-ramp.jpg"
-                    alt="Boat ramp at Corinth Recreation Area in Bankhead National Forest, Alabama"
-                    width={2048}
-                    height={1365}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/meramec-entrance-sign.jpg"
-                    alt="Entrance sign at Meramec State Park, a Missouri state park concession operated by BA Services"
-                    width={4297}
-                    height={2176}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-            </ul>
+            <PhoneSwipe count={2} label="contract photos">
+              <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/corinth-boat-ramp.jpg"
+                      alt="Boat ramp at Corinth Recreation Area in Bankhead National Forest, Alabama"
+                      width={2048}
+                      height={1365}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/meramec-entrance-sign.jpg"
+                      alt="Entrance sign at Meramec State Park, a Missouri state park concession operated by BA Services"
+                      width={4297}
+                      height={2176}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+              </ul>
+            </PhoneSwipe>
             <div className="mt-10 grid grid-cols-1 gap-10">
               {portfolio.map((card) => (
                 <div key={card.title} className="max-w-3xl border-t border-lake-line pt-8">
                   <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{card.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{card.body}</p>
+                  <PhoneReadMore height={82}>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{card.body}</p>
+                  </PhoneReadMore>
                 </div>
               ))}
             </div>
@@ -274,10 +309,13 @@ export default function GovernmentConcessionRfpPartnerGuidePage() {
             className={`py-14 md:py-20 border-t border-lake-line scroll-mt-28 ${i % 2 === 0 ? bandTint : bandWhite}`}
           >
             <div className={frame}>
+              <PhoneLeadPhoto photo={block.photo} />
               <div className="max-w-3xl">
                 <Eyebrow label={block.eyebrow} rule className="mb-4" />
                 <h2 className={`${h2Class} text-lake-ink`}>{block.heading}</h2>
-                <p className="mt-4 text-[16px] leading-[1.65] text-lake-mute md:text-[18px]">{block.body}</p>
+                <PhoneReadMore height={82}>
+                  <p className="mt-4 text-[16px] leading-[1.65] text-lake-mute md:text-[18px]">{block.body}</p>
+                </PhoneReadMore>
               </div>
             </div>
           </section>
@@ -285,15 +323,24 @@ export default function GovernmentConcessionRfpPartnerGuidePage() {
 
         <section id="agency-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/utah-welcome-sign-1600.jpg',
+                alt: 'Utah highway corridor served by BA Services rest area contracts',
+              }}
+            />
             <div className="mx-auto max-w-3xl">
               <Eyebrow label="Agency questions" rule className="mb-4" />
               <h2 className={`${h2Class} mb-8 text-lake-ink`}>Questions Contracting Officers Ask</h2>
-              <div className="divide-y divide-lake-line border-b border-t border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-b border-t border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-[15px] leading-[1.65] text-lake-mute">

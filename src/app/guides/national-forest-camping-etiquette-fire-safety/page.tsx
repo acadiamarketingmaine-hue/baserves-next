@@ -21,6 +21,10 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/national-forest-camping-etiquette-fire-safety'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -245,6 +249,11 @@ export default function NationalForestCampingEtiquetteGuidePage() {
           eyebrow="Before you strike a match"
           heading="Good forest etiquette protects the loop for everyone"
           lead="National forest campgrounds stay open, quiet, and wildlife-safe when every camper follows five practical standards from arrival through pack-out."
+          phonePhoto={{
+            src: '/images/monongahela/spruce-treetops.jpg',
+            alt: 'Spruce canopy over national forest campgrounds in Monongahela National Forest',
+          }}
+          phoneFold
           facts={[
             { key: 'fire', value: 'Dead Out', label: 'Drown, stir, and feel cold' },
             { key: 'quiet', value: '10 PM – 7 AM', label: 'Standard overnight quiet hours' },
@@ -266,80 +275,107 @@ export default function NationalForestCampingEtiquetteGuidePage() {
               heading="Three national forests where stewardship shows on every loop"
               intro="From high-elevation spruce ridges to hardwood lake basins, these national forest recreation areas rely on responsible campers every season."
             />
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {forestShowcase.map((photo) => (
-                <li key={photo.href}>
-                  <Link href={photo.href} className="group block">
-                    <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        width={photo.width}
-                        height={photo.height}
-                        sizes="(min-width: 1024px) 420px, 100vw"
-                        className="h-full w-full object-cover"
-                      />
-                    </span>
-                    <span className={`${link} mt-3 inline-flex min-h-11 items-center text-[15px] font-medium text-lake-ink`}>
-                      {photo.label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <PhoneSwipe count={forestShowcase.length} label="national forest photos">
+              <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                {forestShowcase.map((photo) => (
+                  <li key={photo.href}>
+                    <Link href={photo.href} className="group block">
+                      <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          width={photo.width}
+                          height={photo.height}
+                          sizes="(min-width: 1024px) 420px, 100vw"
+                          className="h-full w-full object-cover"
+                        />
+                      </span>
+                      <span className={`${link} mt-3 inline-flex min-h-11 items-center text-[15px] font-medium text-lake-ink`}>
+                        {photo.label}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </PhoneSwipe>
           </div>
         </section>
 
         <section id="etiquette-and-fire-safety" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/campsite1.jpg',
+                alt: 'Clean wooded campsite loop in Hoosier National Forest',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="The five essentials"
               heading="Five Field Rules for a Safe, Respectful Forest Stay"
               intro="Use these five checks on arrival day, around the fire ring, and before checkout so your site stays welcoming for wildlife and the next family."
             />
-            <ol className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              {fieldRules.map((rule, i) => (
-                <li key={rule.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <Eyebrow label={String(i + 1).padStart(2, '0')} />
-                  <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{rule.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{rule.body}</p>
-                </li>
-              ))}
-            </ol>
+            <ShowAllList total={fieldRules.length} visible={4} noun="rules">
+              <ol className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                {fieldRules.map((rule, i) => (
+                  <li key={rule.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <Eyebrow label={String(i + 1).padStart(2, '0')} />
+                    <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{rule.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{rule.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </ShowAllList>
           </div>
         </section>
 
         <section id="by-forest-and-park" className="py-14 md:py-24 scroll-mt-28">
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/monongahela/spruce-knob-panorama.jpg',
+                alt: 'Spruce Knob mountain panorama in Monongahela National Forest',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Local proof & park rules"
               heading="How Rules Vary by Forest & State Park"
               intro="National forests and state parks post site-specific rules at the gatehouse. Confirm the details for your exact destination before you roll in."
             />
-            <div className="grid grid-cols-1 gap-10">
-              {regionalNotes.map((note) => (
-                <div key={note.title} className="max-w-3xl border-t border-lake-line pt-8">
-                  <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{note.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{note.body}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={regionalNotes.length} visible={2} noun="regions">
+              <div className="grid grid-cols-1 gap-10">
+                {regionalNotes.map((note) => (
+                  <div key={note.title} className="max-w-3xl border-t border-lake-line pt-8">
+                    <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{note.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{note.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         <section id="etiquette-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/indian-celina/gatehouse.jpg',
+                alt: 'Staffed forest campground gatehouse at Indian-Celina Lakes Recreation Area',
+              }}
+            />
             <div className="mx-auto max-w-3xl">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} mb-8 text-lake-ink`}>Camping Etiquette &amp; Fire Safety Questions</h2>
-              <div className="divide-y divide-lake-line border-b border-t border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-b border-t border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-[15px] leading-[1.65] text-lake-mute">

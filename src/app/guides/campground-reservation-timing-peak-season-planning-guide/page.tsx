@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/campground-reservation-timing-peak-season-planning-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -135,6 +138,11 @@ export default function CampgroundReservationTimingGuidePage() {
           eyebrow="Peak Season Planning"
           heading="The Best Sites Go to the Campers Who Plan First"
           lead="Holiday weekends and waterfront loops fill first. A simple booking timeline and a flexible backup date keep your trip on track."
+          phonePhoto={{
+            src: '/images/canal-bridge/beach-1.jpg',
+            alt: 'Summer riverside beach at Canal Bridge Campground in Fryeburg, Maine',
+          }}
+          phoneFold
           facts={[
             { key: 'a', value: 'Book Early', label: 'Holiday Weekends' },
             { key: 'b', value: 'Sun to Thu', label: 'Easiest Availability' },
@@ -150,6 +158,12 @@ export default function CampgroundReservationTimingGuidePage() {
 
         <section id="booking-timeline" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Corinth-Camp-2048x1365.jpg',
+                alt: 'Shaded lakeside campground loops at Corinth Recreation Area in Alabama',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="How It Works"
@@ -181,15 +195,23 @@ export default function CampgroundReservationTimingGuidePage() {
                 </div>
               </div>
               <div>
+                <PhoneLeadPhoto
+                  photo={{
+                    src: '/images/long-lake/fall-foliage.jpg',
+                    alt: 'Quiet shoulder-season shoreline at Long Lake Outdoor Center',
+                  }}
+                />
                 <h3 className="font-lake-serif text-[23px] text-lake-ink mb-4">Weekday vs. Weekend, Group and RV, Shoulder Season</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {dayTips.map((item) => (
-                    <div key={item.type} className="rounded-xl border border-lake-line bg-white p-6">
-                      <h4 className="font-lake-serif text-[19px] leading-snug text-lake-ink">{item.type}</h4>
-                      <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.tip}</p>
-                    </div>
-                  ))}
-                </div>
+                <ShowAllList total={dayTips.length} visible={2} noun="tips">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {dayTips.map((item) => (
+                      <div key={item.type} className="rounded-xl border border-lake-line bg-white p-6">
+                        <h4 className="font-lake-serif text-[19px] leading-snug text-lake-ink">{item.type}</h4>
+                        <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.tip}</p>
+                      </div>
+                    ))}
+                  </div>
+                </ShowAllList>
               </div>
             </div>
           </div>
@@ -204,7 +226,7 @@ export default function CampgroundReservationTimingGuidePage() {
               intro={<>Pick the park first, such as <Link href="/experiences/burlingame-state-park" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Burlingame State Park</Link>, then match your dates to its season or review our <Link href="/guides/rv-hookup-and-group-camping-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV and group camping guide</Link> for larger rigs.</>}
             />
             <div className="mt-10">
-              <CardRow columns={3} shape="wide" items={featuredParks} />
+              <CardRow columns={3} shape="wide" phoneSwipe items={featuredParks} />
             </div>
             <SectionActions
               className="mt-10"
@@ -218,15 +240,24 @@ export default function CampgroundReservationTimingGuidePage() {
 
         <section id="reservation-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/lake-view.jpg',
+                alt: 'Calm morning water at Tipsaw Lake Recreation Area in Hoosier National Forest',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

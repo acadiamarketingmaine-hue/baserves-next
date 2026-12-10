@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/rv-camping-hookups-site-selection-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -341,6 +344,11 @@ export default function RvCampingHookupsSiteSelectionGuidePage() {
           eyebrow="RV Planning Overview"
           heading="Match Your Rig, Hookups, and Pad Length Before You Roll In"
           lead="Nothing makes an RV road trip smoother than pulling onto a level pad that fits your length, matches your amperage, and puts water, dump stations, and lake access right where you expect them."
+          phonePhoto={{
+            src: '/images/Corinth-Entrance-2048x1365.jpg',
+            alt: 'Entrance road to paved RV loops at Corinth Recreation Area in Alabama',
+          }}
+          phoneFold
           facts={[
             { key: 'power', value: '30A / 50A', label: 'Electric Pedestal Options' },
             { key: 'pads', value: 'Pull-Thru', label: '& Wooded Back-In Pads' },
@@ -359,19 +367,27 @@ export default function RvCampingHookupsSiteSelectionGuidePage() {
         {/* Band 3: Peak Interest & Planning Mechanism */}
         <section id="rv-hookups-and-pads" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/campsite1.jpg',
+                alt: 'Paved electric RV pad surrounded by forest at Tipsaw Lake Recreation Area',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="RV Site Selection Mechanism" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>Electric Hookups, Water &amp; Dump Stations, Pad Lengths &amp; Generator Hours</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {rvPlanningPillars.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={rvPlanningPillars.length} visible={2} noun="topics">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {rvPlanningPillars.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -400,36 +416,53 @@ export default function RvCampingHookupsSiteSelectionGuidePage() {
         {/* Site-Selection & Booking Checklist */}
         <section id="rv-booking-checklist" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/indian-celina/gatehouse.jpg',
+                alt: 'Campground gatehouse and check-in lane at Indian-Celina Lakes Recreation Area',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Before You Book"
               heading="RV Site Selection & Booking Tips for Families and Road Trippers"
               intro={<>Use these four practical checks to avoid tight turns, short cords, and sold-out 50-amp weekends, then compare parks across <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">all experiences</Link>.</>}
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {siteSelectionChecklist.map((item) => (
-                <div key={item.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={siteSelectionChecklist.length} visible={2} noun="tips">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {siteSelectionChecklist.map((item) => (
+                  <div key={item.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Visible FAQs */}
         <section id="rv-camping-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/clear-creek-boat-ramp.jpg',
+                alt: 'Lakeside boat ramp and day-use parking near RV loops at Clear Creek Recreation Area',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

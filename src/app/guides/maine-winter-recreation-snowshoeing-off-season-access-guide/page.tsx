@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/maine-winter-recreation-snowshoeing-off-season-access-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -341,6 +344,11 @@ export default function MaineWinterRecreationGuidePage() {
           eyebrow="Off-Season Overview"
           heading="Quiet Pine Trails in Winter, Effortless Park Planning for Spring"
           lead="When summer crowds fade across western Maine, pine-lined corridors and river valleys turn peaceful for snowshoeing and brisk winter walks—while smart campers use the quiet months to plan next season's trips."
+          phonePhoto={{
+            src: '/images/long-lake/fall-aerial.jpg',
+            alt: 'Forested northern lake and pine shoreline at Long Lake Outdoor Center',
+          }}
+          phoneFold
           facts={[
             { key: 'access', value: 'Carry-In', label: 'Off-Season Foot Etiquette' },
             { key: 'utilities', value: 'Winterized', label: 'Closed Seasonal Bathhouses' },
@@ -359,19 +367,27 @@ export default function MaineWinterRecreationGuidePage() {
         {/* Band 3: Peak Interest & Planning Mechanism */}
         <section id="winter-access-and-safety" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Canal-Bridge-Entrance-10-2048x1365.jpg',
+                alt: 'Tall pines and wooded road corridor at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Winter Planning Mechanism" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>Seasonal Gate Rules, Snowshoe Trails, Safety &amp; Spring Booking</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {winterPlanningPillars.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={winterPlanningPillars.length} visible={2} noun="guidelines">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {winterPlanningPillars.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -400,36 +416,53 @@ export default function MaineWinterRecreationGuidePage() {
         {/* Off-Season Calendar & Gear Breakdown */}
         <section id="off-season-calendar" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/yankee-springs/hill-cabins.jpg',
+                alt: 'Northern pine forest and hillside cabins at Yankee Springs Recreation Area',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Month-by-Month Guide"
               heading="Maine Off-Season Conditions: Early Winter Through Spring Thaw"
               intro={<>Conditions shift rapidly between November frost, deep February snowpack, and April mud season. Match your gear and plans to each window, and use our <Link href="/experiences/categories" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">activity categories</Link> to find a park that fits.</>}
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {seasonalAccessWindows.map((item) => (
-                <div key={item.window} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.window}</h3>
-                  <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={seasonalAccessWindows.length} visible={2} noun="windows">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {seasonalAccessWindows.map((item) => (
+                  <div key={item.window} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.window}</h3>
+                    <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Visible FAQs */}
         <section id="winter-recreation-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge/site-18.jpg',
+                alt: 'Quiet pine-shaded loop at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

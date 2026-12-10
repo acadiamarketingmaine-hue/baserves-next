@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/rv-hookups-cabin-rentals-boat-launch-access-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -331,6 +334,11 @@ export default function RvHookupsCabinRentalsBoatLaunchGuidePage() {
           eyebrow="At a Glance"
           heading="Pick the Exact Stay Style Your Trip Calls For"
           lead="Whether you are backing a 35-foot trailer onto a 50-amp pad, unpacking into a lakeside cabin, or launching a bass boat at sunrise, BA Services parks put maintained utilities, clean bathhouses, and shoreline ramps in one place."
+          phonePhoto={{
+            src: '/images/meramec-state-park/cabin-2-hero.jpg',
+            alt: 'Historic rental cabin nestled in the forest at Meramec State Park',
+          }}
+          phoneFold
           facts={[
             { key: 'rv', value: '30A / 50A', label: 'Full-Hookup & Electric Pads' },
             { key: 'cabins', value: 'Cabins', label: 'Rustic & Modern Park Stays' },
@@ -349,21 +357,29 @@ export default function RvHookupsCabinRentalsBoatLaunchGuidePage() {
         {/* Band 3: Peak Interest & Mechanism — Site Types */}
         <section id="site-types" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/corinth-boat-ramp.jpg',
+                alt: 'Paved multi-lane boat launch on Lewis Smith Lake at Corinth Recreation Area',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Choosing Your Site" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>
                 Full-Hookup RV Pads, Electric-Only Loops, Cabins &amp; Boat Launch Access
               </h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {siteTypeOptions.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={siteTypeOptions.length} visible={2} noun="stay styles">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {siteTypeOptions.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -392,36 +408,53 @@ export default function RvHookupsCabinRentalsBoatLaunchGuidePage() {
         {/* 3-Step Booking & Arrival Checklist */}
         <section id="booking-checklist" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/indian-celina/boat-launch.jpg',
+                alt: 'Forested boat ramp and lakeside parking at Indian-Celina Lakes Recreation Area',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Before You Roll In"
               heading="Three-Step Booking & Arrival Checklist"
               intro={<>Follow these three checks before confirming your dates so your rig, cabin group, or boat trailer settles in without a hitch. Boat owners can start with our <Link href="/experiences/categories/boating-and-boat-launches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">boating and boat launches</Link>.</>}
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-              {bookingArrivalSteps.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[22px] text-lake-ink">{item.title}</h3>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={bookingArrivalSteps.length} visible={2} noun="steps">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+                {bookingArrivalSteps.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[22px] text-lake-ink">{item.title}</h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Local Specifics & AI-Ready FAQs */}
         <section id="guide-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/yankee-springs/lake-cabins-shore.jpg',
+                alt: 'Lakeside cabins along the shoreline at Yankee Springs Recreation Area',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

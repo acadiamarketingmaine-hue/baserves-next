@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/family-pet-friendly-accessible-maine-camping-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -262,6 +265,11 @@ export default function FamilyPetAccessibleMaineCampingGuidePage() {
           eyebrow="Before You Arrive"
           heading="Arrive Prepared for Saco River Days, Cool Maine Nights, and Smooth Check-In"
           lead="Whether you are pitching a family tent in Fryeburg, bringing your dog for a lakeside weekend, or confirming level site access near a bathhouse, a few clear guidelines make every stay effortless."
+          phonePhoto={{
+            src: '/images/canal-bridge/beach-1.jpg',
+            alt: 'Family-friendly Saco River beach at Canal Bridge Campground in Fryeburg, Maine',
+          }}
+          phoneFold
           facts={[
             { key: 'quiet', value: '10 PM – 7 AM', label: 'Nightly Quiet Hours' },
             { key: 'checkin', value: '2 PM / 12 PM', label: 'Check-In & Check-Out' },
@@ -280,19 +288,27 @@ export default function FamilyPetAccessibleMaineCampingGuidePage() {
         {/* Band 3: Peak Interest & Mechanism */}
         <section id="campground-rules-and-accessibility" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Playground-Gallery-Pic-2048x1365.jpg',
+                alt: 'Family playground and shaded campground grounds at a BA Services park',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Rules & Amenities" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>Campground Rules, Pet Guidelines &amp; Accessible Amenities</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {campgroundEssentials.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={campgroundEssentials.length} visible={2} noun="guidelines">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {campgroundEssentials.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -321,36 +337,53 @@ export default function FamilyPetAccessibleMaineCampingGuidePage() {
         {/* Seasonal Maine Weather Packing Checklist */}
         <section id="maine-packing-checklist" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge/site-1.jpg',
+                alt: 'Level shaded family campsite at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Packing Checklist"
               heading="Maine Camping Packing Checklist: Coastal vs. Inland Lakes"
               intro="Maine weather shifts quickly between breezy coastal peninsulas and inland river valleys. Use this checklist to pack smart for kids, dogs, and changing skies."
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {packingChecklists.map((item) => (
-                <div key={item.region} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.region}</h3>
-                  <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={packingChecklists.length} visible={2} noun="checklists">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {packingChecklists.map((item) => (
+                  <div key={item.region} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.region}</h3>
+                    <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Deep Specifics & AI-Ready FAQs */}
         <section id="family-pet-camping-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge-bath-house.jpg',
+                alt: 'Clean modern bathhouse facility at Canal Bridge Campground in Maine',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

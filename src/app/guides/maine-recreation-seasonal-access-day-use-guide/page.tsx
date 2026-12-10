@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/maine-recreation-seasonal-access-day-use-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -333,6 +336,11 @@ export default function MaineRecreationSeasonalAccessGuidePage() {
           eyebrow="Know Before You Go"
           heading="Seasonal Access, Day-Use Passes, and Saco River Camping Made Simple"
           lead="Whether you are launching a kayak on the Saco River in Fryeburg or booking a family weekend across our multi-state park network, knowing seasonal dates, gatehouse hours, and parking rules keeps arrival effortless."
+          phonePhoto={{
+            src: '/images/canal-bridge/entrance.jpg',
+            alt: 'Pine-shaded campground entrance road at Canal Bridge Campground in Fryeburg, Maine',
+          }}
+          phoneFold
           facts={[
             { key: 'sites', value: '36 Sites', label: 'Canal Bridge, Maine' },
             { key: 'office', value: '7 AM – 9 PM', label: 'Daily Season Office' },
@@ -351,19 +359,27 @@ export default function MaineRecreationSeasonalAccessGuidePage() {
         {/* Band 3: Concrete Seasonal Windows, Passes, Day-Use & Booking Mechanism */}
         <section id="seasonal-access-and-day-use" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/indian-celina/gatehouse.jpg',
+                alt: 'Staffed recreation area gatehouse for passes and check-in',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Access & Passes" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>Seasonal Access, Day-Use Passes &amp; Booking Mechanism</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {accessPillars.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={accessPillars.length} visible={2} noun="topics">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {accessPillars.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -392,36 +408,53 @@ export default function MaineRecreationSeasonalAccessGuidePage() {
         {/* Seasonal Windows Breakdown */}
         <section id="seasonal-calendar" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/long-lake/fall-foliage.jpg',
+                alt: 'Autumn foliage reflecting over calm northern waters during shoulder season',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Seasonal Calendar"
               heading="When to Visit: Spring, Peak Summer &amp; Fall Foliage Windows"
               intro="Match your trip to Maine's changing seasons—from quiet early-summer river mornings to crisp September foliage weekends."
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {seasonalSchedule.map((item) => (
-                <div key={item.season} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.season}</h3>
-                  <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={seasonalSchedule.length} visible={2} noun="seasons">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {seasonalSchedule.map((item) => (
+                  <div key={item.season} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.season}</h3>
+                    <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Visible FAQs */}
         <section id="seasonal-access-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge/site-1.jpg',
+                alt: 'Wooded campsite at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

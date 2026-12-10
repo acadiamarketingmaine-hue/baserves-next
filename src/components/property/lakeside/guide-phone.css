@@ -1,0 +1,437 @@
+/*
+ * Guide & blog pages, phone space pass (v2 only, 767px and under).
+ * Desktop (768px+) and ?v=1 are 100% untouched: every visible rule sits inside
+ * @media (max-width: 767px) AND under html[data-ba-v2="1"] [data-ba-guide-phone].
+ * Nothing leaves the DOM: copy folds behind "Read more", long lists fold behind
+ * "Show all" or swipe horizontally, card boxes become plain hairline-divided rows,
+ * FAQ answers open in place, and real BA park photos lead every major section.
+ */
+
+@media (max-width: 767px) {
+  /* ---- Containment & vertical rhythm (44px sections, <= 28-30px H2s) ---- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section,
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-index] [data-ba-blog-index-inner] {
+    overflow-x: clip;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) {
+    padding-top: 44px !important;
+    padding-bottom: 44px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section[data-lk-closing] {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) h2 {
+    font-size: 28px !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section[data-lk-closing] h2[data-lk-closing-heading] {
+    font-size: 30px !important;
+    line-height: 1.14 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] [data-lk-section-header] {
+    margin-bottom: 18px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) :is([data-reveal="up"] > p.text-lake-mute, [data-lk-section-intro]) {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    margin-top: 10px !important;
+    font-size: 15.5px !important;
+    line-height: 24px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) :is(.mb-10, .mb-8) {
+    margin-bottom: 18px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) > div > .mt-10,
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) [data-lk-actions] {
+    margin-top: 18px !important;
+  }
+
+  /* ---- Full-bleed real BA park photo leads every section ----------------- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-phone-lead] {
+    display: block !important;
+    position: relative;
+    aspect-ratio: 3 / 2;
+    margin: 0 -20px 20px !important;
+    overflow: hidden;
+    border-radius: 0 !important;
+    background: #e6ece8;
+  }
+
+  /* Strip photo wrapper borders (prevents box-frame bloat on showcase grids) */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-guide-photo-grid] a span.relative,
+  html[data-ba-v2="1"] [data-ba-guide-phone] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) ul.grid span.relative,
+  html[data-ba-v2="1"] [data-ba-guide-phone] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) figure > div.relative {
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* ---- IntroFacts: compact lead fold + single wrapped facts strip -------- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lk-intro-facts] [data-ba-readmore-body] > p:first-child,
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lk-intro-facts] .lg\:col-span-8 > p:first-child {
+    font-size: 22px !important;
+    line-height: 1.28 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lk-intro-facts] .lg\:col-span-8 > p.mt-8,
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lk-intro-facts] .lg\:col-span-8 [data-ba-readmore] p.mt-8 {
+    margin-top: 14px !important;
+    font-size: 15.5px !important;
+    line-height: 24px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lk-intro-facts] dl[data-lk-facts-grid] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px 22px !important;
+    margin-top: 20px !important;
+    padding: 14px 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lk-intro-facts] [data-lk-fact-cell] {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+    gap: 2px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    min-width: 0;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lk-intro-facts] [data-lk-fact-value] {
+    margin: 0 !important;
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+    color: #163822 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lk-intro-facts] [data-lk-fact-value] [data-count] {
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lk-intro-facts] [data-lk-fact-label] {
+    margin: 0 !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* ---- Boxes come off: text / step / checklist / tip grids -> hairlines -- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) :is(
+    ol.grid:has(> li[class*="border"]),
+    div.grid:has(> :is(div, article)[class*="rounded-"][class*="border"]:not(.lk-card)),
+    div.grid:has(> div.max-w-3xl.border-t),
+    [data-ba-guide-forest-list],
+    [data-ba-guide-rows]
+  ) {
+    display: block !important;
+    gap: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) :is(
+    ol > li[class*="border"],
+    .grid > :is(div, article)[class*="rounded-"][class*="border"]:not(.lk-card),
+    div.max-w-3xl.border-t,
+    [data-ba-guide-forest-item],
+    [data-ba-guide-rows] > *,
+    #portfolio .grid > div.border-t
+  ) {
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 16px 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) :is(
+    ol > li[class*="border"],
+    .grid > :is(div, article)[class*="rounded-"][class*="border"]:not(.lk-card),
+    div.max-w-3xl.border-t,
+    [data-ba-guide-forest-item],
+    [data-ba-guide-rows] > *,
+    #portfolio .grid > div.border-t
+  ) :is(h3, h4) {
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
+    color: #163822 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) :is(
+    ol > li[class*="border"],
+    .grid > :is(div, article)[class*="rounded-"][class*="border"]:not(.lk-card),
+    div.max-w-3xl.border-t,
+    [data-ba-guide-forest-item],
+    [data-ba-guide-rows] > *,
+    #portfolio .grid > div.border-t
+  ) p:not(.uppercase) {
+    font-size: 15.5px !important;
+    line-height: 24px !important;
+    margin-top: 6px !important;
+  }
+
+  /* Compact 7-state park links inside /campground-planning-guide */
+  html[data-ba-v2="1"] [data-ba-guide-phone] #parks-by-state ul {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px 14px !important;
+    margin-top: 8px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] #parks-by-state ul > li {
+    margin-top: 0 !important;
+  }
+
+  /* ---- CardRow photo cards: borderless photo + clean editorial text ------ */
+  html[data-ba-v2="1"] [data-ba-guide-phone] li.lk-card:is([data-lk-card-item="photo"], [data-lk-card-item="text"]) {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+    padding-bottom: 0 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] li.lk-card [data-lk-card-media] {
+    border-radius: 0 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] li.lk-card [data-lk-card-badge] {
+    display: none !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] li.lk-card [data-lk-card-content] {
+    padding: 14px 0 0 !important;
+    background: transparent !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] li.lk-card [data-lk-card-meta] {
+    margin-top: 0 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] li.lk-card h3[data-lk-card-title] {
+    margin-top: 6px !important;
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] li.lk-card [data-lk-card-body] {
+    margin-top: 6px !important;
+    font-size: 15px !important;
+    line-height: 23px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] li.lk-card [data-lk-card-actions] {
+    padding-top: 10px !important;
+    margin-top: auto !important;
+  }
+
+  /* Full-bleed swipe tracks with clean peeking next card */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-swipe] > :is(ul, ol) {
+    margin-inline: -20px !important;
+    padding-inline: 20px !important;
+    scroll-padding-inline: 20px !important;
+  }
+
+  /* ---- Data tables (foliage & reservation timing): hairline sheet -------- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] .overflow-x-auto[class*="border"] {
+    border: 0 !important;
+    border-top: 1px solid #1c2520 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] .overflow-x-auto table :is(th, td) {
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    line-height: 20px !important;
+  }
+
+  /* ---- ShowAllList: support visible=2/3/4/5 on div, ol, and ul ----------- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-showall][data-ba-showall-visible="2"]:not([data-open]) > :not([data-ba-showall-toggle]) > :nth-child(n + 3),
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-showall][data-ba-showall-visible="3"]:not([data-open]) > :not([data-ba-showall-toggle]) > :nth-child(n + 4),
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-showall][data-ba-showall-visible="4"]:not([data-open]) > :not([data-ba-showall-toggle]) > :nth-child(n + 5),
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-showall][data-ba-showall-visible="5"]:not([data-open]) > :not([data-ba-showall-toggle]) > :nth-child(n + 6) {
+    display: none !important;
+  }
+
+  /* ---- PhoneFold & PhoneFaqItem: clean hairline FAQs opening in place ---- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-phone-fold-more][data-closed],
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-phone-faq-answer][data-closed] {
+    display: none !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-phone-fold-toggle] {
+    display: inline-flex !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-guide-faq-list] {
+    border-top: 1px solid #d7ddd9 !important;
+    border-bottom: 0 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-guide-faq-list] > * + * {
+    margin-top: 0 !important;
+    border-top: 0 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-phone-faq] {
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-phone-faq] > h3 {
+    margin: 0 !important;
+    font-size: 17.5px !important;
+    line-height: 24px !important;
+    font-weight: 500 !important;
+    color: #163822 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-phone-faq] > h3 > button {
+    min-height: 44px !important;
+    padding: 6px 0 !important;
+    font-size: 17.5px !important;
+    line-height: 24px !important;
+    font-weight: 500 !important;
+    color: #163822 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-phone-faq-answer] {
+    padding: 2px 0 12px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-phone-faq-answer] p {
+    margin: 0 !important;
+    font-size: 15.5px !important;
+    line-height: 24px !important;
+  }
+
+  /* ---- Blog index (/blog) ------------------------------------------------ */
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-index] [data-ba-blog-index-inner] {
+    padding: 96px 20px 48px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-index] [data-ba-blog-index-inner] h1 {
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+    padding-bottom: 16px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-index] [data-ba-blog-index-inner] > p:first-of-type {
+    margin-top: 16px !important;
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    font-size: 16px !important;
+    line-height: 25px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-index] [data-ba-blog-entry] {
+    margin-top: 28px !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-index] [data-ba-blog-entry] h2 {
+    font-size: 22px !important;
+    line-height: 28px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-index] [data-ba-blog-entry] p {
+    margin-top: 8px !important;
+    font-size: 15.5px !important;
+    line-height: 24px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-index] [data-ba-blog-foot] {
+    margin-top: 32px !important;
+    padding-top: 20px !important;
+  }
+
+  /* ---- Blog post (/blog/group-camping-picnic-pavilion-...) --------------- */
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) > .grid {
+    display: block !important;
+    gap: 0 !important;
+    margin-top: 18px !important;
+    border-top: 1px solid #d7ddd9 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) > .grid > div {
+    border-top: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    padding: 16px 0 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone][data-ba-blog-post] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) [data-ba-guide-faq-list] > article {
+    border-top: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* ---- Mobilization & SLA articles inside FAQ lists ---------------------- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-guide-faq-list] > article {
+    border-top: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* ---- 2027 Host application checklist ----------------------------------- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-host-checklist] header[data-ba-host-hero] {
+    padding-top: 96px !important;
+    padding-bottom: 36px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-host-checklist] h1[data-ba-host-title] {
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-host-checklist] section :is(p, li) {
+    font-size: 15.5px !important;
+    line-height: 24px !important;
+  }
+
+  /* ---- Mobilization / SLA / RFP prose sections --------------------------- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) .space-y-8,
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) .space-y-12 {
+    margin-top: 18px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) .space-y-8:not([data-ba-guide-rows]):not([data-ba-guide-faq-list]) > * + * {
+    margin-top: 16px !important;
+  }
+
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-lk-closing]) .space-y-12 > * + * {
+    margin-top: 28px !important;
+  }
+
+  /* ---- Compact spacing inside folded sections ---------------------------- */
+  html[data-ba-v2="1"] [data-ba-guide-phone] [data-ba-readmore-body] > p:first-child {
+    margin-top: 0 !important;
+  }
+}

@@ -19,6 +19,11 @@ import {
   frame,
   h2 as h2Class,
 } from '@/components/property/lakeside'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/municipal-state-park-campground-management-partner-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -240,22 +245,28 @@ export default function MunicipalStateParkCampgroundManagementPartnerGuidePage()
           eyebrow="Verified Operations"
           heading="Proven operations across municipal, state, and federal parks"
           lead="Public recreation managers need a partner already running live campgrounds, day-use beaches, cabins, and bathhouses—not a first-time bidder."
+          phonePhoto={{
+            src: '/images/services-hero.jpg',
+            alt: 'Boat launch and forested lakefront at a BA Services managed recreation area',
+          }}
           facts={[
             { key: 'since', value: '2001', label: 'Operating public recreation sites' },
             { key: 'states', value: '9', label: 'States under active management' },
             { key: 'areas', value: '15+', label: 'Managed recreation areas' },
           ]}
         >
-          <p className="mt-8 text-[16px] leading-[1.65] text-lake-mute">
-            From town-owned properties like Canal Bridge Campground in{' '}
-            <Link href="/states/maine" className={link}>Maine</Link>{' '}
-            to multi-loop state parks and national forest districts, BA Services brings dedicated on-site crews and documented standards to every contract.
-          </p>
-          <p className="mt-4 text-[16px] leading-[1.65] text-lake-mute">
-            Agency staff reviewing visitor-facing standards can inspect our active{' '}
-            <Link href="/campgrounds" className={link}>managed campgrounds</Link>{' '}
-            to see how guest information, amenities, and seasonal readiness are maintained in the field.
-          </p>
+          <PhoneReadMore height={76}>
+            <p className="mt-8 text-[16px] leading-[1.65] text-lake-mute">
+              From town-owned properties like Canal Bridge Campground in{' '}
+              <Link href="/states/maine" className={link}>Maine</Link>{' '}
+              to multi-loop state parks and national forest districts, BA Services brings dedicated on-site crews and documented standards to every contract.
+            </p>
+            <p className="mt-4 text-[16px] leading-[1.65] text-lake-mute">
+              Agency staff reviewing visitor-facing standards can inspect our active{' '}
+              <Link href="/campgrounds" className={link}>managed campgrounds</Link>{' '}
+              to see how guest information, amenities, and seasonal readiness are maintained in the field.
+            </p>
+          </PhoneReadMore>
         </IntroFacts>
 
         <section id="operations-scope" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
@@ -266,101 +277,130 @@ export default function MunicipalStateParkCampgroundManagementPartnerGuidePage()
               heading="Real Park & Campground Operations Across Nine States"
               intro="Every operational model below reflects live public contracts currently published on this site."
             />
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/canal-bridge/entrance.jpg"
-                    alt="Entrance to Canal Bridge Campground in Fryeburg, Maine, a municipal campground operated by BA Services"
-                    width={2048}
-                    height={1365}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/canal-bridge-bath-house.jpg"
-                    alt="Maintained bathhouse facility at Canal Bridge Campground in Fryeburg, Maine"
-                    width={2048}
-                    height={1365}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-            </ul>
-            <div className="mt-10 grid grid-cols-1 gap-10">
-              {scopeCards.map((card) => (
-                <div key={card.title} className="max-w-3xl border-t border-lake-line pt-8">
-                  <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{card.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{card.body}</p>
-                </div>
-              ))}
-            </div>
+            <PhoneSwipe count={2} label="field proof photos">
+              <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/canal-bridge/entrance.jpg"
+                      alt="Entrance to Canal Bridge Campground in Fryeburg, Maine, a municipal campground operated by BA Services"
+                      width={2048}
+                      height={1365}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/canal-bridge-bath-house.jpg"
+                      alt="Maintained bathhouse facility at Canal Bridge Campground in Fryeburg, Maine"
+                      width={2048}
+                      height={1365}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+              </ul>
+            </PhoneSwipe>
+            <ShowAllList total={scopeCards.length} visible={2} noun="contract models">
+              <div className="mt-10 grid grid-cols-1 gap-10">
+                {scopeCards.map((card) => (
+                  <div key={card.title} className="max-w-3xl border-t border-lake-line pt-8">
+                    <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{card.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{card.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 3: Peak Interest & Concrete Mechanism */}
         <section id="evaluation-pillars" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/indian-celina/gatehouse.jpg',
+                alt: 'Staffed gatehouse at Indian-Celina Lakes Recreation Area in Hoosier National Forest',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Evaluation Criteria"
               heading="Four Operational Pillars Every Agency Should Evaluate"
               intro="When comparing third-party campground and day-use operators, focus on the four day-to-day disciplines that determine visitor satisfaction and agency audit readiness."
             />
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              {evaluationPillars.map((pillar) => (
-                <div key={pillar.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <Eyebrow label={pillar.eyebrow} />
-                  <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[28px]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{pillar.body}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={evaluationPillars.length} visible={2} noun="pillars">
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                {evaluationPillars.map((pillar) => (
+                  <div key={pillar.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <Eyebrow label={pillar.eyebrow} />
+                    <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[28px]">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{pillar.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Transition & Handover Process */}
         <section id="transition-and-oversight" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/entrance.jpg',
+                alt: 'Maintained park entrance and access road at Tipsaw Lake Recreation Area',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Mobilization"
               heading="How a Smooth Park Handover Works Before Opening Day"
               intro="Transitioning a municipal or state park from in-house operations or an outgoing vendor requires a structured pre-season sequence."
             />
-            <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {handoverSteps.map((item) => (
-                <li key={item.step} className="rounded-xl border border-lake-line bg-lake-tint/40 p-6 md:p-8">
-                  <Eyebrow label={`Step ${item.step}`} />
-                  <h3 className="mt-3 font-lake-serif text-[24px] leading-[1.15] text-lake-ink md:text-[26px]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{item.body}</p>
-                </li>
-              ))}
-            </ol>
+            <ShowAllList total={handoverSteps.length} visible={2} noun="steps">
+              <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                {handoverSteps.map((item) => (
+                  <li key={item.step} className="rounded-xl border border-lake-line bg-lake-tint/40 p-6 md:p-8">
+                    <Eyebrow label={`Step ${item.step}`} />
+                    <h3 className="mt-3 font-lake-serif text-[24px] leading-[1.15] text-lake-ink md:text-[26px]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{item.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 5: Deep Specifics & AI-Ready Answers (FAQ) */}
         <section id="agency-faq" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/corinth-boat-ramp.jpg',
+                alt: 'Public recreation boat launch and day-use area at Corinth Recreation Area',
+              }}
+            />
             <div className="mx-auto max-w-3xl">
               <Eyebrow label="Agency Questions" rule className="mb-4" />
               <h2 className={`${h2Class} mb-8 text-lake-ink`}>Questions Municipal &amp; State Park Managers Ask</h2>
-              <div className="divide-y divide-lake-line border-b border-t border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-b border-t border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-[15px] leading-[1.65] text-lake-mute">

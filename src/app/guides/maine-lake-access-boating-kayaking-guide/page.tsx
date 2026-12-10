@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/maine-lake-access-boating-kayaking-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -288,6 +291,11 @@ export default function MaineLakeAccessBoatingKayakingGuidePage() {
           eyebrow="On the Water in Maine"
           heading="Public Launches, Saco River Paddling, and Day-Use Parks Made Clear"
           lead="From quiet morning kayak floats along the Saco River in Fryeburg to full-day lakeside picnics and boat launches, knowing Maine's launch etiquette, Clean-Drain-Dry rules, and parking guidelines keeps every trip safe and stress-free."
+          phonePhoto={{
+            src: '/images/burlingame-kayaks.png',
+            alt: 'Kayaks lined along the wooded shoreline at a BA Services waterfront park',
+          }}
+          phoneFold
           facts={[
             { key: 'launches', value: '10 Parks', label: 'Boating & Launch Access' },
             { key: 'saco', value: '36 Sites', label: 'Canal Bridge (Fryeburg, ME)' },
@@ -306,19 +314,27 @@ export default function MaineLakeAccessBoatingKayakingGuidePage() {
         {/* Band 3: Launch & Day-Use Etiquette */}
         <section id="launch-etiquette-and-rules" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/clear-creek-boat-ramp.jpg',
+                alt: 'Paved public boat ramp and lake launch at Clear Creek Recreation Area',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Rules & Etiquette" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>Launch Etiquette, Invasive Plant Checks &amp; On-Water Safety</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {etiquettePillars.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={etiquettePillars.length} visible={2} noun="rules">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {etiquettePillars.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -347,36 +363,53 @@ export default function MaineLakeAccessBoatingKayakingGuidePage() {
         {/* Practical Trip Planning Details */}
         <section id="trip-planning-details" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/meramec-state-park/watercraft-rentals.jpg',
+                alt: 'Watercraft launch and river paddling setup at a BA Services managed park',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Trip Planning"
               heading="Paddling Logistics, Watercraft Rules &amp; Overnight Stays"
               intro={<>Key details to check before loading your kayak, canoe, or boat for a day-use visit or weekend stay. If you would rather swim than paddle, see our <Link href="/experiences/categories/swimming-and-beaches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">swimming beaches</Link>.</>}
             />
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {planningChecklist.map((item) => (
-                <div key={item.topic} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.topic}</h3>
-                  <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={planningChecklist.length} visible={2} noun="topics">
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {planningChecklist.map((item) => (
+                  <div key={item.topic} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[23px] text-lake-ink">{item.topic}</h3>
+                    <p className="mt-2 text-[15px] font-medium text-lake-spruce">{item.summary}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 5: Visible FAQs */}
         <section id="boating-kayaking-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/indian-celina/boat-launch.jpg',
+                alt: 'Public lake boat launch surrounded by forest at Indian-Celina Lakes Recreation Area',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

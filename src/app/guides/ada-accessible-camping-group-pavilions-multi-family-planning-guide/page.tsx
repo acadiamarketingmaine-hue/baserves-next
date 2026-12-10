@@ -21,6 +21,10 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/ada-accessible-camping-group-pavilions-multi-family-planning-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -283,6 +287,11 @@ export default function AdaAccessibleCampingGroupPavilionsGuidePage() {
           eyebrow="Verified Portfolio Facts"
           heading="Built for Multi-Generational Stays Without Guesswork"
           lead="Planning a family reunion or accessible camping trip means knowing which loops have paved spurs, roll-in showers, and accessible pavilions—and which primitive group camps do not."
+          phonePhoto={{
+            src: '/images/clear-creek-shelter.jpg',
+            alt: 'Shaded picnic shelter and paved walkway at Clear Creek Recreation Area in Alabama',
+          }}
+          phoneFold
           facts={[
             { key: 'states', value: '7', label: 'States with recreation areas' },
             { key: 'pavilion', value: '100', label: 'Max pavilion capacity' },
@@ -313,110 +322,139 @@ export default function AdaAccessibleCampingGroupPavilionsGuidePage() {
               heading="Where Accessible Pads, Bathhouses & Group Pavilions Come Together"
               intro="Real photography and verified facility features across our managed campgrounds in Alabama, Indiana, Maine, Michigan, Rhode Island, and West Virginia."
             />
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/clear-creek-shelter.jpg"
-                    alt="Shaded group picnic shelter and paved walkway in the day-use area at Clear Creek Recreation Area in Alabama"
-                    width={2048}
-                    height={1365}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/Corinth-Pavillion-2048x1365.jpg"
-                    alt="Reservable 100-person group picnic pavilion beside Lewis Smith Lake at Corinth Recreation Area in Bankhead National Forest"
-                    width={2048}
-                    height={1365}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-            </ul>
-            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-              {parkProofCards.map((card) => (
-                <div key={card.title} className="border-t border-lake-line pt-6">
-                  <h3 className="font-lake-serif text-[24px] leading-[1.18] text-lake-ink md:text-[26px]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{card.body}</p>
-                  {'extra' in card && card.extra ? (
-                    <p className="mt-2.5 text-[15px] leading-[1.65] text-lake-mute">{card.extra}</p>
-                  ) : null}
-                </div>
-              ))}
-            </div>
+            <PhoneSwipe count={2} label="accessible park photos">
+              <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/clear-creek-shelter.jpg"
+                      alt="Shaded group picnic shelter and paved walkway in the day-use area at Clear Creek Recreation Area in Alabama"
+                      width={2048}
+                      height={1365}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/Corinth-Pavillion-2048x1365.jpg"
+                      alt="Reservable 100-person group picnic pavilion beside Lewis Smith Lake at Corinth Recreation Area in Bankhead National Forest"
+                      width={2048}
+                      height={1365}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+              </ul>
+            </PhoneSwipe>
+            <ShowAllList total={parkProofCards.length} visible={2} noun="parks">
+              <div data-ba-guide-rows="" className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+                {parkProofCards.map((card) => (
+                  <div key={card.title} className="border-t border-lake-line pt-6">
+                    <h3 className="font-lake-serif text-[24px] leading-[1.18] text-lake-ink md:text-[26px]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{card.body}</p>
+                    {'extra' in card && card.extra ? (
+                      <p className="mt-2.5 text-[15px] leading-[1.65] text-lake-mute">{card.extra}</p>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 3: Mechanism */}
         <section id="five-step-planning-process" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/beach-swimming.jpg',
+                alt: 'Lakeside swimming beach and paved walkways at Tipsaw Lake Recreation Area in Hoosier National Forest',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Step-by-Step Mechanism"
               heading="Five Steps to Plan an Accessible, Multi-Family Park Trip"
               intro="Follow this sequence before opening the reservation calendar so every household—from grandparents to young kids—gets the right pad, shelter, and shoreline access."
             />
-            <ol className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {planningSteps.map((item) => (
-                <li key={item.step} className="rounded-xl border border-lake-line bg-white p-6 md:p-7">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">
-                    STEP {item.step}
-                  </span>
-                  <h3 className="mt-2 font-lake-serif text-[22px] leading-snug text-lake-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.description}</p>
-                </li>
-              ))}
-            </ol>
+            <ShowAllList total={planningSteps.length} visible={4} noun="steps">
+              <ol className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {planningSteps.map((item) => (
+                  <li key={item.step} className="rounded-xl border border-lake-line bg-white p-6 md:p-7">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">
+                      STEP {item.step}
+                    </span>
+                    <h3 className="mt-2 font-lake-serif text-[22px] leading-snug text-lake-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Specifics & Checklist */}
         <section id="pre-booking-checklist" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge-bath-house.jpg',
+                alt: 'Maintained modern bathhouse facility at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Pre-Booking Checklist"
               heading="What to Verify Before You Confirm Sites or Shelters"
               intro="Keep these four checks handy when comparing loops, reserving a pavilion, or calling our office to speak with the local park manager."
             />
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {checklistCards.map((item) => (
-                <div key={item.title} className="rounded-xl border border-lake-line bg-lake-tint/40 p-6 md:p-8">
-                  <Eyebrow label={item.eyebrow} />
-                  <h3 className="mt-3 font-lake-serif text-[24px] leading-snug text-lake-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.body}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={checklistCards.length} visible={2} noun="checks">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {checklistCards.map((item) => (
+                  <div key={item.title} className="rounded-xl border border-lake-line bg-lake-tint/40 p-6 md:p-8">
+                    <Eyebrow label={item.eyebrow} />
+                    <h3 className="mt-3 font-lake-serif text-[24px] leading-snug text-lake-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4b: AI-Ready FAQs */}
         <section id="ada-group-planning-faq" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/yankee-springs/lake-cabins-picnic.jpg',
+                alt: 'Lakeside picnic and gathering area at Yankee Springs Recreation Area in Michigan',
+              }}
+            />
             <div className="mx-auto max-w-3xl">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} mb-8 text-lake-ink`}>
                 Accessible Camping &amp; Group Pavilion FAQs
               </h2>
-              <div className="divide-y divide-lake-line border-b border-t border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-b border-t border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-[15px] leading-[1.65] text-lake-mute">

@@ -16,6 +16,10 @@ import {
   bandWhite,
   frame,
 } from '@/components/property/lakeside'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/federal-recreation-concession-mobilization-transition-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -133,6 +137,11 @@ export default function FederalRecreationConcessionMobilizationGuidePage() {
           eyebrowRule
           eyebrow="A controlled handoff"
           lead="The agency and operator need a shared record of property condition, system access, staffing, facility readiness, and decisions still outstanding."
+          phonePhoto={{
+            src: '/images/indian-celina/gatehouse.jpg',
+            alt: 'Staffed campground gatehouse at Indian-Celina Lakes Recreation Area in Hoosier National Forest',
+          }}
+          phoneFold
           facts={[
             { key: '90 days', value: 'Baseline', label: 'Assets, responsibilities, and open items' },
             { key: '60 days', value: 'Mobilize', label: 'Staff, systems, and service routines' },
@@ -147,63 +156,98 @@ export default function FederalRecreationConcessionMobilizationGuidePage() {
         </IntroFacts>
 
         <section className={`${bandWhite} ${frame}`}>
+          <PhoneLeadPhoto
+            photo={{
+              src: '/images/meramec-entrance-sign.jpg',
+              alt: 'Entrance sign at Meramec State Park operated by BA Services in Missouri',
+            }}
+          />
           <SectionHeader
             eyebrow="Transition sequence"
             heading="Use the 30/60/90-day window to surface risks early"
             intro="The dates are planning checkpoints. Adjust them to the award date, contract requirements, site conditions, and the agency’s decision process."
           />
-          <div className="mt-10 space-y-8">
-            {phases.map((phase) => (
-              <article key={phase.title} className="border-t border-lake-line pt-6">
-                <h3 className="font-lake-serif text-[24px] leading-tight text-lake-ink">{phase.title}</h3>
-                <p className="mt-3 max-w-3xl text-[16px] leading-[1.7] text-lake-mute">{phase.body}</p>
-              </article>
-            ))}
-          </div>
+          <ShowAllList total={phases.length} visible={2} noun="phases">
+            <div data-ba-guide-rows="" className="mt-10 space-y-8">
+              {phases.map((phase) => (
+                <article key={phase.title} className="border-t border-lake-line pt-6">
+                  <h3 className="font-lake-serif text-[24px] leading-tight text-lake-ink">{phase.title}</h3>
+                  <PhoneReadMore height={82}>
+                    <p className="mt-3 max-w-3xl text-[16px] leading-[1.7] text-lake-mute">{phase.body}</p>
+                  </PhoneReadMore>
+                </article>
+              ))}
+            </div>
+          </ShowAllList>
         </section>
 
         <section className={`${bandTint} ${frame}`}>
+          <PhoneLeadPhoto
+            photo={{
+              src: '/images/canal-bridge-bath-house.jpg',
+              alt: 'Maintained bathhouse and facility grounds at Canal Bridge Campground in Maine',
+            }}
+          />
           <SectionHeader
             eyebrow="Operational readiness"
             heading="Connect each handoff to a named owner and a record"
             intro="A checklist is useful when it identifies who confirms completion, what evidence is retained, and how an exception reaches the agency."
           />
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <div>
-              <h3 className="font-lake-serif text-[22px] text-lake-ink">Staffing, screening, and site coverage</h3>
-              <p className="mt-3 text-[16px] leading-[1.7] text-lake-mute">Map each required role to a schedule, supervisor, screening status, training record, and backup contact. Define who may access restricted spaces and how an absence is covered without leaving visitor-facing duties unattended. BA Services’ operating scope and field roles are outlined on the <Link href="/services" className={link}>services page</Link>.</p>
+          <ShowAllList total={4} visible={2} noun="readiness areas">
+            <div data-ba-guide-rows="" className="mt-8 grid gap-8 md:grid-cols-2">
+              <div>
+                <h3 className="font-lake-serif text-[22px] text-lake-ink">Staffing, screening, and site coverage</h3>
+                <p className="mt-3 text-[16px] leading-[1.7] text-lake-mute">Map each required role to a schedule, supervisor, screening status, training record, and backup contact. Define who may access restricted spaces and how an absence is covered without leaving visitor-facing duties unattended. BA Services’ operating scope and field roles are outlined on the <Link href="/services" className={link}>services page</Link>.</p>
+              </div>
+              <div>
+                <h3 className="font-lake-serif text-[22px] text-lake-ink">Reservations, fees, and visitor information</h3>
+                <p className="mt-3 text-[16px] leading-[1.7] text-lake-mute">Document reservation-system permissions, inventory ownership, fee schedules, payment reconciliation, refund and exception handling, and the visitor-facing explanation for each process. For federal recreation sites using Recreation.gov, confirm agency-approved roles and procedures before the transition date.</p>
+              </div>
+              <div>
+                <h3 className="font-lake-serif text-[22px] text-lake-ink">Water, wastewater, and bathhouse readiness</h3>
+                <p className="mt-3 text-[16px] leading-[1.7] text-lake-mute">Record inspection dates, operating status, seasonal startup requirements, service providers, and unresolved deficiencies for water and wastewater systems. Walk bathhouses, accessible facilities, and public routes; assign corrective work and document any agency decision that limits use.</p>
+              </div>
+              <div>
+                <h3 className="font-lake-serif text-[22px] text-lake-ink">Safety, incidents, and daily control</h3>
+                <p className="mt-3 text-[16px] leading-[1.7] text-lake-mute">Agree on emergency contacts, incident notification thresholds, reporting forms, evidence retention, and who communicates with agency leadership. Pair those procedures with opening inspections, work-order tracking, and a visible escalation route for hazards that need immediate attention.</p>
+              </div>
             </div>
-            <div>
-              <h3 className="font-lake-serif text-[22px] text-lake-ink">Reservations, fees, and visitor information</h3>
-              <p className="mt-3 text-[16px] leading-[1.7] text-lake-mute">Document reservation-system permissions, inventory ownership, fee schedules, payment reconciliation, refund and exception handling, and the visitor-facing explanation for each process. For federal recreation sites using Recreation.gov, confirm agency-approved roles and procedures before the transition date.</p>
-            </div>
-            <div>
-              <h3 className="font-lake-serif text-[22px] text-lake-ink">Water, wastewater, and bathhouse readiness</h3>
-              <p className="mt-3 text-[16px] leading-[1.7] text-lake-mute">Record inspection dates, operating status, seasonal startup requirements, service providers, and unresolved deficiencies for water and wastewater systems. Walk bathhouses, accessible facilities, and public routes; assign corrective work and document any agency decision that limits use.</p>
-            </div>
-            <div>
-              <h3 className="font-lake-serif text-[22px] text-lake-ink">Safety, incidents, and daily control</h3>
-              <p className="mt-3 text-[16px] leading-[1.7] text-lake-mute">Agree on emergency contacts, incident notification thresholds, reporting forms, evidence retention, and who communicates with agency leadership. Pair those procedures with opening inspections, work-order tracking, and a visible escalation route for hazards that need immediate attention.</p>
-            </div>
-          </div>
+          </ShowAllList>
         </section>
 
         <section className={`${bandWhite} ${frame}`}>
+          <PhoneLeadPhoto
+            photo={{
+              src: '/images/Canal-Bridge-Entrance-1-2048x1365.jpg',
+              alt: 'Wooded entrance road at Canal Bridge Campground in Fryeburg, Maine',
+            }}
+          />
           <SectionHeader
             eyebrow="Maine operating context"
             heading="Plan around Maine’s short, concentrated recreation season"
             intro="Seasonal hiring, spring access, weather exposure, and a compressed visitor season make early coordination practical for Maine agencies and concession teams."
           />
-          <p className="mt-6 max-w-3xl text-[16px] leading-[1.7] text-lake-mute">For a Maine property, set the mobilization calendar against the actual site access date and contract opening requirement. Confirm winter-damaged assets, road and utility access, seasonal water-system startup, local supply and service availability, and the staffing plan for weekends and holidays. The agency and operator should document the opening decision together, including any facility restriction and the visitor information needed to explain it. BA Services’ Maine experience includes the municipal <Link href="/states/maine" className={link}>Canal Bridge Campground operation in Fryeburg</Link>.</p>
+          <PhoneReadMore height={88}>
+            <p className="mt-6 max-w-3xl text-[16px] leading-[1.7] text-lake-mute">For a Maine property, set the mobilization calendar against the actual site access date and contract opening requirement. Confirm winter-damaged assets, road and utility access, seasonal water-system startup, local supply and service availability, and the staffing plan for weekends and holidays. The agency and operator should document the opening decision together, including any facility restriction and the visitor information needed to explain it. BA Services’ Maine experience includes the municipal <Link href="/states/maine" className={link}>Canal Bridge Campground operation in Fryeburg</Link>.</p>
+          </PhoneReadMore>
         </section>
 
         <section className={`${bandTint} ${frame}`}>
+          <PhoneLeadPhoto
+            photo={{
+              src: '/images/monongahela/entrance-sign.jpg',
+              alt: 'National forest entrance sign in Monongahela National Forest, West Virginia',
+            }}
+          />
           <SectionHeader eyebrow="Agency questions" heading="Campground concession transition FAQs" />
-          <div className="mt-8 space-y-6">
+          <div data-ba-guide-faq-list="" className="mt-8 space-y-6">
             {faqs.map((item) => (
               <article key={item.q} className="border-t border-lake-line pt-5">
-                <h3 className="font-lake-serif text-[21px] leading-snug text-lake-ink">{item.q}</h3>
-                <p className="mt-2 max-w-3xl text-[16px] leading-[1.7] text-lake-mute">{item.a}</p>
+                <PhoneFaqItem
+                  q={item.q}
+                  a={<p className="mt-2 max-w-3xl text-[16px] leading-[1.7] text-lake-mute">{item.a}</p>}
+                  headingClassName="font-lake-serif text-[21px] leading-snug text-lake-ink"
+                />
               </article>
             ))}
           </div>

@@ -21,6 +21,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/maine-fall-foliage-shoulder-season-camping-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -248,6 +251,11 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
           eyebrow="Maine Autumn Planning"
           heading="Crisp Air, Bug-Free Evenings & Four Weeks of Peak Color"
           lead="Shoulder-season camping in September and October trades summer crowds and humidity for quiet wooded loops, clear mountain views, and glowing maples along Maine rivers and lakes."
+          phonePhoto={{
+            src: '/images/long-lake/fall-foliage.jpg',
+            alt: 'Autumn foliage reflecting over northern lake waters at Long Lake Outdoor Center',
+          }}
+          phoneFold
           facts={[
             { key: 'window', value: 'Sept – Oct', label: 'Prime Shoulder Season' },
             { key: 'maine', value: '36 Sites', label: 'Canal Bridge (Fryeburg, ME)' },
@@ -267,6 +275,12 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
         {/* Regional Foliage Timing & Chilly-Night Gear Checklist Tables */}
         <section id="foliage-timing-and-gear-matrix" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/long-lake/fall-aerial.jpg',
+                alt: 'Aerial autumn canopy surrounding lakeside campsites at Long Lake Outdoor Center',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Planning Matrix"
@@ -302,6 +316,12 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
               </div>
 
               <div>
+                <PhoneLeadPhoto
+                  photo={{
+                    src: '/images/canal-bridge/site-18.jpg',
+                    alt: 'Quiet wooded campsite at Canal Bridge Campground in Fryeburg, Maine',
+                  }}
+                />
                 <h3 className="font-lake-serif text-[23px] text-lake-ink mb-4">Chilly-Night Camping Gear Checklist</h3>
                 <div className="overflow-x-auto rounded-xl border border-lake-line bg-white">
                   <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
@@ -331,19 +351,27 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
         {/* Band 3: Peak Interest & Mechanism */}
         <section id="shoulder-season-essentials" className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/monongahela/scenic-drive.jpg',
+                alt: 'Forested autumn scenic drive corridor across public mountain lands',
+              }}
+            />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Four Fall Essentials" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>Timing, Quieter Parks, Warm Sleep &amp; Closing Dates</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {shoulderSeasonPillars.map((item) => (
-                <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
-                  <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={shoulderSeasonPillars.length} visible={2} noun="essentials">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {shoulderSeasonPillars.map((item) => (
+                  <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
+                    <h3 className="mt-2 font-lake-serif text-[21px] leading-snug text-lake-ink">{item.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-lake-mute">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -357,7 +385,7 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
               intro={<>Start at <Link href="/experiences/canal-bridge" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Canal Bridge Campground</Link> in Fryeburg, Maine or filter autumn-ready parks across our <Link href="/experiences/categories" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">experience categories</Link>.</>}
             />
             <div className="mt-10">
-              <CardRow columns={3} shape="wide" items={featuredParks} />
+              <CardRow columns={3} shape="wide" phoneSwipe items={featuredParks} />
             </div>
             <SectionActions
               className="mt-10"
@@ -372,15 +400,24 @@ export default function MaineFallFoliageShoulderSeasonCampingGuidePage() {
         {/* Band 5: Authority & AI-Ready FAQs */}
         <section id="fall-foliage-faq" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge/beach-2.jpg',
+                alt: 'Saco River shoreline framed by autumn pines at Canal Bridge Campground',
+              }}
+            />
             <div className="max-w-3xl mx-auto">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-sm text-lake-mute">

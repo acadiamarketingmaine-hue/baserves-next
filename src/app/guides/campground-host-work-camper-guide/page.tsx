@@ -21,6 +21,10 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/campground-host-work-camper-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -269,6 +273,11 @@ export default function CampgroundHostWorkCamperGuidePage() {
           eyebrow="At a glance"
           heading="Hosts are stationed at every managed property"
           lead="BA Services places campground hosts with maintenance crews and area managers at the recreation areas it manages."
+          phonePhoto={{
+            src: '/images/indian-celina/gatehouse.jpg',
+            alt: 'Staffed gatehouse at Indian-Celina Lakes Recreation Area in Hoosier National Forest',
+          }}
+          phoneFold
           facts={[
             { key: 'states', value: '9', label: 'States where BA Services hires' },
             { key: 'type', value: 'Seasonal', label: 'Campground host employment type' },
@@ -289,20 +298,28 @@ export default function CampgroundHostWorkCamperGuidePage() {
 
         <section id="host-duties" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge/entrance.jpg',
+                alt: 'Campground entrance road and host check-in station at Canal Bridge Campground',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="What the work is"
               heading="A Host Day Across Forest and State Park Campgrounds"
               intro="The posting calls hosts the friendly face of the campground. On the property, that means the gatehouse, the morning inspection, and daily upkeep."
             />
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {dutyCards.map((card) => (
-                <div key={card.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[28px]">{card.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{card.body}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={dutyCards.length} visible={2} noun="duties">
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                {dutyCards.map((card) => (
+                  <div key={card.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[28px]">{card.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{card.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
@@ -314,61 +331,73 @@ export default function CampgroundHostWorkCamperGuidePage() {
               heading="When the Season Runs and How Host Sites Are Equipped"
               intro="Season dates and host-site utilities are published per recreation area. Use those pages, then confirm the year you are applying for."
             />
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/indian-celina/gatehouse.jpg"
-                    alt="Staffed gatehouse at Indian-Celina Lakes Recreation Area in Hoosier National Forest, Indiana"
-                    width={1246}
-                    height={727}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/monongahela/spruce-knob-sign.jpg"
-                    alt="Spruce Knob Lake Campground sign in Monongahela National Forest, West Virginia"
-                    width={2048}
-                    height={1365}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-            </ul>
-            <div className="mt-10 grid grid-cols-1 gap-10">
-              {siteCards.map((card) => (
-                <div key={card.title} className="max-w-3xl border-t border-lake-line pt-8">
-                  <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{card.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{card.body}</p>
-                </div>
-              ))}
-            </div>
+            <PhoneSwipe count={2} label="host site photos">
+              <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/indian-celina/gatehouse.jpg"
+                      alt="Staffed gatehouse at Indian-Celina Lakes Recreation Area in Hoosier National Forest, Indiana"
+                      width={1246}
+                      height={727}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/monongahela/spruce-knob-sign.jpg"
+                      alt="Spruce Knob Lake Campground sign in Monongahela National Forest, West Virginia"
+                      width={2048}
+                      height={1365}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+              </ul>
+            </PhoneSwipe>
+            <ShowAllList total={siteCards.length} visible={2} noun="site setups">
+              <div className="mt-10 grid grid-cols-1 gap-10">
+                {siteCards.map((card) => (
+                  <div key={card.title} className="max-w-3xl border-t border-lake-line pt-8">
+                    <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[30px]">{card.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{card.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         <p className={`${frame} py-6 text-lake-mute`}>Preparing for next season? Use our <Link href="/guides/2027-seasonal-campground-host-application-checklist" className={link}>2027 campground host application checklist</Link> to gather your dates, location choices, and travel details.</p>
         <section id="apply" className="py-14 md:py-24 scroll-mt-28">
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/campsite1.jpg',
+                alt: 'Forest campsite loop at Tipsaw Lake Recreation Area in Hoosier National Forest',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Fit and application"
               heading="Background That Fits and the Three Steps to Start"
               intro="A regional manager matches preferred states, season dates, and background. Training is provided on site for guest services, facility upkeep, and safety."
             />
-            <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {applySteps.map((step, i) => (
-                <li key={step.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <Eyebrow label={String(i + 1).padStart(2, '0')} />
-                  <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[28px]">{step.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{step.body}</p>
-                </li>
-              ))}
-            </ol>
+            <ShowAllList total={applySteps.length} visible={2} noun="steps">
+              <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                {applySteps.map((step, i) => (
+                  <li key={step.title} className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <Eyebrow label={String(i + 1).padStart(2, '0')} />
+                    <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[28px]">{step.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{step.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </ShowAllList>
             <p className="mt-8 max-w-3xl text-[16px] leading-[1.65] text-lake-mute">
               Open the form with Campground Host already filled in on the{' '}
               <Link href={APPLY} className={link}>careers application</Link>.
@@ -378,15 +407,24 @@ export default function CampgroundHostWorkCamperGuidePage() {
 
         <section id="host-faq" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/long-lake/fall-aerial.jpg',
+                alt: 'Forested waterfront campgrounds and lodges at Long Lake Outdoor Center',
+              }}
+            />
             <div className="mx-auto max-w-3xl">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} mb-8 text-lake-ink`}>Campground Host Questions</h2>
-              <div className="divide-y divide-lake-line border-b border-t border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-b border-t border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.rich ?? item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-[15px] leading-[1.65] text-lake-mute">

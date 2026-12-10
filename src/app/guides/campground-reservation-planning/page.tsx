@@ -21,6 +21,10 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/campground-reservation-planning'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -226,6 +230,11 @@ export default function CampgroundReservationPlanningGuidePage() {
           eyebrow="Before you pick dates"
           heading="The park page is the booking window"
           lead="A national forest site, a state park cabin, and a day-use pavilion do not share one calendar. Read the page for that place, then reserve."
+          phonePhoto={{
+            src: '/images/Corinth-Camp-2048x1365.jpg',
+            alt: 'Wooded campsites at Corinth Recreation Area in Bankhead National Forest',
+          }}
+          phoneFold
           facts={[
             { key: 'window', value: 'Park page', label: 'Where the window is printed' },
             { key: 'pass', value: 'Day-use', label: 'What a pass covers' },
@@ -247,80 +256,107 @@ export default function CampgroundReservationPlanningGuidePage() {
               heading="Shores and day-use groves you can actually book"
               intro="Three recreation areas BA Services operates today. Each photo links to the page that prints the sites and the season."
             />
-            <ul data-ba-guide-photo-grid="" className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {photos.map((photo) => (
-                <li key={photo.href}>
-                  <Link href={photo.href} className="group block">
-                    <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        width={photo.width}
-                        height={photo.height}
-                        sizes="(min-width: 1024px) 420px, 100vw"
-                        className="h-full w-full object-cover"
-                      />
-                    </span>
-                    <span className={`${link} mt-3 inline-flex min-h-11 items-center text-[15px] font-medium text-lake-ink`}>
-                      {photo.label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <PhoneSwipe count={photos.length} label="recreation area photos">
+              <ul data-ba-guide-photo-grid="" className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                {photos.map((photo) => (
+                  <li key={photo.href}>
+                    <Link href={photo.href} className="group block">
+                      <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          width={photo.width}
+                          height={photo.height}
+                          sizes="(min-width: 1024px) 420px, 100vw"
+                          className="h-full w-full object-cover"
+                        />
+                      </span>
+                      <span className={`${link} mt-3 inline-flex min-h-11 items-center text-[15px] font-medium text-lake-ink`}>
+                        {photo.label}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </PhoneSwipe>
           </div>
         </section>
 
         <section id="how-a-reservation-gets-made" data-ba-guide-steps="" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Corinth-Pavillion-2048x1365.jpg',
+                alt: 'Lakeside group picnic pavilion at Corinth Recreation Area',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="The mechanism"
               heading="How a reservation gets made"
               intro="Four steps. The same order covers a weekend site, a cabin, and a pavilion."
             />
-            <ol data-ba-guide-step-grid="" className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              {steps.map((step, i) => (
-                <li key={step.title} data-ba-guide-step-card="" className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
-                  <Eyebrow label={String(i + 1).padStart(2, '0')} />
-                  <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{step.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{step.body}</p>
-                </li>
-              ))}
-            </ol>
+            <ShowAllList total={steps.length} visible={2} noun="steps">
+              <ol data-ba-guide-step-grid="" className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                {steps.map((step, i) => (
+                  <li key={step.title} data-ba-guide-step-card="" className="rounded-xl border border-lake-line bg-white p-6 md:p-8">
+                    <Eyebrow label={String(i + 1).padStart(2, '0')} />
+                    <h3 className="mt-3 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{step.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{step.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </ShowAllList>
           </div>
         </section>
 
         <section id="by-forest" data-ba-guide-forests="" className="py-14 md:py-24 scroll-mt-28">
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Burlingame1-2048x1365.jpg',
+                alt: 'Watchaug Pond shoreline at Burlingame State Park in Rhode Island',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="By place"
               heading="What changes from forest to forest"
               intro="The rule that matters is the one on that park's page, not a national default."
             />
-            <div data-ba-guide-forest-list="" className="grid grid-cols-1 gap-10">
-              {regions.map((region) => (
-                <div key={region.title} data-ba-guide-forest-item="" className="max-w-3xl border-t border-lake-line pt-8">
-                  <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{region.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{region.body}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={regions.length} visible={2} noun="forest groups">
+              <div data-ba-guide-forest-list="" className="grid grid-cols-1 gap-10">
+                {regions.map((region) => (
+                  <div key={region.title} data-ba-guide-forest-item="" className="max-w-3xl border-t border-lake-line pt-8">
+                    <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{region.title}</h3>
+                    <p className="mt-3 text-[16px] leading-[1.65] text-lake-mute">{region.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         <section id="reservation-faq" data-ba-guide-faq="" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/meramec-state-park/cabin-2.jpg',
+                alt: 'Woodland rental cabin at Meramec State Park in Missouri',
+              }}
+            />
             <div data-ba-guide-faq-col="" className="mx-auto max-w-3xl">
               <Eyebrow label="Questions" rule className="mb-4" />
               <h2 className={`${h2Class} mb-8 text-lake-ink`}>Questions before you reserve</h2>
-              <div className="divide-y divide-lake-line border-b border-t border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-b border-t border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-[15px] leading-[1.65] text-lake-mute">

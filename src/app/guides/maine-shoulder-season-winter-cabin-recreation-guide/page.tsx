@@ -21,6 +21,10 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import { PhoneFaqItem } from '@/components/PhoneFold'
 
 const PAGE_PATH = '/guides/maine-shoulder-season-winter-cabin-recreation-guide'
 const PAGE_URL = `${ORIGIN}${PAGE_PATH}`
@@ -283,6 +287,11 @@ export default function MaineShoulderSeasonWinterCabinGuidePage() {
           eyebrow="Verified Park & Cabin Facts"
           heading="Four-Season Planning Grounded in Real Managed Properties"
           lead="Shoulder-season and winter recreation in Maine rewards visitors who know when campground gates close for freeze-thaw protection, where walk-in trail access continues, and which regional BA Services properties offer cabins."
+          phonePhoto={{
+            src: '/images/long-lake/fall-aerial.jpg',
+            alt: 'Aerial autumn view of northern pines and lakeside cabins at Long Lake Outdoor Center',
+          }}
+          phoneFold
           facts={[
             { key: 'canal-bridge', value: '36', label: 'Saco River sites in Fryeburg, ME' },
             { key: 'burlingame', value: '20', label: 'New England cabins at Burlingame' },
@@ -313,107 +322,136 @@ export default function MaineShoulderSeasonWinterCabinGuidePage() {
               heading="Maine Gateways & Regional Cabin Properties You Can Plan Around"
               intro="Real photography from our managed properties—from the Saco River corridor in Fryeburg, Maine to rustic cabins and wooded lodges across our multi-state portfolio."
             />
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/Canal-Bridge-Entrance-1-2048x1365.jpg"
-                    alt="Pine-lined entrance road at Canal Bridge Campground along the Saco River in Fryeburg, Maine"
-                    width={2048}
-                    height={1365}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-              <li>
-                <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
-                  <Image
-                    src="/images/meramec-state-park/cabin-2-hero.jpg"
-                    alt="Woodland stone-and-timber rental cabin operated by BA Services in a forested state park setting"
-                    width={3000}
-                    height={2000}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="h-full w-full object-cover"
-                  />
-                </span>
-              </li>
-            </ul>
-            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-              {parkProofCards.map((card) => (
-                <div key={card.title} className="border-t border-lake-line pt-6">
-                  <h3 className="font-lake-serif text-[24px] leading-[1.18] text-lake-ink md:text-[26px]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{card.body}</p>
-                </div>
-              ))}
-            </div>
+            <PhoneSwipe count={2} label="cabin and park photos">
+              <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/Canal-Bridge-Entrance-1-2048x1365.jpg"
+                      alt="Pine-lined entrance road at Canal Bridge Campground along the Saco River in Fryeburg, Maine"
+                      width={2048}
+                      height={1365}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+                <li>
+                  <span className="relative block aspect-[3/2] overflow-hidden bg-lake-tint">
+                    <Image
+                      src="/images/meramec-state-park/cabin-2-hero.jpg"
+                      alt="Woodland stone-and-timber rental cabin operated by BA Services in a forested state park setting"
+                      width={3000}
+                      height={2000}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                </li>
+              </ul>
+            </PhoneSwipe>
+            <ShowAllList total={parkProofCards.length} visible={2} noun="properties">
+              <div data-ba-guide-rows="" className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+                {parkProofCards.map((card) => (
+                  <div key={card.title} className="border-t border-lake-line pt-6">
+                    <h3 className="font-lake-serif text-[24px] leading-[1.18] text-lake-ink md:text-[26px]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{card.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 3: Seasonal Planning Mechanism */}
         <section id="seasonal-planning-steps" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/long-lake/fall-foliage.jpg',
+                alt: 'Autumn foliage reflecting over the lake at Long Lake Outdoor Center',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Seasonal Planning Mechanism"
               heading="Four Windows for Maine Shoulder-Season, Winter & Spring Access"
               intro="Use this four-step calendar to time late-fall stays, winter outings, mud-season road rules, and early reservations without running into locked gates or sold-out weekends."
             />
-            <ol className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {seasonalSteps.map((item) => (
-                <li key={item.step} className="rounded-xl border border-lake-line bg-white p-6 md:p-7">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">
-                    STEP {item.step}
-                  </span>
-                  <h3 className="mt-2 font-lake-serif text-[22px] leading-snug text-lake-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.description}</p>
-                </li>
-              ))}
-            </ol>
+            <ShowAllList total={seasonalSteps.length} visible={2} noun="windows">
+              <ol className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {seasonalSteps.map((item) => (
+                  <li key={item.step} className="rounded-xl border border-lake-line bg-white p-6 md:p-7">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">
+                      STEP {item.step}
+                    </span>
+                    <h3 className="mt-2 font-lake-serif text-[22px] leading-snug text-lake-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Practical Specifics */}
         <section id="packing-and-reservation-rules" className={`py-14 md:py-20 ${bandWhite} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/yankee-springs/hill-cabins.jpg',
+                alt: 'Wooded hillside cabins managed by BA Services in a northern pine forest',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Practical Specifics"
               heading="Packing, Safety & Reservation Rules for Off-Peak Maine Trips"
               intro="Keep these four operational realities in mind when transitioning from October foliage to winter trail days and spring cabin bookings."
             />
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {practicalCards.map((item) => (
-                <div key={item.title} className="rounded-xl border border-lake-line bg-lake-tint/40 p-6 md:p-8">
-                  <Eyebrow label={item.eyebrow} />
-                  <h3 className="mt-3 font-lake-serif text-[24px] leading-snug text-lake-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.body}</p>
-                </div>
-              ))}
-            </div>
+            <ShowAllList total={practicalCards.length} visible={2} noun="guidelines">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {practicalCards.map((item) => (
+                  <div key={item.title} className="rounded-xl border border-lake-line bg-lake-tint/40 p-6 md:p-8">
+                    <Eyebrow label={item.eyebrow} />
+                    <h3 className="mt-3 font-lake-serif text-[24px] leading-snug text-lake-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4b: Visible FAQs */}
         <section id="shoulder-winter-faq" className={`py-14 md:py-20 ${bandTint} border-t border-lake-line scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge/site-18.jpg',
+                alt: 'Quiet wooded campsite at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <div className="mx-auto max-w-3xl">
               <Eyebrow label="Quick Answers" rule className="mb-4" />
               <h2 className={`${h2Class} mb-8 text-lake-ink`}>
                 Maine Shoulder-Season &amp; Winter Recreation FAQs
               </h2>
-              <div className="divide-y divide-lake-line border-b border-t border-lake-line">
+              <div data-ba-guide-faq-list="" className="divide-y divide-lake-line border-b border-t border-lake-line">
                 {guideFaqs.map((item) => (
-                  <div key={item.q} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.q}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.q}
+                    q={item.q}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
               <p className="mt-8 text-[15px] leading-[1.65] text-lake-mute">
