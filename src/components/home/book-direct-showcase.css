@@ -51,6 +51,15 @@ html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-media {
   border-radius: 0 23px 0 0;
 }
 
+/* Both stay cards keep the same 16:10 photo at every width and on every stay
+   of the carousel. The global desktop kinetic-card rule makes card photos
+   flex, which let a longer stay name or wrapped meta line shorten one photo;
+   here the forest panel (CTAs pinned with mt-auto) takes up the difference. */
+html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-card .ba-bd-media {
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 10;
+}
+
 html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-photo {
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
