@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
+import { Children, type ReactNode } from 'react'
 import { lakeSans, lakeSerif } from './fonts'
 import LakesideMotion from './LakesideMotion'
+import ParkLiveConditionsStrip from '@/components/superfusion/ParkLiveConditionsStrip'
 import './lakeside.css'
 import '@/components/superfusion/curvature.css'
 
@@ -18,6 +19,10 @@ const prePaint = "document.documentElement.classList.add('lk-pre')"
  * It also hosts the template's motion runtime (see LakesideMotion).
  */
 export default function LakesideShell({ children }: { children: ReactNode }) {
+  const childList = Children.toArray(children)
+  const heroSlot = childList[0] ?? null
+  const bodySlots = childList.slice(1)
+
   return (
     <div
       data-lakeside=""
@@ -42,7 +47,9 @@ export default function LakesideShell({ children }: { children: ReactNode }) {
           }
         `}</style>
       </noscript>
-      {children}
+      {heroSlot}
+      <ParkLiveConditionsStrip />
+      {bodySlots}
       <LakesideMotion />
     </div>
   )

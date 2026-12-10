@@ -1,0 +1,289 @@
+/* --------------------------------------------------------------------------
+   BA Services v2 — Park Live Conditions & Verified Season Strip
+   Strictly gated to html[data-ba-v2="1"]:has([data-ba-property-header="1"])
+   so ?v=1 legacy pages and all corporate / DOT / directory pages stay untouched.
+
+   Clean enterprise hospitality bar inspired by visitgrandcanyon.com/discover/weather/
+   and escape.baserves.com's V2ParkStampWeatherBar:
+   - Zero GPS lat/long coordinates, zero clip-art badges, zero 3D lip shadows.
+   - Fixed-height desktop row + fixed-width tabular-nums weather slot (CLS = 0).
+   -------------------------------------------------------------------------- */
+
+[data-ba-park-conditions] {
+  display: none;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] {
+  display: block;
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  background-color: rgba(249, 248, 244, 0.88);
+  border-top: 1px solid #d6dfd9;
+  border-bottom: 1px solid #d6dfd9;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  color: #1c2520;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'weather actions'
+    'season season';
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 0;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions][data-pc-no-weather="1"] .ba-pc-inner {
+  grid-template-areas: 'season actions';
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions][data-pc-no-season="1"] .ba-pc-inner {
+  grid-template-areas: 'weather actions';
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-metric {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-weather {
+  grid-area: weather;
+  min-height: 36px;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-season {
+  grid-area: season;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8e4;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions][data-pc-no-weather="1"] .ba-pc-season {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-divider {
+  display: none;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #163822;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #46584d;
+  white-space: nowrap;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 2px;
+  min-height: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1c2520;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-temp {
+  font-weight: 700;
+  color: #163822;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cond {
+  font-weight: 600;
+  color: #2c3a32;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-skeleton {
+  display: inline-block;
+  width: 96px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #e5ebe7 25%, #eff3f0 50%, #e5ebe7 75%);
+  background-size: 200% 100%;
+  animation: ba-pc-shimmer 1.4s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes ba-pc-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-skeleton {
+    animation: none;
+    background: #e5ebe7;
+  }
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-anchor {
+  display: none;
+  min-height: 44px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #163822;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-anchor:hover {
+  color: #0f2918;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-anchor:focus-visible {
+  outline: 2px solid #163822;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Crisp flat architectural Book Now button — zero 3D bottom-lip shadow, zero leaf corners */
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 5px;
+  border: 1px solid #163822;
+  background-color: #163822;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cta:hover {
+  background-color: #1f4d30;
+  border-color: #1f4d30;
+  color: #ffffff;
+}
+
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cta:focus-visible {
+  outline: 2px solid #163822;
+  outline-offset: 2px;
+}
+
+/* Tablet (>= 640px) */
+@media (min-width: 640px) {
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-inner {
+    padding: 12px 24px;
+  }
+
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-value {
+    font-size: 14.5px;
+  }
+
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cta {
+    padding: 0 18px;
+    font-size: 12.5px;
+  }
+}
+
+/* Desktop (>= 1024px): crisp single-row 56px+ strip with fixed-width zero-CLS weather slot */
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+    min-height: 60px;
+    padding: 10px 48px;
+  }
+
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-weather {
+    min-width: 212px;
+    flex-shrink: 0;
+  }
+
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-weather .ba-pc-value {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-divider {
+    display: block;
+    width: 1px;
+    height: 30px;
+    flex-shrink: 0;
+    background-color: #d6dfd9;
+  }
+
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-season {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-actions {
+    margin-left: auto;
+    gap: 18px;
+  }
+
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-anchor {
+    display: inline-flex;
+  }
+}
