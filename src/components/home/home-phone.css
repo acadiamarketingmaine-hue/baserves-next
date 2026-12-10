@@ -613,32 +613,3 @@
     padding-bottom: 6px;
   }
 }
-
-@media (max-width: 767px) {
-  /* "The numbers speak" labels in sentence case so long words fit their column */
-  html[data-ba-v2='1'] section[data-ba-v2-section='partnership'] [data-ba-ph-numbers] > .grid > div > div:last-child {
-    font-size: 10.5px;
-    line-height: 13px;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  html[data-ba-v2='1'] section[data-ba-v2-section='partnership'] [data-ba-ph-numbers] > .grid {
-    column-gap: 6px;
-  }
-  html[data-ba-v2='1'] section[data-ba-v2-section='partnership'] [data-ba-ph-numbers] > .grid > div {
-    padding-left: 6px;
-  }
-  html[data-ba-v2='1'] section[data-ba-v2-section='partnership'] [data-ba-ph-plain] h4 + p {
-    font-size: 14.5px;
-    line-height: 22px;
-  }
-  html[data-ba-v2='1'] section[data-ba-v2-section='partnership'] [data-ba-ph-steps] > div {
-    padding: 12px 0;
-  }
-  html[data-ba-v2='1'] section[data-ba-v2-section='intro'][data-ba-v2-section] .ba-dark-topo h2.ba-poster-display {
-    font-size: 20.5px;
-  }
-  html[data-ba-v2='1'] section[data-ba-v2-section='experiences'] [data-ba-ph-swipe] > a {
-    min-height: 210px;
-  }
-}
