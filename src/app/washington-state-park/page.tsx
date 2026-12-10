@@ -183,8 +183,8 @@ export default async function WashingtonStateParkPage() {
                 columns={2}
                 shape="wide"
                 items={[
-                  { key: 'exterior', title: 'Cabin Exterior', photo: cabinExterior },
-                  { key: 'interior', title: 'Cabin Interior', photo: cabinInterior },
+                  { key: 'exterior', title: 'Cabin Living Room', photo: cabinExterior },
+                  { key: 'interior', title: 'Cabin Bedroom', photo: cabinInterior },
                 ]}
               />
             </PhoneSwipe>
