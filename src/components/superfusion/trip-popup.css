@@ -79,12 +79,12 @@ html[data-ba-v2="1"] [data-ba-trip-popup][data-open="true"] {
     border-radius: 12px;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
     max-height: 88px;
-    grid-template-columns: auto auto 1fr auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     grid-template-rows: auto auto;
     grid-template-areas:
-      "heading heading heading primary close"
-      "pass    states  .       primary close";
-    column-gap: 10px;
+      "heading heading primary close"
+      "pass    states  primary close";
+    column-gap: 8px;
     align-items: center;
   }
 
@@ -248,8 +248,22 @@ html[data-ba-v2="1"] .ba-tp-arrow {
   }
 
   html[data-ba-v2="1"] .ba-tp-primary {
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 14px;
+  }
+
+  /* Phone toast: the two sublinks stay on one line each and get a 44px tall hit area
+     without growing the 88px toast (Dec 10 phone pass). */
+  html[data-ba-v2="1"] .ba-tp-pass-btn,
+  html[data-ba-v2="1"] .ba-tp-text-link {
+    position: relative;
+    white-space: nowrap;
+  }
+  html[data-ba-v2="1"] .ba-tp-pass-btn::after,
+  html[data-ba-v2="1"] .ba-tp-text-link::after {
+    content: '';
+    position: absolute;
+    inset: -4px -4px;
   }
 
   /* Sublinks read as quiet text links; 36px tall touch rows keep the toast <= 88px */
