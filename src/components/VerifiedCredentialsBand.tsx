@@ -49,10 +49,10 @@ const PARTNERSHIP_PILLARS: PartnershipPillar[] = [
 ]
 
 const CONTRACTING_SPECS = [
-  { label: 'Entity', value: 'BA Services, Inc. (Bangor, ME)' },
-  { label: 'SAM.gov', value: 'UEI\u00A0NKUFP2QR89N9 · CAGE\u00A083WK3' },
-  { label: 'Classification', value: 'SBA Small Business' },
-  { label: 'Primary NAICS', value: '721211 & 561210' },
+  { id: 'entity', label: 'Entity', primary: 'BA Services, Inc.', secondary: 'Bangor, ME' },
+  { id: 'sam', label: 'SAM.gov', primary: 'UEI\u00A0NKUFP2QR89N9', secondary: 'CAGE\u00A083WK3' },
+  { id: 'classification', label: 'Classification', primary: 'SBA Small Business' },
+  { id: 'naics', label: 'Primary NAICS', primary: '721211 & 561210' },
 ]
 
 const HOME_CREDENTIALS_LEDGER: CompactCredentialItem[] = [
@@ -76,7 +76,6 @@ const HOME_CREDENTIALS_LEDGER: CompactCredentialItem[] = [
     id: 'contracting-entity',
     label: 'Contracting Entity',
     headline: 'BA Services, Inc.',
-    detail: 'Bangor, ME · U.S. Army Corps & Federal Facilities Track Record',
   },
 ]
 
@@ -167,16 +166,20 @@ export default function VerifiedCredentialsBand({
               </dd>
               <dd className="mt-auto pt-3 text-[13.5px] font-normal not-italic leading-[1.5] text-white/85 tabular-nums">
                 {item.id === 'sam-gov' ? (
-                  <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                    <span className="whitespace-nowrap">UEI&nbsp;NKUFP2QR89N9</span>
-                    <span aria-hidden="true" className="text-white/40">&middot;</span>
-                    <span className="whitespace-nowrap">CAGE&nbsp;83WK3</span>
-                  </span>
+                  <>
+                    <span className="block whitespace-nowrap">UEI&nbsp;NKUFP2QR89N9</span>
+                    <span className="block whitespace-nowrap">CAGE&nbsp;83WK3</span>
+                  </>
                 ) : item.id === 'sba-small-business' ? (
-                  <span>
-                    Primary <span className="whitespace-nowrap">NAICS&nbsp;721211</span> &amp;{' '}
-                    <span className="whitespace-nowrap">561210</span>
-                  </span>
+                  <>
+                    <span className="whitespace-nowrap">Primary&nbsp;NAICS</span>{' '}
+                    <span className="whitespace-nowrap">721211&nbsp;&amp;&nbsp;561210</span>
+                  </>
+                ) : item.id === 'contracting-entity' ? (
+                  <>
+                    <span className="block">Bangor, ME</span>
+                    <span className="block">U.S. Army Corps &amp; Federal Facilities</span>
+                  </>
                 ) : (
                   item.detail
                 )}
@@ -274,12 +277,15 @@ export default function VerifiedCredentialsBand({
                   </p>
                   <dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
                     {CONTRACTING_SPECS.map((spec) => (
-                      <div key={spec.label} className="min-w-0">
+                      <div key={spec.id} className="min-w-0">
                         <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-white/65">
                           {spec.label}
                         </dt>
                         <dd className="mt-0.5 text-[14px] font-medium leading-[1.35] text-white tabular-nums">
-                          {spec.value}
+                          <span className="block whitespace-nowrap">{spec.primary}</span>
+                          {spec.secondary ? (
+                            <span className="block whitespace-nowrap text-white/80">{spec.secondary}</span>
+                          ) : null}
                         </dd>
                       </div>
                     ))}
