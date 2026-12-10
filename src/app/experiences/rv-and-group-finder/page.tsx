@@ -127,6 +127,7 @@ export default async function RvAndGroupFinderPage() {
 
       <LakesideShell>
         <Hero
+          carryBridgeToIntro={false}
           photo={{
             src: '/images/Corinth-Camp-2048x1365.jpg',
             alt: 'Shaded full-hookup RV loop at Corinth Recreation Area on Lewis Smith Lake in Alabama',

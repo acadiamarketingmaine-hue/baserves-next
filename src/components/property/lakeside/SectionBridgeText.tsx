@@ -79,14 +79,23 @@ export default function SectionBridgeText({
   heading,
   tone,
   slot,
+  v2Hidden = false,
+  v2Only = false,
 }: {
   heading: string
   tone: Tone
   /** Position of this bridge on the page (0, 1, 2, ...). */
   slot: number
+  /** v2 prints this line elsewhere (the hero line moves to the intro). */
+  v2Hidden?: boolean
+  /** Only the v2 line; the previous design shows nothing here. */
+  v2Only?: boolean
 }) {
   const v2 = useBaV2()
   const { link, cls } = classesFor(tone)
+
+  if (v2 && v2Hidden) return null
+  if (!v2 && v2Only) return null
 
   if (v2) {
     // Every other section only, and each line once per page, so no sentence

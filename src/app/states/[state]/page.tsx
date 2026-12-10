@@ -240,6 +240,7 @@ export default async function StateHubPage({ params }: { params: { state: string
 
       <LakesideShell>
         <Hero
+          carryBridgeToIntro={false}
           photo={group.hero}
           breadcrumb={<Breadcrumb items={[{ label: 'States', href: '/states' }, { label: group.name }]} />}
           title={`Camping and Recreation Areas in ${group.name}`}

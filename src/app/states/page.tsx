@@ -124,6 +124,7 @@ export default async function StatesPage() {
 
       <LakesideShell>
         <Hero
+          carryBridgeToIntro={false}
           photo={{
             src: '/images/meramec-state-park/float-takeout.jpg',
             alt: 'River float take-out below a wooded bank at Meramec State Park, Missouri',

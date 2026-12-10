@@ -29,6 +29,12 @@ export interface HeroProps {
   /** Suppress the generic recreation-directory bridge on non-recreation pages. */
   showBridge?: boolean
   /**
+   * v2: move the company bridge line out of the hero into the IntroFacts
+   * section under it (phones carry H1, one line and the buttons). Pages with
+   * no IntroFacts right after the hero pass false and keep the line here.
+   */
+  carryBridgeToIntro?: boolean
+  /**
    * Overrides the photo's sizes. The default 130vw is kept for every other
    * hero. 100vw is required when the photo must keep a srcset: 130vw asks
    * Next for candidates at least 832px wide, and deviceSizes stops at 750.
@@ -59,6 +65,7 @@ export default function Hero({
   subhead,
   subline,
   showBridge = true,
+  carryBridgeToIntro = true,
   booking,
   listen = true,
   sizes = '130vw',
@@ -132,7 +139,7 @@ export default function Hero({
               {subline}
             </p>
           )}
-          {showBridge && <SectionBridge heading={subhead || title} tone="light" />}
+          {showBridge && <SectionBridge heading={subhead || title} tone="light" carryToIntro={carryBridgeToIntro} />}
           {(booking.availabilityCue || booking.cta.kind === 'booking') && (
             <p
               data-lk-hero=""

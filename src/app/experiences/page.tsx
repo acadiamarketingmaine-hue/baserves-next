@@ -227,6 +227,7 @@ export default async function ExperiencesPage() {
 
       <LakesideShell>
         <Hero
+          carryBridgeToIntro={false}
           photo={{ src: '/images/Burlingame1-hero.jpg', alt: 'Watchaug Pond, one of the twelve recreation areas BA Services manages' }}
           sizes="100vw"
           eyebrow="Our Locations"
