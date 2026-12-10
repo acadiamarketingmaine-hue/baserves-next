@@ -82,6 +82,14 @@ const contactFaqs = [
 /* Phone space (767px and under, v2 only): tighter ruled paths, plain ruled text instead of boxes. */
 const phoneCss = `
 @media (max-width: 767px) {
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-phone-lead-photo] { display: block; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-phone-faq-answer][data-closed] { display: none; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-lakeside] section[data-ba-contact-routing] { padding-top: 40px; padding-bottom: 40px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-routing-head].mb-10 { margin-bottom: 24px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-lakeside] section[data-ba-contact-form-band] { padding-top: 0; padding-bottom: 40px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-lakeside] section[data-ba-contact-faqs] { padding-top: 0; padding-bottom: 40px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] section[data-ba-contact-faqs] h2.mb-8 { margin-bottom: 20px; }
+  html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-faq-item] [data-ba-phone-faq-answer] { padding-bottom: 12px; }
   html[data-ba-v2="1"] main[data-ba-page="contact"] [data-lakeside] section[data-lk-closing] h2.font-lake-serif { font-size: 34px; }
   html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-lead] { font-size: 16px; line-height: 1.55; padding-left: 16px; }
   html[data-ba-v2="1"] main[data-ba-page="contact"] [data-ba-contact-routing-row] { padding: 18px 0 14px; }
@@ -188,9 +196,9 @@ export default function ContactPage() {
         </section>
 
         {/* Band 2: Direct Park Reservation & Agency Paths */}
-        <section data-ba-contact-routing="" className={`py-10 md:py-20 ${bandTint}`}>
+        <section data-ba-contact-routing="" className={`py-14 md:py-20 ${bandTint}`}>
           <div className={frame}>
-            <div data-ba-contact-routing-head="" className="max-w-3xl mb-6 md:mb-10">
+            <div data-ba-contact-routing-head="" className="max-w-3xl mb-10">
               <Eyebrow label="Fast Routing" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>Choose the Fastest Path for Your Request</h2>
               <p data-ba-contact-lead="" className={bodyClass}>
@@ -238,10 +246,10 @@ export default function ContactPage() {
         </section>
 
         {/* Band 3: Peak Interest & Frictionless Inquiry Form */}
-        <section id="inquiry-form" data-ba-contact-form-band="" className="scroll-mt-28 pt-0 pb-10 md:py-24 lg:py-[112px]">
+        <section id="inquiry-form" data-ba-contact-form-band="" className="scroll-mt-28 py-14 md:py-24 lg:py-[112px]">
           <div data-ba-contact-form-inner="" className={`${frame} max-w-4xl`}>
-            {/* Phone only: one real photo above the form (hidden at 768px and up) */}
-            <div data-ba-phone-lead-photo="" className="relative -mx-5 mb-8 aspect-[16/9] overflow-hidden md:hidden">
+            {/* Phone only (v2): one real photo above the form; hidden by default, shown by the v2 phone CSS */}
+            <div data-ba-phone-lead-photo="" className="relative -mx-5 mb-8 hidden aspect-[16/9] overflow-hidden">
               <Image
                 src="/images/long-lake/weddings/lake-dock-wide.jpg"
                 alt="Dock on the lake at Long Lake Outdoor Center in Michigan, managed by BA Services"
@@ -295,10 +303,10 @@ export default function ContactPage() {
         </section>
 
         {/* Band 4: Authority & Common Questions */}
-        <section data-ba-contact-faqs="" className={`pt-0 pb-10 md:py-20 ${bandTint}`}>
+        <section data-ba-contact-faqs="" className={`py-14 md:py-20 ${bandTint}`}>
           <div className={frame}>
-            {/* Phone only: real photo opens the questions (hidden at 768px and up) */}
-            <div data-ba-phone-lead-photo="" className="relative -mx-5 mb-8 aspect-[16/9] overflow-hidden md:hidden">
+            {/* Phone only (v2): real photo opens the questions; hidden by default, shown by the v2 phone CSS */}
+            <div data-ba-phone-lead-photo="" className="relative -mx-5 mb-8 hidden aspect-[16/9] overflow-hidden">
               <Image
                 src="/images/long-lake/lodge-porch.jpg"
                 alt="Lodge and picnic tables under the pines at Long Lake Outdoor Center in Michigan"
@@ -309,7 +317,7 @@ export default function ContactPage() {
             </div>
             <div className="max-w-3xl">
               <Eyebrow label="Common Questions" rule className="mb-4" />
-              <h2 className={`${h2Class} text-lake-ink mb-8 max-md:mb-5`}>Frequently Asked Contact Questions</h2>
+              <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Contact Questions</h2>
             </div>
             <div data-ba-contact-faqs-grid="" className="grid gap-6 md:grid-cols-2">
               {contactFaqs.map((item) => (
@@ -319,7 +327,6 @@ export default function ContactPage() {
                   itemProps={{ 'data-ba-contact-faq-item': '' }}
                   className="rounded-md border border-lake-line bg-white p-6"
                   headingClassName="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2"
-                  answerClassName="max-md:pb-3"
                   a={<p className="text-[15px] leading-[1.6] text-lake-mute">{item.a}</p>}
                 />
               ))}

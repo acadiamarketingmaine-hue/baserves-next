@@ -1,11 +1,16 @@
 'use client'
 
 import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useBaV2 } from '@/lib/ba-preview'
 
 /**
- * Phone-only folds (767px and under). Everything stays in the server HTML and
- * the DOM; on phones the folded part is display:none until its button opens it.
- * At 768px and up nothing is folded and no button is shown, so desktop is unchanged.
+ * Phone-only folds (767px and under, v2 only). Everything stays in the server HTML
+ * and the DOM. The page's v2 phone CSS hides `[data-closed]` parts and shows the
+ * toggle; it must carry these rules (see PHONE_FOLD_CSS in the pages that use this):
+ *   html[data-ba-v2="1"] [data-ba-phone-fold-more][data-closed],
+ *   html[data-ba-v2="1"] [data-ba-phone-faq-answer][data-closed] { display: none }
+ *   html[data-ba-v2="1"] [data-ba-phone-fold-toggle] { display: inline-flex }
+ * At 768px and up, and under ?v=1, nothing is folded and no button shows.
  */
 
 const PHONE = '(max-width: 767px)'
@@ -43,7 +48,7 @@ export function PhoneReadMore({
   return (
     <div data-ba-phone-fold="" className={className}>
       {children}
-      <div id={id} data-ba-phone-fold-more="" className={`${moreClassName} ${open ? '' : 'max-md:hidden'}`}>
+      <div id={id} data-ba-phone-fold-more="" data-closed={open ? undefined : ''} className={moreClassName || undefined}>
         {more}
       </div>
       <button
@@ -52,7 +57,7 @@ export function PhoneReadMore({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className="mt-1 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-lake-spruce underline decoration-lake-line decoration-1 underline-offset-[6px] md:hidden"
+        className="mt-1 hidden min-h-[44px] items-center gap-2 text-[15px] font-semibold text-lake-spruce underline decoration-lake-line decoration-1 underline-offset-[6px]"
       >
         {open ? lessLabel : label}
         <svg
@@ -89,12 +94,13 @@ export function PhoneFaqItem({
   itemProps?: Record<string, string>
 }) {
   const phone = usePhone()
+  const v2 = useBaV2()
   const [open, setOpen] = useState(false)
   const id = useId()
   return (
     <div {...itemProps} data-ba-phone-faq="" data-open={open ? 'true' : 'false'} className={className}>
       <h3 className={headingClassName}>
-        {phone ? (
+        {phone && v2 ? (
           <button
             type="button"
             aria-expanded={open}
@@ -117,7 +123,7 @@ export function PhoneFaqItem({
           q
         )}
       </h3>
-      <div id={id} className={`${answerClassName} ${open ? '' : 'max-md:hidden'}`}>
+      <div id={id} data-ba-phone-faq-answer="" data-closed={open ? undefined : ''} className={answerClassName || undefined}>
         {a}
       </div>
     </div>
