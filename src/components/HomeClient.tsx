@@ -25,6 +25,7 @@ import { StateDialog, QuickViewDialog } from '@/components/collection/HomeDialog
 import type { SocialFeedPost } from '@/lib/social-feed'
 import { useBaV2 } from '@/lib/ba-preview'
 import CalendarDateField from '@/components/ui/CalendarDateField'
+import DestinationPicker from '@/components/home/DestinationPicker'
 import { OPEN_UNIFIED_BOOKING_EVENT, getDefaultSeasonDates, type BookingModalLaunchDetail } from '@/lib/unified-booking'
 import { COLLECTION_TAGLINE } from '@/components/collection/collection-data'
 // Parent-style home sections of the collection design (shown unless the browser asked for ?v=1).
@@ -1635,45 +1636,15 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 Plan Your Stay
               </p>
 
-              <div className="relative">
-                <label htmlFor="hero-dock-target" className="sr-only">
-                  Location
-                </label>
-                <select
-                  id="hero-dock-target"
-                  value={dockTarget}
-                  onChange={(e) => setDockTarget(e.target.value)}
-                  className="ba-hero-dock-select h-[48px] w-full cursor-pointer appearance-none rounded-[2px] border-0 bg-white pl-3.5 pr-9 text-[16px] font-bold uppercase tracking-[0.04em] text-[#1a1f1c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] sm:text-[13px] lg:h-[50px]"
-                >
-                  <option value="all">All Locations</option>
-                  <optgroup label="Bookable Parks & Lodging">
-                    {HERO_DOCK_PARK_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Filter Campsites by State">
-                    {statesData.map((st) => (
-                      <option key={st.name} value={`state:${st.name}`}>
-                        {st.name}
-                      </option>
-                    ))}
-                  </optgroup>
-                </select>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="#c9a227"
-                  strokeWidth={2.2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
-                >
-                  <path d="M5 7.5L10 12.5L15 7.5" />
-                </svg>
-              </div>
+              <DestinationPicker
+                selectId="hero-dock-target"
+                value={dockTarget}
+                onChange={setDockTarget}
+                options={HERO_DOCK_PARK_OPTIONS}
+                states={statesData}
+                openAfterPickId="hero-dock-check-in"
+                focusAfterStateSelector=".ba-hero-dock-btn"
+              />
 
               <div className="grid grid-cols-2 gap-2.5 lg:contents">
                 <CalendarDateField

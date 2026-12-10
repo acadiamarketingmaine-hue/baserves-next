@@ -6004,6 +6004,33 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main form[data-ba-hero-dock="1"] but
   }
 }
 
+/* Stay-bar destination picker (DestinationPicker.tsx): while its panel is open the
+   floating chat, cookie panel, Reader Assist and trip toast step out of the way,
+   and come back the moment it closes. */
+html[data-ba-dest-open="1"] :is([data-pro-widgets], [data-pro-cookie], [data-assistant-dock], [data-ba-trip-popup]) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+input[data-ba-dest-search] {
+  outline: none !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+input[data-ba-dest-search]:focus {
+  border-color: #163822;
+  box-shadow: inset 0 0 0 1px #163822;
+}
+.ba-dest-chips {
+  scrollbar-width: none;
+}
+.ba-dest-chips::-webkit-scrollbar {
+  display: none;
+}
+html[data-ba-v2="1"] [data-a11y-scale-root] main form[data-ba-hero-dock="1"] button.ba-hero-dock-where {
+  border-radius: 2px;
+  box-shadow: none;
+  transform: none;
+}
+
 /* 3. Asymmetric 28px single-corner breakout split photos (Who We Are, Lead Guide, SplitFeature) */
 html[data-ba-v2="1"] [data-ba-breakout-photo="left"],
 html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] section:not([data-lk-hero-section]) [data-lk-split] [data-lk-split-photo].relative.overflow-hidden.rounded-md[data-lk-split-side="left"],
