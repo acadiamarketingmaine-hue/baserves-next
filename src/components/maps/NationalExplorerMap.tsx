@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   NATIONAL_MAP_LOCATIONS,
   findNationalMapLocation,
@@ -396,7 +397,10 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
 
   // Layout / UI
   const [isDesktop, setIsDesktop] = useState(true)
+  const [wideRows, setWideRows] = useState(true)
+  const [roomyBar, setRoomyBar] = useState(true)
   const [touch, setTouch] = useState(false)
+  const [cardPhoto, setCardPhoto] = useState(0)
   const [headerH, setHeaderH] = useState(110)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [stateMenuOpen, setStateMenuOpen] = useState(false)
@@ -436,24 +440,25 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     const mqDesk = window.matchMedia('(min-width: 1024px)')
     const mqCoarse = window.matchMedia('(pointer: coarse)')
     const mqNarrow = window.matchMedia('(max-width: 767px)')
+    const mqWide = window.matchMedia('(min-width: 1280px)')
+    const mqRoomy = window.matchMedia('(min-width: 640px)')
+    const all = [mqDesk, mqCoarse, mqNarrow, mqWide, mqRoomy]
     const sync = () => {
       setIsDesktop(mqDesk.matches)
       setTouch(mqCoarse.matches || mqNarrow.matches)
+      setWideRows(mqWide.matches)
+      setRoomyBar(mqRoomy.matches)
     }
     sync()
-    mqDesk.addEventListener('change', sync)
-    mqCoarse.addEventListener('change', sync)
-    mqNarrow.addEventListener('change', sync)
+    for (const mq of all) mq.addEventListener('change', sync)
     return () => {
-      mqDesk.removeEventListener('change', sync)
-      mqCoarse.removeEventListener('change', sync)
-      mqNarrow.removeEventListener('change', sync)
+      for (const mq of all) mq.removeEventListener('change', sync)
     }
   }, [])
 
   useLayoutEffect(() => {
     const el = rootRef.current
-    if (el) setEmbedded(!el.closest('#property-map-container'))
+    if (el) setEmbedded(!el.closest('#property-map-container, [data-ba-about-map-wrap]'))
   }, [])
 
   // Fixed site header height (the sticky map sits just below it).
@@ -633,7 +638,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
 
   useEffect(() => {
     if (!mapsApi || !mapContainerRef.current) return
-    const options: GoogleMapOptions & { cameraControl?: boolean } = {
+    const options: GoogleMapOptions & { cameraControl?: boolean; isFractionalZoomEnabled?: boolean } = {
       center: { lat: 39.2, lng: -88.0 },
       zoom: 4,
       minZoom: 3,
@@ -649,6 +654,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
       rotateControl: false,
       fullscreenControl: false,
       cameraControl: false,
+      isFractionalZoomEnabled: true,
       clickableIcons: false,
       keyboardShortcuts: false,
       backgroundColor: '#f3f2ee',
@@ -656,14 +662,14 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     const m = new mapsApi.Map(mapContainerRef.current, options)
     const zl = m.addListener('zoom_changed', () => {
       const z = m.getZoom()
-      if (typeof z === 'number' && Number.isFinite(z)) setZoom(Math.round(z))
+      if (typeof z === 'number' && Number.isFinite(z)) setZoom(Math.round(z * 4) / 4)
     })
     const il = m.addListener('idle', () => {
       const f = fittedRef.current
       const z = m.getZoom()
       const c = m.getCenter()
       if (!f || typeof z !== 'number' || !c) return
-      if (Math.round(z) !== f.zoom) {
+      if (Math.abs(z - f.zoom) > 0.01) {
         setMoved(true)
         return
       }
@@ -860,6 +866,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
 
   const openCard = useCallback(
     (loc: NationalMapLocation) => {
+      setCardPhoto(0)
       setSelectedId(loc.id)
       setPanel('card')
       setStreetViewOpen(false)
@@ -873,6 +880,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
       setSelectedId(loc.id)
       setPanel('detail')
       setStreetViewOpen(false)
+      if (shownLocations.findIndex((l) => l.id === loc.id) >= PREVIEW_ROWS) setShowAll(true)
       panToIfHidden(loc)
       if (driveOrigin) void fetchRouteForDestination(driveOrigin, loc)
       window.requestAnimationFrame(() => {
@@ -887,7 +895,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
         detailHeadingRef.current?.focus({ preventScroll: true })
       })
     },
-    [driveOrigin, fetchRouteForDestination, panToIfHidden, headerH],
+    [driveOrigin, fetchRouteForDestination, panToIfHidden, headerH, shownLocations],
   )
 
   const backToResults = useCallback(() => {
@@ -1354,12 +1362,12 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     if (!map) return
     const z = map.getZoom()
     if (typeof z !== 'number') return
-    map.setZoom(Math.max(3, Math.min(17, Math.round(z) + delta)))
+    map.setZoom(Math.max(3, Math.min(17, (delta > 0 ? Math.floor(z + 0.01) : Math.ceil(z - 0.01)) + delta)))
   }
 
   const ctlClass = touch ? mapControlTouchClass : mapControlClass
   const chipBase =
-    'inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] focus-visible:ring-offset-1'
+    `inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border ${roomyBar ? 'px-4' : 'px-3.5'} text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] focus-visible:ring-offset-1`
   const chipH = touch ? 'h-11' : 'h-9'
   const chipOff = `${chipBase} ${chipH} border-[#d6dcd8] bg-white text-[#1c2520] hover:border-[#1c2520]`
   const chipOn = `${chipBase} ${chipH} border-[#163822] bg-[#163822] text-white`
@@ -1376,9 +1384,9 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   const filtersActiveCount = (showRestAreas ? 1 : 0) + (category !== 'all' ? 1 : 0) + (selectedState !== 'ALL' ? 1 : 0)
 
   const renderSearch = () => (
-    <div ref={searchWrapRef} className="relative min-w-0 flex-1">
+    <div ref={searchWrapRef} className={`relative min-w-0 flex-1 ${isDesktop ? 'max-w-[680px]' : ''}`}>
       <div
-        className={`flex items-center rounded-full border bg-white pl-4 pr-1 transition-colors ${
+        className={`flex items-center rounded-full border bg-white pl-4 pr-1 transition-[border-color,box-shadow] focus-within:border-[#1c2520] focus-within:shadow-[0_0_0_1px_#1c2520] ${
           suggestOpen ? 'border-[#1c2520]' : 'border-[#cfd6d2] hover:border-[#9aa49e]'
         } ${touch ? 'h-[52px]' : 'h-12'}`}
       >
@@ -1392,7 +1400,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
           aria-autocomplete="list"
           aria-activedescendant={activeSuggestion ? `${listId}-${activeSuggestion.key}` : undefined}
           aria-label="Search a park, lake, city or ZIP"
-          placeholder="Search a park, lake, city or ZIP"
+          placeholder={roomyBar ? 'Search a park, lake, city or ZIP' : 'Park, lake, city or ZIP'}
           value={inputText}
           onChange={(e) => {
             setInputText(e.target.value)
@@ -1419,6 +1427,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
               else setSuggestOpen(false)
             }
           }}
+          style={{ outline: 'none' }}
           className="h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] text-[#1c2520] placeholder:text-[#6b746f] focus:outline-none"
         />
         {inputText ? (
@@ -1586,7 +1595,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   )
 
   const renderPhoneSheet = () => (
-    <div className="fixed inset-0 z-[10040] flex flex-col bg-white" role="dialog" aria-modal="true" aria-label="Filters">
+    <div data-ba-explorer-sheet="" className="fixed inset-0 z-[10070] flex flex-col bg-white font-[Montserrat,Inter,system-ui,sans-serif] text-[#1c2520]" role="dialog" aria-modal="true" aria-label="Filters">
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e5e8e6] px-4">
         <h2 className="text-[17px] font-semibold text-[#1c2520]">Filters</h2>
         <button type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters" className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[4px] text-[#1c2520] hover:bg-[#f1f3f2]">
@@ -1688,15 +1697,30 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   const renderRow = (loc: NationalMapLocation) => {
     const dt = driveLabel(driveTimesById[loc.id])
     const hovered = hoveredId === loc.id
+    const sideBook = !touch && wideRows
+    const book = loc.bookingUrl ? (
+      <a
+        href={loc.bookingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-ba-explorer-book-btn="1"
+        className={`${primaryBtn} relative z-[1] h-11 min-w-[88px] shrink-0`}
+      >
+        <ModalBookingLabel href={loc.bookingUrl} fallback="Book" variant="book" />
+        <ActionSymbol href={loc.bookingUrl} className="h-3.5 w-3.5 shrink-0" />
+      </a>
+    ) : null
     return (
       <li
         key={loc.id}
         data-ba-explorer-row={loc.id}
         onMouseEnter={() => setHoveredId(loc.id)}
         onMouseLeave={() => setHoveredId((p) => (p === loc.id ? null : p))}
-        className={`relative grid gap-4 border-b border-[#e8ebe9] py-4 transition-colors ${touch ? 'grid-cols-[96px_minmax(0,1fr)]' : 'grid-cols-[128px_minmax(0,1fr)]'} ${hovered ? 'bg-[#f6f8f7]' : ''}`}
+        className={`relative grid items-center gap-4 border-b border-[#e8ebe9] py-4 transition-colors ${
+          touch ? 'grid-cols-[96px_minmax(0,1fr)]' : sideBook ? 'grid-cols-[128px_minmax(0,1fr)_auto]' : 'grid-cols-[120px_minmax(0,1fr)]'
+        } ${hovered ? 'bg-[#f6f8f7]' : ''}`}
       >
-        <div className={`overflow-hidden rounded-[4px] bg-[#eef0ee] ${touch ? 'h-[76px]' : 'h-[96px]'}`}>
+        <div className={`self-start overflow-hidden rounded-[4px] bg-[#eef0ee] ${touch ? 'h-[76px]' : 'h-[96px]'}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={loc.image} alt="" loading="lazy" className="h-full w-full object-cover" />
         </div>
@@ -1708,29 +1732,23 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
               onClick={() => openDetail(loc)}
               onFocus={() => setHoveredId(loc.id)}
               onBlur={() => setHoveredId((p) => (p === loc.id ? null : p))}
-              className="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] hover:underline focus-visible:outline-none focus-visible:underline"
+              className="-my-3 inline-block cursor-pointer py-3 text-left after:absolute after:inset-0 after:content-[''] hover:underline focus-visible:outline-none focus-visible:underline"
             >
               {loc.name}
             </button>
           </h3>
           <p className="mt-0.5 text-[13px] leading-[19px] text-[#5b6660]">{loc.where}</p>
           <FactsLine facts={placeFacts(loc)} className="mt-1" />
-          <div className="mt-2 flex items-center justify-between gap-3">
-            <span className="text-[13px] font-semibold text-[#163822]">{dt ?? ''}</span>
-            {loc.bookingUrl ? (
-              <a
-                href={loc.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ba-explorer-book-btn="1"
-                className={`${primaryBtn} relative z-[1] h-11 min-w-[88px]`}
-              >
-                <ModalBookingLabel href={loc.bookingUrl} fallback="Book" variant="book" />
-                <ActionSymbol href={loc.bookingUrl} className="h-3.5 w-3.5 shrink-0" />
-              </a>
-            ) : null}
-          </div>
+          {sideBook ? (
+            dt ? <p className="mt-1 text-[13px] font-semibold text-[#163822]">{dt}</p> : null
+          ) : (
+            <div className="mt-2 flex min-h-[44px] items-center justify-between gap-3">
+              <span className="text-[13px] font-semibold text-[#163822]">{dt ?? ''}</span>
+              {book}
+            </div>
+          )}
         </div>
+        {sideBook ? book : null}
       </li>
     )
   }
@@ -1857,64 +1875,93 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     )
   }
 
-  const renderCard = (loc: NationalMapLocation) => (
-    <div
-      ref={cardRef}
-      data-ba-explorer-card={loc.id}
-      role="dialog"
-      aria-labelledby={`${uid}-card-title`}
-      className="absolute z-[30] overflow-hidden rounded-[6px] bg-white shadow-[0_6px_24px_rgba(16,24,20,0.2)]"
-      style={cardStyle ?? undefined}
-    >
-      <div className="relative">
-        {loc.kind === 'recreation' ? (
-          <ModalPhotoSlideshow slides={loc.gallery} title={loc.name} aspectClassName="aspect-[16/9]" roundedClassName="rounded-none" showThumbnails={false} />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={loc.image} alt="" className="aspect-[16/9] w-full object-cover" />
-        )}
-        <button
-          type="button"
-          onClick={() => {
-            closePanel()
-            if (guidedTourIndex !== null) setGuidedTourIndex(null)
-            lastPinElRef.current?.focus({ preventScroll: true })
-          }}
-          aria-label="Close"
-          className={`absolute right-2 top-2 z-[5] inline-flex cursor-pointer items-center justify-center rounded-full bg-white text-[#1c2520] shadow-[0_1px_3px_rgba(0,0,0,0.25)] hover:bg-[#f1f3f2] ${touch ? 'h-11 w-11' : 'h-8 w-8'}`}
-        >
-          <CloseIcon className="h-4 w-4" />
-        </button>
-      </div>
-      <div className="px-4 pb-4 pt-3">
-        <p className="text-[12.5px] text-[#5b6660]">{loc.where}</p>
-        <h3 id={`${uid}-card-title`} ref={cardHeadingRef} tabIndex={-1} className="mt-0.5 text-[16px] font-semibold leading-[22px] text-[#1c2520] focus:outline-none">
-          {loc.name}
-        </h3>
-        <FactsLine facts={placeFacts(loc)} className="mt-1" />
-        {driveTimesById[loc.id] ? (
-          <p className="mt-1 text-[13px] font-semibold text-[#163822]">{driveLabel(driveTimesById[loc.id])}</p>
-        ) : null}
-        <div className="mt-3 flex gap-2">
-          {loc.bookingUrl ? (
-            <a href={loc.bookingUrl} target="_blank" rel="noopener noreferrer" data-ba-explorer-book-btn="1" className={`${primaryBtn} h-11 flex-1`}>
-              <ModalBookingLabel href={loc.bookingUrl} fallback="Book Now" variant="book-now" />
-              <ActionSymbol href={loc.bookingUrl} className="h-3.5 w-3.5 shrink-0" />
-            </a>
-          ) : null}
-          {mapOnly ? (
-            <Link href={loc.href} className={`${plainBtn} h-11 ${loc.bookingUrl ? '' : 'flex-1'}`}>
-              Details
-            </Link>
-          ) : (
-            <button type="button" onClick={() => openDetail(loc)} className={`${plainBtn} h-11 ${loc.bookingUrl ? '' : 'flex-1'}`}>
-              Details
+  const renderCardPhoto = (loc: NationalMapLocation, className: string) => {
+    const slides: Array<{ src: string; caption?: string }> = loc.kind === 'recreation' && loc.gallery.length > 0 ? loc.gallery : [{ src: loc.image }]
+    const idx = Math.min(cardPhoto, slides.length - 1)
+    const slide = slides[idx]
+    const arrow = 'absolute top-1/2 z-[2] inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center focus-visible:outline-none'
+    const dot = 'flex h-8 w-8 items-center justify-center rounded-full bg-white/92 text-[#1c2520] shadow-[0_1px_3px_rgba(0,0,0,0.25)]'
+    return (
+      <div className={`relative overflow-hidden bg-[#eef0ee] ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={slide.src} alt={slide.caption || ''} className="absolute inset-0 h-full w-full object-cover" />
+        {slides.length > 1 ? (
+          <>
+            <button type="button" aria-label="Previous photo" onClick={() => setCardPhoto((idx - 1 + slides.length) % slides.length)} className={`${arrow} left-0.5`}>
+              <span className={dot}><BackIcon /></span>
             </button>
-          )}
+            <button type="button" aria-label="Next photo" onClick={() => setCardPhoto((idx + 1) % slides.length)} className={`${arrow} right-0.5`}>
+              <span className={dot}><BackIcon className="h-4 w-4 rotate-180" /></span>
+            </button>
+            <span className="pointer-events-none absolute bottom-2 left-1/2 z-[2] -translate-x-1/2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-white">
+              {idx + 1}/{slides.length}
+            </span>
+          </>
+        ) : null}
+      </div>
+    )
+  }
+
+  const renderCard = (loc: NationalMapLocation) => {
+    const close = () => {
+      closePanel()
+      if (guidedTourIndex !== null) setGuidedTourIndex(null)
+      lastPinElRef.current?.focus({ preventScroll: true })
+    }
+    const details = mapOnly ? (
+      <Link href={loc.href} className={`${plainBtn} h-11 px-3.5 ${loc.bookingUrl ? '' : 'flex-1'}`}>
+        Details
+      </Link>
+    ) : (
+      <button type="button" onClick={() => openDetail(loc)} className={`${plainBtn} h-11 px-3.5 ${loc.bookingUrl ? '' : 'flex-1'}`}>
+        Details
+      </button>
+    )
+    const book = loc.bookingUrl ? (
+      <a href={loc.bookingUrl} target="_blank" rel="noopener noreferrer" data-ba-explorer-book-btn="1" className={`${primaryBtn} h-11 flex-1 px-3`}>
+        <ModalBookingLabel href={loc.bookingUrl} fallback="Book Now" variant="book-now" />
+        <ActionSymbol href={loc.bookingUrl} className="h-3.5 w-3.5 shrink-0" />
+      </a>
+    ) : null
+    const dt = driveTimesById[loc.id]
+    const compact = !isDesktop
+    return (
+      <div
+        ref={cardRef}
+        data-ba-explorer-card={loc.id}
+        role="dialog"
+        aria-labelledby={`${uid}-card-title`}
+        className={`absolute z-[30] overflow-hidden rounded-[6px] bg-white shadow-[0_6px_24px_rgba(16,24,20,0.2)] ${compact ? 'grid grid-cols-[112px_minmax(0,1fr)]' : ''}`}
+        style={cardStyle ?? undefined}
+      >
+        {renderCardPhoto(loc, compact ? 'h-full min-h-[168px]' : 'aspect-[16/9]')}
+        <div className={compact ? 'min-w-0 py-2.5 pl-3 pr-2' : 'px-4 pb-4 pt-3'}>
+          <div className="flex items-start gap-1">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[12.5px] text-[#5b6660]">{loc.where}</p>
+              <h3 id={`${uid}-card-title`} ref={cardHeadingRef} tabIndex={-1} className="mt-0.5 text-[16px] font-semibold leading-[21px] text-[#1c2520] focus:outline-none">
+                {loc.name}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Close"
+              className={`-mr-1 -mt-1 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#1c2520] hover:bg-[#f1f3f2] ${touch ? 'h-11 w-11' : 'h-8 w-8'}`}
+            >
+              <CloseIcon className="h-4 w-4" />
+            </button>
+          </div>
+          <FactsLine facts={placeFacts(loc)} className="mt-1" />
+          {dt ? <p className="mt-0.5 text-[13px] font-semibold text-[#163822]">{driveLabel(dt)}</p> : null}
+          <div className={`flex gap-2 ${compact ? 'mt-2' : 'mt-3'}`}>
+            {book}
+            {details}
+          </div>
         </div>
       </div>
-    </div>
-  )
+    )
+  }
 
   const tourStop = guidedTourIndex !== null ? guidedTourStops[guidedTourIndex] : null
 
@@ -1930,7 +1977,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
         // Phone: Reader Assist and chat launcher step aside while the map module is on screen,
         // so they never cover a map control or a list title.
         dangerouslySetInnerHTML={{
-          __html: `@media (max-width: 1023px){html[data-ba-explorer-onscreen="1"] .psw-trigger-wrap:not(:has([aria-expanded="true"])),html[data-ba-explorer-onscreen="1"] [data-assistant-dock]:not(:has([aria-expanded="true"])){opacity:0!important;pointer-events:none!important;transform:translateY(16px);transition:opacity .2s ease,transform .2s ease}}`,
+          __html: `@media (max-width: 1023px){html[data-ba-explorer-onscreen="1"] .psw-trigger-wrap:not(:has([aria-expanded="true"])),html[data-ba-explorer-onscreen="1"] [data-assistant-dock]:not(:has([aria-expanded="true"])){opacity:0!important;pointer-events:none!important;transform:translateY(16px);transition:opacity .2s ease,transform .2s ease}}html[data-ba-explorer-onscreen="1"] [data-ba-trip-popup]{opacity:0!important;pointer-events:none!important;visibility:hidden!important}@media (max-width: 1023px),(pointer: coarse){[data-ba-explorer-detail] [data-ba-slideshow] button.h-8{width:44px;height:44px}[data-ba-explorer-detail] [data-ba-slideshow] button.rounded-full.top-2\\.5{min-height:44px;padding-left:12px;padding-right:12px}[data-ba-explorer-detail] [data-ba-slideshow] .overflow-x-auto{overflow:visible;flex-wrap:wrap}[data-ba-explorer-detail] [data-ba-slideshow] .overflow-x-auto>button{height:44px;min-width:44px}}`,
         }}
       />
 
@@ -1960,7 +2007,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
 
           <div className="relative mt-3">
             <div
-              className={`flex items-center gap-2 ${isDesktop ? 'flex-wrap' : 'overflow-x-auto pb-1 [mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'}`}
+              className={`flex flex-wrap items-center ${roomyBar ? 'gap-2' : 'gap-1.5'}`}
               aria-label="Filter places"
               role="toolbar"
             >
@@ -1998,6 +2045,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
                   {isDesktop ? c.label : c.short}
                 </button>
               ))}
+              {roomyBar ? (
               <div ref={isDesktop ? stateWrapRef : undefined} className={isDesktop ? 'relative' : ''}>
                 <button
                   ref={stateBtnRef}
@@ -2015,7 +2063,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
                 </button>
                 {isDesktop && stateMenuOpen ? renderStateMenu('absolute left-0 top-[calc(100%+6px)]') : null}
               </div>
-              {!isDesktop ? <span aria-hidden="true" className="w-6 shrink-0" /> : null}
+              ) : null}
             </div>
             {!isDesktop && stateMenuOpen ? (
               <div ref={stateWrapRef} className="absolute right-0 top-[calc(100%+4px)] z-[60]">
@@ -2032,7 +2080,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
         </div>
       ) : null}
 
-      {filtersOpen && !isDesktop ? renderPhoneSheet() : null}
+      {filtersOpen && !isDesktop && typeof document !== 'undefined' ? createPortal(renderPhoneSheet(), document.body) : null}
 
       {/* List + map */}
       <div

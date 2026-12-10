@@ -278,7 +278,7 @@ export function computeFit(
   view: { w: number; h: number },
   pad: FitPadding,
   m: PinMetrics,
-  opts: { minZoom?: number; maxZoom?: number; extraPoints?: Array<{ lat: number; lng: number }> } = {},
+  opts: { minZoom?: number; maxZoom?: number; step?: number; extraPoints?: Array<{ lat: number; lng: number }> } = {},
 ): { zoom: number; center: { lat: number; lng: number } } | null {
   const minZoom = opts.minZoom ?? 3
   const maxZoom = opts.maxZoom ?? 11
@@ -287,9 +287,10 @@ export function computeFit(
   const availW = Math.max(40, view.w - pad.left - pad.right)
   const availH = Math.max(40, view.h - pad.top - pad.bottom)
 
+  const step = opts.step ?? 0.25
   let chosen = minZoom
   let box: Rect | null = null
-  for (let z = maxZoom; z >= minZoom; z -= 1) {
+  for (let z = maxZoom; z >= minZoom - 1e-9; z -= step) {
     const nodes = layoutPins(items, z, m)
     const b: Rect = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity }
     for (const n of nodes) {
@@ -318,11 +319,11 @@ export function computeFit(
 
 /** Lowest zoom above `fromZoom` at which the cluster's members stop being one cluster. */
 export function zoomToSplit(cluster: PinNodeCluster, fromZoom: number, m: PinMetrics, maxZoom = 16): number {
-  for (let z = fromZoom + 1; z <= maxZoom; z += 1) {
+  for (let z = Math.floor(fromZoom) + 1; z <= maxZoom; z += 1) {
     const nodes = layoutPins(cluster.items, z, m)
     if (nodes.length > 1) return z
   }
-  return Math.min(maxZoom, fromZoom + 1)
+  return Math.min(maxZoom, Math.floor(fromZoom) + 1)
 }
 
 /** Screen position (relative to the map div) of a world-pixel point. */

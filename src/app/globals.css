@@ -5855,12 +5855,12 @@ html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mission] [data-ba-abo
 }
 html[data-ba-v2="1"] [data-lakeside] section[data-ba-about-mission] [data-ba-about-map-wrap] {
   aspect-ratio: auto;
-  overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid #d6dfd9;
-  border-top: 3px solid #163822;
+  /* visible (not hidden) so the map column can stay sticky beside the list */
+  overflow: visible;
+  border-radius: 6px;
+  border: 1px solid #dfe4e1;
   background-color: #ffffff;
-  box-shadow: 0 20px 52px rgba(10, 24, 15, 0.11);
+  box-shadow: 0 1px 3px rgba(16, 24, 20, 0.06);
 }
 
 /* /services: white Agency RFP FAQ band between tinted Credentials & tinted RelatedPages */
