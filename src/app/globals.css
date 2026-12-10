@@ -4246,10 +4246,10 @@ html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba
   font-weight: 500;
   color: #163822;
 }
-html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) span.rounded-full {
+html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) span.rounded-full:not([data-ba-corridor-explorer] span) {
   border-radius: 0;
 }
-html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) .grid span.rounded-full {
+html[data-ba-v2="1"] [data-ba-dot-page] section:not([data-ba-hero]):not([data-ba-dot-stats]):not([data-ba-dark-closing]) .grid span.rounded-full:not([data-ba-corridor-explorer] span) {
   border: 1px solid #d7ddd9;
   background-color: #f5f6f5;
   color: #163822;

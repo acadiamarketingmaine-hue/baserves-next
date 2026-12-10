@@ -722,11 +722,11 @@ export default function RestAreaExplorer({ restAreas, showRegionColors, googleMa
     return (
       <div
         aria-hidden="true"
-        className={`flex flex-col items-center justify-center rounded-[4px] text-white ${size === 'sm' ? (touch ? 'h-[64px] w-[64px]' : 'h-[72px] w-[72px]') : 'h-[88px] w-[104px]'}`}
-        style={{ backgroundColor: color }}
+        className={`flex shrink-0 flex-col items-center justify-center rounded-[4px] border border-[#dfe4e1] bg-[#f7f8f6] text-[#163822] ${size === 'sm' ? (touch ? 'h-[64px] w-[64px]' : 'h-[72px] w-[72px]') : 'h-[88px] w-[104px]'}`}
+        style={{ boxShadow: `inset 3px 0 0 ${color}` }}
       >
         <span className={`font-semibold leading-none ${size === 'sm' ? 'text-[15px]' : 'text-[19px]'}`}>{it.ra.route}</span>
-        {it.dirShort ? <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.06em] text-white/85">{it.dirShort}</span> : null}
+        {it.dirShort ? <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.06em] text-[#5b6660]">{it.dirShort}</span> : null}
       </div>
     )
   }
