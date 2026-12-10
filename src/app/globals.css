@@ -964,6 +964,14 @@ html[data-ba-v2="1"] .psw-cookie {
   font-size: 13.5px;
   line-height: 1.55;
 }
+/* Home: while the panel is open it sits clear of the PLAN YOUR STAY bar
+   (--ba-cookie-dock-lift, set by HomeClient only while the panel would land
+   on the bar). Phones get the same lift in the <=767 !important rule below. */
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] .psw-cookie {
+    bottom: max(16px, var(--ba-cookie-dock-lift, 0px));
+  }
+}
 html[data-ba-v2="1"] .psw-cookie > div > div:first-child {
   color: rgba(255, 255, 255, 0.8) !important;
 }
@@ -5097,7 +5105,7 @@ html[data-ba-v2="1"]:has([data-pro-cookie]) [data-chat='hint'] {
   html[data-ba-v2="1"] .psw-cookie {
     left: 0 !important;
     right: 0 !important;
-    bottom: max(0px, var(--ba-bookbar-lift, 0px)) !important;
+    bottom: max(0px, var(--ba-bookbar-lift, 0px), var(--ba-cookie-dock-lift, 0px)) !important;
     width: 100% !important;
     max-width: none !important;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important;

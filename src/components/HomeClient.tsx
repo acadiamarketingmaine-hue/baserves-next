@@ -1315,25 +1315,62 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
 
   useEffect(() => {
     const root = document.documentElement
+    const put = (name: string, px: number) => {
+      const next = px > 0 ? `${Math.ceil(px)}px` : ''
+      if (root.style.getPropertyValue(name) === next) return
+      if (next) root.style.setProperty(name, next)
+      else root.style.removeProperty(name)
+    }
     const sync = () => {
       const dock = document.querySelector('form[data-ba-hero-dock="1"]')
       if (!dock) {
-        root.style.removeProperty('--ba-hero-dock-lift')
+        put('--ba-hero-dock-lift', 0)
+        put('--ba-cookie-dock-lift', 0)
         return
       }
+      const vh = window.innerHeight
       const rect = dock.getBoundingClientRect()
-      const coveringBottom = rect.top < window.innerHeight && rect.bottom > window.innerHeight - 8
-      const lift = coveringBottom ? Math.min(window.innerHeight - rect.top, rect.height) + 12 : 0
-      if (lift > 8) root.style.setProperty('--ba-hero-dock-lift', `${Math.ceil(lift)}px`)
-      else root.style.removeProperty('--ba-hero-dock-lift')
+      const coveringBottom = rect.top < vh && rect.bottom > vh - 8
+      const lift = coveringBottom ? Math.min(vh - rect.top, rect.height) + 12 : 0
+      put('--ba-hero-dock-lift', lift > 8 ? lift : 0)
+
+      // While the cookie panel is open and would land on the stay bar, it
+      // sits just above the bar instead; once the bar has room under it for
+      // the panel, the panel drops back to its normal bottom spot.
+      let cookieLift = 0
+      const cookie = document.querySelector<HTMLElement>('.psw-cookie')
+      const cookieHeight = cookie ? cookie.getBoundingClientRect().height : 0
+      if (cookieHeight > 0 && rect.top < vh && rect.bottom > 0) {
+        const phone = window.innerWidth < 768
+        const gap = phone ? 10 : 12
+        const restBottom = phone ? 0 : 16
+        // The chat button rides on top of the panel, so the bar also needs
+        // room for it before the panel can drop back under the bar.
+        const chat = document.querySelector('[data-assistant-dock]')
+        const chatHeight = chat ? chat.getBoundingClientRect().height : 0
+        const below = cookieHeight + restBottom + gap + (chatHeight > 0 ? chatHeight + gap : 0)
+        if (vh - rect.bottom < below) {
+          const header = document.querySelector('[data-ba-parent-header]')
+          const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0
+          const above = vh - rect.top + gap
+          if (above + cookieHeight <= vh - headerBottom) cookieLift = above
+        }
+      }
+      put('--ba-cookie-dock-lift', cookieLift)
     }
     sync()
+    // The cookie widget publishes --ba-cookie-lift on <html> whenever its
+    // panel opens, resizes (Preferences) or closes, so re-measure then too.
+    const mo = new MutationObserver(() => requestAnimationFrame(sync))
+    mo.observe(root, { attributes: true, attributeFilter: ['style'] })
     window.addEventListener('scroll', sync, { passive: true })
     window.addEventListener('resize', sync)
     return () => {
+      mo.disconnect()
       window.removeEventListener('scroll', sync)
       window.removeEventListener('resize', sync)
       root.style.removeProperty('--ba-hero-dock-lift')
+      root.style.removeProperty('--ba-cookie-dock-lift')
     }
   }, [])
 
