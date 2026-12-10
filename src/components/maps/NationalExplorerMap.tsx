@@ -889,13 +889,13 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
           const r = top.getBoundingClientRect()
           const limit = headerH + 8
           if (r.top < limit || r.top > window.innerHeight * 0.6) {
-            window.scrollTo({ top: window.scrollY + r.top - limit - 8, behavior: 'smooth' })
+            window.scrollTo({ top: window.scrollY + r.top - headerH - (isDesktop ? 16 : 0), behavior: 'smooth' })
           }
         }
         detailHeadingRef.current?.focus({ preventScroll: true })
       })
     },
-    [driveOrigin, fetchRouteForDestination, panToIfHidden, headerH, shownLocations],
+    [driveOrigin, fetchRouteForDestination, panToIfHidden, headerH, shownLocations, isDesktop],
   )
 
   const backToResults = useCallback(() => {
@@ -1185,10 +1185,18 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
       setSelectedId(stop.id)
       setPanel('card')
       setStreetViewOpen(false)
-      const z = Math.max(8, Math.min(zoom, 10))
+      // Zoom in until the stop is its own pin (not part of a cluster), 8 to 12.
+      let z = 8
+      const inputs = pinInputs.some((p) => p.id === stop.id)
+        ? pinInputs
+        : [...pinInputs, { id: stop.id, lat: stop.lat, lng: stop.lng, label: stop.shortName, name: stop.name }]
+      for (let zz = 8; zz <= 12; zz += 1) {
+        z = zz
+        if (layoutPins(inputs, zz, metrics).some((n) => n.type === 'single' && n.id === stop.id)) break
+      }
       applyCamera(z, { lat: stop.lat, lng: stop.lng })
     },
-    [guidedTourStops, map, zoom, applyCamera],
+    [guidedTourStops, map, applyCamera, pinInputs, metrics],
   )
 
   const startGuidedTour = useCallback(() => {
@@ -1330,6 +1338,24 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
       setCardSize({ w: Math.round(r.width), h: Math.round(r.height) })
     }
   })
+
+  // Phones: the card docks at the bottom of the map; keep its pin visible above it.
+  useEffect(() => {
+    if (panel !== 'card' || isDesktop || !map || !selectedLocation || view.h === 0) return
+    const t = window.setTimeout(() => {
+      const c = map.getCenter()
+      const z = map.getZoom()
+      if (!c || typeof z !== 'number') return
+      const cw = projectWorld(c.lat(), c.lng(), z)
+      const pw = projectWorld(selectedLocation.lat, selectedLocation.lng, z)
+      const py = view.h / 2 + (pw.y - cw.y)
+      const bottomReserve = guidedTourIndex !== null ? tourBarH + 40 : 12
+      const cardTop = view.h - bottomReserve - cardSize.h
+      const target = Math.max(metrics.pinH + 12, cardTop / 2)
+      if (py > cardTop - metrics.pinH || py < metrics.pinH) map.panBy(0, Math.round(py - target))
+    }, 80)
+    return () => window.clearTimeout(t)
+  }, [panel, isDesktop, map, selectedLocation, view.h, cardSize.h, guidedTourIndex, tourBarH, metrics.pinH])
 
   const cardStyle = useMemo(() => {
     if (panel !== 'card' || !selectedLocation || view.w === 0 || !map) return null
@@ -1880,7 +1906,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     const idx = Math.min(cardPhoto, slides.length - 1)
     const slide = slides[idx]
     const arrow = 'absolute top-1/2 z-[2] inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center focus-visible:outline-none'
-    const dot = 'flex h-8 w-8 items-center justify-center rounded-full bg-white/92 text-[#1c2520] shadow-[0_1px_3px_rgba(0,0,0,0.25)]'
+    const dot = 'flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#1c2520] shadow-[0_1px_3px_rgba(0,0,0,0.25)]'
     return (
       <div className={`relative overflow-hidden bg-[#eef0ee] ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1938,7 +1964,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
         <div className={compact ? 'min-w-0 py-2.5 pl-3 pr-2' : 'px-4 pb-4 pt-3'}>
           <div className="flex items-start gap-1">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] text-[#5b6660]">{loc.where}</p>
+              <p className="text-[12.5px] leading-[17px] text-[#5b6660]">{loc.where}</p>
               <h3 id={`${uid}-card-title`} ref={cardHeadingRef} tabIndex={-1} className="mt-0.5 text-[16px] font-semibold leading-[21px] text-[#1c2520] focus:outline-none">
                 {loc.name}
               </h3>
