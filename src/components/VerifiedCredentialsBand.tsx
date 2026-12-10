@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import ActionSymbol from '@/components/ActionSymbol'
 import Arrow from '@/components/property/lakeside/Arrow'
 import { useBaV2 } from '@/lib/ba-preview'
 
@@ -11,6 +12,13 @@ type PartnershipPillar = {
   headline: string
   detail: string
   footprint: string
+}
+
+type CompactCredentialItem = {
+  id: string
+  label: string
+  headline: string
+  detail?: string
 }
 
 const PARTNERSHIP_PILLARS: PartnershipPillar[] = [
@@ -47,6 +55,38 @@ const CONTRACTING_SPECS = [
   { label: 'Primary NAICS', value: '721211 & 561210' },
 ]
 
+const HOME_CREDENTIALS_LEDGER: CompactCredentialItem[] = [
+  {
+    id: 'sam-gov',
+    label: 'SAM.gov Registration',
+    headline: 'Active Federal Contractor',
+  },
+  {
+    id: 'sba-small-business',
+    label: 'Small Business Status',
+    headline: 'SBA Small Business',
+  },
+  {
+    id: 'public-land-concessions',
+    label: 'Public-Land Concessions',
+    headline: 'USDA Forest Service & State Parks',
+    detail: 'Bankhead, Hoosier, Monongahela & Missouri State Parks',
+  },
+  {
+    id: 'contracting-entity',
+    label: 'Contracting Entity',
+    headline: 'BA Services, Inc.',
+    detail: 'Bangor, ME · U.S. Army Corps & Federal Facilities Track Record',
+  },
+]
+
+const COMPACT_CELL_BORDERS = [
+  '',
+  'border-t border-white/15 sm:border-t-0 sm:border-l',
+  'border-t border-white/15 lg:border-t-0 lg:border-l',
+  'border-t border-white/15 sm:border-l lg:border-t-0',
+]
+
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]'
 
@@ -55,6 +95,10 @@ const focusRingLight =
 
 /**
  * First-person agency partnerships & contracting profile band (v2 only).
+ * On / (compact): renders an architectural 4-column hairline contracting ledger
+ * inside #contract-portfolio on a dark-forest topographic surface so agency RFP
+ * evaluators see BA's active SAM.gov, SBA, and public-land standing directly on
+ * the home page without adding back-to-back white text bands.
  * On /about: emphasizes BA's 10-state public-land operating portfolio with a
  * clean jump link to /services#verified-credentials for RFP reviewers.
  * On /services: adds a compact Procurement & RFP Quick Reference bar for
@@ -65,14 +109,84 @@ export default function VerifiedCredentialsBand({
   id = 'verified-credentials',
   tone = 'white',
   variant,
+  compact = false,
 }: {
   id?: string
   tone?: 'white' | 'tint'
-  variant?: 'about' | 'services'
+  variant?: 'about' | 'services' | 'home'
+  compact?: boolean
 }) {
   const v2 = useBaV2()
   const pathname = usePathname()
   if (!v2) return null
+
+  if (compact || variant === 'home') {
+    const compactId = id === 'verified-credentials' ? 'home-contracting-credentials' : id
+    return (
+      <aside
+        id={compactId}
+        data-ba-v2-credentials="compact"
+        aria-labelledby={`${compactId}-heading`}
+        className="ba-dark-topo mt-8 rounded-none border border-[#163822] border-t-[3px] border-t-[#c9a227] text-white shadow-[0_18px_42px_rgba(10,24,15,0.16)]"
+      >
+        <div className="flex flex-col gap-3 border-b border-white/15 px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-7">
+          <div className="min-w-0">
+            <p
+              id={`${compactId}-heading`}
+              className="text-[11px] font-bold uppercase leading-[16px] tracking-[0.16em] text-[#e2c25a]"
+            >
+              Agency Contracting &amp; Registration
+            </p>
+            <p className="mt-1 text-[14.5px] font-normal not-italic leading-[1.45] text-white/85">
+              Active federal registration, SBA small-business standing, and multi-state public-land operations.
+            </p>
+          </div>
+          <Link
+            href="/services#verified-credentials"
+            className={`ba-link-gravy inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start text-[12.5px] font-bold uppercase tracking-[0.11em] text-[#e2c25a] transition-colors hover:text-white sm:self-center ${focusRingLight}`}
+          >
+            <span className="ba-link-text">Contracting &amp; RFP Profile</span>
+            <ActionSymbol
+              href="/services#verified-credentials"
+              className="h-4 w-4 shrink-0"
+            />
+          </Link>
+        </div>
+
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {HOME_CREDENTIALS_LEDGER.map((item, idx) => (
+            <div
+              key={item.id}
+              className={`flex min-w-0 flex-col px-6 py-5 md:px-7 md:py-6 ${COMPACT_CELL_BORDERS[idx] ?? ''}`}
+            >
+              <dt className="text-[11px] font-semibold uppercase leading-[15px] tracking-[0.14em] text-[#e2c25a]">
+                {item.label}
+              </dt>
+              <dd className="mt-2 text-[17px] font-semibold not-italic leading-[1.3] tracking-[-0.01em] text-white">
+                {item.headline}
+              </dd>
+              <dd className="mt-auto pt-3 text-[13.5px] font-normal not-italic leading-[1.5] text-white/85 tabular-nums">
+                {item.id === 'sam-gov' ? (
+                  <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span className="whitespace-nowrap">UEI&nbsp;NKUFP2QR89N9</span>
+                    <span aria-hidden="true" className="text-white/40">&middot;</span>
+                    <span className="whitespace-nowrap">CAGE&nbsp;83WK3</span>
+                  </span>
+                ) : item.id === 'sba-small-business' ? (
+                  <span>
+                    Primary <span className="whitespace-nowrap">NAICS&nbsp;721211</span> &amp;{' '}
+                    <span className="whitespace-nowrap">561210</span>
+                  </span>
+                ) : (
+                  item.detail
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    )
+  }
 
   const resolvedVariant: 'about' | 'services' =
     variant ?? (pathname?.startsWith('/about') ? 'about' : 'services')

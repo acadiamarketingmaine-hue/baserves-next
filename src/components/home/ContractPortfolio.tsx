@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Eyebrow, SectionActions } from '@/components/property/lakeside'
 import Arrow from '@/components/property/lakeside/Arrow'
+import VerifiedCredentialsBand from '@/components/VerifiedCredentialsBand'
 import { buildPortfolio } from '@/lib/contract-portfolio'
 import type { FinderState } from '@/lib/campsite-finder'
 import { useBaV2 } from '@/lib/ba-preview'
@@ -96,6 +97,8 @@ export default function ContractPortfolio({
               </article>
             ))}
           </div>
+
+          <VerifiedCredentialsBand id="home-contracting-credentials" compact />
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
             <Link
