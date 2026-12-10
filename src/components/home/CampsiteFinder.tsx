@@ -115,7 +115,7 @@ export default function CampsiteFinder({
             </p>
           </div>
 
-          <div className="rounded-[5px] border border-[#d6dfd9] bg-white/95 p-6 shadow-[0_12px_32px_rgba(12,26,18,0.06)] md:p-7">
+          <div data-ba-ph-plain="" className="rounded-[5px] border border-[#d6dfd9] bg-white/95 p-6 shadow-[0_12px_32px_rgba(12,26,18,0.06)] md:p-7">
             <div className="grid gap-6 lg:grid-cols-[260px_1fr] lg:gap-8">
               <div className="lg:border-r lg:border-[#dce2de] lg:pr-8">
                 <label
@@ -164,7 +164,7 @@ export default function CampsiteFinder({
                 <legend className="mb-2.5 block text-[12px] font-semibold uppercase tracking-[0.14em] text-[#163822]">
                   What matters to you
                 </legend>
-                <div className="flex flex-wrap gap-2">
+                <div data-ba-ph-chips="" className="flex flex-wrap gap-2">
                   {FACETS.filter((f) => offered.includes(f.id)).map((f) => {
                     const on = picked.includes(f.id)
                     const empty = !on && counts[f.id] === 0
@@ -244,7 +244,7 @@ export default function CampsiteFinder({
               </div>
             </div>
           ) : (
-            <ul className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <ul data-ba-ph-swipe="" aria-label="Matching places" className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
               {visible.map((p) => (
                 <li key={p.id}>
                   <PlaceCardV2 place={p} picked={picked} />
