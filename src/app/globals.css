@@ -782,6 +782,32 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-lakeside] [data-lk
     padding-top: 156px;
   }
 }
+/* Shared Lakeside hero (guides, FAQ, states, experiences, categories, property and
+   campground pages): the same top rhythm as the inner heroes in 1e94f43, so the first
+   line never sits 12-35px under the fixed header. Header + 44px on phones, + 56px at
+   768-1023, + 80px at 1024 and up (corporate header 76/110px, property header 100/120px). */
+html[data-ba-v2="1"] [data-a11y-scale-root] section[data-lk-shared-hero][data-lk-hero-section] {
+  padding-top: 120px;
+}
+html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] section[data-lk-shared-hero][data-lk-hero-section] {
+  padding-top: 144px;
+}
+@media (min-width: 768px) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] section[data-lk-shared-hero][data-lk-hero-section] {
+    padding-top: 166px;
+  }
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] section[data-lk-shared-hero][data-lk-hero-section] {
+    padding-top: 176px;
+  }
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-a11y-scale-root] section[data-lk-shared-hero][data-lk-hero-section] {
+    padding-top: 190px;
+  }
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] section[data-lk-shared-hero][data-lk-hero-section] {
+    padding-top: 200px;
+  }
+}
 
 /* Architectural v2 design tokens (Niagara Falls / Grand Canyon park-poster
    character in BA forest palette). Scoped strictly to html[data-ba-v2="1"] so ?v=1 stays untouched. */
