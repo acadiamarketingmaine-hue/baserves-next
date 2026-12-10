@@ -21,13 +21,13 @@ import {
   PlusIcon,
   RecentreIcon,
   clearLabelWidthCache,
-  computeFit,
   findCleanCamera,
   layoutPins,
   makePinMetrics,
   mapControlClass,
   measureLabel,
   projectWorld,
+  unprojectWorld,
   zoomToSplit,
   type FitPadding,
   type PinInput,
@@ -368,6 +368,142 @@ function rectsOverlap(a: ScreenRect, b: ScreenRect, pad = 0): boolean {
   return a.left < b.right + pad && b.left - pad < a.right && a.top < b.bottom + pad && b.top - pad < a.bottom
 }
 
+function singleStateOf(cluster: PinNodeCluster, rowByValue: ReadonlyMap<string, Row>): string | null {
+  let state: string | null = null
+  for (const it of cluster.items) {
+    const st = rowByValue.get(it.id)?.states[0]
+    if (!st) return null
+    if (state === null) state = st
+    else if (state !== st) return null
+  }
+  return state
+}
+
+/**
+ * Cluster pins within each state first so an unmerged single-pin label width
+ * in one state (e.g. "Indian-Celina") does not absorb an adjacent state's
+ * already-clustered circle (Missouri) at overview zooms such as 1024px.
+ * Different states still merge if their post-cluster markers overlap.
+ */
+function layoutPickerPins(
+  items: readonly PinInput[],
+  rowByValue: ReadonlyMap<string, Row>,
+  zoom: number,
+  metrics: ReturnType<typeof makePinMetrics>,
+): PinNode[] {
+  const byState = new Map<string, PinInput[]>()
+  for (const it of items) {
+    const st = rowByValue.get(it.id)?.states[0] ?? it.id
+    const bucket = byState.get(st)
+    if (bucket) bucket.push(it)
+    else byState.set(st, [it])
+  }
+
+  const work: PinNode[] = []
+  for (const group of Array.from(byState.values())) {
+    work.push(...layoutPins(group, zoom, metrics))
+  }
+
+  const rectOf = (n: PinNode): ScreenRect => ({
+    left: n.x - n.w / 2,
+    top: n.y - n.h / 2,
+    right: n.x + n.w / 2,
+    bottom: n.y + n.h / 2,
+  })
+
+  let merged = true
+  let guard = 0
+  while (merged && guard < 100) {
+    merged = false
+    guard += 1
+    outer: for (let i = 0; i < work.length; i += 1) {
+      const ri = rectOf(work[i])
+      for (let j = i + 1; j < work.length; j += 1) {
+        if (!rectsOverlap(ri, rectOf(work[j]), metrics.gap / 2)) continue
+        const nodeA = work[i]
+        const nodeB = work[j]
+        const itemsA = nodeA.type === 'cluster' ? nodeA.items : [nodeA.item]
+        const itemsB = nodeB.type === 'cluster' ? nodeB.items : [nodeB.item]
+        const members = [...itemsA, ...itemsB]
+        let sx = 0
+        let sy = 0
+        for (const it of members) {
+          const p = projectWorld(it.lat, it.lng, zoom)
+          sx += p.x
+          sy += p.y
+        }
+        const cx = sx / members.length
+        const cy = sy / members.length
+        const size = metrics.clusterSize(members.length)
+        const ids = members.map((it) => it.id).sort()
+        const center = unprojectWorld(cx, cy, zoom)
+        const combined: PinNodeCluster = {
+          type: 'cluster',
+          key: `c:${ids.join('|')}`,
+          ids,
+          x: cx,
+          y: cy,
+          w: size,
+          h: size,
+          lat: center.lat,
+          lng: center.lng,
+          items: members,
+        }
+        work.splice(j, 1)
+        work.splice(i, 1, combined)
+        merged = true
+        break outer
+      }
+    }
+  }
+  return work
+}
+
+function computePickerFit(
+  items: readonly PinInput[],
+  rowByValue: ReadonlyMap<string, Row>,
+  view: { w: number; h: number },
+  pad: FitPadding,
+  metrics: ReturnType<typeof makePinMetrics>,
+  opts: { minZoom?: number; maxZoom?: number; step?: number } = {},
+): { zoom: number; center: { lat: number; lng: number } } | null {
+  if (items.length === 0) return null
+  const minZoom = opts.minZoom ?? 3.5
+  const maxZoom = opts.maxZoom ?? 11.5
+  const step = opts.step ?? 0.25
+  const availW = Math.max(40, view.w - pad.left - pad.right)
+  const availH = Math.max(40, view.h - pad.top - pad.bottom)
+
+  let chosen = minZoom
+  let box: ScreenRect | null = null
+  for (let z = maxZoom; z >= minZoom - 1e-9; z -= step) {
+    const nodes = layoutPickerPins(items, rowByValue, z, metrics)
+    const b: ScreenRect = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity }
+    for (const n of nodes) {
+      let hw = n.w / 2
+      let hh = n.h / 2
+      if (n.type === 'cluster') {
+        const stateName = singleStateOf(n, rowByValue)
+        if (stateName) {
+          hw = (measureLabel(stateName, 12.5) + measureLabel(String(n.items.length), 11) + 34) / 2
+          hh = 15
+        }
+      }
+      b.left = Math.min(b.left, n.x - hw)
+      b.top = Math.min(b.top, n.y - hh)
+      b.right = Math.max(b.right, n.x + hw)
+      b.bottom = Math.max(b.bottom, n.y + hh)
+    }
+    chosen = z
+    box = b
+    if (b.right - b.left <= availW && b.bottom - b.top <= availH) break
+  }
+  if (!box) return null
+  const cx = (box.left + box.right) / 2 - (pad.left - pad.right) / 2
+  const cy = (box.top + box.bottom) / 2 - (pad.top - pad.bottom) / 2
+  return { zoom: chosen, center: unprojectWorld(cx, cy, chosen) }
+}
+
 function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }: PickerMapProps) {
   const boxRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLDivElement | null>(null)
@@ -409,10 +545,10 @@ function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }
   )
 
   const nodes = useMemo(
-    () => layoutPins(pinInputs, zoom, metrics),
+    () => layoutPickerPins(pinInputs, rowByValue, zoom, metrics),
     // fontsTick re-measures label widths once webfont loads
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [pinInputs, zoom, metrics, fontsTick],
+    [pinInputs, rowByValue, zoom, metrics, fontsTick],
   )
 
   // Re-measure pin labels once Montserrat finishes loading
@@ -517,8 +653,8 @@ function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }
   }, [map, mapsApi, view.w, view.h])
 
   const fitPadding = useMemo<FitPadding>(
-    () => ({ top: 28, right: 64, bottom: 34, left: framed.length > 2 && view.w >= 540 ? 48 : 20 }),
-    [framed.length, view.w],
+    () => ({ top: 28, right: 64, bottom: 34, left: 20 }),
+    [],
   )
 
   const applyCamera = useCallback(
@@ -542,9 +678,9 @@ function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }
       applyCamera(9, { lat: pinInputs[0].lat, lng: pinInputs[0].lng }, true)
       return
     }
-    const fit = computeFit(pinInputs, view, fitPadding, metrics, { minZoom: 3.5, maxZoom: 11.5, step: 0.25 })
+    const fit = computePickerFit(pinInputs, rowByValue, view, fitPadding, metrics, { minZoom: 3.5, maxZoom: 11.5, step: 0.25 })
     if (fit) applyCamera(fit.zoom, fit.center, true)
-  }, [map, view, pinInputs, fitPadding, metrics, applyCamera])
+  }, [map, view, pinInputs, rowByValue, fitPadding, metrics, applyCamera])
 
   // Fit whenever the filtered places or map dimensions change (including reopen)
   useEffect(() => {
@@ -606,10 +742,12 @@ function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }
     }
   }, [map])
 
-  // Upgrade single-state clusters to readable named pills (e.g. "Michigan · 2" or "MO · 2")
-  // whenever they fit with zero overlap and zero edge-clipping; otherwise keep crisp count circle.
+  // Render every single-state cluster pill with the full spelled-out state name
+  // (never 2-letter abbreviations like "IN" or "AL"). If centered placement
+  // would collide with a neighbor or clip the map edge, search the smallest
+  // anchor offset (dx, dy) that clears all pills and controls cleanly.
   const clusterMeta = useMemo(() => {
-    const out = new Map<string, { label: string | null; w: number; h: number }>()
+    const out = new Map<string, { label: string | null; w: number; h: number; dx: number; dy: number }>()
     const c = map?.getCenter()
     if (!c || view.w < 40 || view.h < 40) return out
     const cw = projectWorld(c.lat(), c.lng(), zoom)
@@ -619,55 +757,103 @@ function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }
     ]
     if (moved) obstacles.push({ left: 0, top: 0, right: 148, bottom: 58 })
 
-    const rectFor = (n: PinNode, w: number, h: number): ScreenRect => {
-      const left = view.w / 2 + (n.x - cw.x) - w / 2
-      const top = view.h / 2 + (n.y - cw.y) - h / 2
+    const rectFor = (n: PinNode, w: number, h: number, dx = 0, dy = 0): ScreenRect => {
+      const left = view.w / 2 + (n.x + dx - cw.x) - w / 2
+      const top = view.h / 2 + (n.y + dy - cw.y) - h / 2
       return { left, top, right: left + w, bottom: top + h }
     }
 
+    // Seed fixed single pins first; place state cluster pills west-to-east so
+    // an unplaced neighbor's raw circle never forces a western pill off-state.
     const chosenRects = new Map<string, ScreenRect>()
-    for (const n of nodes) chosenRects.set(n.key, rectFor(n, n.w, n.h))
-
     for (const n of nodes) {
-      if (n.type !== 'cluster') continue
-      const stateSet = new Set<string>()
-      for (const it of n.items) {
-        const row = rowByValue.get(it.id)
-        if (row?.states[0]) stateSet.add(row.states[0])
+      if (n.type === 'single') chosenRects.set(n.key, rectFor(n, n.w, n.h))
+    }
+
+    const clusters = nodes
+      .filter((n): n is PinNodeCluster => n.type === 'cluster')
+      .sort((a, b) => a.x - b.x || a.y - b.y)
+
+    const GAP = 8
+    for (const n of clusters) {
+      const stateName = singleStateOf(n, rowByValue)
+      if (!stateName) {
+        chosenRects.set(n.key, rectFor(n, n.w, n.h))
+        continue
       }
-      if (stateSet.size === 0 || stateSet.size > 2) continue
-      const statesList = Array.from(stateSet)
       const countStr = String(n.items.length)
-      const tries: string[] = []
-      if (statesList.length === 1) {
-        const stateName = statesList[0]
-        const stateCode = STATE_CODES[stateName] ?? ''
-        tries.push(stateName)
-        if (stateCode) tries.push(stateCode)
-      } else {
-        const codes = statesList.map((s) => STATE_CODES[s] ?? s).filter(Boolean)
-        if (codes.length === 2) tries.push(`${codes[0]} & ${codes[1]}`)
+      const pillW = measureLabel(stateName, 12.5) + measureLabel(countStr, 11) + 34
+      const pillH = 30
+      const base = rectFor(n, pillW, pillH)
+
+      // Leave offscreen clusters at their geographic anchor instead of pulling them on-screen.
+      if (base.right < -10 || base.left > view.w + 10 || base.bottom < -10 || base.top > view.h + 10) {
+        out.set(n.key, { label: stateName, w: pillW, h: pillH, dx: 0, dy: 0 })
+        chosenRects.set(n.key, base)
+        continue
       }
-      for (const prefix of tries) {
-        const pillW = measureLabel(prefix, 12.5) + measureLabel(countStr, 11) + 34
-        const pillH = 30
-        const cand = rectFor(n, pillW, pillH)
+
+      const candMap = new Map<string, { dx: number; dy: number; d: number }>()
+      const addCand = (dx: number, dy: number) => {
+        const rdx = Math.round(dx)
+        const rdy = Math.round(dy)
+        if (Math.abs(rdx) > 84 || Math.abs(rdy) > 56) return
+        const k = `${rdx},${rdy}`
+        if (!candMap.has(k)) candMap.set(k, { dx: rdx, dy: rdy, d: Math.hypot(rdx, rdy) })
+      }
+
+      addCand(0, 0)
+      const edgeDx =
+        base.left < 8 ? Math.ceil(8 - base.left) : base.right > view.w - 8 ? Math.floor(view.w - 8 - base.right) : 0
+      const edgeDy =
+        base.top < 8 ? Math.ceil(8 - base.top) : base.bottom > view.h - 26 ? Math.floor(view.h - 26 - base.bottom) : 0
+      addCand(edgeDx, edgeDy)
+
+      for (const [k, other] of Array.from(chosenRects.entries())) {
+        if (k === n.key) continue
+        const clearRight = Math.ceil(other.right + GAP - base.left)
+        const clearLeft = Math.floor(other.left - GAP - base.right)
+        const clearAbove = Math.floor(other.top - GAP - base.bottom)
+        const clearBelow = Math.ceil(other.bottom + GAP - base.top)
+        addCand(clearRight, edgeDy)
+        addCand(clearLeft, edgeDy)
+        addCand(edgeDx, clearAbove)
+        addCand(edgeDx, clearBelow)
+        addCand(clearRight, clearAbove)
+        addCand(clearLeft, clearAbove)
+      }
+
+      for (let dy = -44; dy <= 44; dy += 6) {
+        for (let dx = -48; dx <= 72; dx += 6) addCand(dx, dy)
+      }
+
+      const candidates = Array.from(candMap.values()).sort(
+        (a, b) => a.d - b.d || Math.abs(a.dy) - Math.abs(b.dy) || b.dx - a.dx,
+      )
+
+      let placed = false
+      for (const candOffset of candidates) {
+        const cand = rectFor(n, pillW, pillH, candOffset.dx, candOffset.dy)
         const inFrame = cand.left >= 8 && cand.right <= view.w - 8 && cand.top >= 8 && cand.bottom <= view.h - 26
         if (!inFrame) continue
         if (obstacles.some((o) => rectsOverlap(cand, o, 4))) continue
         let hitsOther = false
         for (const [k, other] of Array.from(chosenRects.entries())) {
           if (k === n.key) continue
-          if (rectsOverlap(cand, other, 6)) {
+          if (rectsOverlap(cand, other, GAP)) {
             hitsOther = true
             break
           }
         }
         if (!hitsOther) {
-          out.set(n.key, { label: prefix, w: pillW, h: pillH })
+          out.set(n.key, { label: stateName, w: pillW, h: pillH, dx: candOffset.dx, dy: candOffset.dy })
           chosenRects.set(n.key, cand)
+          placed = true
           break
         }
+      }
+      if (!placed) {
+        chosenRects.set(n.key, rectFor(n, n.w, n.h))
       }
     }
     return out
@@ -687,9 +873,9 @@ function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }
     const c = map.getCenter()
     if (!c) return null
     const cw = projectWorld(c.lat(), c.lng(), zoom)
-    const px = view.w / 2 + (parentCluster.x - cw.x)
-    const py = view.h / 2 + (parentCluster.y - cw.y)
     const meta = clusterMeta.get(parentCluster.key)
+    const px = view.w / 2 + (parentCluster.x + (meta?.dx ?? 0) - cw.x)
+    const py = view.h / 2 + (parentCluster.y + (meta?.dy ?? 0) - cw.y)
     const ch = meta ? meta.h : parentCluster.h
     const pillW = measureLabel(row.short, 12.5) + 26
     const pillH = 28
@@ -749,8 +935,8 @@ function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }
                 const meta = clusterMeta.get(n.key)
                 const w = meta ? meta.w : n.w
                 const h = meta ? meta.h : n.h
-                const left = n.x - refOrigin.x - w / 2
-                const top = n.y - refOrigin.y - h / 2
+                const left = n.x + (meta?.dx ?? 0) - refOrigin.x - w / 2
+                const top = n.y + (meta?.dy ?? 0) - refOrigin.y - h / 2
                 const names = n.items.map((it) => it.label).join(', ')
                 return (
                   <button
@@ -1334,7 +1520,7 @@ export default function DestinationPicker({
 
       <div
         className={`grid min-h-0 flex-1 border-t border-[#eceeea] ${
-          showMap ? 'grid-cols-[minmax(400px,500px)_minmax(0,1fr)] xl:grid-cols-[540px_minmax(0,1fr)]' : 'grid-cols-1'
+          showMap ? 'grid-cols-[420px_minmax(0,1fr)] xl:grid-cols-[540px_minmax(0,1fr)]' : 'grid-cols-1'
         }`}
       >
         <div
