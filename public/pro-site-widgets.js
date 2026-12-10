@@ -10,7 +10,7 @@
 (function () {
   if (window.__proSiteWidgetsLoaded) return;
   window.__proSiteWidgetsLoaded = true;
-  var VERSION = '3.0.1';
+  var VERSION = '3.0.2';
 
   /* Pause Motion also has to stop content that swaps itself on a timer (review rotators, hero
      slideshows). Those run on the page's own setInterval/setTimeout, so slow timers (2.5s+) are
@@ -92,7 +92,8 @@
     // a form field's built-in width grows with its text size and would push its column off a phone screen
     'html[data-pro-scale="1"] :is(input,textarea,select),html[data-pro-scale="2"] :is(input,textarea,select){max-width:100% !important}',
     'html.psw-measuring *,html.psw-measuring *::before,html.psw-measuring *::after{transition:none !important}',
-    /* readable font */
+    /* readable font (wider letter spacing can nudge a no-wrap row a few px past the edge) */
+    'html.pro-a11y-readable,html.pro-a11y-readable body{overflow-x:clip !important}',
     'html.pro-a11y-readable body,html.pro-a11y-readable :is(h1,h2,h3,h4,h5,h6,p,li,a,span,div,button,label,input,textarea,select,td,th,blockquote,figcaption,dt,dd,summary,cite,small,strong,em,b,i,time,address):not([data-pro-widgets]):not([data-pro-widgets] *):not([data-pro-cookie]):not([data-pro-cookie] *):not(svg):not(svg *):not([class*="fa-"]):not([class*="icon"]){font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;font-style:normal !important;letter-spacing:.025em !important;word-spacing:.08em !important}',
     'html.pro-a11y-readable :is(p,li,blockquote,dd,figcaption,td,th):not([data-pro-widgets] *):not([data-pro-cookie] *){line-height:1.72 !important}',
     'html.pro-a11y-readable :is(h1,h2,h3,h4,h5,h6):not([data-pro-widgets] *):not([data-pro-cookie] *){line-height:1.25 !important}',

@@ -230,7 +230,7 @@ export default function ProSiteWidgets({
     if (w.ProReaderAssist?.mount) { w.ProReaderAssist.mount(host); return; }
     if (document.querySelector('script[data-psw-engine-src]')) return;
     const s = document.createElement('script');
-    s.src = '/pro-site-widgets.js?v=3.0.1';
+    s.src = '/pro-site-widgets.js?v=3.0.2';
     s.setAttribute('data-psw-engine-src', '1');
     s.setAttribute('data-host', 'react');
     document.body.appendChild(s);
