@@ -43,20 +43,20 @@ const V2_LINES: Array<(link: string) => ReactNode> = [
   ),
   (link) => (
     <>
-      Prefer to plan around an activity? The{' '}
+      Across our parks, the{' '}
       <Link href="/experiences/categories" className={link}>
         activity guides
       </Link>{' '}
-      sort our parks by fishing, hiking, paddling, cabins and more.
+      show what guests come for, from fishing and hiking to paddling and cabin stays.
     </>
   ),
   (link) => (
     <>
-      Want somewhere similar for another trip? Start with the{' '}
+      You can see the rest of our portfolio through the{' '}
       <Link href="/states" className={link}>
         parks in each state
       </Link>{' '}
-      or the full{' '}
+      or the complete{' '}
       <Link href="/experiences" className={link}>
         list of destinations
       </Link>
