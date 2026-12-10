@@ -20,6 +20,7 @@ import {
   pillLight,
   pillGhostLight,
 } from '@/components/property/lakeside'
+import ServicePhoneFold, { FoldBody } from '@/components/services/ServicePhoneFold'
 
 const PAGE_DESCRIPTION =
   'Daily inspections, grounds care, building repairs, utilities, and seasonal prep that keep BA Services campgrounds and parks ready for visitors.'
@@ -287,7 +288,7 @@ const seasonRows = [
 
 export default function CampgroundParkMaintenancePage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-ba-svc-phone="">
       <Navigation />
       <PageSchema
         url="/services/campground-park-maintenance"
@@ -357,180 +358,192 @@ export default function CampgroundParkMaintenancePage() {
 
         {/* Band 2 — Visual Awe */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/burlingame-aerial.jpg', alt: 'Aerial view of Burlingame State Park campground' }}>
             <SectionHeader
               eyebrow="Where the Work Happens"
               eyebrowRule
               heading="Maintained from the Air Down to the Last Fire Ring"
               intro="This is the scale of what a maintenance contract actually covers: whole properties — campgrounds, day-use areas, lakes, and the roads that connect them — kept visitor-ready by crews who walk every foot of them."
             />
-            <div className="relative aspect-[21/9] w-full overflow-hidden rounded-md">
-              <Image
-                src="/images/burlingame-aerial.jpg"
-                alt="Aerial view of Burlingame State Park campground"
-                fill
-                sizes="100vw"
-                className="object-cover"
-                priority
-              />
-            </div>
-            <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                Seen from above, a recreation area is a small city without a mayor: dozens of campsites arranged in loops, a bathhouse at the center of each cluster, a beach or boat ramp at the water’s edge, a road network sized for RVs, and the forest pressing in on every boundary. Every square foot of that layout is maintained on a schedule somebody has to own. When that ownership lapses, the failures compound quietly — a leaky spigot becomes a sinkhole at a campsite, a soft shoulder becomes a stuck fire truck, a cracked boardwalk plank becomes a lawsuit.
-              </p>
-              <p className={body}>
-                BA Services runs that ownership on sites across nine states, from U.S. Forest Service campgrounds in the Monongahela and Bankhead to state parks in Illinois and Missouri and recreation areas in Utah and West Virginia. The aerial view is the point: maintenance is not a list of repairs, it is the continuous condition of an entire property. Our crews treat it that way — every site has a named local manager, a written plan, and a record that shows what was done, when, and by whom.
-              </p>
-              <p className={body}>
-                The photos on this page are of real BA Services properties, not stock imagery, because the work is the same wherever the fence line sits. A bathhouse on the Kankakee River and a vault toilet loop in the Alleghenies fail in the same handful of ways — fixtures wear, seals fail, floors get slick, doors sag on their hinges — and they are prevented by the same habits: look at it every day, write it down, fix the small thing before it becomes the big one. That habit, repeated across a portfolio this size, is what an agency is actually buying when it puts a property under contract.
-              </p>
-              <p className={body}>
-                It is also why the work is invisible when it is done well. Visitors do not compliment a campground for a bathhouse that has hot water on the Fourth of July, a road that drained properly through a thunderstorm, or a fire ring that did not tip over in the wind — they simply have the weekend they paid for and leave a review that never mentions maintenance at all. That silence is the product. Our crews measure their week not in compliments but in closed work orders, clean inspection logs, and sites that open on time and stay open all season.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <div data-ba-svc-desktop-only="" className="relative aspect-[21/9] w-full overflow-hidden rounded-md">
+                <Image
+                  src="/images/burlingame-aerial.jpg"
+                  alt="Aerial view of Burlingame State Park campground"
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  Seen from above, a recreation area is a small city without a mayor: dozens of campsites arranged in loops, a bathhouse at the center of each cluster, a beach or boat ramp at the water’s edge, a road network sized for RVs, and the forest pressing in on every boundary. Every square foot of that layout is maintained on a schedule somebody has to own. When that ownership lapses, the failures compound quietly — a leaky spigot becomes a sinkhole at a campsite, a soft shoulder becomes a stuck fire truck, a cracked boardwalk plank becomes a lawsuit.
+                </p>
+                <p className={body}>
+                  BA Services runs that ownership on sites across nine states, from U.S. Forest Service campgrounds in the Monongahela and Bankhead to state parks in Illinois and Missouri and recreation areas in Utah and West Virginia. The aerial view is the point: maintenance is not a list of repairs, it is the continuous condition of an entire property. Our crews treat it that way — every site has a named local manager, a written plan, and a record that shows what was done, when, and by whom.
+                </p>
+                <p className={body}>
+                  The photos on this page are of real BA Services properties, not stock imagery, because the work is the same wherever the fence line sits. A bathhouse on the Kankakee River and a vault toilet loop in the Alleghenies fail in the same handful of ways — fixtures wear, seals fail, floors get slick, doors sag on their hinges — and they are prevented by the same habits: look at it every day, write it down, fix the small thing before it becomes the big one. That habit, repeated across a portfolio this size, is what an agency is actually buying when it puts a property under contract.
+                </p>
+                <p className={body}>
+                  It is also why the work is invisible when it is done well. Visitors do not compliment a campground for a bathhouse that has hot water on the Fourth of July, a road that drained properly through a thunderstorm, or a fire ring that did not tip over in the wind — they simply have the weekend they paid for and leave a review that never mentions maintenance at all. That silence is the product. Our crews measure their week not in compliments but in closed work orders, clean inspection logs, and sites that open on time and stay open all season.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 3 — Risk & Mechanism */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/clear-creek-group-camping.jpg', alt: 'Road closed barricade at the group camping area of Clear Creek Recreation Area' }}>
             <SectionHeader
               eyebrow="How We Work"
               eyebrowRule
               heading="The Risk We Are Hired to Remove"
               intro="A park or recreation-area manager does not budget for maintenance in the abstract. They carry one specific exposure: deferred work compounds. A fixture left dripping through a season rots a subfloor; a failed retaining edge becomes a washout after one storm; a bathhouse out of order during a holiday weekend becomes a one-star week on the agency’s books. Our whole operating model is built to intercept that compounding before it reaches an inspection or an injury."
             />
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-              {steps.map((step) => (
-                <div key={step.key} className="flex flex-col rounded-md border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className={`${h3} mb-3 text-lake-ink`}>{step.title}</h3>
-                  <p className="text-[15px] leading-[1.65] text-lake-mute">{step.body}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-12 max-w-3xl">
-              <p className={body}>
-                The cadence is the mechanism. A campground does not fail all at once — it fails at the seam between one season and the next, when nobody was watching. That is why every site we run gets the same four-part rhythm: an honest assessment up front, a scoped plan you approve, crew execution on a fixed schedule, and reporting that turns work into a record an agency can defend. For a deeper look at how the crews are staffed and dispatched across the portfolio, see our overview of <Link href="/services" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">all BA Services capabilities</Link> or compare scope and pricing on the <Link href="/pricing" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">pricing page</Link>.
-              </p>
-              <p className={body}>
-                The alternative — reactive maintenance — is what most agencies are trying to escape. Under that model, the first sign of a problem is a visitor complaint, the fix waits on whoever is available, and the invoice arrives after the fact with no record of what was inspected or why it was missed. Every hour a failed fixture goes unreported is an hour it keeps failing; every storm a soft shoulder survives is a storm that was not planned for. The four-step sequence exists precisely to move the agency from that loop to one where problems are found on our rounds, priced in the plan, and closed before a guest ever notices they existed.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <div data-ba-svc-rows="" className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+                {steps.map((step) => (
+                  <div key={step.key} className="flex flex-col rounded-md border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className={`${h3} mb-3 text-lake-ink`}>{step.title}</h3>
+                    <p className="text-[15px] leading-[1.65] text-lake-mute">{step.body}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-12 max-w-3xl">
+                <p className={body}>
+                  The cadence is the mechanism. A campground does not fail all at once — it fails at the seam between one season and the next, when nobody was watching. That is why every site we run gets the same four-part rhythm: an honest assessment up front, a scoped plan you approve, crew execution on a fixed schedule, and reporting that turns work into a record an agency can defend. For a deeper look at how the crews are staffed and dispatched across the portfolio, see our overview of <Link href="/services" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">all BA Services capabilities</Link> or compare scope and pricing on the <Link href="/pricing" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">pricing page</Link>.
+                </p>
+                <p className={body}>
+                  The alternative — reactive maintenance — is what most agencies are trying to escape. Under that model, the first sign of a problem is a visitor complaint, the fix waits on whoever is available, and the invoice arrives after the fact with no record of what was inspected or why it was missed. Every hour a failed fixture goes unreported is an hour it keeps failing; every storm a soft shoulder survives is a storm that was not planned for. The four-step sequence exists precisely to move the agency from that loop to one where problems are found on our rounds, priced in the plan, and closed before a guest ever notices they existed.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Staffing model */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/long-lake/road-house.jpg', alt: 'Cabin, fire ring and picnic tables at Long Lake Outdoor Center' }}>
               <SectionHeader
                 eyebrow="Who Does the Work"
                 eyebrowRule
                 heading="A Local Crew, Backed by a Regional Operation"
                 intro="Maintenance contracts fail in one of two places: the crew that never shows up, or the paperwork nobody can produce. Our structure is built to make both failures structurally impossible — and to make the handoff between them seamless when a site needs more than routine rounds."
               />
-              <div className="grid gap-6 md:grid-cols-2 md:gap-x-12">
-                <p className={body}>
-                  Every site has a named local manager who lives within driving distance of the property and knows it the way a homeowner knows a house — which hydrant freezes first, which loop floods after a hard rain, which restroom door slams in the wind. That manager runs the daily cadence, approves routine work orders, and is the person an agency calls when something needs an answer today. Around that manager sits a crew of two to four technicians, hired and trained for public-facility work, who rotate through the site on the schedule the plan sets.
-                </p>
-                <p className={body}>
-                  Above the site level, regional operations staff handle the things a two-person crew should never be doing: ordering parts before they are needed, scheduling the specialty work — paving, electrical, structural repairs — with vetted subcontractors, and keeping the monthly reporting package consistent from one site to the next. When a site needs a repair that is beyond routine, the request travels up that chain and comes back as a scheduled, priced, documented job instead of a hallway conversation.
-                </p>
-              </div>
-              <div className="mt-12 max-w-3xl">
-                <p className={body}>
-                  This layering is deliberate. A manager who is also the only technician cannot maintain a facility and respond to an emergency at the same time. A technician without a manager cannot make a decision at 9 p.m. on a holiday weekend. Splitting the roles means the property always has somebody accountable for it and somebody able to physically fix it — and the agency always knows which one to call. Sites we operate range from single-loop campgrounds staffed by a lean two-person crew to full-hookup RV parks where four technicians plus a manager is the right number for the asset count. The size changes; the accountability does not.
-                </p>
-              </div>
-              <div className="mt-10 max-w-3xl">
-                <p className={body}>
-                  Handover works the same way in both directions. When BA Services takes over a property — from an agency that ran maintenance in-house, from a prior contractor, or at the opening of a new concession — the first weeks are deliberately slower than steady state. The assessment crew photographs and grades every asset, the incoming manager shadows the outgoing one where one exists, and the first monthly report is heavier than usual because it has to establish the baseline. After that, the rhythm is set: a property that is maintained on a cadence stops surprising anyone, and the reports get thinner because there is less bad news to carry.
-                </p>
-              </div>
-              <div className="mt-10 max-w-3xl">
-                <p className={body}>
-                  For agencies weighing the change, the practical questions are usually the same three: who do we call, how fast do they answer, and what can we see. The answer to all three is the structure described here — a named manager with a phone number, a one-business-day acknowledgement on every work order, and a reporting package that arrives whether or not anyone asks for it. Maintenance is a trust purchase before it is a labor purchase, and the only way to make it auditable is to build the audit trail into the daily work rather than bolting it on at month’s end.
-                </p>
-              </div>
-            </div>
+            <FoldBody>
+                <div className="grid gap-6 md:grid-cols-2 md:gap-x-12">
+                  <p className={body}>
+                    Every site has a named local manager who lives within driving distance of the property and knows it the way a homeowner knows a house — which hydrant freezes first, which loop floods after a hard rain, which restroom door slams in the wind. That manager runs the daily cadence, approves routine work orders, and is the person an agency calls when something needs an answer today. Around that manager sits a crew of two to four technicians, hired and trained for public-facility work, who rotate through the site on the schedule the plan sets.
+                  </p>
+                  <p className={body}>
+                    Above the site level, regional operations staff handle the things a two-person crew should never be doing: ordering parts before they are needed, scheduling the specialty work — paving, electrical, structural repairs — with vetted subcontractors, and keeping the monthly reporting package consistent from one site to the next. When a site needs a repair that is beyond routine, the request travels up that chain and comes back as a scheduled, priced, documented job instead of a hallway conversation.
+                  </p>
+                </div>
+                <div className="mt-12 max-w-3xl">
+                  <p className={body}>
+                    This layering is deliberate. A manager who is also the only technician cannot maintain a facility and respond to an emergency at the same time. A technician without a manager cannot make a decision at 9 p.m. on a holiday weekend. Splitting the roles means the property always has somebody accountable for it and somebody able to physically fix it — and the agency always knows which one to call. Sites we operate range from single-loop campgrounds staffed by a lean two-person crew to full-hookup RV parks where four technicians plus a manager is the right number for the asset count. The size changes; the accountability does not.
+                  </p>
+                </div>
+                <div className="mt-10 max-w-3xl">
+                  <p className={body}>
+                    Handover works the same way in both directions. When BA Services takes over a property — from an agency that ran maintenance in-house, from a prior contractor, or at the opening of a new concession — the first weeks are deliberately slower than steady state. The assessment crew photographs and grades every asset, the incoming manager shadows the outgoing one where one exists, and the first monthly report is heavier than usual because it has to establish the baseline. After that, the rhythm is set: a property that is maintained on a cadence stops surprising anyone, and the reports get thinner because there is less bad news to carry.
+                  </p>
+                </div>
+                <div className="mt-10 max-w-3xl">
+                  <p className={body}>
+                    For agencies weighing the change, the practical questions are usually the same three: who do we call, how fast do they answer, and what can we see. The answer to all three is the structure described here — a named manager with a phone number, a one-business-day acknowledgement on every work order, and a reporting package that arrives whether or not anyone asks for it. Maintenance is a trust purchase before it is a labor purchase, and the only way to make it auditable is to build the audit trail into the daily work rather than bolting it on at month’s end.
+                  </p>
+                </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4a — Where this work happens */}
         <section className="py-14 md:py-24 lg:py-[120px]">
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/hardin-ridge/campsite.jpg', alt: 'A set-up campsite at Hardin Ridge Recreation Area in Hoosier National Forest' }}>
             <SectionHeader
               eyebrow="Field Sites"
               eyebrowRule
               heading="Where This Work Happens"
               intro="These are real properties in the BA Services portfolio where this maintenance model runs today. Each one is a different kind of terrain — a state park on a river, a national forest lake, a full-hookup RV loop — and the same four-part cadence applies to all of them."
             />
-            <CardRow columns={3} items={sites} />
-            <div className="mt-12 max-w-3xl">
-              <p className={body}>
-                The portfolio is deliberately diverse because maintenance is. A full-hookup campground with fifty-two sites and a sewer system is a different daily problem than a primitive forest loop with vault toilets and a single gravel road — but the discipline is identical: inventory the assets, fix what is failing on schedule, document everything, and report in a form the agency can use. If your property sits in a state we already serve, mobilization is faster; browse the <Link href="/states" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">states we cover</Link> or the full <Link href="/experiences" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">recreation areas directory</Link> to see how close the nearest crew already is.
-              </p>
-              <p className={body}>
-                What unites these sites is not geography — it is asset density. Every one of them concentrates the same handful of failure points into a small footprint: a bathhouse that hundreds of visitors use daily, a water system that cannot be off for a weekend, a road network that must stay open during the exact hours the campground is full. Maintenance on a recreation area is therefore less about any single repair and more about keeping an entire system of interdependent parts inside its tolerance band at all times. That is the job description our crews are hired against, and it is why the assessment-and-cadence model described above matters more than any individual work order.
-              </p>
-              <p className={body}>
-                It also explains why the portfolio reads the way it does. State parks like Burlingame bring the full amenity stack — campgrounds, beaches, shelters, and day-use infrastructure — that exercises every trade our crews cover. National forest sites like Big Bend and the Monongahela properties add the federal permit layer and remoter logistics. Bankhead and Allegheny recreation areas add heat, humidity, and lake traffic. Utah adds distance and desert-season extremes. Each environment stresses a different part of the same maintenance system, which is exactly why a crew that has run all of them arrives at a new property already knowing which failures to expect first.
-              </p>
-            </div>
-            <h3 className={`${h3} mt-16 mb-4 text-lake-ink md:mt-20`}>The Asset Categories Behind Every Site</h3>
-            <RuledRows rows={siteAssetRows} />
-          </div>
+            <FoldBody>
+              <CardRow columns={3} items={sites} />
+              <div className="mt-12 max-w-3xl">
+                <p className={body}>
+                  The portfolio is deliberately diverse because maintenance is. A full-hookup campground with fifty-two sites and a sewer system is a different daily problem than a primitive forest loop with vault toilets and a single gravel road — but the discipline is identical: inventory the assets, fix what is failing on schedule, document everything, and report in a form the agency can use. If your property sits in a state we already serve, mobilization is faster; browse the <Link href="/states" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">states we cover</Link> or the full <Link href="/experiences" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">recreation areas directory</Link> to see how close the nearest crew already is.
+                </p>
+                <p className={body}>
+                  What unites these sites is not geography — it is asset density. Every one of them concentrates the same handful of failure points into a small footprint: a bathhouse that hundreds of visitors use daily, a water system that cannot be off for a weekend, a road network that must stay open during the exact hours the campground is full. Maintenance on a recreation area is therefore less about any single repair and more about keeping an entire system of interdependent parts inside its tolerance band at all times. That is the job description our crews are hired against, and it is why the assessment-and-cadence model described above matters more than any individual work order.
+                </p>
+                <p className={body}>
+                  It also explains why the portfolio reads the way it does. State parks like Burlingame bring the full amenity stack — campgrounds, beaches, shelters, and day-use infrastructure — that exercises every trade our crews cover. National forest sites like Big Bend and the Monongahela properties add the federal permit layer and remoter logistics. Bankhead and Allegheny recreation areas add heat, humidity, and lake traffic. Utah adds distance and desert-season extremes. Each environment stresses a different part of the same maintenance system, which is exactly why a crew that has run all of them arrives at a new property already knowing which failures to expect first.
+                </p>
+              </div>
+              <h3 className={`${h3} mt-16 mb-4 text-lake-ink md:mt-20`}>The Asset Categories Behind Every Site</h3>
+              <RuledRows rows={siteAssetRows} />
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4b — Compliance & safety specifics */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/clear-creek-hoot-owl-loop.jpg', alt: 'Campsite with picnic table and fire ring on the Hoot Owl loop at Clear Creek Recreation Area' }}>
             <SectionHeader
               eyebrow="Compliance & Safety"
               eyebrowRule
               heading="The Details Inspectors Actually Check"
               intro="Federal concessions, state parks, and DOT facilities are all audited — by their own agencies and by insurers — on the same handful of physical realities. These are the maintenance specifics our crews work to every day, stated plainly because they are the difference between a clean inspection and a corrective-action letter."
             />
-            <RuledRows rows={complianceRows} />
-            <div className="mt-12 max-w-3xl">
-              <p className={body}>
-                None of this is exotic. It is the unglamorous daily work of keeping public facilities safe: knowing where the water main is before you open a wall, keeping an accessible route actually accessible, treating fire as the hazard it is, and putting every incident on paper the same day. When a Forest Service concession stands up to a program review or a state park survives a liability claim, it is the maintenance record — not the emergency response — that does the talking. For the deeper preventive side of this work, our <Link href="/services/preventive-maintenance-and-repairs" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Preventive Maintenance &amp; Repairs</Link> service goes further into scheduled system service.
-              </p>
-              <p className={body}>
-                There is also a coordination layer that only shows up on multi-jurisdiction sites. A Forest Service campground operates under a special-use permit with its own stipulations; a state park answers to a different agency’s standards; a DOT rest area answers to a third. Our site plans carry the applicable requirements for each property — permit conditions, inspection checklists, reporting deadlines — and the crews work to the strictest applicable standard rather than the loosest. When requirements change mid-season, the plan changes with them, because a permit violation discovered at renewal is far more expensive than a checklist updated in June.
-              </p>
-              <p className={body}>
-                What lands on the agency’s desk each month is just as standardized. The reporting package is assembled from the same four record types on every site, so a district office managing several properties reads them the same way: what was inspected, what was fixed, what is still open, and what is scheduled next. Formats are agreed during onboarding — spreadsheet, PDF, or a portal upload — because the point of the report is that the agency never has to chase us for data that should already exist.
-              </p>
-            </div>
-            <h3 className={`${h3} mt-16 mb-4 text-lake-ink md:mt-20`}>What the Reporting Package Contains</h3>
-            <RuledRows rows={reportRows} />
-          </div>
+            <FoldBody>
+              <RuledRows rows={complianceRows} phoneVisible={4} phoneNoun="checks" />
+              <div className="mt-12 max-w-3xl">
+                <p className={body}>
+                  None of this is exotic. It is the unglamorous daily work of keeping public facilities safe: knowing where the water main is before you open a wall, keeping an accessible route actually accessible, treating fire as the hazard it is, and putting every incident on paper the same day. When a Forest Service concession stands up to a program review or a state park survives a liability claim, it is the maintenance record — not the emergency response — that does the talking. For the deeper preventive side of this work, our <Link href="/services/preventive-maintenance-and-repairs" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Preventive Maintenance &amp; Repairs</Link> service goes further into scheduled system service.
+                </p>
+                <p className={body}>
+                  There is also a coordination layer that only shows up on multi-jurisdiction sites. A Forest Service campground operates under a special-use permit with its own stipulations; a state park answers to a different agency’s standards; a DOT rest area answers to a third. Our site plans carry the applicable requirements for each property — permit conditions, inspection checklists, reporting deadlines — and the crews work to the strictest applicable standard rather than the loosest. When requirements change mid-season, the plan changes with them, because a permit violation discovered at renewal is far more expensive than a checklist updated in June.
+                </p>
+                <p className={body}>
+                  What lands on the agency’s desk each month is just as standardized. The reporting package is assembled from the same four record types on every site, so a district office managing several properties reads them the same way: what was inspected, what was fixed, what is still open, and what is scheduled next. Formats are agreed during onboarding — spreadsheet, PDF, or a portal upload — because the point of the report is that the agency never has to chase us for data that should already exist.
+                </p>
+              </div>
+              <h3 className={`${h3} mt-16 mb-4 text-lake-ink md:mt-20`}>What the Reporting Package Contains</h3>
+              <RuledRows rows={reportRows} />
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4c — What a season looks like */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/indian-celina/fall-road.jpg', alt: 'An autumn road through hardwoods at Indian-Celina Lakes Recreation Area' }}>
             <SectionHeader
               eyebrow="Seasonal Scope"
               eyebrowRule
               heading="What a Season Looks Like on the Ground"
               intro="Campground maintenance is not one job — it is a rotating set of jobs that change with the calendar, the weather, and the crowd. Here is the concrete scope a typical operating season covers, from the first morning round to the last winterization checklist — and the discipline that keeps each piece from becoming next year’s emergency."
             />
-            <RuledRows rows={seasonRows} />
-            <div className="mt-12 grid gap-6 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                A season on a BA Services site opens before the first visitor does. Water systems are brought up slowly and pressure-tested, because a line that froze over the winter announces itself at the worst possible moment — on a Friday night with a full campground. Fire rings are counted and re-seated, grills are cleaned and checked for stability, signage is replaced where it faded, and restroom buildings get a deep clean that regular rounds cannot match. Only then do gates open.
-              </p>
-              <p className={body}>
-                Mid-season, the work settles into rhythm: daily inspections, a standing work-order queue, and grounds walks that catch hazards while they are still small. Closing is the mirror image of opening — systems drained and protected, equipment secured, fuel handled to agency rules, and a final condition record that tells the winter crew exactly what they are inheriting. Sites that run year-round — rest areas, some state park facilities — skip the shutdown but keep the same checklist on a rotating basis. Crews also handle the grounds side of the property directly; where a scope calls for heavier landscaping, our <Link href="/services/landscaping-and-groundskeeping" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Landscaping &amp; Groundskeeping</Link> division picks it up under the same site plan.
-              </p>
-              <p className={body}>
-                Between the two bookends, the season has its own weather. A hard rain tests every culvert and low spot on the road network; a dry spell turns grass management and defensible space from routine to urgent; a holiday weekend doubles the wear on restrooms, fire rings, and trash infrastructure all at once. The maintenance plan is written to absorb exactly this — the cadence holds through normal weeks, the work-order queue absorbs the surprises, and the manager has the authority to re-sequence non-critical work when conditions demand it. What does not change is the record: every storm, every surge, every emergency repair is logged the same day it happens.
-              </p>
-              <p className={body}>
-                There is also a quieter season nobody photographs: the shoulder months before opening and after closing, when the site is technically shut but never truly unattended. Crews use that window for the work that cannot happen in front of visitors — resealing a bathhouse floor, rebuilding a retaining edge, swapping a corroded valve — plus security walks, storm-damage assessment after winter weather, and the inventory work that makes the next opening checklist faster. A property that treats the off-season as dead time discovers every deferred repair at once, on the first crowded weekend of May.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <RuledRows rows={seasonRows} phoneVisible={4} phoneNoun="seasons" />
+              <div className="mt-12 grid gap-6 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  A season on a BA Services site opens before the first visitor does. Water systems are brought up slowly and pressure-tested, because a line that froze over the winter announces itself at the worst possible moment — on a Friday night with a full campground. Fire rings are counted and re-seated, grills are cleaned and checked for stability, signage is replaced where it faded, and restroom buildings get a deep clean that regular rounds cannot match. Only then do gates open.
+                </p>
+                <p className={body}>
+                  Mid-season, the work settles into rhythm: daily inspections, a standing work-order queue, and grounds walks that catch hazards while they are still small. Closing is the mirror image of opening — systems drained and protected, equipment secured, fuel handled to agency rules, and a final condition record that tells the winter crew exactly what they are inheriting. Sites that run year-round — rest areas, some state park facilities — skip the shutdown but keep the same checklist on a rotating basis. Crews also handle the grounds side of the property directly; where a scope calls for heavier landscaping, our <Link href="/services/landscaping-and-groundskeeping" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Landscaping &amp; Groundskeeping</Link> division picks it up under the same site plan.
+                </p>
+                <p className={body}>
+                  Between the two bookends, the season has its own weather. A hard rain tests every culvert and low spot on the road network; a dry spell turns grass management and defensible space from routine to urgent; a holiday weekend doubles the wear on restrooms, fire rings, and trash infrastructure all at once. The maintenance plan is written to absorb exactly this — the cadence holds through normal weeks, the work-order queue absorbs the surprises, and the manager has the authority to re-sequence non-critical work when conditions demand it. What does not change is the record: every storm, every surge, every emergency repair is logged the same day it happens.
+                </p>
+                <p className={body}>
+                  There is also a quieter season nobody photographs: the shoulder months before opening and after closing, when the site is technically shut but never truly unattended. Crews use that window for the work that cannot happen in front of visitors — resealing a bathhouse floor, rebuilding a retaining edge, swapping a corroded valve — plus security walks, storm-damage assessment after winter weather, and the inventory work that makes the next opening checklist faster. A property that treats the off-season as dead time discovers every deferred repair at once, on the first crowded weekend of May.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 5 — FAQ */}

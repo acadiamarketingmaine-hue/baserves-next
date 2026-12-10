@@ -22,6 +22,12 @@
     overflow: hidden;
     background: #e6ece8;
   }
+  /* A wide photo already at the top of a section reads as a full-width lead. */
+  html[data-ba-v2="1"] [data-ba-svc-lead-wide] {
+    aspect-ratio: 3 / 2 !important;
+    margin-inline: -20px;
+    border-radius: 0 !important;
+  }
   html[data-ba-v2="1"] [data-ba-svc-phone-only] {
     display: block;
   }
@@ -136,23 +142,39 @@
     line-height: 1.55 !important;
   }
 
-  /* 6. Check-chip lists: one scrolling row, no wrap. */
+  /* 6. Check-chip lists: one plain sentence (every item stays in the list),
+        the same treatment as the services index. */
   html[data-ba-v2="1"] main[data-ba-svc-phone] ul[data-lk-chip-list] {
-    flex-wrap: nowrap !important;
-    gap: 8px !important;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    margin-inline: -20px;
-    padding-inline: 20px;
-  }
-  html[data-ba-v2="1"] main[data-ba-svc-phone] ul[data-lk-chip-list]::-webkit-scrollbar {
-    display: none;
+    display: block !important;
+    padding: 0 !important;
+    font-size: 15px;
+    line-height: 24px;
+    color: #4a544e;
   }
   html[data-ba-v2="1"] main[data-ba-svc-phone] ul[data-lk-chip-list] > li {
-    flex: 0 0 auto;
-    white-space: nowrap;
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 24px !important;
+    color: #4a544e !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] ul[data-lk-chip-list] > li > span:first-child {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] ul[data-lk-chip-list] > li:not(:last-child)::after {
+    content: ' \00B7  ';
+    white-space: pre;
+    color: #163822;
+  }
+
+  /* A custom section head (eyebrow, heading, lead) sits tight on the button. */
+  html[data-ba-v2="1"] [data-ba-svc-fold]:not([data-open]) :has(> [data-ba-fold-lead]) {
+    margin-bottom: 0 !important;
   }
 
   /* 7. Paragraph grids inside a fold: one column, even rhythm. */

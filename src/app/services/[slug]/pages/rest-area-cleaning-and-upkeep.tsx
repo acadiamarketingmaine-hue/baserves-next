@@ -27,6 +27,7 @@ import {
   pillLight,
   pillGhostLight,
 } from '@/components/property/lakeside'
+import ServicePhoneFold, { FoldBody } from '@/components/services/ServicePhoneFold'
 
 const PAGE_URL = '/services/rest-area-cleaning-and-upkeep'
 const PHONE_DISPLAY = '+1 207 307-7903'
@@ -295,7 +296,7 @@ const allServicesCta: Cta = { label: 'See all services', url: '/services', kind:
 
 export default function RestAreaCleaningUpkeepPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-ba-svc-phone="">
       <Navigation />
       <PageSchema
         url={PAGE_URL}
@@ -359,23 +360,23 @@ export default function RestAreaCleaningUpkeepPage() {
 
         {/* Band 2 — Visual Awe */}
         <section className="py-14 md:py-24 lg:py-[120px]">
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={awePhoto}>
             <div className="max-w-3xl mb-10">
               <Eyebrow label="The standard" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>
                 A restroom visitors never think about is the one doing its job
               </h2>
-              <p className={`${body} mb-4`}>
+              <p data-ba-fold-lead="" className={`${body} mb-4`}>
                 This is a restroom facility at Tipsaw Lake Recreation Area — one of the everyday buildings BA Services crews keep clean, stocked, and presentable through a full season of visitors. Nobody photographs it, nobody leaves a review about it, and that is exactly the point: the facility disappears into the visit, which is the highest compliment a rest area can earn.
               </p>
-              <p className={body}>
+              <p data-ba-fold-hide="" className={body}>
                 The photo looks simple because the work behind it is not. Behind that door are scheduled cleaning visits, stocked dispensers, mopped floors, emptied receptacles, and a crew that walks the building on a defined route — work that has to happen correctly every single day, in weather, on holidays, and at the exact moment a family pulls in expecting a clean stop. When it is done right, travelers never know it happened. When it is not, it becomes the whole story of their day.
               </p>
-              <p className={body}>
+              <p data-ba-fold-hide="" className={body}>
                 This is the part of facility management that never makes a ribbon-cutting photo and never trends on social media, but it decides whether a park feels cared for or abandoned. A clean restroom signals that someone is minding the property — that trails will be clear, grills will work, and the agency that owns the land takes its visitors seriously. That signal is worth more than any single amenity, and it is the signal this service exists to protect, one cleaning visit at a time.
               </p>
             </div>
-            <div className="relative overflow-hidden rounded-md aspect-[21/9]">
+            <div data-ba-svc-desktop-only="" className="relative overflow-hidden rounded-md aspect-[21/9]">
               <Image
                 src={awePhoto.src}
                 alt={awePhoto.alt}
@@ -384,190 +385,204 @@ export default function RestAreaCleaningUpkeepPage() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 3 — Peak Interest & Mechanism */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/indian-celina/restroom-shower.jpg', alt: 'Restroom and shower house at Indian-Celina Lakes Recreation Area' }}>
             <SectionHeader
               eyebrow="Why it matters"
               eyebrowRule
               heading="A dirty restroom writes the review for you"
               intro="The facilities at a rest area or recreation site are the only part of the visit every single guest touches. One grimy stall on a holiday weekend becomes a one-star review, a social post, and sometimes a health complaint to the agency that owns the property — and your agency hears about it long before our crew does. This service exists to make sure that sequence never starts."
             />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {mechanismSteps.map((step) => (
-                <div key={step.key} className="flex flex-col rounded-md border border-lake-line bg-white p-6 md:p-8">
-                  <h3 className={`${h3} text-lake-ink mb-3`}>{step.title}</h3>
-                  <p className="text-[15px] leading-[1.6] text-lake-mute">{step.body}</p>
-                </div>
-              ))}
-            </div>
-            <p className={`${body} mt-10 max-w-3xl`}>
-              The mechanism is deliberately boring: a site survey, a written scope, defined routes, stocked supplies, and a paper trail. Nothing here is exotic — it is the same operating discipline we run across forest recreation areas, state parks, and interstate rest stops, applied to the part of the property that touches every visitor. If your site needs more than cleaning — repairs, grounds work, utility upkeep — that work stays coordinated through the same on-site team, and our <Link href="/services/preventive-maintenance-and-repairs" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">preventive maintenance</Link> and <Link href="/services/campground-park-maintenance" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">campground and park maintenance</Link> divisions handle it without you managing a second contractor.
-            </p>
-          </div>
+            <FoldBody>
+              <div data-ba-svc-rows="" className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                {mechanismSteps.map((step) => (
+                  <div key={step.key} className="flex flex-col rounded-md border border-lake-line bg-white p-6 md:p-8">
+                    <h3 className={`${h3} text-lake-ink mb-3`}>{step.title}</h3>
+                    <p className="text-[15px] leading-[1.6] text-lake-mute">{step.body}</p>
+                  </div>
+                ))}
+              </div>
+              <p className={`${body} mt-10 max-w-3xl`}>
+                The mechanism is deliberately boring: a site survey, a written scope, defined routes, stocked supplies, and a paper trail. Nothing here is exotic — it is the same operating discipline we run across forest recreation areas, state parks, and interstate rest stops, applied to the part of the property that touches every visitor. If your site needs more than cleaning — repairs, grounds work, utility upkeep — that work stays coordinated through the same on-site team, and our <Link href="/services/preventive-maintenance-and-repairs" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">preventive maintenance</Link> and <Link href="/services/campground-park-maintenance" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">campground and park maintenance</Link> divisions handle it without you managing a second contractor.
+              </p>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4a — Where this work happens */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/corinth-pavilion.jpg', alt: 'Picnic pavilion at Corinth Recreation Area on Lewis Smith Lake' }}>
             <SectionHeader
               eyebrow="Where this work happens"
               eyebrowRule
               heading="Restrooms and rest stops we already keep clean"
               intro="This is not a hypothetical service. BA Services crews run cleaning and upkeep programs at recreation areas and rest stops across the country right now — forest day-use areas, state park facilities, and contracted highway rest areas. Each setting has different demands, and each one is already inside our operating model."
             />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                On the recreation side, the work centers on visitor buildings — bathhouses, day-use restrooms, picnic shelters, and the trailhead facilities that serve a park&apos;s whole footprint. A lake-area restroom sees its heaviest use on summer weekends and holiday Mondays, then drops to a skeleton schedule in the off-season. The cleaning plan has to flex with that rhythm: surge coverage when the beach is full, deep cleans when the crowds thin, and a proper closing sanitation before the season ends.
+            <FoldBody>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  On the recreation side, the work centers on visitor buildings — bathhouses, day-use restrooms, picnic shelters, and the trailhead facilities that serve a park&apos;s whole footprint. A lake-area restroom sees its heaviest use on summer weekends and holiday Mondays, then drops to a skeleton schedule in the off-season. The cleaning plan has to flex with that rhythm: surge coverage when the beach is full, deep cleans when the crowds thin, and a proper closing sanitation before the season ends.
+                </p>
+                <p className={body}>
+                  On the transportation side, interstate rest areas run on a different clock — travelers arrive around the clock, facilities stay open year-round in most states, and a restroom that fails at 2 a.m. on a Friday cannot wait for Monday. Our DOT contracts cover exactly this kind of continuous-operation cleaning, supply restocking, and facility monitoring. Whether your property sits beside a forest lake or an interstate corridor, the discipline is the same: assess the traffic, write the scope, run the route, log the work.
+                </p>
+              </div>
+              <div className="mt-12">
+                <CardRow columns={3} shape="wide" items={whereCards} />
+              </div>
+              <p className={`${body} mt-10 max-w-3xl`}>
+                These are the places we operate today, and they represent only part of the footprint — BA Services manages recreation properties and rest-area networks across nine states, from Alabama forest recreation areas to a 28-site Utah DOT network. If your facility needs the same standard, browse the full <Link href="/experiences" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">portfolio of properties</Link> or see how <Link href="/pricing" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">service pricing</Link> is structured for contracted facility work.
               </p>
-              <p className={body}>
-                On the transportation side, interstate rest areas run on a different clock — travelers arrive around the clock, facilities stay open year-round in most states, and a restroom that fails at 2 a.m. on a Friday cannot wait for Monday. Our DOT contracts cover exactly this kind of continuous-operation cleaning, supply restocking, and facility monitoring. Whether your property sits beside a forest lake or an interstate corridor, the discipline is the same: assess the traffic, write the scope, run the route, log the work.
-              </p>
-            </div>
-            <div className="mt-12">
-              <CardRow columns={3} shape="wide" items={whereCards} />
-            </div>
-            <p className={`${body} mt-10 max-w-3xl`}>
-              These are the places we operate today, and they represent only part of the footprint — BA Services manages recreation properties and rest-area networks across nine states, from Alabama forest recreation areas to a 28-site Utah DOT network. If your facility needs the same standard, browse the full <Link href="/experiences" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">portfolio of properties</Link> or see how <Link href="/pricing" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">service pricing</Link> is structured for contracted facility work.
-            </p>
-          </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4b — Health, safety & compliance specifics */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/hardin-ridge/bathhouse.jpg', alt: 'Bathhouse at Hardin Ridge Recreation Area in Hoosier National Forest' }}>
             <SectionHeader
               eyebrow="Compliance specifics"
               eyebrowRule
               heading="Health, safety, and compliance details"
               intro="Janitorial work on public land carries expectations a private office never does: chemicals that reach watersheds, visitors who include children and seniors, and agencies that audit the paperwork. These are the specifics we build into every program."
             />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                Sanitation is the visible half of the job, but the compliance half is what keeps a contract running smoothly. Restroom protocols follow the dwell-time requirements on the disinfectants we use — surfaces are treated and left wet for the labeled contact time rather than wiped dry immediately, which is the difference between sanitizing and merely moving germs around. Chemical selection accounts for the setting: facilities near lakes, streams, and watersheds get products that are safe for that environment, and the site chemical log records what was used on every visit.
-              </p>
-              <p className={body}>
-                The rest of the checklist covers the unglamorous systems that fail quietly. Water fountains and showers are sanitized and their supply lines winterized before freeze season. Trash rotation is sized so containers never overflow — and in bear country, bins are bear-proof or vandal-resistant and haul-out is scheduled, not reactive. Graffiti and vandalism get documented with photos and timestamps before removal, because repeat incidents are a safety issue your agency needs to see, not a cleaning problem we absorb silently. Supply par levels for soap, paper, and sanitizer are tracked monthly so a stockout is caught before visitors find it.
-              </p>
-            </div>
-            <div className="mt-12">
-              <RuledRows rows={complianceRows} />
-            </div>
-          </div>
+            <FoldBody>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  Sanitation is the visible half of the job, but the compliance half is what keeps a contract running smoothly. Restroom protocols follow the dwell-time requirements on the disinfectants we use — surfaces are treated and left wet for the labeled contact time rather than wiped dry immediately, which is the difference between sanitizing and merely moving germs around. Chemical selection accounts for the setting: facilities near lakes, streams, and watersheds get products that are safe for that environment, and the site chemical log records what was used on every visit.
+                </p>
+                <p className={body}>
+                  The rest of the checklist covers the unglamorous systems that fail quietly. Water fountains and showers are sanitized and their supply lines winterized before freeze season. Trash rotation is sized so containers never overflow — and in bear country, bins are bear-proof or vandal-resistant and haul-out is scheduled, not reactive. Graffiti and vandalism get documented with photos and timestamps before removal, because repeat incidents are a safety issue your agency needs to see, not a cleaning problem we absorb silently. Supply par levels for soap, paper, and sanitizer are tracked monthly so a stockout is caught before visitors find it.
+                </p>
+              </div>
+              <div className="mt-12">
+                <RuledRows rows={complianceRows} phoneVisible={4} phoneNoun="details" />
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4c — Scope of services */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/tipsaw-lake/lake-view.jpg', alt: 'Picnic shelter with trash and recycling receptacles at Tipsaw Lake Recreation Area' }}>
             <SectionHeader
               eyebrow="Scope of work"
               eyebrowRule
               heading="What a cleaning and upkeep scope includes"
               intro="Every engagement starts from this menu and is scoped to the property. The lines below are the concrete services a program can cover — combined, split, or adjusted to the season and the site."
             />
-            <div className="mt-12">
-              <RuledRows rows={scopeRows} />
-            </div>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                Scope is priced and staffed around the site, not pulled from a rate card. A single restroom at a low-volume rest stop and a bathhouse complex at a busy state park are different jobs even though the task list looks identical — different visit counts, different supply volumes, different response expectations. That is why every engagement begins with the survey: the numbers that come out of it are what make the quote honest, and they are what let us promise a frequency and a response window we can actually keep.
-              </p>
-              <p className={body}>
-                For agencies managing multiple sites, the same model scales up. A statewide DOT network or a district with several recreation areas gets standardized protocols, consistent reporting, and regional oversight so every site is held to the same standard — the way our <Link href="/services/iowa-dot" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Iowa DOT</Link> and <Link href="/services/utah-dot" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Utah DOT</Link> rest-area programs already run. Portfolio pricing and reporting structures are built around your contract requirements rather than forcing every site into one box.
-              </p>
-            </div>
-            <h3 className={`${h3} mt-16 text-lake-ink md:mt-20`}>Cadence built into the plan</h3>
-            <IconChipList className="mt-6" items={scopeChips} />
-            <div className="mt-10">
-              <SectionActions
-                primary={quoteCta}
-                secondary={[
-                  { label: 'See pricing', url: '/pricing', kind: 'internal' },
-                  { label: 'Browse all services', url: '/services', kind: 'internal', style: 'link' },
-                ]}
-              />
-            </div>
-          </div>
+            <FoldBody>
+              <div className="mt-12">
+                <RuledRows rows={scopeRows} phoneVisible={4} phoneNoun="services" />
+              </div>
+              <div className="mt-10 grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  Scope is priced and staffed around the site, not pulled from a rate card. A single restroom at a low-volume rest stop and a bathhouse complex at a busy state park are different jobs even though the task list looks identical — different visit counts, different supply volumes, different response expectations. That is why every engagement begins with the survey: the numbers that come out of it are what make the quote honest, and they are what let us promise a frequency and a response window we can actually keep.
+                </p>
+                <p className={body}>
+                  For agencies managing multiple sites, the same model scales up. A statewide DOT network or a district with several recreation areas gets standardized protocols, consistent reporting, and regional oversight so every site is held to the same standard — the way our <Link href="/services/iowa-dot" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Iowa DOT</Link> and <Link href="/services/utah-dot" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Utah DOT</Link> rest-area programs already run. Portfolio pricing and reporting structures are built around your contract requirements rather than forcing every site into one box.
+                </p>
+              </div>
+              <h3 className={`${h3} mt-16 text-lake-ink md:mt-20`}>Cadence built into the plan</h3>
+              <IconChipList className="mt-6" items={scopeChips} />
+              <div className="mt-10">
+                <SectionActions
+                  primary={quoteCta}
+                  secondary={[
+                    { label: 'See pricing', url: '/pricing', kind: 'internal' },
+                    { label: 'Browse all services', url: '/services', kind: 'internal', style: 'link' },
+                  ]}
+                />
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4d — Forest vs interstate prose */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/utah-welcome-sign-1600.jpg', alt: 'Welcome to Utah sign along a Utah highway' }}>
             <SectionHeader
               eyebrow="Two kinds of rest area"
               eyebrowRule
               heading="Forest restrooms and interstate rest stops fail differently"
               intro="The job sounds the same on paper — clean the building, empty the trash — but the operating reality splits cleanly in two, and a program built for one will under-serve the other."
             />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                Forest and park restrooms live by the calendar. A recreation-area restroom might serve a trickle of visitors for ten months and then absorb a summer of families, boaters, and campers in eight weeks. That means the cleaning schedule is seasonal by design: full daily coverage when the lake is open and the weather is good, a skeleton route in the shoulder seasons, and a deep-clean closing before the building sits empty through winter. Trash follows the same rhythm — bear-proof bins need scheduled haul-outs because a full bin in a forest is not just an eyesore, it is a wildlife problem your district office will hear about.
-              </p>
-              <p className={body}>
-                Interstate rest areas live by the clock instead. Traffic does not take a winter break, facilities run 24/7 or extended hours, and the failure mode is different: a restroom that is dirty at 2 a.m. on a Friday generates a complaint while the building is still open, and there is no shoulder season to catch up during. Supply logistics also differ — a forest site might need monthly deliveries, while a busy DOT rest area burns through paper products weekly and needs a restocking route built around truck-traffic peaks rather than visitor seasons.
-              </p>
-              <p className={body}>
-                What the two settings share is the standard: disinfected fixtures, stocked dispensers, clean floors, emptied receptacles, and a log that proves it happened. BA Services runs both kinds of programs today — forest recreation areas like those at <Link href="/experiences/clear-creek-recreation-area" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Clear Creek</Link>, Corinth, Tipsaw Lake, Burlingame, and Meramec, and DOT networks in Iowa and <Link href="/services/utah-dot" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Utah</Link> — and the survey-then-scope-then-route process is the same in both. The difference is only in the numbers: how many visits a week, how many supplies a month, and how fast the response window has to be.
-              </p>
-              <p className={body}>
-                Winter is the other place the two diverge. Seasonal forest sites get winterized — water lines drained, dispensers emptied, shelters secured — and a reduced check-in route through the off-season so a burst pipe or break-in gets caught early. Year-round DOT facilities keep running through snow and ice, which means the cleaning route itself has to be plannable in bad weather: the same standard, on a schedule that does not depend on the forecast. Either way, the transition work is planned months ahead rather than discovered in November.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  Forest and park restrooms live by the calendar. A recreation-area restroom might serve a trickle of visitors for ten months and then absorb a summer of families, boaters, and campers in eight weeks. That means the cleaning schedule is seasonal by design: full daily coverage when the lake is open and the weather is good, a skeleton route in the shoulder seasons, and a deep-clean closing before the building sits empty through winter. Trash follows the same rhythm — bear-proof bins need scheduled haul-outs because a full bin in a forest is not just an eyesore, it is a wildlife problem your district office will hear about.
+                </p>
+                <p className={body}>
+                  Interstate rest areas live by the clock instead. Traffic does not take a winter break, facilities run 24/7 or extended hours, and the failure mode is different: a restroom that is dirty at 2 a.m. on a Friday generates a complaint while the building is still open, and there is no shoulder season to catch up during. Supply logistics also differ — a forest site might need monthly deliveries, while a busy DOT rest area burns through paper products weekly and needs a restocking route built around truck-traffic peaks rather than visitor seasons.
+                </p>
+                <p className={body}>
+                  What the two settings share is the standard: disinfected fixtures, stocked dispensers, clean floors, emptied receptacles, and a log that proves it happened. BA Services runs both kinds of programs today — forest recreation areas like those at <Link href="/experiences/clear-creek-recreation-area" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Clear Creek</Link>, Corinth, Tipsaw Lake, Burlingame, and Meramec, and DOT networks in Iowa and <Link href="/services/utah-dot" className="text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">Utah</Link> — and the survey-then-scope-then-route process is the same in both. The difference is only in the numbers: how many visits a week, how many supplies a month, and how fast the response window has to be.
+                </p>
+                <p className={body}>
+                  Winter is the other place the two diverge. Seasonal forest sites get winterized — water lines drained, dispensers emptied, shelters secured — and a reduced check-in route through the off-season so a burst pipe or break-in gets caught early. Year-round DOT facilities keep running through snow and ice, which means the cleaning route itself has to be plannable in bad weather: the same standard, on a schedule that does not depend on the forecast. Either way, the transition work is planned months ahead rather than discovered in November.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4e — A day on a cleaning route */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/clear-creek-bent-twig.jpg', alt: 'A paved campground road at Bent Twig camp, Clear Creek Recreation Area' }}>
             <SectionHeader
               eyebrow="How the work runs"
               eyebrowRule
               heading="What a cleaning route actually looks like"
               intro="The schedule is only as good as the visits behind it. Here is what one day of this service looks like on a typical recreation-area site — the details that never make it into a proposal but decide whether the facility stays clean."
             />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                The route starts before the gates open or before the first restroom check of the day. The crew vehicle is stocked the night before — disinfectants mixed or staged, paper products, trash bags, the spill kit, and the day's supplies for restocking — so nobody drives to a site and discovers the soap ran out yesterday. On arrival, the first stop is the restroom: fixtures checked and cleaned, floors mopped with fresh solution, dispensers verified, and every stall inspected rather than assumed clean because the building looks fine from the doorway.
-              </p>
-              <p className={body}>
-                From there the route moves outward through the property in a fixed order: picnic shelters swept and sanitized, grills cleaned, tables wiped, and the trash situation assessed — not just emptied, but checked for overflow, odor, and bear activity around the bins. Water fountains and shower blocks get their quick pass, signage gets a glance for damage or vandalism, and anything broken or hazardous gets photographed and logged before the crew moves on. The order matters: fixed routes mean nothing gets skipped by accident, and the log means nothing gets skipped on purpose.
-              </p>
-              <p className={body}>
-                The midday visit on a peak day is a different animal. When a holiday weekend or a full parking lot tells you the facility is at capacity, the cleaning crew does not wait for the evening route — spot cleans run between the scheduled visits, supplies get restocked ahead of need rather than after the dispenser runs dry, and trash rotation tightens for the duration. This surge response is planned in the scope before the season starts, because discovering it in August means the visitors who needed it have already gone home.
-              </p>
-              <p className={body}>
-                The day ends with the record. Every visit writes into the inspection log: times, areas covered, supplies consumed and restocked, issues found, complaints handled, and anything escalated. That log is what the monthly report is built from, and it is what lets an agency manager answer the question every auditor eventually asks — can you prove the facility was actually clean on the day a visitor complained? With this system, the answer is a timestamped record, not a memory.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  The route starts before the gates open or before the first restroom check of the day. The crew vehicle is stocked the night before — disinfectants mixed or staged, paper products, trash bags, the spill kit, and the day's supplies for restocking — so nobody drives to a site and discovers the soap ran out yesterday. On arrival, the first stop is the restroom: fixtures checked and cleaned, floors mopped with fresh solution, dispensers verified, and every stall inspected rather than assumed clean because the building looks fine from the doorway.
+                </p>
+                <p className={body}>
+                  From there the route moves outward through the property in a fixed order: picnic shelters swept and sanitized, grills cleaned, tables wiped, and the trash situation assessed — not just emptied, but checked for overflow, odor, and bear activity around the bins. Water fountains and shower blocks get their quick pass, signage gets a glance for damage or vandalism, and anything broken or hazardous gets photographed and logged before the crew moves on. The order matters: fixed routes mean nothing gets skipped by accident, and the log means nothing gets skipped on purpose.
+                </p>
+                <p className={body}>
+                  The midday visit on a peak day is a different animal. When a holiday weekend or a full parking lot tells you the facility is at capacity, the cleaning crew does not wait for the evening route — spot cleans run between the scheduled visits, supplies get restocked ahead of need rather than after the dispenser runs dry, and trash rotation tightens for the duration. This surge response is planned in the scope before the season starts, because discovering it in August means the visitors who needed it have already gone home.
+                </p>
+                <p className={body}>
+                  The day ends with the record. Every visit writes into the inspection log: times, areas covered, supplies consumed and restocked, issues found, complaints handled, and anything escalated. That log is what the monthly report is built from, and it is what lets an agency manager answer the question every auditor eventually asks — can you prove the facility was actually clean on the day a visitor complained? With this system, the answer is a timestamped record, not a memory.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/indian-celina/gatehouse.jpg', alt: 'Gatehouse at Indian-Celina Lakes Recreation Area' }}>
             <SectionHeader
               eyebrow="Working with your team"
               eyebrowRule
               heading="How cleaning crews fit alongside park staff and agency rules"
               intro="A cleaning contract only works when it respects the people already on the property. This is how our crews coordinate with interpretive staff, law enforcement, concessionaires, and the agency's own rules — so cleanliness never comes at the cost of the site's operations."
             />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                Most recreation areas already have someone — an interpretive ranger, a maintenance lead, a district crew — who knows the property better than any contractor ever will. Our crews treat that person as the local expert, not a handoff. Before routes are finalized, we sit down with the site staff and learn the unwritten rules: which shelter stays closed for a festival, where school groups pile in on Tuesdays, which restroom the agency wants checked twice a day during an event. Those details never appear in a scope document, and ignoring them is how a good cleaning schedule turns into a bad neighbor.
-              </p>
-              <p className={body}>
-                Coordination also means respecting boundaries. Crews work inside the contracted areas and do not wander into operational spaces — the maintenance shop, the gated equipment yard, the housing area — unless the scope says so. When a cleaning route crosses a zone that another crew or contractor uses, we schedule around them rather than through them, and we flag anything we find that is not ours to fix: a leaking faucet is a work order for the maintenance lead, a leaning sign is a note in the log, not a silent repair.
-              </p>
-              <p className={body}>
-                For DOT rest areas the coordination partner is different but the principle is the same. State DOT districts run inspection programs of their own, and our crews learn the district's checklist — the specific measurements, the photo documentation requirements, the reporting format — so the facility is ready when the district inspector arrives, not scrambling after. The same applies to federal forest sites, where USFS permits and special-use stipulations can dictate everything from where supplies are staged to how wastewater is handled near a watershed.
-              </p>
-              <p className={body}>
-                The end result is a facility that looks effortless to visitors because the work behind it is coordinated. Clean restrooms, fresh trash service, and tidy grounds are the visible part; the invisible part is a crew that shows up on time, follows the site's rules, documents everything, and calls the right person when something needs more than a mop and a bucket.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  Most recreation areas already have someone — an interpretive ranger, a maintenance lead, a district crew — who knows the property better than any contractor ever will. Our crews treat that person as the local expert, not a handoff. Before routes are finalized, we sit down with the site staff and learn the unwritten rules: which shelter stays closed for a festival, where school groups pile in on Tuesdays, which restroom the agency wants checked twice a day during an event. Those details never appear in a scope document, and ignoring them is how a good cleaning schedule turns into a bad neighbor.
+                </p>
+                <p className={body}>
+                  Coordination also means respecting boundaries. Crews work inside the contracted areas and do not wander into operational spaces — the maintenance shop, the gated equipment yard, the housing area — unless the scope says so. When a cleaning route crosses a zone that another crew or contractor uses, we schedule around them rather than through them, and we flag anything we find that is not ours to fix: a leaking faucet is a work order for the maintenance lead, a leaning sign is a note in the log, not a silent repair.
+                </p>
+                <p className={body}>
+                  For DOT rest areas the coordination partner is different but the principle is the same. State DOT districts run inspection programs of their own, and our crews learn the district's checklist — the specific measurements, the photo documentation requirements, the reporting format — so the facility is ready when the district inspector arrives, not scrambling after. The same applies to federal forest sites, where USFS permits and special-use stipulations can dictate everything from where supplies are staged to how wastewater is handled near a watershed.
+                </p>
+                <p className={body}>
+                  The end result is a facility that looks effortless to visitors because the work behind it is coordinated. Clean restrooms, fresh trash service, and tidy grounds are the visible part; the invisible part is a crew that shows up on time, follows the site's rules, documents everything, and calls the right person when something needs more than a mop and a bucket.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 5 — FAQ */}

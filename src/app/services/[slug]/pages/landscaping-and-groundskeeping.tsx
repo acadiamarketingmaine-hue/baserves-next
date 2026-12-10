@@ -480,7 +480,7 @@ export default function LandscapingGroundskeepingPage() {
 
         {/* Band 4e — Seasonal cycle */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <ServicePhoneFold className={frame} photo={{ src: '/images/allegheny/photo/woodland-trail-autumn-1200.jpg', alt: 'An autumn woodland trail in Allegheny National Forest' }}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/long-lake/fall-aerial.jpg', alt: 'Autumn color around a mowed clearing at Long Lake Outdoor Center' }}>
             <SectionHeader
               eyebrow="Seasonal cycle"
               eyebrowRule

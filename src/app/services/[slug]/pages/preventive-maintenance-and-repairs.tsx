@@ -23,6 +23,7 @@ import {
   pillGhostLight,
   pillLight,
 } from '@/components/property/lakeside'
+import ServicePhoneFold, { FoldBody } from '@/components/services/ServicePhoneFold'
 
 const FAQS: { question: string; answer: string }[] = [
   {
@@ -259,7 +260,7 @@ const subServices = [
 
 export default function PreventiveMaintenanceRepairsPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-ba-svc-phone="">
       <Navigation />
       <PageSchema
         url="/services/preventive-maintenance-and-repairs"
@@ -324,8 +325,8 @@ export default function PreventiveMaintenanceRepairsPage() {
 
         {/* Band 2 — Visual awe */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
-            <div className="relative aspect-[21/9] overflow-hidden rounded-md">
+          <ServicePhoneFold className={frame}>
+            <div data-ba-svc-lead-wide="" className="relative aspect-[21/9] overflow-hidden rounded-md">
               <Image
                 src="/images/Playground-Gallery-Pic-2048x1365.jpg"
                 alt="Playground and recreation equipment at a BA Services-managed park"
@@ -340,203 +341,211 @@ export default function PreventiveMaintenanceRepairsPage() {
                 <h2 className={`${h2Class} text-lake-ink`}>A playground that never lets a child down</h2>
               </div>
               <div className="space-y-5">
-                <p className={body}>
+                <p data-ba-fold-lead="" className={body}>
                   A parent sets a child down on a swing without checking the S-hook, counting the mulch depth, or testing the slide for sharp edges — because the site they are standing on has already been checked. That confidence is earned one inspection at a time: surfacing measured and topped up before it compacts, hardware torqued before it loosens, equipment edges dressed before they become a laceration, and a work order filed for every fix so the record shows the playground was cared for, not just used.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   That same discipline runs through every asset BA Services maintains — the bathhouse water heater that gets combustion-tested before the season opens, the dock cleat that gets replaced before it lets go under a loaded boat, the panel that gets evaluated before it trips on a holiday weekend. At <Link href="/experiences/corinth-recreation-area" className={proseLink}>Corinth Recreation Area</Link>, bathhouses and launch infrastructure both sit on that inspection calendar. Preventive maintenance is invisible when it works, which is exactly the point: visitors get a site that simply functions, season after season, and the agency gets a paper trail proving it.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   For the agency or municipality that owns the site, the program is also a budgeting tool. Every inspection produces a work order, every work order produces a cost and a condition note, and over a season those records aggregate into an asset-condition history that shows which buildings are aging gracefully and which are living on borrowed time. Capital requests stop being guesses and start being documented recommendations — the kind that survive budget review because they come with photos, dates, and a clear explanation of what happens if the work is deferred another year.
                 </p>
               </div>
             </div>
-          </div>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 3 — Peak interest & mechanism */}
         <section className="py-14 md:py-24 lg:py-[120px]">
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/hardin-ridge/boat-dock.jpg', alt: 'Boat dock and launch at Hardin Ridge Recreation Area on Monroe Lake' }}>
             <SectionHeader
               eyebrow="How the program works"
               eyebrowRule
               heading="Deferred maintenance is how a $200 repair becomes a $20,000 emergency"
               intro="Every park and recreation director carries the same quiet risk: the small failure nobody budgeted for that happens at the worst possible moment. A burst supply line on opening weekend. A playground component that fails its inspection. A dock board that gives way under a family loading a boat. Preventive maintenance exists to move those failures off your calendar — or at least onto ours, on our schedule instead of yours."
             />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step) => (
-                <div key={step.key} className="rounded-md border border-lake-line bg-white p-6">
-                  <h3 className={`${h3} text-lake-ink mb-3`}>{step.title}</h3>
-                  <p className={`${body} text-[15px]`}>{step.body}</p>
-                  <ul className="mt-5 space-y-2">
-                    {step.points.map((point) => (
-                      <li key={point} className="flex items-start gap-2 text-sm text-lake-ink">
-                        <svg className="mt-0.5 h-4 w-4 shrink-0 text-lake-spruce" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <p className={`${body} mt-10 max-w-3xl`}>
-              The result is not just fewer emergencies — it is a predictable maintenance budget. When every asset has a condition history and every finding has a tier, your capital planning stops being a guess. You can see which buildings need envelope work next year, which playgrounds are approaching resurfacing age, and which mechanical systems are living on borrowed time. That is the difference between managing maintenance and being managed by it. To see how engagements are scoped and priced, review our{' '}
-              <Link href="/pricing" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
-                service pricing
-              </Link>{' '}
-              page, or browse the full{' '}
-              <Link href="/services" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
-                services directory
-              </Link>
-              .
-            </p>
-            <p className={`${body} mt-6 max-w-3xl`}>
-              It helps to be precise about what preventive maintenance is not. It is not a substitute for staffed daily operations — our crews are not the people who empty trash cans or staff the entrance booth, though the two programs share the same sites and often the same supervisors. It is not a guarantee that nothing will ever break; no inspection schedule eliminates lightning strikes, vehicle impacts, or manufacturer defects. What it does is convert the vast majority of predictable failures into scheduled, priced, documented work — and it gives your office the records to prove that the site is being maintained to a standard, not merely kept open.
-            </p>
-            <p className={`${body} mt-6 max-w-3xl`}>
-              Agencies that have run the program for more than one season consistently report the same three outcomes: fewer emergency calls during peak visitation, a maintenance budget that flattens as deferred items get cleared, and a cleaner story for audits and grant reporting because every dollar spent has a work order behind it. None of that requires new technology or new staff on your side — it requires a calendar, a checklist, and a crew that shows up.
-            </p>
-          </div>
+            <FoldBody>
+              <div data-ba-svc-rows="" className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                {steps.map((step) => (
+                  <div key={step.key} className="rounded-md border border-lake-line bg-white p-6">
+                    <h3 className={`${h3} text-lake-ink mb-3`}>{step.title}</h3>
+                    <p className={`${body} text-[15px]`}>{step.body}</p>
+                    <ul className="mt-5 space-y-2">
+                      {step.points.map((point) => (
+                        <li key={point} className="flex items-start gap-2 text-sm text-lake-ink">
+                          <svg className="mt-0.5 h-4 w-4 shrink-0 text-lake-spruce" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                          </svg>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <p className={`${body} mt-10 max-w-3xl`}>
+                The result is not just fewer emergencies — it is a predictable maintenance budget. When every asset has a condition history and every finding has a tier, your capital planning stops being a guess. You can see which buildings need envelope work next year, which playgrounds are approaching resurfacing age, and which mechanical systems are living on borrowed time. That is the difference between managing maintenance and being managed by it. To see how engagements are scoped and priced, review our{' '}
+                <Link href="/pricing" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
+                  service pricing
+                </Link>{' '}
+                page, or browse the full{' '}
+                <Link href="/services" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
+                  services directory
+                </Link>
+                .
+              </p>
+              <p className={`${body} mt-6 max-w-3xl`}>
+                It helps to be precise about what preventive maintenance is not. It is not a substitute for staffed daily operations — our crews are not the people who empty trash cans or staff the entrance booth, though the two programs share the same sites and often the same supervisors. It is not a guarantee that nothing will ever break; no inspection schedule eliminates lightning strikes, vehicle impacts, or manufacturer defects. What it does is convert the vast majority of predictable failures into scheduled, priced, documented work — and it gives your office the records to prove that the site is being maintained to a standard, not merely kept open.
+              </p>
+              <p className={`${body} mt-6 max-w-3xl`}>
+                Agencies that have run the program for more than one season consistently report the same three outcomes: fewer emergency calls during peak visitation, a maintenance budget that flattens as deferred items get cleared, and a cleaner story for audits and grant reporting because every dollar spent has a work order behind it. None of that requires new technology or new staff on your side — it requires a calendar, a checklist, and a crew that shows up.
+              </p>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Why breakdowns cluster — long-form prose */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/long-lake/lodge.jpg', alt: 'Lodge building among maples at Long Lake Outdoor Center' }}>
             <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-lake-moss mb-4">Read this before opening day</p>
                 <h2 className={`${h2Class} text-lake-ink`}>Why breakdowns cluster in the shoulder season</h2>
               </div>
               <div className="space-y-6">
-                <p className={body}>
+                <p data-ba-fold-lead="" className={body}>
                   Ask any recreation maintenance crew when the calls come in and the answer is almost always the same: the two weeks after opening, and the first hard freeze of fall. The reason is not bad luck — it is physics. Water lines that sat empty all winter get pressurized all at once. Septic systems that have been idle since October get a load they have not seen in months. Playground equipment that took a winter of freeze-thaw cycling gets its first real load on opening weekend. HVAC systems that have been off since spring get commanded on during the first heat wave, and every weak component reveals itself at once.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   The facilities that survive opening weekend without incident are the ones that treated the two weeks before it as a work package, not a hope. Lines are pressurized slowly and walked for leaks. Pumps are run under load before a crowd depends on them. Panels are checked for the heat and corrosion that a winter of damp air leaves behind. Playground surfacing is measured because a season of freeze-thaw has almost certainly moved it. Docks and boat ramps are inspected for the ice damage and debris that accumulated while nobody was launching. None of this is exotic work — it is walking the site with a checklist while there is still time to fix what you find.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   The same pattern repeats in reverse at closing. A comfort station that is simply locked and left is a comfort station that greets the spring crew with a burst line, a failed water heater, and a panel that has been sitting in damp darkness for six months. Winterization is not a courtesy to the building — it is the cheapest insurance the site will ever buy. Lines blown out or drained to local frost depth, equipment winterized and covered or stored, fire and life-safety devices verified before the building goes dark. That seasonal work is also part of <Link href="/services/campground-park-maintenance" className={proseLink}>campground and park maintenance</Link>. Every hour spent on shutdown is an hour not spent on emergency repairs in April.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   This is the core argument for preventive maintenance in one paragraph: the failures are predictable, the calendar is known, and the only variable is whether anyone checked. A scheduled inspection converts an unknown future emergency into a known, priced, scheduled repair. That is what our crews do at the sites we manage — and what we can do for yours.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   There is a second, quieter benefit that directors notice after the first season: staffing. A site that runs on emergency repairs staffs for emergencies — on-call rotations, overtime, and a maintenance budget that swings wildly depending on what broke. A site on a preventive program staffs for the work that is actually scheduled, which means predictable hours, predictable costs, and crews who can plan their week instead of chasing the next leak. The same building, the same visitors, the same weather — a fundamentally different operating posture, bought with a calendar and a checklist.
                 </p>
               </div>
             </div>
-          </div>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4a — Where this work happens */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/meramec-state-park/recreation-hall.jpg', alt: 'Stone and timber recreation hall at Meramec State Park' }}>
             <SectionHeader
               eyebrow="Where this work happens"
               eyebrowRule
               heading="Real sites. Real systems. Real visitors depending on them."
               intro="Preventive maintenance is not a brochure program — it is the daily discipline at the places BA Services already operates. These are venues where our crews walk the buildings, test the systems, and file the reports that keep a season running."
             />
-            <CardRow columns={3} shape="wide" items={venues} />
-            <p className={`${body} mt-10 max-w-3xl`}>
-              The same program applies whether the site is a state park with a full-time staff or a remote forest campground open only in season. We manage recreation infrastructure across{' '}
-              <Link href="/states" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
-                nine states
-              </Link>
-              , and the inspection standards do not change with the zip code — only the travel time between sites does.
-            </p>
-          </div>
+            <FoldBody>
+              <CardRow columns={3} shape="wide" items={venues} />
+              <p className={`${body} mt-10 max-w-3xl`}>
+                The same program applies whether the site is a state park with a full-time staff or a remote forest campground open only in season. We manage recreation infrastructure across{' '}
+                <Link href="/states" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
+                  nine states
+                </Link>
+                , and the inspection standards do not change with the zip code — only the travel time between sites does.
+              </p>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4b — Systems & safety specifics */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/tipsaw-lake/beach.jpg', alt: 'Playground and swim beach at Tipsaw Lake Recreation Area' }}>
             <SectionHeader
               eyebrow="Systems & safety specifics"
               eyebrowRule
               heading="What the inspections actually cover"
               intro="Every asset class fails in predictable ways, and every failure mode has a check that catches it early. Below are the systems our crews inspect, the failure each one prevents, and the documentation that comes back to your office."
             />
-            <RuledRows rows={systems} twoUp={false} />
-            <p className={`${body} mt-10 max-w-3xl`}>
-              These are not annual inspections done by a different crew each time. The same technicians who will do the repairs do the inspections, which means a finding becomes a work order in the same visit rather than a note that gets lost between contractors. When an item needs a licensed trade — a panel upgrade, a backflow test, a boiler inspection — we coordinate the subcontractor and track the work to completion, so your office sees one report covering the whole site, not five invoices from five vendors.
-            </p>
-            <p className={`${body} mt-6 max-w-3xl`}>
-              A typical monthly visit to a full-service site covers ground fast because the checklist is built per asset, not per building. The crew walks every comfort station and bathhouse — fixtures running, drains flowing, GFCI devices tested, vents clear, seals intact. Mechanical rooms get panel checks, water-heater combustion tests where applicable, and condensate line verification. Playgrounds get the full care pass: surfacing depth probed at multiple points, all hardware torqued or flagged, moving parts exercised, and entrapment and protrusion hazards looked at deliberately. Docks and ramps get a structural walk, shore power gets corrosion and GFCI checks, and exterior lighting and exit signage get circuit-tested. Anything found gets photographed, tiered, and entered as a work order before the crew leaves the site — nothing relies on memory or a follow-up call.
-            </p>
-            <p className={`${body} mt-6 max-w-3xl`}>
-              The inspection report that comes back is written for the person who has to defend the budget: each asset listed, each condition noted, each action taken or recommended, with photos for anything that needs a second look. Directors tell us the report is the part they forward upward — to a superintendent, a mayor, a grant reviewer — because it answers the question everyone eventually asks: show me that the site is being maintained.
-            </p>
-          </div>
+            <FoldBody>
+              <RuledRows rows={systems} twoUp={false} phoneVisible={4} phoneNoun="systems" />
+              <p className={`${body} mt-10 max-w-3xl`}>
+                These are not annual inspections done by a different crew each time. The same technicians who will do the repairs do the inspections, which means a finding becomes a work order in the same visit rather than a note that gets lost between contractors. When an item needs a licensed trade — a panel upgrade, a backflow test, a boiler inspection — we coordinate the subcontractor and track the work to completion, so your office sees one report covering the whole site, not five invoices from five vendors.
+              </p>
+              <p className={`${body} mt-6 max-w-3xl`}>
+                A typical monthly visit to a full-service site covers ground fast because the checklist is built per asset, not per building. The crew walks every comfort station and bathhouse — fixtures running, drains flowing, GFCI devices tested, vents clear, seals intact. Mechanical rooms get panel checks, water-heater combustion tests where applicable, and condensate line verification. Playgrounds get the full care pass: surfacing depth probed at multiple points, all hardware torqued or flagged, moving parts exercised, and entrapment and protrusion hazards looked at deliberately. Docks and ramps get a structural walk, shore power gets corrosion and GFCI checks, and exterior lighting and exit signage get circuit-tested. Anything found gets photographed, tiered, and entered as a work order before the crew leaves the site — nothing relies on memory or a follow-up call.
+              </p>
+              <p className={`${body} mt-6 max-w-3xl`}>
+                The inspection report that comes back is written for the person who has to defend the budget: each asset listed, each condition noted, each action taken or recommended, with photos for anything that needs a second look. Directors tell us the report is the part they forward upward — to a superintendent, a mayor, a grant reviewer — because it answers the question everyone eventually asks: show me that the site is being maintained.
+              </p>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4c — Scope */}
         <section className="py-14 md:py-24 lg:py-[120px]">
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/meramec-state-park/overlook-pavilion.jpg', alt: 'Overlook pavilion at Meramec State Park' }}>
             <SectionHeader
               eyebrow="Scope of work"
               eyebrowRule
               heading="What preventive maintenance & repairs includes"
               intro="The program is built around a simple idea: fix the small things on a schedule so the big things never happen. Depending on the contract, BA Services handles the inspections, the routine repairs, the seasonal transitions, and the paperwork — with licensed trades brought in where the work requires them."
             />
-            <IconChipList items={scopeChips} />
-            <div className="mt-12">
-              <RuledRows rows={scopeRows} />
-            </div>
-            <p className={`${body} mt-10 max-w-3xl`}>
-              Programs are scoped per site and per season. A full-service contract might cover every system at a single park; a targeted engagement might start with one high-risk asset — the bathhouse, the playground, the dock complex — and expand as the reporting proves its value. If your agency already handles some trades in-house, we can build the program around what you want covered and what you want to keep. For a sense of how maintenance fits alongside daily operations, see{' '}
-              <Link href="/services/campground-park-maintenance" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
-                campground &amp; park maintenance
-              </Link>{' '}
-              and{' '}
-              <Link href="/services/rest-area-cleaning-and-upkeep" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
-                rest area cleaning &amp; upkeep
-              </Link>
-              .
-            </p>
-            <p className={`${body} mt-6 max-w-3xl`}>
-              Contracts are written around the site, not the other way around. A year-round state park with full-time buildings needs a different cadence than a seasonal forest campground that sleeps under snow for five months — and both are different from a rest area that never closes. We set the inspection frequency per asset based on use, exposure, and consequence of failure, then adjust it after the first full cycle once the condition history shows where the real wear is. Sites that prove to be lower-risk can move to a lighter schedule; sites that prove to be harder-working get more attention. The program adapts to the property instead of forcing the property to adapt to a template.
-            </p>
-            <SectionActions
-              className="mt-8"
-              primary={{ label: 'Request a Quote', url: '/contact', kind: 'internal' }}
-              secondary={[
-                { label: 'See all services', url: '/services', kind: 'internal' },
-                { label: 'See pricing', url: '/pricing', kind: 'internal' },
-              ]}
-            />
-          </div>
+            <FoldBody>
+              <IconChipList items={scopeChips} />
+              <div className="mt-12">
+                <RuledRows rows={scopeRows} />
+              </div>
+              <p className={`${body} mt-10 max-w-3xl`}>
+                Programs are scoped per site and per season. A full-service contract might cover every system at a single park; a targeted engagement might start with one high-risk asset — the bathhouse, the playground, the dock complex — and expand as the reporting proves its value. If your agency already handles some trades in-house, we can build the program around what you want covered and what you want to keep. For a sense of how maintenance fits alongside daily operations, see{' '}
+                <Link href="/services/campground-park-maintenance" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
+                  campground &amp; park maintenance
+                </Link>{' '}
+                and{' '}
+                <Link href="/services/rest-area-cleaning-and-upkeep" className="font-medium text-lake-ink underline decoration-lake-line underline-offset-[6px] hover:decoration-lake-ink">
+                  rest area cleaning &amp; upkeep
+                </Link>
+                .
+              </p>
+              <p className={`${body} mt-6 max-w-3xl`}>
+                Contracts are written around the site, not the other way around. A year-round state park with full-time buildings needs a different cadence than a seasonal forest campground that sleeps under snow for five months — and both are different from a rest area that never closes. We set the inspection frequency per asset based on use, exposure, and consequence of failure, then adjust it after the first full cycle once the condition history shows where the real wear is. Sites that prove to be lower-risk can move to a lighter schedule; sites that prove to be harder-working get more attention. The program adapts to the property instead of forcing the property to adapt to a template.
+              </p>
+              <SectionActions
+                className="mt-8"
+                primary={{ label: 'Request a Quote', url: '/contact', kind: 'internal' }}
+                secondary={[
+                  { label: 'See all services', url: '/services', kind: 'internal' },
+                  { label: 'See pricing', url: '/pricing', kind: 'internal' },
+                ]}
+              />
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* First 90 days — long-form prose */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/chief-noonday/mess-hall.jpg', alt: 'Mess hall at Chief Noonday Outdoor Center' }}>
             <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-lake-moss mb-4">Getting started</p>
                 <h2 className={`${h2Class} text-lake-ink`}>What the first 90 days look like</h2>
               </div>
               <div className="space-y-6">
-                <p className={body}>
+                <p data-ba-fold-lead="" className={body}>
                   The first month is inventory and baseline. Our crew walks every building, playground, dock, and utility on the property with a camera and a checklist, building the asset register that everything else hangs on. Each asset gets photographed, condition-noted, and entered into the work-order system. By the end of the month you have a complete picture of what you own, what condition it is in, and which items need attention before the season peaks. For agencies defining those responsibilities in a new agreement, the <Link href="/guides/park-and-rest-area-operations-maintenance-sla-guide" className={proseLink}>operations and maintenance SLA guide</Link> covers the inspection and reporting cadence. That baseline report is the document most agencies did not know they needed until they saw it.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   The second month is the first inspection cycle and the prioritized plan. Every system on the calendar gets its first documented pass — panels opened and checked, lines pressure-tested, playground surfacing measured, docks walked, life-safety devices verified. Findings are sorted into the tiers described above and returned to your office as a priced plan: what gets fixed now, what waits for the next visit, and what belongs in next year’s capital budget. Nothing proceeds without your sign-off on priority and spend.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   The third month is execution and the first report. Scheduled repairs begin on the recurring route, urgent findings move to the front of the queue, and the first monthly summary lands in your inbox — work orders closed, photos attached, open items listed with their tier and estimated cost. By day ninety the program is no longer a proposal; it is a routine with a paper trail, and the asset-condition history has started accumulating the trend data that makes capital planning possible.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   From there the program runs on its calendar. Inspections happen whether or not anyone thinks to ask, work orders close with photos, and the seasonal transitions — startup and shutdown — happen as defined packages with written reports. The relationship deepens as the history deepens: year two is easier than year one because the crew already knows which valves stick, which panel runs warm, and which playground sees the heaviest wear. That institutional memory is part of what you are buying.
                 </p>
-                <p className={body}>
+                <p data-ba-fold-hide="" className={body}>
                   If your site is coming out of a season of reactive repairs — years of patching what broke rather than checking what was aging — the first reports will look different. Expect a longer findings list in the first cycle as deferred issues surface at once. That is not the program creating problems; it is the program finally seeing them. Each item still gets tiered, priced, and scheduled, and the list shrinks every month after. Within a season, most sites move from triage to routine, and the maintenance budget starts behaving like a budget instead of a surprise.
                 </p>
               </div>
             </div>
-          </div>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 5 — FAQ + Closing CTA */}
