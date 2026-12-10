@@ -2069,7 +2069,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                         {location.features.slice(0, 4).map((feature, idx, arr) => (
                           <span key={feature} className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4b564f]">
                             {feature}
-                            {idx < arr.length - 1 ? ' •' : <span aria-hidden="true" className="inline-block w-0 overflow-hidden opacity-0">{' •'}</span>}
+                            {idx < arr.length - 1 ? ' •' : <span aria-hidden="true" className="inline-block w-0 overflow-hidden align-top opacity-0">{' •'}</span>}
                           </span>
                         ))}
                       </div>

@@ -6883,3 +6883,62 @@ html[data-ba-v2="1"].a11y-reduce-motion [data-a11y-scale-root] [data-lakeside] :
   grid-template-rows: 1fr !important;
   opacity: 1 !important;
 }
+
+/* ==========================================================================
+   Equal photos in every home card row (lead review Dec 10 2026, round 5)
+   Finder, recreation-slider and guide cards have a fixed desktop height and a
+   flexing photo, so a card whose text wrapped one line further (a two-line
+   location, a three-line name) got a shorter photo than its neighbours. The
+   text block now reserves a resting height sized to the longest text at that
+   card width, so every photo in a row is the same height and the text block
+   takes up the difference. Opening the hover drawer still grows the text
+   block past the reserve and slides it up over the photo (no row jump).
+   Reserves = tallest resting text block measured live per card content width
+   (Dec 10, 768-1440 sweep in 4px steps) + 4px. A new park whose name wraps
+   further than today's longest needs these raised.
+   Card widths are fixed by their grid/slider, so inline-size containment is
+   safe. Touch and reduced motion keep the plain 16:10 photo (already equal).
+   ========================================================================== */
+html[data-ba-v2="1"] :is(.ba-kinetic-card--finder, .ba-kinetic-card--rec, .ba-kinetic-card--guide) {
+  container-type: inline-size;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--finder .ba-kinetic-body { min-height: 172px; }
+  @container (max-width: 404px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--finder .ba-kinetic-body { min-height: 190px; }
+  }
+  @container (max-width: 383.5px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--finder .ba-kinetic-body { min-height: 205px; }
+  }
+  @container (max-width: 371px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--finder .ba-kinetic-body { min-height: 222px; }
+  }
+  @container (max-width: 340.9px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--finder .ba-kinetic-body { min-height: 249px; }
+  }
+
+  html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--rec .ba-kinetic-body { min-height: 226px; }
+  @container (max-width: 411px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--rec .ba-kinetic-body { min-height: 247px; }
+  }
+  @container (max-width: 360.9px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--rec .ba-kinetic-body { min-height: 267px; }
+  }
+  @container (max-width: 303.9px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--rec .ba-kinetic-body { min-height: 286px; }
+  }
+
+  html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--guide .ba-kinetic-body { min-height: 162px; }
+  @container (max-width: 571px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--guide .ba-kinetic-body { min-height: 191px; }
+  }
+  @container (max-width: 397px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--guide .ba-kinetic-body { min-height: 221px; }
+  }
+  @container (max-width: 353px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--guide .ba-kinetic-body { min-height: 251px; }
+  }
+  @container (max-width: 333px) {
+    html[data-ba-v2="1"]:not(.a11y-reduce-motion) .ba-kinetic-card--guide .ba-kinetic-body { min-height: 281px; }
+  }
+}

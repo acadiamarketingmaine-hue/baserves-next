@@ -557,7 +557,8 @@ function MichiganPropertyCard({
               aria-label={`Book any of ${total} stays at ${config.heading}`}
               className="inline-flex min-h-[44px] items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.09em] text-white/85 transition-colors hover:text-[#e8cb68] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>Book</span>
+              {/* Opens the park's booking modal on its full stay list (BOOK NOW above opens the stay shown). */}
+              <span>{total > 1 ? `All ${total} stays` : 'All stays'}</span>
               <ActionSymbol href={browseAllUrl} className="h-3.5 w-3.5 shrink-0" />
             </a>
           </div>

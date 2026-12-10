@@ -4,7 +4,25 @@
 // so Cloudflare resizes and caches it at its edge and the Fly machine never does.
 const DELIVERY = 'https://imagedelivery.net/guGnKFPGmNyl83A0zoJbdQ/baserves'
 
-export default function cloudflareImageLoader({ src, width, quality }) {
+// Masters with something baked into an edge of the frame. Cloudflare trims
+// these source pixels (top;right;bottom;left) before resizing, so every card,
+// grid, hero and modal that uses the photo shows the clean frame.
+// corinth-boat-ramp: a white car hood fills the bottom-right corner (bottom 46
+// of 1365 rows in the 2048 master; the 2880 hero rendition scales it by 1.406).
+const TRIM = {
+    'images/corinth-boat-ramp.jpg': '0%3B0%3B72%3B0',
+    'images/corinth-boat-ramp-hero.jpg': '0%3B0%3B101%3B0',
+}
+
+export default function cloudflareImageLoader(args) {
+    const url = buildUrl(args)
+    if (!url.startsWith(DELIVERY + '/')) return url
+    const path = url.slice(DELIVERY.length + 1).split('/w=')[0]
+    const trim = TRIM[path]
+    return trim ? `${url}%2Ctrim=${trim}` : url
+}
+
+function buildUrl({ src, width, quality }) {
     // Inline data, blobs, SVGs and AVIFs are not on Cloudflare Images: send them untouched.
     if (src.startsWith('data:') || src.startsWith('blob:') || /\.(svg|avif)($|\?)/i.test(src)) return src
 
