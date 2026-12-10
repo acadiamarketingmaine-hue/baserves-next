@@ -216,7 +216,8 @@ export default function ParentFooter({
               {/* Top Tier: COMPANY & SERVICES | EXPERIENCES & LEGAL */}
               <div className="grid md:gap-10 lg:grid-cols-2 lg:gap-12">
                 <FooterGroup id="company" title="Company" open={openGroups.company} onToggle={toggleGroup}>
-                  <ul className="grid grid-cols-1 gap-x-6 md:mt-4 lg:gap-y-1.5 sm:grid-cols-2">
+                  {/* One column from 1024 to 1279px: two columns there are too narrow for "Landscaping & Groundskeeping". */}
+                  <ul className="grid grid-cols-1 gap-x-6 md:mt-4 lg:gap-y-1.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                     {COMPANY_AND_SERVICE_LINKS.map((l) => (
                       <li key={l.href}>
                         <Link href={l.href} className={upperLinkClass}>
