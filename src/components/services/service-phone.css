@@ -1,0 +1,162 @@
+/*
+ * Service detail and state DOT pages, phone space pass (v2 only, 767px and
+ * under). Desktop, tablet and ?v=1 are untouched: every visible rule sits
+ * inside the phone media query AND under html[data-ba-v2="1"]. Nothing leaves
+ * the DOM: copy folds behind "Read more", lists fold behind "Show all", boxes
+ * become plain text between hairlines, and real photos lead their sections.
+ */
+
+[data-ba-svc-lead],
+[data-ba-svc-fold-toggle],
+[data-ba-svc-phone-only] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* 1. A real photo opens the section, full width. */
+  html[data-ba-v2="1"] [data-ba-svc-lead] {
+    display: block;
+    position: relative;
+    aspect-ratio: 3 / 2;
+    margin: 0 -20px 22px;
+    overflow: hidden;
+    background: #e6ece8;
+  }
+  html[data-ba-v2="1"] [data-ba-svc-phone-only] {
+    display: block;
+  }
+  html[data-ba-v2="1"] [data-ba-svc-desktop-only] {
+    display: none !important;
+  }
+
+  /* 2. Closed: heading and three lines; the rest waits behind "Read more". */
+  html[data-ba-v2="1"] [data-ba-svc-fold]:not([data-open]) :is([data-ba-svc-fold-body], [data-ba-fold-hide], [data-lk-split-body]),
+  html[data-ba-v2="1"] [data-ba-svc-fold]:not([data-open]) [data-lk-section-header] + p,
+  html[data-ba-v2="1"] [data-ba-svc-fold]:not([data-open]) [data-lk-split-copy] > p:not([data-lk-split-lead]) {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] [data-ba-svc-fold]:not([data-open]) :is([data-lk-section-intro], [data-lk-split-lead], [data-ba-fold-lead]) {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin-bottom: 0 !important;
+  }
+  html[data-ba-v2="1"] [data-ba-svc-fold]:not([data-open]) [data-lk-section-header] {
+    margin-bottom: 0 !important;
+  }
+  html[data-ba-v2="1"] [data-ba-svc-fold-toggle] {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #163822;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    cursor: pointer;
+  }
+  html[data-ba-v2="1"] [data-ba-svc-fold][data-open] > [data-ba-svc-fold-toggle] {
+    margin-top: 20px;
+  }
+  html[data-ba-v2="1"] [data-ba-svc-fold-toggle]:focus-visible {
+    outline: 2px solid #163822;
+    outline-offset: 2px;
+  }
+  /* A split feature on a phone: its photo already leads, the copy follows. */
+  html[data-ba-v2="1"] [data-ba-svc-fold] [data-lk-split] {
+    gap: 22px !important;
+  }
+  html[data-ba-v2="1"] [data-ba-svc-fold] [data-lk-split-photo] {
+    aspect-ratio: 3 / 2 !important;
+    margin-inline: -20px;
+    border-radius: 0 !important;
+  }
+
+  /* 3. Tighten: 48px section padding, headings no larger than 30px. */
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-lakeside] section:not([data-ba-hero]):not([data-ba-dot-stats]) {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-lakeside] section:not([data-ba-hero]) h2 {
+    font-size: 28px !important;
+    line-height: 1.14 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-lakeside] section:not([data-ba-hero]) [data-lk-section-header] {
+    margin-bottom: 20px;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-lakeside] section:not([data-ba-hero]) [data-lk-section-header] [data-lk-eyebrow],
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-lakeside] section:not([data-ba-hero]) [data-lk-split-copy] > :first-child {
+    margin-bottom: 10px;
+  }
+
+  /* 4. Step and scope cards: plain numbered text between hairlines, no box. */
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-svc-rows] {
+    display: block !important;
+    border-bottom: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-svc-rows] > * {
+    border: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 16px 0 !important;
+    margin: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-svc-rows] > * :is(h3, h4) {
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 6px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-svc-rows] > * p {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* 5. Ruled rows inside these pages read at phone size. */
+  html[data-ba-v2="1"] main[data-ba-svc-phone] li[data-lk-ruled-item] > div {
+    padding-block: 14px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-lk-ruled-title] {
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-lk-ruled-body] {
+    margin-top: 4px !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* 6. Check-chip lists: one scrolling row, no wrap. */
+  html[data-ba-v2="1"] main[data-ba-svc-phone] ul[data-lk-chip-list] {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] ul[data-lk-chip-list]::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] ul[data-lk-chip-list] > li {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* 7. Paragraph grids inside a fold: one column, even rhythm. */
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-svc-fold-body] > * + * {
+    margin-top: 20px;
+  }
+}

@@ -21,6 +21,7 @@ import {
   pillLight,
   pillGhostLight,
 } from '@/components/property/lakeside'
+import ServicePhoneFold, { FoldBody } from '@/components/services/ServicePhoneFold'
 
 const FAQS: { question: string; answer: string }[] = [
   {
@@ -242,7 +243,7 @@ const seasonRows = [
 
 export default function LandscapingGroundskeepingPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-ba-svc-phone="">
       <Navigation />
       <PageSchema
         url="/services/landscaping-and-groundskeeping"
@@ -318,7 +319,7 @@ export default function LandscapingGroundskeepingPage() {
 
         {/* Band 2 — Visual awe */}
         <section className="py-14 md:py-24 lg:py-[120px]">
-          <div className={frame}>
+          <ServicePhoneFold className={frame}>
             <SplitFeature
               photo={{ src: '/images/bankhead-forest.jpg', alt: 'A shaded hardwood forest corridor in Bankhead National Forest, Alabama' }}
               eyebrow="Visual Awe"
@@ -330,7 +331,7 @@ export default function LandscapingGroundskeepingPage() {
                 'It also matters for the people who are not visiting. A corridor that is cleared on schedule is a corridor that does not become a shortcut, does not widen into a gully, and does not hide a hazard tree until the day it falls. An eroding bank that is re-vegetated before the gully starts is a bank that never needs a retaining wall. The work done in the shoulder season is what makes the busy season look effortless — and what keeps the property out of the news entirely.',
               ]}
             />
-            <div className="relative mt-12 aspect-[21/9] overflow-hidden rounded-md md:mt-16">
+            <div data-ba-fold-hide="" className="relative mt-12 aspect-[21/9] overflow-hidden rounded-md md:mt-16">
               <Image
                 src="/images/bankhead-forest.jpg"
                 alt="Hardwood forest and understory at Bankhead National Forest in Alabama"
@@ -339,178 +340,192 @@ export default function LandscapingGroundskeepingPage() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 3 — Peak interest & mechanism */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/DSC_0103-1536x1024.jpg', alt: 'Timber trail steps and a trail marker on a forest slope at a BA Services recreation area' }}>
             <SectionHeader
               eyebrow="How it works"
               eyebrowRule
               heading="The risk a park manager actually carries"
               intro="For a recreation area, landscaping and groundskeeping is not curb appeal — it is the thing standing between a beautiful property and a liability. Overgrown corridors hide hazards, deadfall closes routes without warning, eroding banks carry sediment into swim areas, and invasive species quietly take over the understory while everyone is looking at the buildings. This is the work that keeps the property safe and the forest intact."
             />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                The exposure is real and it compounds. A trail that goes one season without clearing does not just look overgrown — it becomes a route visitors leave, which widens the tread, which sheds more sediment, which makes the next clearing harder. A hazard tree that stands one more winter over a picnic area is not a maintenance item, it is an incident waiting for a date. A shoreline that loses its vegetation edge does not stay a beach problem; it becomes a turbidity problem, then a closure. The cost of catching these things early is a crew visit. The cost of catching them late is a claim.
-              </p>
-              <p className={body}>
-                That is why the work is structured the way it is. Every property gets a survey before work starts, a written scope that says what gets done and how often, a fixed crew route so nothing depends on whoever is free that week, and a documentation trail that proves the work happened. Managers get a predictable cadence, crews get a predictable route, and the property gets the steady attention that keeps a forest edge looking like a forest edge instead of a construction site.
-              </p>
-            </div>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {stepCards.map((step, i) => (
-                <div key={step.key} className="rounded-md border border-lake-line bg-white p-6">
-                  <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-lake-moss">
-                    Step {i + 1}
-                  </p>
-                  <h3 className={`${h3} text-lake-ink`}>{step.title}</h3>
-                  <p className="mt-3 text-[15px] leading-[1.6] text-lake-mute">{step.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+            <FoldBody>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  The exposure is real and it compounds. A trail that goes one season without clearing does not just look overgrown — it becomes a route visitors leave, which widens the tread, which sheds more sediment, which makes the next clearing harder. A hazard tree that stands one more winter over a picnic area is not a maintenance item, it is an incident waiting for a date. A shoreline that loses its vegetation edge does not stay a beach problem; it becomes a turbidity problem, then a closure. The cost of catching these things early is a crew visit. The cost of catching them late is a claim.
+                </p>
+                <p className={body}>
+                  That is why the work is structured the way it is. Every property gets a survey before work starts, a written scope that says what gets done and how often, a fixed crew route so nothing depends on whoever is free that week, and a documentation trail that proves the work happened. Managers get a predictable cadence, crews get a predictable route, and the property gets the steady attention that keeps a forest edge looking like a forest edge instead of a construction site.
+                </p>
+              </div>
+              <div data-ba-svc-rows="" className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+                {stepCards.map((step, i) => (
+                  <div key={step.key} className="rounded-md border border-lake-line bg-white p-6">
+                    <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-lake-moss">
+                      Step {i + 1}
+                    </p>
+                    <h3 className={`${h3} text-lake-ink`}>{step.title}</h3>
+                    <p className="mt-3 text-[15px] leading-[1.6] text-lake-mute">{step.body}</p>
+                  </div>
+                ))}
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4a — Where this work happens */}
         <section className="py-14 md:py-24 lg:py-[120px]">
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/Corinth-Entrance-2048x1365.jpg', alt: 'Corinth Recreation Area entrance sign in Bankhead National Forest, Alabama' }}>
             <SectionHeader
               heading="Where this work happens"
               intro="The same crews and the same scope discipline apply whether the property is a developed campground on a lake or a remote forest corridor miles from the nearest road. These are real sites BA Services manages."
             />
-            <RuledRows rows={siteRows} />
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
-              <p className={body}>
-                The common thread across these properties is that the grounds are the product. A visitor does not come to Bankhead National Forest to see a mowed lawn — they come to walk a corridor that feels like the forest. A guest does not book Big Bend Campground for the landscaping — they book it for the lake and the trees, and the landscaping is what makes those trees feel maintained instead of neglected. BA Services treats the grounds as the thing visitors are actually buying.
-              </p>
-              <p className={body}>
-                If your property needs the same steady attention, the first step is a conversation about scope. See how this fits alongside <Link href="/services/campground-park-maintenance" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">campground and park maintenance</Link>, or check <Link href="/pricing" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">pricing</Link> to see how contracted work is structured.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <RuledRows rows={siteRows} phoneVisible={4} phoneNoun="sites" />
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                <p className={body}>
+                  The common thread across these properties is that the grounds are the product. A visitor does not come to Bankhead National Forest to see a mowed lawn — they come to walk a corridor that feels like the forest. A guest does not book Big Bend Campground for the landscaping — they book it for the lake and the trees, and the landscaping is what makes those trees feel maintained instead of neglected. BA Services treats the grounds as the thing visitors are actually buying.
+                </p>
+                <p className={body}>
+                  If your property needs the same steady attention, the first step is a conversation about scope. See how this fits alongside <Link href="/services/campground-park-maintenance" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">campground and park maintenance</Link>, or check <Link href="/pricing" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">pricing</Link> to see how contracted work is structured.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4b — Ecology & safety specifics */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/DSC_0110-1536x1024.jpg', alt: 'A cleared trail and footbridge through hardwood forest at a BA Services recreation area' }}>
             <SectionHeader
               eyebrow="Ecology & safety"
               eyebrowRule
               heading="The specifics that keep a property safe and the forest intact"
               intro="Groundskeeping on a recreation area is ecological work as much as it is maintenance. Every corridor cleared, every bank stabilized, and every invasive treated is a decision about what the property becomes over the next five years."
             />
-            <RuledRows rows={ecologyRows} twoUp={false} />
-          </div>
+            <FoldBody>
+              <RuledRows rows={ecologyRows} twoUp={false} phoneVisible={4} phoneNoun="practices" />
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4c — Scope band */}
         <section className="py-14 md:py-24 lg:py-[120px]">
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/hardin-ridge/shelter.jpg', alt: 'Mowed lawn and picnic shelter at Hardin Ridge Recreation Area in Hoosier National Forest' }}>
             <SectionHeader
               eyebrow="Scope of work"
               eyebrowRule
               heading="What a landscaping & groundskeeping contract covers"
               intro="The scope is written per property and adjusted per season, but these are the categories of work that show up on every managed site — the mowing, the clearing, the planting, and the coordination that keeps it all on one calendar."
             />
-            <RuledRows rows={scopeItems} />
-            <div className="mt-10">
-              <IconChipList
-                items={[
-                  'Mowing and string trimming',
-                  'Trail corridor clearing',
-                  'Brush and sapling removal',
-                  'Hazard tree flagging',
-                  'Deadfall and storm cleanup',
-                  'Invasive species treatment',
-                  'Erosion control and water bars',
-                  'Bank stabilization',
-                  'Native plant restoration',
-                  'Seasonal flower beds',
-                  'Mulching and bed maintenance',
-                  'Leaf and debris removal',
-                  'Sight-line maintenance',
-                  'Pre- and post-storm assessment',
-                ]}
-              />
-            </div>
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
-              <p className={body}>
-                What is not in this scope is as important as what is. BA Services groundskeeping crews do not improvise structural tree work that needs a certified arborist or a crane — they flag it, document it, and coordinate with a qualified contractor so the work happens safely and the liability stays with the right party. They do not treat a shoreline erosion problem with a truckload of riprap when the real fix is re-vegetation; they recommend the fix that will still be standing in five years.
-              </p>
-              <p className={body}>
-                The result is a property that looks like it has always been cared for, because the care is steady enough to be invisible. Visitors notice the absence of problems — the trail that is always passable, the beach that is always clean, the bed that is never weedy — more than they notice any single visit. That is the standard this service is built to hold, from the campgrounds of the Monongahela to the forest roads of the Bankhead and beyond.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <RuledRows rows={scopeItems} phoneVisible={4} phoneNoun="services" />
+              <div className="mt-10">
+                <IconChipList
+                  items={[
+                    'Mowing and string trimming',
+                    'Trail corridor clearing',
+                    'Brush and sapling removal',
+                    'Hazard tree flagging',
+                    'Deadfall and storm cleanup',
+                    'Invasive species treatment',
+                    'Erosion control and water bars',
+                    'Bank stabilization',
+                    'Native plant restoration',
+                    'Seasonal flower beds',
+                    'Mulching and bed maintenance',
+                    'Leaf and debris removal',
+                    'Sight-line maintenance',
+                    'Pre- and post-storm assessment',
+                  ]}
+                />
+              </div>
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                <p className={body}>
+                  What is not in this scope is as important as what is. BA Services groundskeeping crews do not improvise structural tree work that needs a certified arborist or a crane — they flag it, document it, and coordinate with a qualified contractor so the work happens safely and the liability stays with the right party. They do not treat a shoreline erosion problem with a truckload of riprap when the real fix is re-vegetation; they recommend the fix that will still be standing in five years.
+                </p>
+                <p className={body}>
+                  The result is a property that looks like it has always been cared for, because the care is steady enough to be invisible. Visitors notice the absence of problems — the trail that is always passable, the beach that is always clean, the bed that is never weedy — more than they notice any single visit. That is the standard this service is built to hold, from the campgrounds of the Monongahela to the forest roads of the Bankhead and beyond.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4d — Routing & equipment */}
         <section className="py-14 md:py-24 lg:py-[120px]">
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/corinth-camping-loop.jpg', alt: 'A paved camping loop road through pines at Corinth Recreation Area' }}>
             <SectionHeader
               eyebrow="Routing & equipment"
               eyebrowRule
               heading="How the work actually gets done"
               intro="The scope is only as good as the route that executes it. A groundskeeping contract lives or dies on whether the same crew shows up on the same schedule with the right equipment — and whether the schedule flexes with weather and storm events instead of breaking on them."
             />
-            <RuledRows rows={routingRows} twoUp={false} />
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
-              <p className={body}>
-                The practical effect of fixed routing is that problems get caught early because the crew sees the property every week or two instead of once a season. A new washout on a hillside shows up on the next visit, not in a spring photo audit. A branch that has started leaning over a picnic table gets flagged while it is still small enough to schedule, not after it has come down on a Saturday. The route is the inspection program — there is no separate audit because the audit is the work.
-              </p>
-              <p className={body}>
-                For a manager, that translates into fewer surprises and fewer emergency calls. The property is maintained on a cadence that is already on the calendar, the documentation already exists when someone asks what was done, and the crew already knows the site well enough to notice when something is off. That is the difference between a groundskeeping contract and a landscaping subscription: one is a service that shows up on a route, the other is a vendor that shows up when called.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <RuledRows rows={routingRows} twoUp={false} />
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                <p className={body}>
+                  The practical effect of fixed routing is that problems get caught early because the crew sees the property every week or two instead of once a season. A new washout on a hillside shows up on the next visit, not in a spring photo audit. A branch that has started leaning over a picnic table gets flagged while it is still small enough to schedule, not after it has come down on a Saturday. The route is the inspection program — there is no separate audit because the audit is the work.
+                </p>
+                <p className={body}>
+                  For a manager, that translates into fewer surprises and fewer emergency calls. The property is maintained on a cadence that is already on the calendar, the documentation already exists when someone asks what was done, and the crew already knows the site well enough to notice when something is off. That is the difference between a groundskeeping contract and a landscaping subscription: one is a service that shows up on a route, the other is a vendor that shows up when called.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 4e — Seasonal cycle */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/allegheny/photo/woodland-trail-autumn-1200.jpg', alt: 'An autumn woodland trail in Allegheny National Forest' }}>
             <SectionHeader
               eyebrow="Seasonal cycle"
               eyebrowRule
               heading="A year on the grounds"
               intro="The work changes with the season because the threats change with the season. What follows is the rhythm a managed property actually runs on — the same rhythm that keeps a campground ready for its opening weekend and a forest corridor passable through mud season."
             />
-            <RuledRows rows={seasonRows} twoUp={false} />
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
-              <p className={body}>
-                This seasonal rhythm is what separates a groundskeeping contract from a landscaping subscription. A subscription mows the lawn and leaves. A contract watches the property through the year — the spring washouts that open new gullies, the summer growth that closes sight lines, the fall leaf load that smothers a shoreline, the winter ice that turns a healthy tree into a hazard. Each season has its own work, and the crews are routed to match it.
-              </p>
-              <p className={body}>
-                For managers, that means the property is never in a surprise state. The spring assessment is already done before the season opens. The summer cadence is already on the calendar before the heat arrives. The fall cleanup is already scheduled before the leaves peak. And the winter structural work is already queued before the first spring visitor walks the trail. That predictability is the product — the visible part is a property that always looks ready.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <RuledRows rows={seasonRows} twoUp={false} />
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                <p className={body}>
+                  This seasonal rhythm is what separates a groundskeeping contract from a landscaping subscription. A subscription mows the lawn and leaves. A contract watches the property through the year — the spring washouts that open new gullies, the summer growth that closes sight lines, the fall leaf load that smothers a shoreline, the winter ice that turns a healthy tree into a hazard. Each season has its own work, and the crews are routed to match it.
+                </p>
+                <p className={body}>
+                  For managers, that means the property is never in a surprise state. The spring assessment is already done before the season opens. The summer cadence is already on the calendar before the heat arrives. The fall cleanup is already scheduled before the leaves peak. And the winter structural work is already queued before the first spring visitor walks the trail. That predictability is the product — the visible part is a property that always looks ready.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
-          <div className={frame}>
+          <ServicePhoneFold className={frame} photo={{ src: '/images/clear-creek-shelter.jpg', alt: 'Shaded picnic area and walkway at Clear Creek Recreation Area' }}>
             <SectionHeader
               eyebrow="Working around visitors"
               eyebrowRule
               heading="Keeping the property beautiful while the public is still using it"
               intro="A recreation area never really closes — it just changes pace. This is how grounds crews keep working through the season without turning a maintained property back into a construction zone for the people visiting it."
             />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                Timing is the whole game. Mowing happens in windows — early morning before the beach fills, midweek when occupancy dips, shoulder hours when day-use traffic is lightest. Trail work gets scheduled the same way: a corridor that sees a hundred hikers on a Saturday is cleared on a Tuesday, and the crew plans the approach so equipment never blocks the tread for longer than a visit requires. On campgrounds the same logic applies to loops and spurs — crews work one section at a time so a family arriving to their site never finds their whole row torn up.
-              </p>
-              <p className={body}>
-                Communication fills the gaps timing cannot. Before any visible work begins, crews check the site's event calendar, talk to the office or host about scheduled programs, and post simple signage where a project will run more than a day. Visitors forgive a mowing crew they can see coming; they do not forgive a washed-out path they discover at the trailhead. When a job cannot be hidden — a large tree removal, a shoreline stabilization — the schedule is built around minimizing the window, and the site staff get a heads-up before visitors do.
-              </p>
-              <p className={body}>
-                Safety during active work is treated as seriously as the finished result. Crews mask or sign hazard zones, keep power tools away from foot traffic, and route equipment through service roads and parking areas rather than across lawns visitors are using. On steep slopes and lakebanks, work gets sequenced so erosion controls are in place before the next rain, not after it. The goal is a property that is always safe and always presentable — because on a public recreation site, those two things are the same requirement.
-              </p>
-              <p className={body}>
-                The payoff is that visitors never see the machinery behind the scenery. They see a trail that is clear, a shoreline that is stable, a lawn that is mowed, and a property that feels cared for — which is exactly the impression a well-run recreation area is supposed to give.
-              </p>
-            </div>
-          </div>
+            <FoldBody>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  Timing is the whole game. Mowing happens in windows — early morning before the beach fills, midweek when occupancy dips, shoulder hours when day-use traffic is lightest. Trail work gets scheduled the same way: a corridor that sees a hundred hikers on a Saturday is cleared on a Tuesday, and the crew plans the approach so equipment never blocks the tread for longer than a visit requires. On campgrounds the same logic applies to loops and spurs — crews work one section at a time so a family arriving to their site never finds their whole row torn up.
+                </p>
+                <p className={body}>
+                  Communication fills the gaps timing cannot. Before any visible work begins, crews check the site's event calendar, talk to the office or host about scheduled programs, and post simple signage where a project will run more than a day. Visitors forgive a mowing crew they can see coming; they do not forgive a washed-out path they discover at the trailhead. When a job cannot be hidden — a large tree removal, a shoreline stabilization — the schedule is built around minimizing the window, and the site staff get a heads-up before visitors do.
+                </p>
+                <p className={body}>
+                  Safety during active work is treated as seriously as the finished result. Crews mask or sign hazard zones, keep power tools away from foot traffic, and route equipment through service roads and parking areas rather than across lawns visitors are using. On steep slopes and lakebanks, work gets sequenced so erosion controls are in place before the next rain, not after it. The goal is a property that is always safe and always presentable — because on a public recreation site, those two things are the same requirement.
+                </p>
+                <p className={body}>
+                  The payoff is that visitors never see the machinery behind the scenery. They see a trail that is clear, a shoreline that is stable, a lawn that is mowed, and a property that feels cared for — which is exactly the impression a well-run recreation area is supposed to give.
+                </p>
+              </div>
+            </FoldBody>
+          </ServicePhoneFold>
         </section>
 
         {/* Band 5 — FAQ + Inspire action */}
