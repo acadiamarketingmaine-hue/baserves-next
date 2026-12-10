@@ -45,8 +45,8 @@
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-phone-lead] {
     display: block !important;
     position: relative;
-    aspect-ratio: 16 / 10;
-    margin: 0 -20px 24px !important;
+    aspect-ratio: 16 / 9;
+    margin: 0 -20px 20px !important;
     overflow: hidden;
     border-radius: 0 !important;
     background: #e6ece8;
@@ -215,7 +215,7 @@
     width: calc(100% + 40px) !important;
     max-width: none !important;
     margin: 0 -20px !important;
-    aspect-ratio: 16 / 10 !important;
+    aspect-ratio: 16 / 9 !important;
     border-radius: 0 !important;
     transform: none !important;
   }
@@ -288,8 +288,11 @@
     margin-top: 6px !important;
     font-size: 18px !important;
   }
-  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-pillar] > div > p:last-of-type {
-    margin-top: 6px !important;
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-pillar] [data-ba-readmore] {
+    margin-top: 6px;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-pillar] [data-ba-readmore-body] > p {
+    margin-top: 0 !important;
   }
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-pillar] > p:last-child {
     margin-top: 10px !important;
@@ -325,9 +328,6 @@
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dd > span + span::before {
     content: ', ';
   }
-  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dd > span:first-child {
-    white-space: nowrap !important;
-  }
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] a {
     width: 100%;
   }
@@ -340,8 +340,8 @@
   }
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-related-grid] > a {
     display: grid !important;
-    grid-template-columns: 96px 1fr;
-    column-gap: 16px;
+    grid-template-columns: 124px 1fr;
+    column-gap: 14px;
     align-items: start;
     padding: 16px 0 !important;
     border: 0 !important;
@@ -361,8 +361,8 @@
     display: block !important;
     position: relative;
     grid-row: 1 / span 4;
-    width: 96px;
-    height: 96px;
+    width: 124px;
+    height: 104px;
     overflow: hidden;
     border-radius: 4px;
     background: #e6ece8;
@@ -467,7 +467,7 @@
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form .grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     align-items: end;
-    gap: 16px 12px !important;
+    gap: 14px 12px !important;
   }
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form .grid > [class*='md:col-span-2'],
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form .grid > div:has(> label[for='app-f6']),
@@ -481,9 +481,9 @@
     letter-spacing: 0.04em !important;
   }
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select) {
-    min-height: 46px !important;
-    padding-top: 10px !important;
-    padding-bottom: 10px !important;
+    min-height: 44px !important;
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
     font-size: 16px !important;
   }
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form textarea {
@@ -552,6 +552,7 @@
     box-shadow: none !important;
   }
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-board] [data-ba-phone-lead] {
+    aspect-ratio: 2 / 1;
     margin-bottom: 16px !important;
   }
   html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-board] h3 {

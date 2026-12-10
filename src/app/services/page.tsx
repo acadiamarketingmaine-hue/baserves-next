@@ -298,6 +298,7 @@ export default function ServicesPage() {
         {/* Band 4b: Government & Agency Procurement FAQ */}
         <section data-ba-services-rfp-faq="" className={`py-16 md:py-24 ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/iowa-dot-collage-web.jpg', alt: 'Lewis and Clark historical relief panels at Iowa DOT I-29 rest area facilities managed by BA Services' }} />
             <div className="max-w-3xl mb-12">
               <Eyebrow label="Agency Procurement & RFP FAQ" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>

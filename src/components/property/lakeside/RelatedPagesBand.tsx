@@ -67,7 +67,7 @@ export default function RelatedPagesBand({
             >
               {link.image && (
                 <span data-ba-related-photo="" data-ba-core-phone-only="" aria-hidden="true">
-                  <Image src={link.image.src} alt="" fill sizes="(max-width: 767px) 96px, 1px" className="object-cover" />
+                  <Image src={link.image.src} alt="" fill sizes="(max-width: 767px) 124px, 1px" className="object-cover" />
                 </span>
               )}
               <span className={`${eyebrowClass} text-lake-moss`}>{link.meta}</span>

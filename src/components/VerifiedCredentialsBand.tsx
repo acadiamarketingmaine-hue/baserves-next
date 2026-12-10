@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import ActionSymbol from '@/components/ActionSymbol'
 import Arrow from '@/components/property/lakeside/Arrow'
 import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
 import '@/components/property/lakeside/core-phone.css'
 import { useBaV2 } from '@/lib/ba-preview'
 
@@ -248,9 +249,11 @@ export default function VerifiedCredentialsBand({
                   <p className="mt-3 text-[20px] font-medium leading-[1.3] tracking-[-0.01em] text-[#1c2520]">
                     {item.headline}
                   </p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-[#323234]">
-                    {item.detail}
-                  </p>
+                  <PhoneReadMore height={76}>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-[#323234]">
+                      {item.detail}
+                    </p>
+                  </PhoneReadMore>
                 </div>
                 <p className="mt-6 border-t border-[#d7ddd9] pt-3 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#163822]">
                   {item.footprint}
