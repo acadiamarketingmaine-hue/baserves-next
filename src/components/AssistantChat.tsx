@@ -17,6 +17,35 @@ export default function AssistantChat() {
   const [autoStartTour, setAutoStartTour] = useState(false)
   const launcherRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
+  // The text label shows with the launcher when a page loads, then folds to
+  // the icon-only launcher after 6 seconds or on the first scroll, whichever
+  // comes first, so it never rests on page content. Hover and keyboard focus
+  // on the launcher bring it back (CSS, v2 only).
+  const [hintCollapsed, setHintCollapsed] = useState(false)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    setHintCollapsed(false)
+    const startY = window.scrollY
+    let done = false
+    const collapse = () => {
+      if (done) return
+      done = true
+      setHintCollapsed(true)
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(timer)
+    }
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 4) collapse()
+    }
+    const timer = window.setTimeout(collapse, 6000)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      done = true
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(timer)
+    }
+  }, [pathname])
 
   // Auto-open (and start the tour) if ?tour=1 is in the URL.
   useEffect(() => {
@@ -49,9 +78,9 @@ export default function AssistantChat() {
         </Suspense>
       )}
 
-      <div className="flex items-center gap-3">
+      <div data-chat-row data-hint-state={hintCollapsed ? 'collapsed' : 'shown'} className="flex items-center gap-3">
         {!open && (
-          <span data-chat="hint" className="hidden rounded-full bg-white/95 px-4 py-2 text-sm font-medium text-lake-ink shadow-sm md:inline-flex">
+          <span data-chat="hint" aria-hidden="true" className="hidden rounded-full bg-white/95 px-4 py-2 text-sm font-medium text-lake-ink shadow-sm md:inline-flex">
             Questions? Ask us
           </span>
         )}
