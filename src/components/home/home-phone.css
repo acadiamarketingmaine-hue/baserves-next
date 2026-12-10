@@ -700,3 +700,13 @@
     margin-bottom: 12px;
   }
 }
+
+@media (max-width: 767px) {
+  /* Featured destinations carousel: keep the forest top rule, drop the box sides */
+  html[data-ba-v2='1'] section[data-ba-v2-section='featured-destinations'] article.ba-kinetic-card {
+    border-left-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    box-shadow: none;
+  }
+}
