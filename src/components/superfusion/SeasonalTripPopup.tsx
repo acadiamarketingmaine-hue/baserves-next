@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useBaV2 } from '@/lib/ba-preview'
 import { isListed } from '@/data/new-forests'
@@ -81,6 +82,53 @@ function persistDismissal(): void {
 }
 
 const FOOTER_SELECTOR = '[data-ba-parent-footer], [data-collection-footer]'
+
+// The card never sits on top of a heading or a booking widget: while one of
+// these is under the card's docked box it slides down out of view and comes
+// back once the box is clear. Phones watch section headings only (h3 card
+// titles pass under a full-width row on every scroll step).
+const COVER_SELECTOR_DESKTOP = [
+  'main h1',
+  'main h2',
+  'main h3',
+  'form[data-ba-hero-dock="1"]',
+  '[data-lk-availability]',
+  '#book-online',
+  'iframe[src*="fareharbor"]',
+].join(', ')
+const COVER_SELECTOR_MOBILE = [
+  'main h1',
+  'main h2',
+  'form[data-ba-hero-dock="1"]',
+  '[data-lk-availability]',
+  '#book-online',
+  'iframe[src*="fareharbor"]',
+].join(', ')
+// A box that has just cleared waits this long before the card comes back, so it
+// does not bounce in and out between closely spaced headings.
+const UNCOVER_DELAY_MS = 450
+const COVER_BUFFER_PX = 12
+
+// Phone: the row sits under the header, never at the bottom, so the bottom of a
+// phone screen keeps only its two floating controls (Reader Assist, chat). It
+// also waits while the property-page BOOK NOW bar is up, so a page never shows
+// two booking prompts at once.
+const MOBILE_BOTTOM_BAR_SELECTOR = '.lk-sticky--bar[data-shown="true"]'
+const HEADER_SELECTOR = '[data-ba-parent-header], [data-ba-property-header="1"]'
+
+function isMobileViewport(): boolean {
+  return typeof window !== 'undefined' && window.innerWidth < MOBILE_MAX_WIDTH
+}
+
+function mobileBottomBarOnScreen(): boolean {
+  if (!isMobileViewport()) return false
+  const bar = document.querySelector<HTMLElement>(MOBILE_BOTTOM_BAR_SELECTOR)
+  if (!bar) return false
+  const style = window.getComputedStyle(bar)
+  if (style.display === 'none' || style.visibility === 'hidden') return false
+  const r = bar.getBoundingClientRect()
+  return r.height > 0 && r.top < window.innerHeight && r.bottom > 0
+}
 
 function hasActiveBlockingOverlay(): boolean {
   if (typeof document === 'undefined') return true
@@ -224,7 +272,7 @@ export default function SeasonalTripPopup() {
     }
 
     const syncSuppressed = () => {
-      setSuppressed(hasActiveBlockingOverlay())
+      setSuppressed(hasActiveBlockingOverlay() || mobileBottomBarOnScreen())
     }
 
     syncSuppressed()
@@ -251,6 +299,7 @@ export default function SeasonalTripPopup() {
         'data-fh-modal',
         'data-fh-modal-open',
         'data-pdf-modal',
+        'data-shown',
       ],
     })
 
@@ -295,6 +344,125 @@ export default function SeasonalTripPopup() {
       setFooterOnScreen(false)
     }
   }, [eligible, dismissed, armed])
+
+  // Heading / booking-widget guard: an IntersectionObserver whose root box is the
+  // card's own docked rectangle (same observer pattern as the footer hide above).
+  const [covered, setCovered] = useState(false)
+  useEffect(() => {
+    if (!eligible || dismissed || !armed || suppressed) return
+    if (typeof IntersectionObserver === 'undefined') return
+
+    let io: IntersectionObserver | null = null
+    let geometryKey = ''
+    let uncoverTimer: number | null = null
+    const visible = new Set<Element>()
+    const watched = new Set<Element>()
+
+    const apply = () => {
+      if (visible.size > 0) {
+        if (uncoverTimer !== null) {
+          window.clearTimeout(uncoverTimer)
+          uncoverTimer = null
+        }
+        setCovered(true)
+      } else if (uncoverTimer === null) {
+        uncoverTimer = window.setTimeout(() => {
+          uncoverTimer = null
+          setCovered(false)
+        }, UNCOVER_DELAY_MS)
+      }
+    }
+
+    // Docked box from layout values (resolved top/left ignore the slide transform).
+    const dockBox = (el: HTMLElement) => {
+      const cs = window.getComputedStyle(el)
+      const vw = document.documentElement.clientWidth
+      const vh = window.innerHeight
+      const w = el.offsetWidth
+      const h = el.offsetHeight
+      const top = parseFloat(cs.top) || 0
+      const left = parseFloat(cs.left) || 0
+      return { top, left, bottom: vh - top - h, right: vw - left - w, w, h }
+    }
+
+    // Phone: the row docks under the fixed site header (bottom corners already
+    // hold Reader Assist and the chat button). Track the header's bottom edge.
+    const syncHeaderOffset = (el: HTMLElement) => {
+      if (!isMobileViewport()) {
+        el.style.removeProperty('--ba-tp-header-bottom')
+        return
+      }
+      let bottom = 0
+      document.querySelectorAll<HTMLElement>(HEADER_SELECTOR).forEach((hdr) => {
+        const cs = window.getComputedStyle(hdr)
+        if (cs.display === 'none' || cs.visibility === 'hidden') return
+        const r = hdr.getBoundingClientRect()
+        if (r.height > 0 && r.top <= 1 && r.bottom > bottom) bottom = r.bottom
+      })
+      el.style.setProperty('--ba-tp-header-bottom', `${Math.round(bottom)}px`)
+    }
+
+    const build = () => {
+      const el = popupRef.current
+      if (!el) return
+      syncHeaderOffset(el)
+      const b = dockBox(el)
+      if (b.w === 0 || b.h === 0) return
+      const key = [b.top, b.left, b.bottom, b.right, isMobileViewport() ? 'm' : 'd'].map(String).join('|')
+      if (key === geometryKey && io) {
+        document.querySelectorAll(isMobileViewport() ? COVER_SELECTOR_MOBILE : COVER_SELECTOR_DESKTOP).forEach((t) => {
+          if (watched.has(t)) return
+          watched.add(t)
+          io?.observe(t)
+        })
+        return
+      }
+      geometryKey = key
+      io?.disconnect()
+      visible.clear()
+      watched.clear()
+      const px = (n: number) => `${Math.round(-(n - COVER_BUFFER_PX))}px`
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) visible.add(entry.target)
+            else visible.delete(entry.target)
+          }
+          apply()
+        },
+        { rootMargin: `${px(b.top)} ${px(b.right)} ${px(b.bottom)} ${px(b.left)}` },
+      )
+      document.querySelectorAll(isMobileViewport() ? COVER_SELECTOR_MOBILE : COVER_SELECTOR_DESKTOP).forEach((t) => {
+        watched.add(t)
+        io?.observe(t)
+      })
+    }
+
+    build()
+    // Lifts (cookie bar, booking bar) and late-mounted sections change the box
+    // or the target list; re-check on resize and on a light interval.
+    const onResize = () => build()
+    window.addEventListener('resize', onResize)
+    let raf = 0
+    const onScroll = () => {
+      if (raf) return
+      raf = window.requestAnimationFrame(() => {
+        raf = 0
+        build()
+      })
+    }
+    if (isMobileViewport()) window.addEventListener('scroll', onScroll, { passive: true })
+    const poll = window.setInterval(build, 1000)
+    return () => {
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('scroll', onScroll)
+      if (raf) window.cancelAnimationFrame(raf)
+      window.clearInterval(poll)
+      if (uncoverTimer !== null) window.clearTimeout(uncoverTimer)
+      io?.disconnect()
+      setCovered(false)
+    }
+  }, [eligible, dismissed, armed, suppressed])
 
   const showableIgnoringFooter = eligible && armed && !dismissed && !suppressed
   const shouldShow = showableIgnoringFooter && !footerOnScreen
@@ -439,10 +607,71 @@ export default function SeasonalTripPopup() {
       aria-label="Seasonal Trip Planner"
       data-ba-trip-popup=""
       data-open={entered && shouldShow ? 'true' : 'false'}
+      data-covered={covered ? 'true' : undefined}
       aria-hidden={footerFading && !shouldShow ? true : undefined}
       data-reader-skip=""
     >
-      <span className="ba-tp-eyebrow">2027 Reservations</span>
+      <span className="ba-tp-thumb" aria-hidden="true">
+        <Image
+          src="/images/burlingame-cabin.png"
+          alt=""
+          width={80}
+          height={80}
+          sizes="80px"
+          loading="lazy"
+        />
+      </span>
+
+      <p id="ba-trip-popup-heading" className="ba-tp-heading">
+        Plan your 2027 stay
+      </p>
+
+      <Link
+        href="/experiences"
+        onClick={handlePrimaryClick}
+        data-ba-trip-cta="reserve"
+        className="ba-tp-primary"
+      >
+        Cabins &amp; Stays
+      </Link>
+
+      <div className="ba-tp-links">
+        {useAlleghenyPass ? (
+          <Link
+            href={passHref}
+            onClick={() => dismiss(true)}
+            data-ba-trip-cta="passes"
+            className="ba-tp-text-link"
+          >
+            <span>2027 Pass &middot; $65</span>
+            <ActionSymbol href={passHref} className="ba-tp-arrow h-3 w-3 shrink-0" />
+          </Link>
+        ) : (
+          <a
+            href={passHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book 2027 Day-Use Pass, $65"
+            onClick={() => dismiss(true)}
+            data-ba-trip-cta="passes"
+            className="ba-tp-text-link"
+          >
+            <span>2027 Pass &middot; $65</span>
+            <ActionSymbol href={passHref} className="ba-tp-arrow h-3 w-3 shrink-0" />
+          </a>
+        )}
+        <span className="ba-tp-sep" aria-hidden="true" />
+        <Link
+          href="/states"
+          onClick={() => dismiss(true)}
+          data-ba-trip-cta="states"
+          aria-label="Browse parks by state"
+          className="ba-tp-text-link"
+        >
+          <span>Browse states</span>
+          <span aria-hidden="true">&rarr;</span>
+        </Link>
+      </div>
 
       <button
         type="button"
@@ -458,70 +687,11 @@ export default function SeasonalTripPopup() {
           stroke="currentColor"
           strokeWidth={2}
           strokeLinecap="round"
-          className="h-4 w-4"
+          className="h-3.5 w-3.5"
         >
           <path d="M5 5l10 10M15 5L5 15" />
         </svg>
       </button>
-
-      <p id="ba-trip-popup-heading" className="ba-tp-heading">
-        <span className="ba-tp-h-full">Plan Your 2027 Park &amp; Cabin Stay</span>
-        <span className="ba-tp-h-short">2027 Stays &amp; Annual Passes</span>
-      </p>
-
-      <p className="ba-tp-copy">
-        Reserve lakeside cabins, campsites, and annual vehicle passes online.
-      </p>
-
-      <div className="ba-tp-actions">
-        <Link
-          href="/experiences"
-          onClick={handlePrimaryClick}
-          data-ba-trip-cta="reserve"
-          className="ba-tp-primary"
-        >
-          <span className="ba-tp-label-full">Cabins &amp; Stays</span>
-          <span className="ba-tp-label-short">Explore</span>
-        </Link>
-
-        {useAlleghenyPass ? (
-          <Link
-            href={passHref}
-            onClick={() => dismiss(true)}
-            data-ba-trip-cta="passes"
-            className="ba-tp-pass-btn"
-          >
-            <span>2027 Pass &middot; $65</span>
-            <ActionSymbol href={passHref} className="ba-tp-arrow h-3.5 w-3.5 shrink-0" />
-          </Link>
-        ) : (
-          <a
-            href={passHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Book 2027 Day-Use Pass, $65"
-            onClick={() => dismiss(true)}
-            data-ba-trip-cta="passes"
-            className="ba-tp-pass-btn"
-          >
-            <span>2027 Pass &middot; $65</span>
-            <ActionSymbol href={passHref} className="ba-tp-arrow h-3.5 w-3.5 shrink-0" />
-          </a>
-        )}
-      </div>
-
-      <div className="ba-tp-footer-row">
-        <Link
-          href="/states"
-          onClick={() => dismiss(true)}
-          data-ba-trip-cta="states"
-          className="ba-tp-text-link"
-        >
-          <span className="ba-tp-label-full">Browse parks by state</span>
-          <span className="ba-tp-label-short">Browse states</span>
-          <span aria-hidden="true">&rarr;</span>
-        </Link>
-      </div>
     </aside>
   )
 }
