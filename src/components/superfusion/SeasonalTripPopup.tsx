@@ -26,8 +26,11 @@ const BLOCKING_OVERLAY_SELECTOR = [
   '[data-pro-cookie]:not([aria-hidden="true"]):not([hidden])',
   '[role="dialog"]:not([aria-hidden="true"]):not([inert]):not([hidden])',
   '[aria-modal="true"]:not([aria-hidden="true"]):not([inert]):not([hidden])',
+  '[data-ba-parent-header] [aria-expanded="true"]',
   '[data-ba-menu-open="true"]',
   '[data-ba-search-open="true"]',
+  '[data-ba-calendar-popover]',
+  '[data-gmaps-streetview]',
   '[data-ubm-root="open"]',
   '[data-fh-modal="open"]',
   '[data-pdf-modal="open"]',
@@ -228,12 +231,15 @@ export default function SeasonalTripPopup() {
       attributeFilter: [
         'role',
         'aria-modal',
+        'aria-expanded',
         'aria-hidden',
         'inert',
         'hidden',
         'data-pro-cookie',
         'data-ba-menu-open',
         'data-ba-search-open',
+        'data-ba-calendar-popover',
+        'data-gmaps-streetview',
         'data-ubm-open',
         'data-ubm-root',
         'data-fh-modal',
@@ -349,20 +355,37 @@ export default function SeasonalTripPopup() {
 
   const handlePrimaryReserveClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     dismiss(true)
-    if (pathname !== '/') return
-    const target =
-      document.getElementById('book-direct') ||
-      document.getElementById('ba-v2-properties')
-    if (!target) return
-    event.preventDefault()
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const header = document.querySelector<HTMLElement>('header[data-ba-parent-header]')
-    const headerOffset = (header?.getBoundingClientRect().height ?? 110) + 12
-    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset)
-    window.scrollTo({
-      top,
-      behavior: prefersReduced ? 'auto' : 'smooth',
-    })
+    if (pathname === '/') {
+      const target =
+        document.getElementById('book-direct') ||
+        document.getElementById('ba-v2-properties')
+      if (!target) return
+      event.preventDefault()
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const header = document.querySelector<HTMLElement>('header[data-ba-parent-header]')
+      const headerOffset = (header?.getBoundingClientRect().height ?? 110) + 12
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset)
+      window.scrollTo({
+        top,
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      })
+      return
+    }
+
+    // On property microsites, trigger the property's own live booking CTA or inline section
+    // rather than pulling the visitor off the park page back to /#book-direct.
+    if (document.querySelector('[data-ba-property-header="1"]')) {
+      const parkBookLink = document.querySelector<HTMLAnchorElement>(
+        '[data-lk-booking-cta][href], [data-lk-hero-primary][href]',
+      )
+      if (parkBookLink) {
+        const href = parkBookLink.getAttribute('href') || ''
+        if (href && !href.startsWith('/contact')) {
+          event.preventDefault()
+          parkBookLink.click()
+        }
+      }
+    }
   }
 
   return (
@@ -418,30 +441,36 @@ export default function SeasonalTripPopup() {
           <ActionSymbol href="/#book-direct" className="ba-tp-arrow h-4 w-4 shrink-0" />
         </Link>
 
-        {useAlleghenyPass ? (
-          <Link
-            href={passHref}
-            onClick={() => dismiss(true)}
-            data-ba-trip-cta="passes"
-            className="ba-tp-pass"
-          >
-            <span>2027 Day-Use Passes &mdash; $65</span>
-            <ActionSymbol href={passHref} className="ba-tp-arrow h-4 w-4 shrink-0" />
-          </Link>
-        ) : (
-          <a
-            href={passHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Book 2027 Day-Use Passes"
-            onClick={() => dismiss(true)}
-            data-ba-trip-cta="passes"
-            className="ba-tp-pass"
-          >
-            <span>Book Now</span>
-            <ActionSymbol href={passHref} className="ba-tp-arrow h-4 w-4 shrink-0" />
-          </a>
-        )}
+        <div className="ba-tp-pass-row">
+          <div className="ba-tp-pass-meta">
+            <span className="ba-tp-pass-kicker">2027 Day-Use Pass</span>
+            <span className="ba-tp-pass-sub">Annual Vehicle Pass &middot; $65</span>
+          </div>
+          {useAlleghenyPass ? (
+            <Link
+              href={passHref}
+              onClick={() => dismiss(true)}
+              data-ba-trip-cta="passes"
+              className="ba-tp-pass-btn"
+            >
+              <span>View Pass</span>
+              <ActionSymbol href={passHref} className="ba-tp-arrow h-3.5 w-3.5 shrink-0" />
+            </Link>
+          ) : (
+            <a
+              href={passHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Book 2027 Day-Use Pass"
+              onClick={() => dismiss(true)}
+              data-ba-trip-cta="passes"
+              className="ba-tp-pass-btn"
+            >
+              <span>Book</span>
+              <ActionSymbol href={passHref} className="ba-tp-arrow h-3.5 w-3.5 shrink-0" />
+            </a>
+          )}
+        </div>
 
         <div className="ba-tp-footer-row">
           <Link

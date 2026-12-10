@@ -365,7 +365,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-actions] a[
    Reader Assist & Cookie Preferences on 390x844 viewports. */
 @media (max-width: 767px) {
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] [data-lk-hero-actions] {
-    gap: 8px 8px;
+    gap: 8px 6px;
   }
 
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-primary].ba-sf-cta[class*="rounded-full"].bg-lake-paper {
@@ -379,19 +379,19 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-actions] a[
 
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-phone].ba-sf-cta[class*="rounded-full"].border {
     min-height: 44px;
-    padding: 8px 11px;
-    font-size: 11px;
+    padding: 8px 9px;
+    font-size: 10.75px;
     line-height: 1.2;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     white-space: nowrap;
     text-align: center;
   }
 
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] button[data-reader-skip][class*="rounded-full"].border {
     min-height: 44px;
-    padding: 0 10px;
-    font-size: 11px;
-    letter-spacing: 0.04em;
+    padding: 0 9px;
+    font-size: 10.75px;
+    letter-spacing: 0.03em;
     white-space: nowrap;
   }
 

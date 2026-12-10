@@ -59,13 +59,16 @@ html[data-ba-v2="1"] [data-ba-trip-popup][data-open="true"] {
   pointer-events: auto;
 }
 
-/* Instant zero-collision CSS guard whenever cookie consent or any active overlay is present */
+/* Instant zero-collision CSS guard whenever cookie consent or any active overlay/mega-menu is present */
 html[data-ba-v2="1"]:has(
   [data-pro-cookie]:not([aria-hidden="true"]):not([hidden]),
   [role="dialog"]:not([aria-hidden="true"]):not([inert]):not([hidden]),
   [aria-modal="true"]:not([aria-hidden="true"]):not([inert]):not([hidden]),
+  [data-ba-parent-header] [aria-expanded="true"],
   [data-ba-menu-open="true"],
   [data-ba-search-open="true"],
+  [data-ba-calendar-popover],
+  [data-gmaps-streetview],
   [data-ubm-root="open"],
   [data-fh-modal="open"],
   [data-pdf-modal="open"]
@@ -199,29 +202,67 @@ html[data-ba-v2="1"] .ba-tp-primary:focus-visible {
   outline-offset: 3px;
 }
 
-/* Action 2: Secondary outlined 2027 Day-Use Pass row */
-html[data-ba-v2="1"] .ba-tp-pass {
+/* Action 2: Secondary outlined 2027 Day-Use Pass row with explicit pass context + live-modal "Book" button */
+html[data-ba-v2="1"] .ba-tp-pass-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  min-height: 44px;
-  padding: 9px 14px;
-  border: 1.5px solid rgba(226, 194, 90, 0.52);
+  padding: 6px 8px 6px 13px;
+  border: 1.5px solid rgba(226, 194, 90, 0.48);
   border-radius: 8px 2px 8px 2px;
   background-color: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+}
+
+html[data-ba-v2="1"] .ba-tp-pass-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+html[data-ba-v2="1"] .ba-tp-pass-kicker {
   font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
-  font-size: 13px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+html[data-ba-v2="1"] .ba-tp-pass-sub {
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 11px;
   line-height: 1.25;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.03em;
+  color: var(--ba-sf-gold-soft, #e2c25a);
+}
+
+html[data-ba-v2="1"] .ba-tp-pass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid rgba(226, 194, 90, 0.65);
+  border-radius: 5px;
+  background-color: rgba(201, 162, 39, 0.16);
+  color: #ffffff;
+  font-family: var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   text-decoration: none;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
-html[data-ba-v2="1"] .ba-tp-pass:focus-visible {
+html[data-ba-v2="1"] .ba-tp-pass-btn:focus-visible {
   outline: 2px solid #c9a227;
   outline-offset: 2px;
 }
@@ -301,14 +342,14 @@ html[data-ba-v2="1"] .ba-tp-arrow {
     transform: translateX(4px);
   }
 
-  html[data-ba-v2="1"] .ba-tp-pass:hover {
+  html[data-ba-v2="1"] .ba-tp-pass-btn:hover {
     border-color: #e2c25a;
-    background-color: rgba(201, 162, 39, 0.16);
+    background-color: rgba(201, 162, 39, 0.28);
     color: #ffffff;
   }
 
-  html[data-ba-v2="1"] .ba-tp-pass:hover .ba-tp-arrow {
-    transform: translateX(3px);
+  html[data-ba-v2="1"] .ba-tp-pass-btn:hover .ba-tp-arrow {
+    transform: translateX(2px);
   }
 
   html[data-ba-v2="1"] .ba-tp-text-link:hover {
@@ -329,7 +370,7 @@ html[data-ba-v2="1"] .ba-tp-arrow {
   html[data-ba-v2="1"] [data-ba-trip-popup],
   html[data-ba-v2="1"] .ba-tp-close,
   html[data-ba-v2="1"] .ba-tp-primary,
-  html[data-ba-v2="1"] .ba-tp-pass,
+  html[data-ba-v2="1"] .ba-tp-pass-btn,
   html[data-ba-v2="1"] .ba-tp-text-link,
   html[data-ba-v2="1"] .ba-tp-text-label::after,
   html[data-ba-v2="1"] .ba-tp-arrow {
