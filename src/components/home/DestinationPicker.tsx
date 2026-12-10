@@ -649,7 +649,10 @@ export default function DestinationPicker({
             const r = el.getBoundingClientRect()
             const top = headerBottom()
             if (r.top < top || r.bottom + 384 > window.innerHeight) {
-              window.scrollTo({ top: Math.max(0, window.scrollY + r.top - top - 12), behavior: 'auto' })
+              // Where the bar stacks (phones), keep the chosen place in view above the dates.
+              const where = triggerRef.current?.getBoundingClientRect()
+              const lead = where && where.bottom <= r.top ? r.top - where.top : 0
+              window.scrollTo({ top: Math.max(0, window.scrollY + r.top - lead - top - 12), behavior: 'auto' })
             }
             el.focus({ preventScroll: true })
             if (el.getAttribute('aria-expanded') !== 'true') el.click()
