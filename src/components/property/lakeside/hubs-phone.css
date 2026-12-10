@@ -528,17 +528,37 @@
   /* ========================================================================
      4. /reviews
      ======================================================================== */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] section[data-ba-inner-hero="photo"] {
+    padding-top: 104px !important;
+    padding-bottom: 36px !important;
+  }
   html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] section:not([data-ba-hero]):not([data-lk-closing]) {
-    padding-top: 30px !important;
-    padding-bottom: 30px !important;
+    padding-top: 22px !important;
+    padding-bottom: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-lk-section-header] {
+    margin-bottom: 12px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-lk-section-intro] {
+    margin-top: 8px !important;
+    font-size: 14.5px !important;
+    line-height: 22px !important;
   }
   html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] section[data-lk-closing] {
-    padding-top: 34px !important;
-    padding-bottom: 34px !important;
+    padding-top: 26px !important;
+    padding-bottom: 26px !important;
   }
   html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-phone-lead] {
-    aspect-ratio: 2 / 1 !important;
-    margin-bottom: 16px !important;
+    aspect-ratio: 12 / 5 !important;
+    margin-bottom: 14px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-related-grid] > a {
+    grid-template-columns: 124px minmax(0, 1fr) !important;
+    padding: 12px 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-related-photo] {
+    width: 124px !important;
+    height: 94px !important;
   }
   html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-grid],
   html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-themes] {
@@ -550,7 +570,7 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    margin: 14px -20px 0 !important;
+    margin: 12px -20px 0 !important;
     padding: 0 20px 2px !important;
     scroll-padding-inline: 20px;
     border-top: 0;
@@ -565,7 +585,7 @@
     min-width: 0 !important;
     scroll-snap-align: start;
     margin: 0 !important;
-    padding: 14px 0 4px !important;
+    padding: 12px 0 2px !important;
     border: 0 !important;
     border-top: 2px solid #163822 !important;
     border-radius: 0 !important;
@@ -574,31 +594,31 @@
   }
   html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-grid] article blockquote {
     margin-top: 8px !important;
-    font-size: 15px !important;
-    line-height: 23px !important;
-  }
-  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-grid] article > div:last-child {
-    margin-top: 10px !important;
-    padding-top: 8px !important;
-    border-top: 0 !important;
-  }
-  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-themes] h3 {
-    font-size: 18.5px !important;
-    line-height: 24px !important;
-  }
-  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-themes] p {
-    margin-top: 6px !important;
     font-size: 14.5px !important;
     line-height: 22px !important;
   }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-grid] article > div:last-child {
+    margin-top: 8px !important;
+    padding-top: 6px !important;
+    border-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-themes] h3 {
+    font-size: 18px !important;
+    line-height: 23px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-themes] p {
+    margin-top: 4px !important;
+    font-size: 14.5px !important;
+    line-height: 21px !important;
+  }
   html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-hubs-steps] > * {
-    padding: 11px 0 !important;
+    padding: 10px 0 !important;
   }
   html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-faq-block] {
-    margin-top: 24px !important;
+    margin-top: 18px !important;
   }
   html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-faq-block] [data-ba-hubs-faq] {
-    margin-top: 12px !important;
+    margin-top: 10px !important;
   }
 
   /* ========================================================================
