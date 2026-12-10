@@ -34,6 +34,12 @@ export interface HeroProps {
    * Next for candidates at least 832px wide, and deviceSizes stops at 750.
    */
   sizes?: string
+  /**
+   * Photo for the previous design (?v=1) when the live design shows a
+   * different `photo`. Hidden in v2 (data-ba-legacy) and loaded lazily, so a
+   * v2 visitor never downloads it.
+   */
+  legacyPhoto?: Photo
 }
 
 /**
@@ -56,6 +62,7 @@ export default function Hero({
   booking,
   listen = true,
   sizes = '130vw',
+  legacyPhoto,
 }: HeroProps) {
   return (
     <section
@@ -64,7 +71,18 @@ export default function Hero({
       className="relative isolate flex min-h-[640px] items-end overflow-hidden bg-lake-spruce pt-24 md:min-h-[880px] md:pt-32"
     >
       <div data-lk-hero-img="" className="absolute inset-0 -z-10">
-        <Image src={photo.src} alt={photo.alt} fill priority sizes={sizes} className="object-cover" />
+        {legacyPhoto ? (
+          <>
+            <div data-ba-v2-only="" className="absolute inset-0">
+              <Image src={photo.src} alt={photo.alt} fill priority sizes={sizes} className="object-cover" />
+            </div>
+            <div data-ba-legacy="" className="absolute inset-0">
+              <Image src={legacyPhoto.src} alt={legacyPhoto.alt} fill loading="lazy" sizes={sizes} className="object-cover" />
+            </div>
+          </>
+        ) : (
+          <Image src={photo.src} alt={photo.alt} fill priority sizes={sizes} className="object-cover" />
+        )}
       </div>
       {/* Shade: dark at the bottom where the words sit, light at the top. */}
       <div

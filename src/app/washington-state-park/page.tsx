@@ -114,7 +114,8 @@ export default async function WashingtonStateParkPage() {
       <LakesideShell>
         <Hero
           breadcrumb={<ParkStateBreadcrumb slug={SLUG} parkName={content.name} />}
-          photo={content.hero}
+          photo={content.heroV2 ?? content.hero}
+          legacyPhoto={content.heroV2 ? content.hero : undefined}
           eyebrow={content.locationLine}
           title={content.name}
           subline={content.tagline}

@@ -108,6 +108,12 @@ export interface PropertyContent {
     description: string
   }
   hero: Photo
+  /**
+   * Hero photo for the live (v2) design only. When set, the v2 hero shows this
+   * and the previous design (?v=1) keeps `hero`; every other use of `hero`
+   * (closing band, schema) is unchanged.
+   */
+  heroV2?: Photo
   gallery: Photo[]
   /** The descriptive paragraphs of the main "About" block. */
   paragraphs: string[]

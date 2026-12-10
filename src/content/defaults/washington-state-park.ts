@@ -29,6 +29,13 @@ export const washingtonStatePark: PropertyContent = {
     src: '/images/washington-state-park/store.jpg',
     alt: 'Camp store and visitor hub at Washington State Park in De Soto, Missouri',
   },
+  // BA's own FareHarbor listing photo of Cabin 10 (1511x795): a sharp outdoor
+  // shot of the park for the v2 hero. The camp store photo stays in the
+  // gallery, the camp store block and the closing band.
+  heroV2: {
+    src: '/images/washington-state-park/cabin-10-exterior.jpg',
+    alt: 'Cabin 10 at Washington State Park: a brown board-and-batten cabin with a covered porch, picnic table and grill among oak trees',
+  },
   gallery: [
     { src: '/images/washington-thunderbird-lodge.png', alt: 'Thunderbird Lodge at Washington State Park' },
     { src: '/images/washington-state-park/cabin-11-interior.png', alt: 'Cabin 11 bedroom' },
