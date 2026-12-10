@@ -4,7 +4,7 @@ import type { Photo } from '@/content'
 import { ListenButton } from '@/components/reader'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import BookingCard, { type BookingCardProps } from './BookingCard'
-import SectionBridge from './SectionBridge'
+import SectionBridge, { HeroBridgeBelow } from './SectionBridge'
 import { externalProps, eyebrow as eyebrowClass, frame, pillGhostLight, pillLight, telHref } from './styles'
 
 export interface HeroProps {
@@ -31,7 +31,8 @@ export interface HeroProps {
   /**
    * v2: move the company bridge line out of the hero into the IntroFacts
    * section under it (phones carry H1, one line and the buttons). Pages with
-   * no IntroFacts right after the hero pass false and keep the line here.
+   * no IntroFacts right after the hero pass false: v2 prints the same line
+   * directly under the photo band instead; ?v=1 keeps it in the hero.
    */
   carryBridgeToIntro?: boolean
   /**
@@ -72,6 +73,7 @@ export default function Hero({
   legacyPhoto,
 }: HeroProps) {
   return (
+    <>
     <section
       data-lk-hero-section=""
       data-lk-shared-hero=""
@@ -139,7 +141,7 @@ export default function Hero({
               {subline}
             </p>
           )}
-          {showBridge && <SectionBridge heading={subhead || title} tone="light" carryToIntro={carryBridgeToIntro} />}
+          {showBridge && <SectionBridge heading={subhead || title} tone="light" carryToIntro />}
           {(booking.availabilityCue || booking.cta.kind === 'booking') && (
             <p
               data-lk-hero=""
@@ -169,5 +171,7 @@ export default function Hero({
         </div>
       </div>
     </section>
+    {showBridge && !carryBridgeToIntro && <HeroBridgeBelow frameClass={frame} />}
+    </>
   )
 }

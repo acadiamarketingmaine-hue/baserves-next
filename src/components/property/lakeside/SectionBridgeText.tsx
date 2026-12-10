@@ -7,7 +7,7 @@ import { useBaV2 } from '@/lib/ba-preview'
 const linkInk = 'underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink'
 const linkLight = 'underline decoration-white/40 underline-offset-4 hover:decoration-white'
 
-type Tone = 'ink' | 'light' | 'closing'
+type Tone = 'ink' | 'light' | 'closing' | 'lead'
 
 /**
  * v2 lines: written to stand on their own under any heading, one or two
@@ -71,7 +71,9 @@ function classesFor(tone: Tone) {
     ? 'mt-4 max-w-[540px] text-[15px] leading-[1.55] text-white/85'
     : tone === 'closing'
       ? 'mt-4 max-w-[680px] text-left text-[15px] leading-[1.65] text-lake-mute md:text-white/90'
-      : 'mt-4 max-w-[680px] text-[15px] leading-[1.65] text-lake-mute'
+      : tone === 'lead'
+        ? 'mt-4 max-w-[680px] text-[16px] leading-[1.65] text-lake-mute md:text-[18px]'
+        : 'mt-4 max-w-[680px] text-[15px] leading-[1.65] text-lake-mute'
   return { link, cls }
 }
 
