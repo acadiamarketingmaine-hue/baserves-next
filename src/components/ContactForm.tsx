@@ -252,20 +252,18 @@ export default function ContactForm() {
                   : 'bg-white border-lake-line hover:border-lake-spruce/40 hover:shadow-sm'
               }`
           const inner = (
-            <div className="flex items-start gap-3">
+            <div className={v2 ? '' : 'flex items-start gap-3'}>
+              {v2 ? null : (
               <span
                 className={`mt-0.5 shrink-0 ${
-                  v2
-                    ? isActive
-                      ? 'text-[#163822]'
-                      : 'text-[#4a544e] group-hover:text-[#163822]'
-                    : isActive
-                      ? 'text-lake-spruce'
-                      : 'text-lake-mute group-hover:text-lake-spruce'
+                  isActive
+                    ? 'text-lake-spruce'
+                    : 'text-lake-mute group-hover:text-lake-spruce'
                 }`}
               >
                 {t.icon}
               </span>
+              )}
               <div>
                 <div
                   className={

@@ -129,7 +129,7 @@ export default function CampsiteFinder({
                     id="finder-state"
                     value={state}
                     onChange={(e) => setState(e.target.value)}
-                    className={`min-h-[44px] w-full cursor-pointer appearance-none rounded-[5px] border pl-3.5 pr-10 text-[15px] font-medium transition-colors ${focusRing} ${
+                    className={`min-h-[44px] w-full cursor-pointer appearance-none rounded-[5px] border pl-3.5 pr-10 text-[16px] font-medium sm:text-[15px] transition-colors ${focusRing} ${
                       state !== 'all'
                         ? 'border-[#163822] bg-[#163822] text-white'
                         : 'border-[#cbd5d1] bg-white text-[#1c2520] [@media(hover:hover)]:hover:border-[#163822]'

@@ -743,6 +743,29 @@ export const BA_PARK_TERRAIN_MAP_STYLE: GoogleMapTypeStyle[] = [
 ]
 
 /**
+ * Soft pastel "Airbnb" basemap: warm stone land, muted sage parks, powder-blue
+ * water, white roads, no business POIs or transit. Kept to <= 15 rules so the
+ * Google Maps raster-tile style-string limit is never exceeded (0 console errors).
+ */
+export const AIRBNB_PARK_MAP_STYLE: GoogleMapTypeStyle[] = [
+  { elementType: 'geometry', stylers: [{ color: '#f3f2ee' }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#5e615e' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#f3f2ee' }, { weight: 3 }] },
+  { featureType: 'landscape.natural.landcover', elementType: 'geometry.fill', stylers: [{ color: '#dce8d6' }] },
+  { featureType: 'poi.park', elementType: 'geometry.fill', stylers: [{ color: '#dce8d6' }] },
+  { featureType: 'poi.park', elementType: 'labels.text.fill', stylers: [{ color: '#5b735e' }] },
+  { featureType: 'water', elementType: 'geometry.fill', stylers: [{ color: '#b9dae6' }] },
+  { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#5e8291' }] },
+  { featureType: 'administrative.country', elementType: 'geometry.stroke', stylers: [{ color: '#d4d2cc' }] },
+  { featureType: 'administrative.province', elementType: 'geometry.stroke', stylers: [{ color: '#d4d2cc' }] },
+  { featureType: 'road', elementType: 'geometry.fill', stylers: [{ color: '#ffffff' }] },
+  { featureType: 'road.highway', elementType: 'geometry.fill', stylers: [{ color: '#ffffff' }] },
+  { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#dfddd6' }] },
+  { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
+  { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+]
+
+/**
  * Standard Google Encoded Polyline Algorithm decoder (precision 1e5).
  * Safely handles empty or truncated strings with zero external dependencies.
  */

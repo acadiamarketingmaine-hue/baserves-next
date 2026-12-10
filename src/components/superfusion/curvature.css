@@ -18,7 +18,8 @@ html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider] {
   display: block;
   position: relative;
   width: 100%;
-  overflow: hidden;
+  max-width: 100%;
+  overflow: clip;
   line-height: 0;
   font-size: 0;
   pointer-events: none;
@@ -28,7 +29,9 @@ html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider] {
 html[data-ba-v2="1"] [data-lakeside] [data-ba-terrain-divider] .ba-terrain-divider__svg {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
 /* Mountain-horizon & river-bend height cadence: 36px mobile / 52px desktop */

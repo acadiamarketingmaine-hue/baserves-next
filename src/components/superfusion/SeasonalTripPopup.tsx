@@ -13,6 +13,25 @@ const DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000
 const DWELL_TRIGGER_MS = 28_000
 const SCROLL_TRIGGER_RATIO = 0.5
 const MIN_SCROLLABLE_RATIO = 1.4
+const MOBILE_MAX_WIDTH = 768
+const MOBILE_MIN_SCROLL_Y = 560
+
+function isPreviewMode(): boolean {
+  try {
+    return new URLSearchParams(window.location.search).get('ba_trip_preview') === '1'
+  } catch {
+    return false
+  }
+}
+
+// On phones the toast must never cover the hero or the PLAN YOUR STAY bar:
+// require the visitor to have scrolled past the first screens (QA preview bypasses this).
+function mobileScrollGateOpen(): boolean {
+  if (typeof window === 'undefined') return false
+  if (isPreviewMode()) return true
+  if (window.innerWidth >= MOBILE_MAX_WIDTH) return true
+  return window.scrollY > MOBILE_MIN_SCROLL_Y
+}
 
 const SUPPRESSED_ROUTES = new Set([
   '/privacy',
@@ -86,30 +105,6 @@ function hasActiveBlockingOverlay(): boolean {
   return false
 }
 
-function PineCompassEmblem() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="ba-tp-emblem"
-    >
-      {/* Compass arch ring with cardinal north tick */}
-      <path d="M12 2.25v2" />
-      <path d="M4.25 14.5A8 8 0 1 1 19.75 14.5" />
-      <path d="M3.25 19.25h17.5" />
-      {/* Minimalist open-stroke conifer inside arch */}
-      <path d="M12 7.5v11.75" />
-      <path d="M9.4 12.6 12 9.4l2.6 3.2" />
-      <path d="M8.4 16.2 12 12.4l3.6 3.8" />
-    </svg>
-  )
-}
-
 export default function SeasonalTripPopup() {
   const isV2 = useBaV2()
   const rawPathname = usePathname()
@@ -155,6 +150,12 @@ export default function SeasonalTripPopup() {
     let remainingMs = DWELL_TRIGGER_MS
     let startedAt: number | null = null
     let timerId: number | null = null
+    let triggerReached = false
+
+    // A trigger (dwell time or scroll depth) only arms the toast once the mobile scroll gate is open.
+    const tryArm = () => {
+      if (triggerReached && mobileScrollGateOpen()) setArmed(true)
+    }
 
     const clearTimer = () => {
       if (timerId !== null) {
@@ -168,7 +169,8 @@ export default function SeasonalTripPopup() {
       startedAt = Date.now()
       timerId = window.setTimeout(() => {
         timerId = null
-        setArmed(true)
+        triggerReached = true
+        tryArm()
       }, Math.max(0, remainingMs))
     }
 
@@ -195,8 +197,9 @@ export default function SeasonalTripPopup() {
         docHeight > winHeight * MIN_SCROLLABLE_RATIO &&
         (window.scrollY + winHeight) / docHeight >= SCROLL_TRIGGER_RATIO
       ) {
-        setArmed(true)
+        triggerReached = true
       }
+      tryArm()
     }
 
     startTimer()
@@ -353,27 +356,11 @@ export default function SeasonalTripPopup() {
     ? '/allegheny-national-forest/day-use-pass'
     : 'https://escape.baserves.com/bankhead-national-forest'
 
-  const handlePrimaryReserveClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  const handlePrimaryClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     dismiss(true)
-    if (pathname === '/') {
-      const target =
-        document.getElementById('book-direct') ||
-        document.getElementById('ba-v2-properties')
-      if (!target) return
-      event.preventDefault()
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      const header = document.querySelector<HTMLElement>('header[data-ba-parent-header]')
-      const headerOffset = (header?.getBoundingClientRect().height ?? 110) + 12
-      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset)
-      window.scrollTo({
-        top,
-        behavior: prefersReduced ? 'auto' : 'smooth',
-      })
-      return
-    }
 
     // On property microsites, trigger the property's own live booking CTA or inline section
-    // rather than pulling the visitor off the park page back to /#book-direct.
+    // rather than pulling the visitor off the park page.
     if (document.querySelector('[data-ba-property-header="1"]')) {
       const parkBookLink = document.querySelector<HTMLAnchorElement>(
         '[data-lk-booking-cta][href], [data-lk-hero-primary][href]',
@@ -397,6 +384,8 @@ export default function SeasonalTripPopup() {
       data-open={entered && shouldShow ? 'true' : 'false'}
       data-reader-skip=""
     >
+      <span className="ba-tp-eyebrow">2027 Reservations</span>
+
       <button
         type="button"
         onClick={() => dismiss()}
@@ -417,72 +406,63 @@ export default function SeasonalTripPopup() {
         </svg>
       </button>
 
-      <div className="ba-tp-eyebrow-row">
-        <PineCompassEmblem />
-        <span className="ba-tp-eyebrow">Seasonal Trip Planner</span>
-      </div>
-
       <p id="ba-trip-popup-heading" className="ba-tp-heading">
-        Plan Your 2027 Park &amp; Cabin Stay
+        <span className="ba-tp-h-full">Plan Your 2027 Park &amp; Cabin Stay</span>
+        <span className="ba-tp-h-short">2027 Stays &amp; Annual Passes</span>
       </p>
 
       <p className="ba-tp-copy">
-        Official cabin, lakeside campground, and day-use pass reservations across America&apos;s public lands.
+        Reserve lakeside cabins, campsites, and annual vehicle passes online.
       </p>
 
       <div className="ba-tp-actions">
         <Link
-          href="/#book-direct"
-          onClick={handlePrimaryReserveClick}
+          href="/experiences"
+          onClick={handlePrimaryClick}
           data-ba-trip-cta="reserve"
           className="ba-tp-primary"
         >
-          <span>Reserve Cabins &amp; Lodges</span>
-          <ActionSymbol href="/#book-direct" className="ba-tp-arrow h-4 w-4 shrink-0" />
+          <span className="ba-tp-label-full">Cabins &amp; Stays</span>
+          <span className="ba-tp-label-short">Explore</span>
         </Link>
 
-        <div className="ba-tp-pass-row">
-          <div className="ba-tp-pass-meta">
-            <span className="ba-tp-pass-kicker">2027 Day-Use Pass</span>
-            <span className="ba-tp-pass-sub">Annual Vehicle Pass &middot; $65</span>
-          </div>
-          {useAlleghenyPass ? (
-            <Link
-              href={passHref}
-              onClick={() => dismiss(true)}
-              data-ba-trip-cta="passes"
-              className="ba-tp-pass-btn"
-            >
-              <span>View Pass</span>
-              <ActionSymbol href={passHref} className="ba-tp-arrow h-3.5 w-3.5 shrink-0" />
-            </Link>
-          ) : (
-            <a
-              href={passHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Book 2027 Day-Use Pass"
-              onClick={() => dismiss(true)}
-              data-ba-trip-cta="passes"
-              className="ba-tp-pass-btn"
-            >
-              <span>Book</span>
-              <ActionSymbol href={passHref} className="ba-tp-arrow h-3.5 w-3.5 shrink-0" />
-            </a>
-          )}
-        </div>
-
-        <div className="ba-tp-footer-row">
+        {useAlleghenyPass ? (
           <Link
-            href="/states"
+            href={passHref}
             onClick={() => dismiss(true)}
-            data-ba-trip-cta="states"
-            className="ba-tp-text-link"
+            data-ba-trip-cta="passes"
+            className="ba-tp-pass-btn"
           >
-            <span className="ba-tp-text-label">Find a Park by State</span>
-            <ActionSymbol href="/states" className="ba-tp-arrow h-3.5 w-3.5 shrink-0" />
+            <span>2027 Pass &middot; $65</span>
+            <ActionSymbol href={passHref} className="ba-tp-arrow h-3.5 w-3.5 shrink-0" />
           </Link>
-        </div>
+        ) : (
+          <a
+            href={passHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book 2027 Day-Use Pass, $65"
+            onClick={() => dismiss(true)}
+            data-ba-trip-cta="passes"
+            className="ba-tp-pass-btn"
+          >
+            <span>2027 Pass &middot; $65</span>
+            <ActionSymbol href={passHref} className="ba-tp-arrow h-3.5 w-3.5 shrink-0" />
+          </a>
+        )}
+      </div>
+
+      <div className="ba-tp-footer-row">
+        <Link
+          href="/states"
+          onClick={() => dismiss(true)}
+          data-ba-trip-cta="states"
+          className="ba-tp-text-link"
+        >
+          <span className="ba-tp-label-full">Browse parks by state</span>
+          <span className="ba-tp-label-short">Browse states</span>
+          <span aria-hidden="true">&rarr;</span>
+        </Link>
       </div>
     </aside>
   )

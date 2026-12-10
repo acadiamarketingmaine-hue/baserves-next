@@ -12,7 +12,7 @@ import {
   type NationalMapLocation,
 } from '@/lib/national-map-catalog'
 import {
-  BA_PARK_TERRAIN_MAP_STYLE,
+  AIRBNB_PARK_MAP_STYLE,
   clusterMapPoints,
   decodeGooglePolyline,
   loadGoogleMapsApi,
@@ -139,29 +139,25 @@ const CATEGORY_TABS: ReadonlyArray<{ id: NationalMapCategory; label: string; sho
   { id: 'dot', label: 'DOT Rest Areas', shortLabel: 'DOT' },
 ]
 
-const COMPACT_TERRAIN_KEYS = new Set([
-  '|geometry',
-  '|labels.text.fill',
-  'landscape.natural.landcover|geometry.fill',
-  'administrative.country|geometry.stroke',
-  'administrative.province|geometry.stroke',
-  'poi.business|',
-  'poi.park|geometry.fill',
-  'poi.park|labels.text.fill',
-  'water|geometry.fill',
-  'water|labels.text.fill',
-  'road|geometry.fill',
-  'road.highway|geometry.fill',
-  'road.highway|geometry.stroke',
-  'road.arterial|geometry.stroke',
-  'transit|',
-])
+// Soft pastel Airbnb basemap (<=15 rules, so Google Maps' raster tile URL
+// style-string length limit is never exceeded: 0 console errors).
+const ACTIVE_PARK_TERRAIN_STYLE = AIRBNB_PARK_MAP_STYLE
 
-// Trim BA_PARK_TERRAIN_MAP_STYLE to <=15 high-impact rules so Google Maps'
-// raster tile URL style-string length limit is never exceeded (0 console errors).
-const ACTIVE_PARK_TERRAIN_STYLE = BA_PARK_TERRAIN_MAP_STYLE.filter((rule) =>
-  COMPACT_TERRAIN_KEYS.has(`${rule.featureType || ''}|${rule.elementType || ''}`),
-)
+const SHORT_NAME_STRIP_RE =
+  /\s+(State Park|State Recreation Area|State Forest|Recreation Area|Campground|Campgrounds|Rest Area|Park)$/i
+
+function getShortPillName(name: string): string {
+  const stripped = name.replace(SHORT_NAME_STRIP_RE, '').trim()
+  return stripped || name
+}
+
+function getCardTag(loc: NationalMapLocation): string {
+  if (loc.kind === 'dot') return 'Rest Area'
+  if (loc.facets.includes('cabins')) return 'Cabins'
+  if (loc.facets.includes('water')) return 'Lakeside'
+  if (loc.facets.includes('rv')) return 'RV hookups'
+  return 'Park'
+}
 
 let cachedConfigPromise: Promise<GoogleMapsConfigPayload> | null = null
 
@@ -239,7 +235,7 @@ export function CompactGoogleOverviewMap({ onFallback }: { onFallback?: () => vo
           disableDoubleClickZoom: true,
           keyboardShortcuts: false,
           gestureHandling: 'none',
-          backgroundColor: '#0f2918',
+          backgroundColor: '#f3f2ee',
         })
 
         map.fitBounds(COMPACT_USA_BOUNDS, 6)
@@ -343,6 +339,10 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   const [assistantTourMode, setAssistantTourMode] = useState(false)
   const [isDesktopViewport, setIsDesktopViewport] = useState(true)
 
+  // UI-only state (Airbnb-style Filters sheet + mobile map/list sheet)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [mobileSheetExpanded, setMobileSheetExpanded] = useState(true)
+
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return
     const mq = window.matchMedia('(min-width: 1024px)')
@@ -360,7 +360,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   const routeLinesRef = useRef<GooglePolyline[]>([])
   const autocompleteInputRef = useRef<HTMLInputElement | null>(null)
   const sidebarListRef = useRef<HTMLDivElement | null>(null)
-  const cardRefs = useRef<Map<string, HTMLButtonElement>>(new Map())
+  const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map())
   const driveReqSeqRef = useRef(0)
   const routeReqSeqRef = useRef(0)
   const tourTimersRef = useRef<number[]>([])
@@ -442,15 +442,10 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     return matches
   }, [category, selectedState, filterQuery, driveOrigin, driveTimesById])
 
-  const filteredCounts = useMemo(() => {
-    let recreation = 0
-    let dot = 0
-    for (const loc of filteredLocations) {
-      if (loc.kind === 'recreation') recreation += 1
-      else dot += 1
-    }
-    return { recreation, dot }
-  }, [filteredLocations])
+  const filteredStateCount = useMemo(
+    () => new Set(filteredLocations.map((loc) => loc.stateCode)).size,
+    [filteredLocations],
+  )
 
   const selectedLocation = useMemo(
     () => (selectedId ? NATIONAL_MAP_LOCATIONS.find((l) => l.id === selectedId) ?? null : null),
@@ -721,14 +716,14 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
       mapTypeId: 'roadmap',
       styles: ACTIVE_PARK_TERRAIN_STYLE,
       gestureHandling: 'cooperative',
-      zoomControl: true,
+      zoomControl: false,
       mapTypeControl: false,
-      scaleControl: true,
+      scaleControl: false,
       streetViewControl: false,
       rotateControl: false,
       fullscreenControl: false,
       clickableIcons: false,
-      backgroundColor: '#e6eee8',
+      backgroundColor: '#f3f2ee',
     })
 
     mapInstanceRef.current = map
@@ -971,11 +966,15 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
                 selected: isSelected,
                 hovered: isHovered,
                 hasBookable: Boolean(loc.bookingUrl),
+                pillText: driveTimesById[loc.id]
+                  ? `${driveTimesById[loc.id].estimated ? '~' : ''}${driveTimesById[loc.id].durationText}`
+                  : getShortPillName(loc.name),
               })
             : buildDotPinSvg({
                 selected: isSelected,
                 hovered: isHovered,
                 regionColor: getDotPinColor(loc),
+                routeLabel: loc.dotMeta?.route || 'DOT',
               })
 
         const icon = toGoogleMapsIcon(mapsApi, pinDesc)
@@ -1018,7 +1017,34 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
         existing.delete(key)
       }
     })
-  }, [clusteredItems, mapsApi, mapReady, selectedId, hoveredId, currentZoom, driveOrigin])
+  }, [clusteredItems, mapsApi, mapReady, selectedId, hoveredId, currentZoom, driveOrigin, driveTimesById])
+
+  // Keep the always-mounted map canvas correctly sized whenever its height changes
+  // (mobile split sheet <-> full map, viewport switch, preview open/close).
+  const mapIsShort =
+    !isDesktopViewport && (mobileSheetExpanded || Boolean(selectedLocation)) && !streetViewOpen
+  useEffect(() => {
+    if (!mapsApi || !mapReady) return
+    const fire = () => {
+      if (mapInstanceRef.current) mapsApi.event.trigger(mapInstanceRef.current, 'resize')
+    }
+    const t1 = window.setTimeout(fire, 60)
+    const t2 = window.setTimeout(fire, 360)
+    return () => {
+      window.clearTimeout(t1)
+      window.clearTimeout(t2)
+    }
+  }, [mapIsShort, isDesktopViewport, mapsApi, mapReady, assistantTourMode, streetViewOpen])
+
+  // Escape closes the Filters sheet
+  useEffect(() => {
+    if (!filtersOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFiltersOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [filtersOpen])
 
   // Fetch live Weather, Elevation & Street View metadata for selected destination
   useEffect(() => {
@@ -1497,533 +1523,568 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     )
   }
 
+  const filtersAreActive =
+    category !== 'all' ||
+    selectedState !== 'ALL' ||
+    filterQuery.length > 0 ||
+    layerMode !== 'terrain' ||
+    Boolean(driveOrigin) ||
+    Boolean(selectedId)
+  const showPlaceList = isDesktopViewport || (mobileSheetExpanded && !selectedLocation)
+  const showMobilePeek = !isDesktopViewport && !mobileSheetExpanded && !selectedLocation
+  const showMobileInspector = !isDesktopViewport && Boolean(selectedLocation) && !streetViewOpen
+  const mobileMapClass = streetViewOpen ? 'h-[70vh]' : mapIsShort ? 'h-[280px]' : 'h-[460px]'
+
+  const nudgeZoom = (delta: number) => {
+    const map = mapInstanceRef.current
+    if (!map) return
+    const z = map.getZoom()
+    if (typeof z !== 'number') return
+    map.setZoom(Math.max(3, Math.min(18, z + delta)))
+  }
+
+  const pillOff =
+    'inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full border border-[#dddddd] bg-white px-3.5 text-[13px] font-medium text-[#222222] transition-colors hover:border-[#222222]'
+  const pillOn =
+    'inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full border-[1.5px] border-[#222222] bg-[#f7f7f7] px-3.5 text-[13px] font-semibold text-[#222222]'
+
   return (
     <div
       data-ba-national-explorer="1"
-      className={`relative flex w-full flex-col bg-white text-[#162b1d] ${
+      className={`relative flex w-full flex-col bg-white text-[#222222] ${
         assistantTourMode ? 'h-screen' : ''
       }`}
     >
-      {/* 1. Top Command Bar */}
-      <div className="ba-dark-topo border-b-[3px] border-[#c9a227] bg-[#163822] px-4 py-3.5 text-white">
-        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-          {/* Left: Drive Time From You Road-Trip Bar */}
-          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="flex shrink-0 items-center gap-2">
-              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] border border-[#c9a227]/50 bg-[#c9a227]/15 text-[#f5dfa0]">
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z" />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>
-              </span>
-              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#f5dfa0]">
-                Drive Time From You
-              </span>
-            </div>
-
-            <div
-              role="search"
-              aria-label="Calculate driving time from your starting location"
-              className="flex min-w-0 flex-1 flex-wrap items-center gap-2 sm:flex-nowrap"
+      <header className="border-b border-[#ebebeb] bg-white px-4 py-3 sm:px-5">
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+          <div className="relative min-w-0 flex-1">
+            <svg
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#222222]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
+              aria-hidden="true"
             >
-              <div className="relative min-w-[200px] flex-1 xl:max-w-[340px]">
-                <input
-                  ref={autocompleteInputRef}
-                  type="text"
-                  value={originInput}
-                  onChange={(e) => setOriginInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      e.preventDefault()
-                      void submitDriveOrigin({ originText: originInput })
-                    }
-                  }}
-                  placeholder="City or ZIP for drive times..."
-                  aria-label="Enter your starting city or ZIP code"
-                  className="h-10 w-full rounded-[5px] border border-white/25 bg-white px-3 pr-14 text-[16px] font-medium text-[#162b1d] placeholder:text-[#65756b] shadow-inner focus:border-[#c9a227] focus:outline-none focus:ring-2 focus:ring-[#c9a227]/60 sm:text-[13px]"
-                />
-                <button
-                  type="button"
-                  disabled={driveLoading}
-                  onClick={() => void submitDriveOrigin({ originText: originInput })}
-                  aria-label="Calculate drive times"
-                  className="absolute right-1 top-1 inline-flex h-8 cursor-pointer items-center justify-center rounded-[4px] bg-[#c9a227] px-2.5 text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#102618] transition-colors hover:bg-[#dbb43b] disabled:opacity-60"
-                >
-                  {driveLoading ? '...' : 'Go'}
-                </button>
-              </div>
-
+              <circle cx="11" cy="11" r="7" />
+              <path strokeLinecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              type="text"
+              value={filterQuery}
+              onChange={(e) => setFilterQuery(e.target.value)}
+              placeholder="Search parks, lakes, cities..."
+              aria-label="Search parks, lakes, and cities"
+              className="h-12 w-full rounded-full border border-[#dddddd] bg-white pl-11 pr-10 text-[16px] text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.06)] placeholder:text-[#717171] focus:border-[#222222] focus:outline-none sm:text-[14px]"
+            />
+            {filterQuery ? (
               <button
                 type="button"
-                disabled={geoLoading || driveLoading}
-                onClick={handleNearMe}
-                className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[5px] border border-white/25 bg-white/10 px-3 text-[12px] font-semibold text-white transition-colors hover:border-[#c9a227] hover:bg-white/20 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
+                onClick={() => setFilterQuery('')}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[#222222] hover:bg-[#f2f2f2]"
               >
-                <svg className="h-3.5 w-3.5 shrink-0 text-[#f5dfa0]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="3" />
-                  <path strokeLinecap="round" d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
                 </svg>
-                <span>{geoLoading ? 'Locating...' : 'Near Me'}</span>
               </button>
-
-              {driveOrigin ? (
-                <button
-                  type="button"
-                  onClick={clearDriveOrigin}
-                  className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1 rounded-[5px] border border-[#c9a227]/60 bg-[#c9a227]/20 px-2.5 text-[12px] font-semibold text-[#f5dfa0] transition-colors hover:bg-[#c9a227]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
-                >
-                  <span>Clear</span>
-                  <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
-                  </svg>
-                </button>
-              ) : null}
-            </div>
+            ) : null}
           </div>
 
-          {/* Right: Layer Switcher, Guided Tour & Reset USA */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div
-              role="group"
-              aria-label="Map layer"
-              className="inline-flex items-center rounded-[5px] border border-white/20 bg-[#0f2918]/85 p-0.5"
+          <div
+            role="search"
+            aria-label="Calculate driving time from your starting location"
+            className="flex min-w-0 flex-1 items-center gap-1 rounded-full border border-[#dddddd] bg-white py-1 pl-4 pr-1 shadow-[0_1px_2px_rgba(0,0,0,0.06)] lg:max-w-[480px]"
+          >
+            <span className="shrink-0 text-[12px] font-semibold text-[#717171]">Drive time</span>
+            <input
+              ref={autocompleteInputRef}
+              type="text"
+              value={originInput}
+              onChange={(e) => setOriginInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault()
+                  void submitDriveOrigin({ originText: originInput })
+                }
+              }}
+              placeholder="City or ZIP"
+              aria-label="Enter your starting city or ZIP code"
+              className="h-10 min-w-0 flex-1 bg-transparent text-[16px] text-[#222222] placeholder:text-[#717171] focus:outline-none sm:text-[14px]"
+            />
+            <button
+              type="button"
+              disabled={geoLoading || driveLoading}
+              onClick={handleNearMe}
+              className="inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full px-2.5 text-[12px] font-semibold text-[#222222] hover:bg-[#f2f2f2] disabled:opacity-50"
             >
-              {(
-                [
-                  { id: 'terrain', label: 'Park Terrain' },
-                  { id: 'satellite', label: 'Satellite' },
-                  { id: 'road', label: 'Road' },
-                ] as const
-              ).map((opt) => {
-                const active = layerMode === opt.id
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setLayerMode(opt.id)}
-                    className={`min-h-[36px] cursor-pointer rounded-[4px] px-2.5 text-[12px] font-semibold transition-colors ${
-                      active
-                        ? 'bg-[#c9a227] text-[#102618] shadow-sm'
-                        : 'text-white/85 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                )
-              })}
-            </div>
+              {geoLoading ? 'Locating' : 'Near Me'}
+            </button>
+            <button
+              type="button"
+              disabled={driveLoading}
+              onClick={() => void submitDriveOrigin({ originText: originInput })}
+              aria-label="Calculate drive times"
+              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#163822] text-white hover:bg-[#0f2918] disabled:opacity-50"
+            >
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path strokeLinecap="round" d="M20 20l-3.5-3.5" />
+              </svg>
+            </button>
+          </div>
 
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-expanded={filtersOpen}
+              onClick={() => setFiltersOpen(true)}
+              className={pillOff}
+            >
+              <svg className="mr-1.5 h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              Filters
+            </button>
             {guidedTourIndex === null ? (
               <button
                 type="button"
                 data-ba-guided-tour-btn="1"
                 onClick={startGuidedTour}
-                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[5px] border border-[#c9a227]/70 bg-[#c9a227]/15 px-3 text-[12px] font-bold text-[#f5dfa0] transition-colors hover:bg-[#c9a227] hover:text-[#102618] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
+                className={pillOff}
               >
-                <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M4 2.75l9.25 5.25L4 13.25V2.75z" />
-                </svg>
-                <span>Guided Tour</span>
+                Guided Tour
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={stopGuidedTour}
-                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[5px] bg-[#c9a227] px-3 text-[12px] font-bold text-[#102618] transition-colors hover:bg-[#dbb43b]"
-              >
-                <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 16 16" aria-hidden="true">
-                  <rect x="3.5" y="3.5" width="9" height="9" rx="1" />
-                </svg>
-                <span>Stop Tour</span>
+              <button type="button" onClick={stopGuidedTour} className={pillOn}>
+                Stop Tour
               </button>
             )}
-
-            <button
-              type="button"
-              onClick={handleResetUsa}
-              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[5px] border border-white/25 bg-white/10 px-3 text-[12px] font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
-            >
-              <svg className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" />
-              </svg>
-              <span>Reset USA</span>
-            </button>
+            {filtersAreActive ? (
+              <button type="button" onClick={handleResetUsa} className={pillOff}>
+                Reset
+              </button>
+            ) : null}
+            {driveOrigin ? (
+              <button type="button" onClick={clearDriveOrigin} className={pillOff}>
+                Clear drive
+              </button>
+            ) : null}
           </div>
         </div>
 
-        {/* Inline status / error strip for Drive Time lookup */}
         {driveError ? (
-          <p role="alert" className="mt-2 rounded-[4px] border border-[#f5c26b]/50 bg-[#2b1e07]/75 px-3 py-1.5 text-[12px] font-medium text-[#fde6b8]">
+          <p role="alert" className="mt-2 text-[13px] font-medium text-[#9b2c2c]">
             {driveError}
           </p>
         ) : driveOrigin ? (
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] text-[#dce7df]">
-            <span className="font-semibold text-[#f5dfa0]">
-              Sorted nearest to {formatShortOrigin(driveOrigin.formattedAddress)}
-            </span>
-            <span className="text-white/60">&middot;</span>
-            <span>Select any destination to draw the live highway driving route.</span>
+          <p className="mt-2 text-[12.5px] text-[#717171]">
+            Sorted nearest to {formatShortOrigin(driveOrigin.formattedAddress)}. Select a place to draw the driving route.
           </p>
         ) : null}
-      </div>
 
-      {/* 2. 2-Pane Responsive Explorer Workbench */}
-      <div
-        className={`grid grid-cols-1 lg:grid-cols-[380px_1fr] ${
-          assistantTourMode ? 'min-h-0 flex-1' : 'lg:h-[650px]'
-        }`}
-      >
-        {/* Left Sidebar */}
-        <aside
-          aria-label="Destination filters and directory"
-          className="flex min-h-0 flex-col border-b border-[#d6dfd9] bg-[#f8faf9] lg:border-b-0 lg:border-r"
-        >
-          {/* Category Filter Tabs */}
-          <div className="border-b border-[#e5eae7] bg-white px-3 pt-3 pb-2.5">
-            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Location categories">
-              {CATEGORY_TABS.map((tab) => {
-                const active = category === tab.id
-                const count = categoryCounts[tab.id]
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => handleCategoryChange(tab.id)}
-                    className={`inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[5px] border px-2.5 py-1 text-[12px] font-semibold transition-colors ${
-                      active
-                        ? 'border-[#163822] bg-[#163822] text-white shadow-xs'
-                        : 'border-[#d6dfd9] bg-[#f8faf9] text-[#2a3b31] hover:border-[#163822]/50 hover:bg-[#eef5f0]'
-                    }`}
-                  >
-                    <span>{tab.label}</span>
-                    <span
-                      className={`rounded-full px-1.5 py-0.2 text-[10.5px] font-bold tabular-nums ${
-                        active ? 'bg-white/20 text-[#f5dfa0]' : 'bg-white text-[#52645a]'
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                )
-              })}
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Location categories and states">
+          {CATEGORY_TABS.map((tab) => {
+            const active = category === tab.id
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => handleCategoryChange(tab.id)}
+                className={active ? pillOn : pillOff}
+              >
+                {tab.label}
+              </button>
+            )
+          })}
+          <button
+            type="button"
+            aria-pressed={selectedState === 'ALL'}
+            onClick={() => handleStateChange('ALL')}
+            className={selectedState === 'ALL' ? pillOn : pillOff}
+          >
+            All states
+          </button>
+          {statesList.map((st) => {
+            const active = selectedState === st.code
+            return (
+              <button
+                key={st.code}
+                type="button"
+                aria-pressed={active}
+                title={st.name}
+                onClick={() => handleStateChange(st.code)}
+                className={active ? pillOn : pillOff}
+              >
+                {st.code}
+              </button>
+            )
+          })}
+        </div>
+      </header>
+
+      {filtersOpen ? (
+        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/40 sm:items-center" role="presentation">
+          <button
+            type="button"
+            aria-label="Close filters"
+            className="absolute inset-0 cursor-pointer"
+            onClick={() => setFiltersOpen(false)}
+          />
+          <div
+            role="dialog"
+            aria-label="Filters"
+            className="relative z-[1] max-h-[86vh] w-full max-w-[440px] overflow-y-auto rounded-t-[20px] bg-white p-5 shadow-[0_16px_50px_rgba(0,0,0,0.2)] sm:rounded-[20px]"
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-[18px] font-semibold text-[#222222]">Filters</h2>
+              <button
+                type="button"
+                onClick={() => setFiltersOpen(false)}
+                aria-label="Close"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:bg-[#f2f2f2]"
+              >
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
             </div>
-
-            {/* Horizontal Scrollable State Pills */}
-            <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1">
+            <p className="mb-2 text-[13px] font-semibold text-[#222222]">Category</p>
+            <div className="mb-4 space-y-1">
+              {CATEGORY_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={category === tab.id}
+                  onClick={() => handleCategoryChange(tab.id)}
+                  className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2 py-2 text-left text-[14px] text-[#222222] hover:bg-[#f7f7f7]"
+                >
+                  <span>{tab.label}</span>
+                  <span className={`h-4 w-4 rounded-full border ${category === tab.id ? 'border-[#222222] bg-[#222222]' : 'border-[#cccccc]'}`} />
+                </button>
+              ))}
+            </div>
+            <p className="mb-2 text-[13px] font-semibold text-[#222222]">State</p>
+            <div className="mb-4 max-h-[180px] space-y-1 overflow-y-auto">
               <button
                 type="button"
                 aria-pressed={selectedState === 'ALL'}
                 onClick={() => handleStateChange('ALL')}
-                className={`inline-flex h-8 shrink-0 cursor-pointer items-center rounded-full border px-3 text-[11.5px] font-bold transition-colors ${
-                  selectedState === 'ALL'
-                    ? 'border-[#163822] bg-[#163822] text-white'
-                    : 'border-[#d6dfd9] bg-white text-[#2a3b31] hover:border-[#163822]/60'
-                }`}
+                className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2 py-2 text-left text-[14px] hover:bg-[#f7f7f7]"
               >
-                All States
+                <span>All states</span>
+                <span className={`h-4 w-4 rounded-[4px] border ${selectedState === 'ALL' ? 'border-[#222222] bg-[#222222]' : 'border-[#cccccc]'}`} />
               </button>
-              {statesList.map((st) => {
-                const active = selectedState === st.code
-                return (
-                  <button
-                    key={st.code}
-                    type="button"
-                    aria-pressed={active}
-                    title={`${st.name} (${st.count})`}
-                    onClick={() => handleStateChange(st.code)}
-                    className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[11.5px] font-bold transition-colors ${
-                      active
-                        ? 'border-[#163822] bg-[#163822] text-white'
-                        : 'border-[#d6dfd9] bg-white text-[#2a3b31] hover:border-[#163822]/60'
-                    }`}
-                  >
-                    <span>{st.code}</span>
-                    <span className={`text-[10px] tabular-nums ${active ? 'text-[#f5dfa0]' : 'text-[#627369]'}`}>
-                      {st.count}
-                    </span>
-                  </button>
-                )
-              })}
+              {statesList.map((st) => (
+                <button
+                  key={st.code}
+                  type="button"
+                  aria-pressed={selectedState === st.code}
+                  onClick={() => handleStateChange(st.code)}
+                  className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2 py-2 text-left text-[14px] hover:bg-[#f7f7f7]"
+                >
+                  <span>{st.name}</span>
+                  <span className={`h-4 w-4 rounded-[4px] border ${selectedState === st.code ? 'border-[#222222] bg-[#222222]' : 'border-[#cccccc]'}`} />
+                </button>
+              ))}
             </div>
-
-            {/* Compact Filter Search Input */}
-            <div className="relative mt-2">
-              <svg
-                className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64756a]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+            <p className="mb-2 text-[13px] font-semibold text-[#222222]">Map layer</p>
+            <div className="mb-5 space-y-1" role="radiogroup" aria-label="Map layer">
+              {(
+                [
+                  { id: 'terrain', label: 'Map' },
+                  { id: 'satellite', label: 'Satellite' },
+                  { id: 'road', label: 'Road' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={layerMode === opt.id}
+                  onClick={() => setLayerMode(opt.id)}
+                  className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2 py-2 text-left text-[14px] hover:bg-[#f7f7f7]"
+                >
+                  <span>{opt.label}</span>
+                  <span className={`h-4 w-4 rounded-full border ${layerMode === opt.id ? 'border-[#222222] bg-[#222222]' : 'border-[#cccccc]'}`} />
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  handleResetUsa()
+                  setLayerMode('terrain')
+                  clearDriveOrigin()
+                  setFiltersOpen(false)
+                }}
+                className="cursor-pointer text-[14px] font-semibold text-[#222222] underline"
               >
-                <circle cx="11" cy="11" r="7" />
-                <path strokeLinecap="round" d="M20 20l-3.5-3.5" />
-              </svg>
-              <input
-                type="text"
-                value={filterQuery}
-                onChange={(e) => setFilterQuery(e.target.value)}
-                placeholder="Filter parks, lakes, cities, routes..."
-                aria-label="Filter destinations"
-                className="h-9 w-full rounded-[5px] border border-[#d6dfd9] bg-[#f8faf9] pl-8 pr-8 text-[16px] text-[#162b1d] placeholder:text-[#65756b] focus:border-[#163822] focus:bg-white focus:outline-none sm:text-[13px]"
-              />
-              {filterQuery ? (
-                <button
-                  type="button"
-                  onClick={() => setFilterQuery('')}
-                  aria-label="Clear filter"
-                  className="absolute right-1.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] text-[#52645a] hover:bg-[#e5eae7] hover:text-[#162b1d]"
-                >
-                  <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
-                  </svg>
-                </button>
-              ) : null}
+                Clear all
+              </button>
+              <button
+                type="button"
+                onClick={() => setFiltersOpen(false)}
+                className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#222222] px-5 text-[14px] font-semibold text-white"
+              >
+                Show {filteredLocations.length} places
+              </button>
             </div>
           </div>
-
-          {/* Scrollable Destination Cards */}
-          <div
-            ref={sidebarListRef}
-            className="max-h-[280px] flex-1 divide-y divide-[#e5eae7] overflow-y-auto lg:max-h-none"
-          >
-            {filteredLocations.length === 0 ? (
-              <div className="flex flex-col items-center justify-center px-5 py-10 text-center">
-                <p className="text-[13.5px] font-semibold text-[#162b1d]">
-                  No locations match those filters.
-                </p>
-                <p className="mt-1 text-[12px] text-[#56665c]">
-                  Clear the search or switch states to see all 44 BA Services locations.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCategory('all')
-                    setSelectedState('ALL')
-                    setFilterQuery('')
-                  }}
-                  className="mt-3 inline-flex min-h-[36px] cursor-pointer items-center rounded-[5px] bg-[#163822] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#0f2918]"
-                >
-                  Show All Locations
-                </button>
-              </div>
-            ) : (
-              filteredLocations.map((loc) => {
-                const isSelected = selectedId === loc.id
-                const dt = driveTimesById[loc.id]
-                const isRec = loc.kind === 'recreation'
-                const dotColor = getDotPinColor(loc)
-
-                return (
-                  <button
-                    key={loc.id}
-                    ref={(el) => {
-                      if (el) cardRefs.current.set(loc.id, el)
-                      else cardRefs.current.delete(loc.id)
-                    }}
-                    type="button"
-                    data-ba-explorer-card={loc.id}
-                    onClick={() =>
-                      selectLocation(loc, {
-                        focusMap: true,
-                        fitRoute: Boolean(driveOrigin),
-                      })
-                    }
-                    onMouseEnter={() => setHoveredId(loc.id)}
-                    onMouseLeave={() => setHoveredId((prev) => (prev === loc.id ? null : prev))}
-                    className={`flex w-full cursor-pointer items-start gap-3 px-3.5 py-3 text-left transition-colors ${
-                      isSelected
-                        ? 'border-l-[3px] border-l-[#163822] bg-[#e9f2ec]'
-                        : 'border-l-[3px] border-l-transparent bg-white hover:bg-[#f2f6f3]'
-                    }`}
-                  >
-                    {/* Crisp 64x48px Thumbnail or DOT Highway Badge */}
-                    {isRec ? (
-                      <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-[5px] border border-[#dce4df] bg-[#dce5df]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={loc.image}
-                          alt={loc.name}
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <div
-                        style={{ backgroundColor: dotColor }}
-                        className="flex h-12 w-16 shrink-0 flex-col items-center justify-center rounded-[5px] border border-black/10 text-white shadow-xs"
-                      >
-                        <span className="text-[11.5px] font-extrabold leading-none tracking-tight">
-                          {loc.dotMeta?.route || 'DOT'}
-                        </span>
-                        <span className="mt-1 text-[9px] font-semibold uppercase tracking-wider text-white/85">
-                          {loc.stateCode} DOT
-                        </span>
-                      </div>
-                    )}
-
-                    {/* Card Details */}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <span
-                          className={`truncate text-[10.5px] font-bold uppercase tracking-[0.06em] ${
-                            isRec ? 'text-[#163822]' : 'text-[#1b4d7e]'
-                          }`}
-                        >
-                          {loc.regionLabel}
-                        </span>
-                        {dt ? (
-                          <span className="inline-flex shrink-0 items-center rounded-full border border-[#c9a227]/50 bg-[#fef9e7] px-2 py-0.5 text-[10.5px] font-bold tabular-nums text-[#694f04]">
-                            {dt.estimated ? '~' : ''}
-                            {dt.durationText} &middot; {dt.distanceText}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <div className="mt-0.5 truncate text-[13.5px] font-bold leading-snug text-[#162b1d]">
-                        {loc.name}
-                      </div>
-
-                      <div className="mt-1 flex flex-wrap items-center gap-1">
-                        {loc.highlights.slice(0, 2).map((chip) => (
-                          <span
-                            key={chip}
-                            className="inline-block rounded-[4px] border border-[#dce4df] bg-[#f8faf9] px-1.5 py-0.5 text-[10.5px] font-medium text-[#3c4d42]"
-                          >
-                            {chip}
-                          </span>
-                        ))}
-                        {loc.bookingUrl ? (
-                          <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#eef5f0] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#163822]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#c9a227]" />
-                            Bookable
-                          </span>
-                        ) : null}
-                      </div>
-                    </div>
-                  </button>
-                )
-              })
-            )}
-          </div>
-        </aside>
-
-        {/* Right Live Google Map Canvas */}
-        <div className="relative h-[460px] min-h-0 w-full bg-[#e6eee8] lg:h-full">
-          <div
-            ref={mapContainerRef}
-            data-ba-gmaps-canvas="1"
-            className="h-full w-full"
-          />
-
-          {/* Loading Shimmer before Google Maps mounts */}
-          {!mapReady && !mapLoadError ? (
-            <div
-              aria-live="polite"
-              className="ba-dark-topo absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#163822]/90 text-white"
-            >
-              <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#c9a227]/35 border-t-[#c9a227]" />
-              <p className="text-[13px] font-semibold tracking-wide text-[#dce7df]">
-                Loading BA Services National Explorer...
-              </p>
-            </div>
-          ) : null}
-
-          {/* Floating Legend Pill (top-left of map canvas) */}
-          <div
-            data-ba-explorer-legend="1"
-            className="pointer-events-auto absolute top-3 left-3 z-[20] flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[7px] border border-[#d6dfd9] bg-white/95 px-3 py-2 text-[11.5px] font-semibold text-[#162b1d] shadow-[0_6px_20px_rgba(10,24,15,0.14)] backdrop-blur-sm"
-          >
-            <span className="inline-flex items-center gap-1.5 tabular-nums">
-              <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full border border-white bg-[#163822] shadow-xs" />
-              <span>{filteredCounts.recreation} Recreation Areas</span>
-            </span>
-            <span aria-hidden="true" className="text-[#b8c4bc]">&middot;</span>
-            <span className="inline-flex items-center gap-1.5 tabular-nums">
-              <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full border border-white bg-[#1b4d7e] shadow-xs" />
-              <span>{filteredCounts.dot} DOT Rest Areas</span>
-            </span>
-          </div>
-
-          {/* Active Guided Tour Floating Controller */}
-          {guidedTourIndex !== null && guidedTourStops[guidedTourIndex] ? (
-            <div
-              data-ba-guided-tour-bar="1"
-              className="ba-dark-topo absolute top-14 left-3 right-3 z-[24] flex flex-wrap items-center justify-between gap-2 rounded-[7px] border border-[#c9a227]/70 bg-[#163822]/95 px-3 py-2 text-white shadow-[0_12px_28px_rgba(10,24,15,0.28)] backdrop-blur-sm sm:top-3 sm:left-auto sm:right-3 sm:justify-start"
-            >
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#f5dfa0] tabular-nums">
-                Stop {guidedTourIndex + 1}/{guidedTourStops.length}
-              </span>
-              <span className="hidden max-w-[170px] truncate text-[12px] font-semibold text-white sm:inline">
-                {guidedTourStops[guidedTourIndex].name}
-              </span>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => stepGuidedTour(-1)}
-                  className="inline-flex h-8 cursor-pointer items-center rounded-[4px] border border-white/25 bg-white/10 px-2 text-[11.5px] font-semibold text-white hover:bg-white/20"
-                >
-                  Prev
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepGuidedTour(1)}
-                  className="inline-flex h-8 cursor-pointer items-center rounded-[4px] bg-[#c9a227] px-2.5 text-[11.5px] font-bold text-[#102618] hover:bg-[#dbb43b]"
-                >
-                  Next Stop
-                </button>
-                <button
-                  type="button"
-                  onClick={stopGuidedTour}
-                  className="inline-flex h-8 cursor-pointer items-center rounded-[4px] border border-white/25 bg-white/10 px-2 text-[11.5px] font-semibold text-white hover:bg-white/20"
-                >
-                  Stop Tour
-                </button>
-              </div>
-            </div>
-          ) : null}
-
-          {/* Subtle Initial Hint Pill (hidden once any location is selected, clear of Google logo) */}
-          {mapReady && !selectedLocation && !streetViewOpen ? (
-            <div className="pointer-events-none absolute bottom-8 left-3 z-[18] hidden max-w-[360px] rounded-[7px] border border-[#d6dfd9] bg-white/95 px-3.5 py-2 text-[12px] font-medium text-[#2c3d32] shadow-[0_8px_24px_rgba(10,24,15,0.14)] backdrop-blur-sm lg:block">
-              Click any pin, cluster badge, or park in the list for live weather, elevation, 360&deg; Street View, and instant booking.
-            </div>
-          ) : null}
-
-          {/* Desktop Selected Destination Inspector Drawer (clear of top legend & bottom Google logo, pinned CTA footer) */}
-          {isDesktopViewport && selectedLocation && !streetViewOpen ? (
-            <div className="absolute top-[56px] left-3 z-[25] flex max-h-[calc(100%-86px)] w-[372px] max-w-[calc(100%-76px)] flex-col overflow-hidden rounded-[10px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white shadow-[0_20px_48px_rgba(10,24,15,0.24)]">
-              {renderInspectorContent(selectedLocation)}
-            </div>
-          ) : null}
-
-          {/* Live 360° Google Street View Overlay (wrapped in absolute inset-0 so GoogleStreetViewPanel's relative root fills the canvas) */}
-          {streetViewOpen && selectedLocation && mapsApi ? (
-            <div className="absolute inset-0 z-[35] h-full w-full">
-              <GoogleStreetViewPanel
-                googleMaps={mapsApi}
-                lat={parkIntel?.streetView?.lat ?? selectedLocation.lat}
-                lng={parkIntel?.streetView?.lng ?? selectedLocation.lng}
-                panoId={parkIntel?.streetView?.panoId}
-                title={selectedLocation.name}
-                subtitle={selectedLocation.regionLabel}
-                onClose={() => setStreetViewOpen(false)}
-                className="h-full w-full"
-              />
-            </div>
-          ) : null}
-        </div>
-      </div>
-
-      {/* Mobile Selected Destination Inspector Drawer (single DOM instance, docked cleanly below map canvas on <1024px) */}
-      {!isDesktopViewport && selectedLocation && !streetViewOpen ? (
-        <div className="border-t-[3px] border-t-[#163822] bg-white">
-          {renderInspectorContent(selectedLocation)}
         </div>
       ) : null}
+
+      <div
+        className={`grid min-h-0 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] ${
+          assistantTourMode ? 'min-h-0 flex-1' : 'lg:h-[720px]'
+        }`}
+      >
+        <aside
+          aria-label="Places"
+          className="relative z-[22] order-2 flex min-h-0 flex-col bg-white max-lg:-mt-4 max-lg:rounded-t-[24px] max-lg:border-t max-lg:border-black/[0.08] max-lg:shadow-[0_-6px_24px_rgba(0,0,0,0.08)] lg:order-1 lg:border-r lg:border-[#ebebeb]"
+        >
+          <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[#d0d0d0] lg:hidden" />
+
+          {showMobilePeek ? (
+            <button
+              type="button"
+              onClick={() => setMobileSheetExpanded(true)}
+              className="w-full cursor-pointer px-4 py-3 text-center text-[14px] font-semibold text-[#222222] lg:hidden"
+            >
+              {filteredLocations.length} places within map area · Show list
+            </button>
+          ) : null}
+
+          {showMobileInspector && selectedLocation ? (
+            <div className="max-h-[54vh] overflow-y-auto lg:hidden">{renderInspectorContent(selectedLocation)}</div>
+          ) : null}
+
+          {showPlaceList ? (
+            <>
+              <div className="px-4 pb-1 pt-3 text-[15px] font-semibold text-[#222222] lg:pt-4">
+                {filteredLocations.length} {filteredLocations.length === 1 ? 'place' : 'places'} across {filteredStateCount}{' '}
+                {filteredStateCount === 1 ? 'state' : 'states'}
+              </div>
+              <div ref={sidebarListRef} className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 max-lg:max-h-[52vh]">
+                {filteredLocations.length === 0 ? (
+                  <div className="px-2 py-10 text-center">
+                    <p className="text-[14px] font-semibold text-[#222222]">No places match those filters.</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCategory('all')
+                        setSelectedState('ALL')
+                        setFilterQuery('')
+                      }}
+                      className="mt-3 inline-flex h-10 cursor-pointer items-center rounded-full bg-[#222222] px-4 text-[13px] font-semibold text-white"
+                    >
+                      Show all places
+                    </button>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+                    {filteredLocations.map((loc) => {
+                      const isSelected = selectedId === loc.id
+                      const dt = driveTimesById[loc.id]
+                      const badge = dt
+                        ? `${dt.estimated ? '~' : ''}${dt.durationText}`
+                        : loc.kind === 'dot'
+                          ? loc.dotMeta?.route || 'DOT'
+                          : loc.regionLabel
+                      return (
+                        <div
+                          key={loc.id}
+                          ref={(el) => {
+                            if (el) cardRefs.current.set(loc.id, el)
+                            else cardRefs.current.delete(loc.id)
+                          }}
+                          data-ba-explorer-card={loc.id}
+                          role="button"
+                          tabIndex={0}
+                          onClick={() =>
+                            selectLocation(loc, {
+                              focusMap: true,
+                              fitRoute: Boolean(driveOrigin),
+                            })
+                          }
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault()
+                              selectLocation(loc, {
+                                focusMap: true,
+                                fitRoute: Boolean(driveOrigin),
+                              })
+                            }
+                          }}
+                          onMouseEnter={() => setHoveredId(loc.id)}
+                          onMouseLeave={() => setHoveredId((prev) => (prev === loc.id ? null : prev))}
+                          className={`cursor-pointer text-left ${isSelected ? 'opacity-100' : ''}`}
+                        >
+                          <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-[#f3f2ee]">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={loc.image} alt="" className="h-full w-full object-cover" />
+                            <span className="absolute left-2 top-2 rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.12)]">
+                              {badge}
+                            </span>
+                          </div>
+                          <div className="px-0.5 pt-2">
+                            <div className="truncate text-[15px] font-semibold text-[#222222]">{loc.name}</div>
+                            <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-[#717171]">
+                              {loc.excerpt || loc.highlights.slice(0, 2).join(' · ')}
+                            </p>
+                            {loc.bookingUrl ? (
+                              <a
+                                href={loc.bookingUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-ba-explorer-book-btn="1"
+                                onClick={(e) => e.stopPropagation()}
+                                className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-[#222222] underline"
+                              >
+                                <ModalBookingLabel href={loc.bookingUrl} fallback="Book" variant="book" />
+                              </a>
+                            ) : null}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+              {!isDesktopViewport ? (
+                <div className="pointer-events-none sticky bottom-3 flex justify-center pb-3 lg:hidden">
+                  <button
+                    type="button"
+                    onClick={() => setMobileSheetExpanded(false)}
+                    className="pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-[#222222] px-4 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.22)]"
+                  >
+                    Map
+                  </button>
+                </div>
+              ) : null}
+            </>
+          ) : null}
+        </aside>
+
+        <div className="relative order-1 min-h-[280px] lg:order-2 lg:min-h-0">
+          <div className={`relative w-full overflow-hidden bg-[#f3f2ee] lg:absolute lg:inset-3 lg:h-auto lg:rounded-[16px] ${mobileMapClass}`}>
+            <div ref={mapContainerRef} data-ba-gmaps-canvas="1" className="absolute inset-0" />
+
+            {!mapReady && !mapLoadError ? (
+              <div aria-live="polite" className="absolute inset-0 z-10 flex items-center justify-center bg-[#f3f2ee] text-[13px] font-medium text-[#717171]">
+                Loading map…
+              </div>
+            ) : null}
+            {mapLoadError ? (
+              <div className="absolute inset-x-3 top-3 z-10 rounded-[12px] bg-white px-3 py-2 text-[13px] text-[#222222] shadow-sm">
+                {mapLoadError}
+              </div>
+            ) : null}
+
+            {guidedTourIndex !== null && guidedTourStops[guidedTourIndex] ? (
+              <div
+                data-ba-guided-tour-bar="1"
+                className="absolute left-3 right-16 top-3 z-[24] flex flex-wrap items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[#222222] shadow-[0_4px_16px_rgba(0,0,0,0.14)]"
+              >
+                <span className="text-[12px] font-semibold tabular-nums">
+                  {guidedTourIndex + 1}/{guidedTourStops.length}
+                </span>
+                <span className="max-w-[160px] truncate text-[12px]">{guidedTourStops[guidedTourIndex].name}</span>
+                <button type="button" onClick={() => stepGuidedTour(-1)} className="cursor-pointer rounded-full px-2 py-1 text-[12px] font-semibold hover:bg-[#f2f2f2]">
+                  Prev
+                </button>
+                <button type="button" onClick={() => stepGuidedTour(1)} className="cursor-pointer rounded-full bg-[#222222] px-2.5 py-1 text-[12px] font-semibold text-white">
+                  Next
+                </button>
+                <button type="button" onClick={stopGuidedTour} className="cursor-pointer rounded-full px-2 py-1 text-[12px] font-semibold hover:bg-[#f2f2f2]">
+                  Stop
+                </button>
+              </div>
+            ) : null}
+
+            {!streetViewOpen ? (
+              <>
+                <div
+                  role="group"
+                  aria-label="Map style"
+                  className={`absolute left-3 z-[20] inline-flex items-center rounded-full bg-white p-1 shadow-[0_2px_8px_rgba(0,0,0,0.14)] ${
+                    guidedTourIndex !== null ? 'top-16' : 'top-3'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-pressed={layerMode === 'terrain'}
+                    onClick={() => setLayerMode('terrain')}
+                    className={`h-8 cursor-pointer rounded-full px-3 text-[12.5px] font-semibold ${
+                      layerMode !== 'satellite' ? 'bg-[#222222] text-white' : 'text-[#222222] hover:bg-[#f2f2f2]'
+                    }`}
+                  >
+                    Map
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={layerMode === 'satellite'}
+                    onClick={() => setLayerMode('satellite')}
+                    className={`h-8 cursor-pointer rounded-full px-3 text-[12.5px] font-semibold ${
+                      layerMode === 'satellite' ? 'bg-[#222222] text-white' : 'text-[#222222] hover:bg-[#f2f2f2]'
+                    }`}
+                  >
+                    Satellite
+                  </button>
+                </div>
+                <div className="absolute right-3 top-3 z-[20] flex flex-col items-end gap-2">
+                  <button
+                    type="button"
+                    onClick={handleResetUsa}
+                    aria-label="Reset map"
+                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.14)] hover:bg-[#f7f7f7]"
+                  >
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" />
+                    </svg>
+                  </button>
+                  <div className="flex flex-col divide-y divide-[#ebebeb] overflow-hidden rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.14)]">
+                    <button type="button" onClick={() => nudgeZoom(1)} aria-label="Zoom in" className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#222222] hover:bg-[#f7f7f7]">
+                      <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" d="M12 5v14M5 12h14" />
+                      </svg>
+                    </button>
+                    <button type="button" onClick={() => nudgeZoom(-1)} aria-label="Zoom out" className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#222222] hover:bg-[#f7f7f7]">
+                      <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" d="M5 12h14" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </>
+            ) : null}
+
+            {isDesktopViewport && selectedLocation && !streetViewOpen ? (
+              <div className="absolute bottom-8 left-4 z-[25] flex max-h-[calc(100%-120px)] w-[340px] max-w-[calc(100%-32px)] flex-col overflow-hidden rounded-[16px] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.18)]">
+                {renderInspectorContent(selectedLocation)}
+              </div>
+            ) : null}
+
+            {streetViewOpen && selectedLocation && mapsApi ? (
+              <div className="absolute inset-0 z-[35] h-full w-full">
+                <GoogleStreetViewPanel
+                  googleMaps={mapsApi}
+                  lat={parkIntel?.streetView?.lat ?? selectedLocation.lat}
+                  lng={parkIntel?.streetView?.lng ?? selectedLocation.lng}
+                  panoId={parkIntel?.streetView?.panoId}
+                  title={selectedLocation.name}
+                  subtitle={selectedLocation.regionLabel}
+                  onClose={() => setStreetViewOpen(false)}
+                  className="h-full w-full"
+                />
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

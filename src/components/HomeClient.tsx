@@ -24,6 +24,8 @@ import BookDirectShowcase from '@/components/home/BookDirectShowcase'
 import { StateDialog, QuickViewDialog } from '@/components/collection/HomeDialogs'
 import type { SocialFeedPost } from '@/lib/social-feed'
 import { useBaV2 } from '@/lib/ba-preview'
+import CalendarDateField from '@/components/ui/CalendarDateField'
+import { OPEN_UNIFIED_BOOKING_EVENT, getDefaultSeasonDates, type BookingModalLaunchDetail } from '@/lib/unified-booking'
 import { COLLECTION_TAGLINE } from '@/components/collection/collection-data'
 // Parent-style home sections of the collection design (shown unless the browser asked for ?v=1).
 import { PropertySpotlights, PlanAndGuides, ParkUpdatesGrid, UnifiedClosingBanner } from '@/components/collection/ParentHomeSections'
@@ -164,11 +166,11 @@ const allLocations = [
 ]
 
 const experienceCategories = [
-  { name: 'Kayak & Watercraft', icon: <KayakIcon className="w-8 h-8" />, count: 12, slug: 'kayak-and-watercraft-rentals' },
-  { name: 'Campground Rentals', icon: <CampIcon className="w-8 h-8" />, count: 25, slug: 'campground-rentals' },
-  { name: 'Scenic Drives', icon: <CarIcon className="w-8 h-8" />, count: 8, slug: 'scenic-drives' },
-  { name: 'Hiking Trails', icon: <HikeIcon className="w-8 h-8" />, count: 30, slug: 'hiking' },
-  { name: 'Conference Centers', icon: <BuildingIcon className="w-8 h-8" />, count: 4, slug: 'conference-center-rentals' },
+  { name: 'Kayak & Watercraft', icon: <KayakIcon className="w-8 h-8" />, count: 12, slug: 'kayak-and-watercraft-rentals', image: '/images/burlingame-kayaks.png' },
+  { name: 'Campground Rentals', icon: <CampIcon className="w-8 h-8" />, count: 25, slug: 'campground-rentals', image: '/images/indian-celina/campsite2.jpg' },
+  { name: 'Scenic Drives', icon: <CarIcon className="w-8 h-8" />, count: 8, slug: 'scenic-drives', image: '/images/monongahela/scenic-drive.jpg' },
+  { name: 'Hiking Trails', icon: <HikeIcon className="w-8 h-8" />, count: 30, slug: 'hiking', image: '/images/DSC_0103-2048x1365.jpg' },
+  { name: 'Conference Centers', icon: <BuildingIcon className="w-8 h-8" />, count: 4, slug: 'conference-center-rentals', image: '/images/long-lake/weddings/dining-hall.jpg' },
 ]
 
 const services = [
@@ -581,9 +583,6 @@ function PartnershipJourney() {
                 <div className="mb-3 flex items-center justify-between">
                   <span className="ba-poster-display text-[26px] leading-none text-[#163822]">
                     {String(step.number).padStart(2, '0')}
-                  </span>
-                  <span className="text-[#163822]/85" aria-hidden="true">
-                    {step.icon}
                   </span>
                 </div>
                 <h3 className="mb-2 font-lake-serif text-[18px] font-semibold leading-snug tracking-[-0.01em] text-lake-ink">
@@ -1276,15 +1275,31 @@ interface HomeClientProps {
   restAreas: { utah: number; iowa: number }
 }
 
-const HERO_EXPERIENCE_OPTIONS: readonly { value: FacetId | 'all'; label: string }[] = [
-  { value: 'all', label: 'All Experiences' },
-  { value: 'camping', label: 'Camping' },
-  { value: 'cabins', label: 'Cabins' },
-  { value: 'fishing', label: 'Fishing' },
-  { value: 'boating', label: 'Boating' },
-  { value: 'swimming', label: 'Swimming' },
-  { value: 'group', label: 'Group Events' },
+const HERO_DOCK_PARK_OPTIONS: readonly { value: string; label: string }[] = [
+  { value: 'park:long-lake-outdoor-center', label: 'Long Lake Outdoor Center · MI' },
+  { value: 'park:chief-noonday-outdoor-center', label: 'Chief Noonday Outdoor Center · MI' },
+  { value: 'ra:252711', label: 'Burlingame State Park · RI' },
+  { value: 'park:meramecpark', label: 'Meramec State Park · MO' },
+  { value: 'park:washingtonstateparkmo', label: 'Washington State Park · MO' },
+  { value: 'park:canalbridgeme', label: 'Canal Bridge Campground · ME' },
+  { value: 'rec:231990', label: 'Clear Creek — Bankhead NF · AL' },
+  { value: 'rec:231991', label: 'Corinth — Bankhead NF · AL' },
+  { value: 'rec:232018', label: 'Hardin Ridge — Hoosier NF · IN' },
+  { value: 'rec:232056', label: 'Indian-Celina Lakes — Hoosier NF · IN' },
+  { value: 'rec:232098', label: 'Tipsaw Lake — Hoosier NF · IN' },
+  { value: 'park:day-use-passes', label: '2027 Annual Day-Use Passes · PA & AL' },
 ]
+
+function addDaysIsoHome(iso: string, delta: number): string {
+  const ms = Date.parse(`${iso}T12:00:00Z`)
+  if (!Number.isFinite(ms)) return iso
+  return new Date(ms + delta * 86400000).toISOString().slice(0, 10)
+}
+
+function todayLocalIsoHome(): string {
+  const n = new Date()
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`
+}
 
 export default function HomeClient({ featuredDateKey, socialPosts = [], restAreas }: HomeClientProps) {
   const v2 = useBaV2()
@@ -1292,20 +1307,54 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
   const statsRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const heroVideoRef = useRef<HTMLVideoElement>(null)
-  const [dockState, setDockState] = useState('all')
-  const [dockExperience, setDockExperience] = useState<FacetId | 'all'>('all')
+  const [dockTarget, setDockTarget] = useState('all')
+  const [dockCheckIn, setDockCheckIn] = useState(() => getDefaultSeasonDates().checkIn)
+  const [dockCheckOut, setDockCheckOut] = useState(() => getDefaultSeasonDates().checkOut)
   const [heroJumpFilter, setHeroJumpFilter] = useState<CampsiteExternalFilter | null>(null)
+  const dockMinDate = useMemo(() => todayLocalIsoHome(), [])
+
+  const handleDockCheckIn = useCallback(
+    (iso: string) => {
+      if (!iso) return
+      setDockCheckIn(iso)
+      if (!dockCheckOut || dockCheckOut <= iso) setDockCheckOut(addDaysIsoHome(iso, 2))
+    },
+    [dockCheckOut],
+  )
+
+  const handleDockCheckOut = useCallback(
+    (iso: string) => {
+      if (!iso) return
+      setDockCheckOut(iso)
+      if (dockCheckIn >= iso) setDockCheckIn(addDaysIsoHome(iso, -2))
+    },
+    [dockCheckIn],
+  )
 
   const handleHeroQuickJump = useCallback(
     (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault()
-      setHeroJumpFilter({ state: dockState, facet: dockExperience, nonce: Date.now() })
-      const target = document.getElementById('plan-your-stay')
-      if (target) {
-        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
+      if (dockTarget.startsWith('state:')) {
+        setHeroJumpFilter({ state: dockTarget.slice(6), facet: 'all', nonce: Date.now() })
+        const target = document.getElementById('plan-your-stay')
+        if (target) {
+          target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
+        }
+        return
       }
+      const detail: BookingModalLaunchDetail = { checkIn: dockCheckIn, checkOut: dockCheckOut }
+      if (dockTarget.startsWith('park:')) {
+        detail.parkId = dockTarget.slice(5) as BookingModalLaunchDetail['parkId']
+      } else if (dockTarget.startsWith('ra:')) {
+        detail.raFacilityId = dockTarget.slice(3)
+      } else if (dockTarget.startsWith('rec:')) {
+        detail.recFacilityId = dockTarget.slice(4)
+      } else {
+        detail.parkId = 'long-lake-outdoor-center'
+      }
+      window.dispatchEvent(new CustomEvent<BookingModalLaunchDetail>(OPEN_UNIFIED_BOOKING_EVENT, { detail }))
     },
-    [dockState, dockExperience, reducedMotion],
+    [dockTarget, dockCheckIn, dockCheckOut, reducedMotion],
   )
 
   // Carousel state — 1 card on mobile, 3 on desktop, smooth translateX sliding
@@ -1431,7 +1480,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
         <section
           data-lk-hero-section=""
           data-ba-v2-section="hero"
-          className="relative flex min-h-[max(760px,100svh)] flex-col justify-between overflow-hidden bg-lake-ink sm:min-h-[700px] lg:min-h-[732px]"
+          className="relative mt-[76px] flex min-h-[max(540px,calc(100svh-76px))] flex-col justify-between overflow-hidden bg-lake-ink sm:min-h-[600px] lg:mt-[110px] lg:min-h-[max(620px,calc(100svh-110px))]"
         >
           {/* Background Video — zero play/pause buttons or native controls */}
           <div className="absolute inset-0">
@@ -1452,8 +1501,8 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.34)_0%,transparent_24%,transparent_72%,rgba(0,0,0,0.42)_100%)]" />
           </div>
 
-          {/* Left-aligned architectural lockup with generous clearance under the 110px white header */}
-          <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 items-start px-6 pt-[94px] pb-6 sm:items-center sm:px-8 sm:pt-32 sm:pb-8 lg:px-12 lg:pt-[144px] lg:pb-10">
+          {/* Left-aligned architectural lockup; the hero itself sits below the fixed header (mt-[76px] / lg:mt-[110px]) */}
+          <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 items-center px-6 py-9 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
             <div className="max-w-[700px]">
               <div className="mb-1.5 flex flex-wrap items-center gap-x-4 gap-y-0 sm:mb-3.5 sm:gap-x-5">
                 <p className="text-[12px] font-semibold uppercase leading-[18px] tracking-[0.14em] text-white/90 sm:text-[14px] sm:tracking-[0.16em]">
@@ -1485,7 +1534,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               <div className="mt-4 flex flex-col items-start gap-1.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-3">
                 <a
                   href="/experiences"
-                  className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_4px_0_#8f6f12,0_10px_24px_rgba(0,0,0,0.24)] transition-all hover:-translate-y-px hover:bg-[#dcb83a] active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[50px] sm:px-8 sm:text-[14px]"
+                  className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] shadow-[0_8px_22px_rgba(0,0,0,0.26)] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[50px] sm:px-8 sm:text-[14px]"
                 >
                   <span>Book Your Adventure</span>
                   <ActionSymbol href="/experiences" className="h-4 w-4 shrink-0" />
@@ -1512,64 +1561,89 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             </div>
           </div>
 
-          {/* Hero Bottom-Docked PLAN YOUR STAY Quick-Jump Bar (Yosemite ref: home-top.jpg) */}
+          {/* Flat PLAN YOUR STAY booking bar (TravelYosemite-style): sharp white inputs + flat gold BOOK NOW */}
           <form
             data-ba-hero-dock="1"
             onSubmit={handleHeroQuickJump}
-            aria-label="Plan your stay quick park finder"
-            className="ba-dark-topo ba-topo-surface relative z-20 w-full border-t-2 border-[#c9a227] shadow-[0_-12px_32px_rgba(8,20,12,0.28)]"
+            aria-label="Plan your stay"
+            className="relative z-20 w-full bg-[#192f20]"
           >
-            <div className="mx-auto grid w-full max-w-[1320px] grid-cols-2 items-center gap-2 px-4 py-3.5 sm:gap-3 sm:px-8 sm:py-4 lg:min-h-[78px] lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto] lg:gap-4 lg:px-12 lg:py-3.5">
-              <div className="col-span-2 flex items-center gap-2.5 lg:col-span-1 lg:pr-3">
-                <span aria-hidden="true" className="h-5 w-[3px] shrink-0 bg-[#c9a227]" />
-                <p className="ba-poster-display text-[14px] leading-none tracking-[0.06em] text-white sm:text-[15px] lg:text-[17px]">
-                  Plan Your Stay
-                </p>
-              </div>
+            <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-2.5 px-4 py-4 sm:px-8 lg:grid-cols-[auto_minmax(220px,1.3fr)_minmax(150px,0.82fr)_minmax(150px,0.82fr)_auto] lg:items-center lg:gap-3.5 lg:px-12 lg:py-5">
+              <p className="ba-poster-display text-[16px] font-black uppercase tracking-[0.04em] text-white sm:text-[18px] lg:pr-4 lg:text-[20px]">
+                Plan Your Stay
+              </p>
 
               <div className="relative">
-                <label htmlFor="hero-dock-state" className="sr-only">
-                  State
+                <label htmlFor="hero-dock-target" className="sr-only">
+                  Location
                 </label>
                 <select
-                  id="hero-dock-state"
-                  value={dockState}
-                  onChange={(e) => setDockState(e.target.value)}
-                  className="ba-hero-dock-select w-full cursor-pointer"
+                  id="hero-dock-target"
+                  value={dockTarget}
+                  onChange={(e) => setDockTarget(e.target.value)}
+                  className="ba-hero-dock-select h-[48px] w-full cursor-pointer appearance-none rounded-[2px] border-0 bg-white pl-3.5 pr-9 text-[16px] font-bold uppercase tracking-[0.04em] text-[#1a1f1c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] sm:text-[13px] lg:h-[50px]"
                 >
-                  <option value="all">All States</option>
-                  {statesData.map((s) => (
-                    <option key={s.name} value={s.name}>
-                      {s.name}
-                    </option>
-                  ))}
+                  <option value="all">All Locations</option>
+                  <optgroup label="Bookable Parks & Lodging">
+                    {HERO_DOCK_PARK_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Filter Campsites by State">
+                    {statesData.map((st) => (
+                      <option key={st.name} value={`state:${st.name}`}>
+                        {st.name}
+                      </option>
+                    ))}
+                  </optgroup>
                 </select>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="#c9a227"
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
+                >
+                  <path d="M5 7.5L10 12.5L15 7.5" />
+                </svg>
               </div>
 
-              <div className="relative">
-                <label htmlFor="hero-dock-experience" className="sr-only">
-                  Experience
-                </label>
-                <select
-                  id="hero-dock-experience"
-                  value={dockExperience}
-                  onChange={(e) => setDockExperience(e.target.value as FacetId | 'all')}
-                  className="ba-hero-dock-select w-full cursor-pointer"
-                >
-                  {HERO_EXPERIENCE_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
+              <div className="grid grid-cols-2 gap-2.5 lg:contents">
+                <CalendarDateField
+                  id="hero-dock-check-in"
+                  value={dockCheckIn}
+                  onChange={handleDockCheckIn}
+                  min={dockMinDate}
+                  rangeStart={dockCheckIn}
+                  rangeEnd={dockCheckOut}
+                  ariaLabel="Check-in date"
+                  displayFormat="slash"
+                  triggerVariant="yosemite"
+                />
+                <CalendarDateField
+                  id="hero-dock-check-out"
+                  value={dockCheckOut}
+                  onChange={handleDockCheckOut}
+                  min={dockMinDate}
+                  rangeStart={dockCheckIn}
+                  rangeEnd={dockCheckOut}
+                  isRangeEnd
+                  ariaLabel="Check-out date"
+                  displayFormat="slash"
+                  triggerVariant="yosemite"
+                />
               </div>
 
               <button
                 type="submit"
-                className="ba-hero-dock-btn ba-cta-gravy col-span-2 inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap px-6 lg:col-span-1 lg:min-h-[48px] lg:px-7"
+                className="ba-hero-dock-btn inline-flex h-[48px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[2px] bg-[#d4a428] px-7 text-[13.5px] font-extrabold uppercase tracking-[0.08em] text-[#132218] transition-colors hover:bg-[#e1b338] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:h-[50px]"
               >
-                <span>Find Parks</span>
-                <ActionSymbol href="#plan-your-stay" className="h-4 w-4 shrink-0" />
+                <span>Book Now</span>
               </button>
             </div>
           </form>
@@ -2279,56 +2353,33 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-6 md:gap-5 lg:grid-cols-5 lg:gap-6">
-              {experienceCategories.map((category, idx) => {
-                const isLast = idx === experienceCategories.length - 1
-                const spanClass =
-                  idx < 3
-                    ? 'md:col-span-2 lg:col-span-1'
-                    : isLast
-                      ? 'col-span-2 md:col-span-3 lg:col-span-1'
-                      : 'md:col-span-3 lg:col-span-1'
-                return (
-                  <Link
-                    key={category.name}
-                    href={`/experiences/categories/${category.slug}`}
-                    className={`ba-dark-topo group relative flex min-h-[164px] flex-col justify-between rounded-[5px] border border-white/10 p-5 text-left text-white shadow-[0_14px_32px_rgba(10,24,15,0.14)] transition-all duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[#c9a227] [@media(hover:hover)]:hover:shadow-[0_20px_40px_rgba(10,24,15,0.22)] focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:min-h-[180px] sm:p-6 lg:min-h-[192px] ${spanClass} ${
-                      isLast ? 'max-md:min-h-0 max-md:flex-row max-md:items-center max-md:gap-4' : ''
-                    }`}
-                  >
-                    <div className={`flex items-center justify-between gap-3 ${isLast ? 'max-md:shrink-0' : 'mb-5 sm:mb-6'}`}>
-                      <span
-                        aria-hidden="true"
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-[5px] border border-[#c9a227]/40 bg-[#c9a227]/15 text-[#e2c25a] transition-colors duration-200 [&_svg]:h-6 [&_svg]:w-6 [@media(hover:hover)]:group-hover:bg-[#c9a227] [@media(hover:hover)]:group-hover:text-[#132218]"
-                      >
-                        {category.icon}
-                      </span>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
+              {experienceCategories.map((category) => (
+                <Link
+                  key={category.name}
+                  href={`/experiences/categories/${category.slug}`}
+                  className="group relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-[8px] bg-[#132218] p-5 text-left text-white shadow-[0_12px_28px_rgba(10,24,15,0.12)] sm:min-h-[228px] sm:p-6 lg:min-h-[256px]"
+                >
+                  <Image
+                    src={category.image}
+                    alt={category.name}
+                    fill
+                    sizes="(min-width: 1024px) 260px, 50vw"
+                    className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.05]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/32 to-black/5" />
+                  <div className="relative z-10">
+                    <h3 className="text-[16px] font-semibold leading-tight sm:text-[18px]">{category.name}</h3>
+                    <span className="mt-1.5 flex items-center gap-2 text-[13px] text-white/90">
+                      <span>{category.count} locations</span>
                       <ActionSymbol
                         href={`/experiences/categories/${category.slug}`}
-                        className={`h-4 w-4 shrink-0 text-[#e2c25a] transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-1 ${
-                          isLast ? 'max-md:hidden' : ''
-                        }`}
+                        className="h-4 w-4 shrink-0 text-white"
                       />
-                    </div>
-
-                    <div className={`min-w-0 ${isLast ? 'max-md:flex-1' : ''}`}>
-                      <h3 className="ba-poster-display text-[15px] leading-[1.2] text-white sm:text-[16.5px]">
-                        {category.name}
-                      </h3>
-                      <span className="mt-1.5 block text-[12px] font-semibold uppercase tracking-[0.1em] text-[#e2c25a] sm:text-[12.5px]">
-                        {category.count} locations
-                      </span>
-                    </div>
-
-                    {isLast && (
-                      <ActionSymbol
-                        href={`/experiences/categories/${category.slug}`}
-                        className="hidden h-4 w-4 shrink-0 text-[#e2c25a] max-md:block"
-                      />
-                    )}
-                  </Link>
-                )
-              })}
+                    </span>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -2582,15 +2633,15 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               </div>
 
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
-                {services.map((service) => (
+                {services.map((service, index) => (
                   <div
                     key={service.title}
                     className="rounded-[6px] border border-white/20 bg-[#163822]/70 p-7 backdrop-blur-[2px] transition-colors hover:border-white/45"
                   >
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[5px] border border-white/25 bg-white/10 text-white">
-                      {service.icon}
-                    </div>
-                    <h3 className="mb-2 font-lake-serif text-[20px] font-medium leading-snug tracking-[-0.01em] text-white">
+                    <p className="text-[12px] font-bold tracking-[0.14em] text-[#e2c25a]">
+                      {String(index + 1).padStart(2, '0')}
+                    </p>
+                    <h3 className="mb-2 mt-3 border-t border-white/15 pt-4 font-lake-serif text-[20px] font-medium leading-snug tracking-[-0.01em] text-white">
                       {service.title}
                     </h3>
                     <p className="text-[15px] leading-relaxed text-white/80">

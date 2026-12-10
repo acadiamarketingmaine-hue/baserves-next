@@ -42,7 +42,7 @@ html[data-ba-v2="1"] {
   --ba-sf-gold-hover: #d8b337;
   --ba-sf-gold-lip: #8f6f12;
   --ba-sf-cream: #f7f4ec;
-  --ba-sf-trail-radius: 12px 2px 12px 2px;
+  --ba-sf-trail-radius: 5px;
 }
 
 /* ==========================================================================
@@ -198,7 +198,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] section[data-ba-v2-s
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-primary].ba-sf-cta[class*="rounded-full"].bg-lake-paper,
 html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-allegheny-page] [data-lakeside] section[data-lk-hero-section] a.ba-sf-cta--light[class*="rounded-full"],
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-closing] [data-lk-closing-actions] a[data-lk-closing-primary].ba-sf-cta[class*="rounded-full"] {
-  border-radius: var(--ba-sf-trail-radius, 12px 2px 12px 2px);
+  border-radius: var(--ba-sf-trail-radius, 5px);
   min-height: 48px;
   padding: 12px 24px;
   background-color: var(--ba-sf-gold, #c9a227);
@@ -211,9 +211,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([d
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: center;
-  box-shadow:
-    0 4px 0 var(--ba-sf-gold-lip, #8f6f12),
-    0 10px 24px -10px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.24);
   transition:
     transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 170ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -225,18 +223,16 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] section[data-ba-v2-s
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-primary].ba-sf-cta[class*="rounded-full"].bg-lake-paper:active,
 html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-allegheny-page] [data-lakeside] section[data-lk-hero-section] a.ba-sf-cta--light[class*="rounded-full"]:active,
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-closing] [data-lk-closing-actions] a[data-lk-closing-primary].ba-sf-cta[class*="rounded-full"]:active {
-  transform: translateY(2px);
-  box-shadow:
-    0 2px 0 var(--ba-sf-gold-lip, #8f6f12),
-    0 4px 10px -4px rgba(0, 0, 0, 0.28);
+  transform: translateY(0);
+  box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.22);
 }
 
-/* 2B. Primary Adventure Forest Pressed-Block CTAs (light/paper surfaces) */
+/* 2B. Primary Adventure Forest CTAs (light/paper surfaces) */
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] [data-lk-booking-card] a[data-lk-booking-cta].ba-sf-cta[class*="rounded-full"].bg-lake-spruce,
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] [data-lk-actions] a[data-lk-action-primary].ba-sf-cta[class*="rounded-full"].bg-lake-spruce,
 html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-allegheny-page] [data-lakeside] a.ba-sf-cta--primary[class*="rounded-full"],
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-closing] [data-lk-closing-availability] :is(button, a).ba-sf-cta--primary[class*="rounded-full"] {
-  border-radius: var(--ba-sf-trail-radius, 12px 2px 12px 2px);
+  border-radius: var(--ba-sf-trail-radius, 5px);
   min-height: 48px;
   padding: 12px 24px;
   background-color: var(--ba-sf-forest, #163822);
@@ -249,9 +245,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([d
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: center;
-  box-shadow:
-    0 4px 0 var(--ba-sf-forest-lip, #0a1f12),
-    0 10px 22px -12px rgba(10, 31, 18, 0.42);
+  box-shadow: 0 6px 16px -8px rgba(14, 34, 21, 0.28);
   transition:
     transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 170ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -263,16 +257,14 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([d
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] [data-lk-actions] a[data-lk-action-primary].ba-sf-cta[class*="rounded-full"].bg-lake-spruce:active,
 html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-allegheny-page] [data-lakeside] a.ba-sf-cta--primary[class*="rounded-full"]:active,
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-closing] [data-lk-closing-availability] :is(button, a).ba-sf-cta--primary[class*="rounded-full"]:active {
-  transform: translateY(2px);
-  box-shadow:
-    0 2px 0 var(--ba-sf-forest-lip, #0a1f12),
-    0 4px 10px -6px rgba(10, 31, 18, 0.32);
+  transform: translateY(0);
+  box-shadow: 0 3px 10px -6px rgba(10, 31, 18, 0.24);
 }
 
-/* 2C. Secondary Asymmetric Trail-Marker Ghost Buttons (dark/photo surfaces) */
+/* 2C. Secondary Ghost Buttons (dark/photo surfaces) */
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-phone].ba-sf-cta[class*="rounded-full"].border,
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-closing] [data-lk-closing-actions] a[data-lk-closing-phone].ba-sf-cta[class*="rounded-full"] {
-  border-radius: var(--ba-sf-trail-radius, 12px 2px 12px 2px);
+  border-radius: var(--ba-sf-trail-radius, 5px);
   min-height: 48px;
   padding: 11px 22px;
   background-color: rgba(15, 41, 24, 0.78);
@@ -285,7 +277,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([d
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  box-shadow: 0 3px 0 rgba(7, 19, 12, 0.55);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.24);
   transition:
     transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 170ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -296,13 +288,13 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([d
 
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-phone].ba-sf-cta[class*="rounded-full"].border:active,
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-closing] [data-lk-closing-actions] a[data-lk-closing-phone].ba-sf-cta[class*="rounded-full"]:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 0 rgba(7, 19, 12, 0.55);
+  transform: translateY(0);
+  box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.22);
 }
 
-/* 2D. Secondary Asymmetric Trail-Marker Outline Buttons (light/paper surfaces) */
+/* 2D. Secondary Outline Buttons (light/paper surfaces) */
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] [data-lk-actions] a[data-lk-action-outline].ba-sf-cta[class*="rounded-full"] {
-  border-radius: var(--ba-sf-trail-radius, 12px 2px 12px 2px);
+  border-radius: var(--ba-sf-trail-radius, 5px);
   min-height: 48px;
   padding: 11px 22px;
   background-color: rgba(255, 255, 255, 0.94);
@@ -314,7 +306,7 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([d
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  box-shadow: 0 3px 0 rgba(22, 56, 34, 0.24);
+  box-shadow: 0 6px 16px -8px rgba(14, 34, 21, 0.18);
   transition:
     transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 170ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -324,13 +316,13 @@ html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([d
 }
 
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] [data-lk-actions] a[data-lk-action-outline].ba-sf-cta[class*="rounded-full"]:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 0 var(--ba-sf-forest-lip, #0a1f12);
+  transform: translateY(0);
+  box-shadow: 0 3px 10px -6px rgba(14, 34, 21, 0.16);
 }
 
 /* Harmonize tertiary ListenButton corner silhouette on outdoor park heroes */
 html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] button[data-reader-skip][class*="rounded-full"].border {
-  border-radius: 10px 2px 10px 2px;
+  border-radius: 5px;
   min-height: 46px;
   border-width: 1.5px;
   border-color: rgba(255, 255, 255, 0.65);
@@ -423,10 +415,8 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-actions] a[
     background-color: var(--ba-sf-gold-hover, #d8b337);
     border-color: #c29b22;
     color: var(--ba-sf-forest-ink, #132a1a);
-    transform: translateY(-2px);
-    box-shadow:
-      0 6px 0 var(--ba-sf-gold-lip, #8f6f12),
-      0 14px 28px -10px rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.32);
   }
 
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] [data-lk-booking-card] a[data-lk-booking-cta].ba-sf-cta[class*="rounded-full"].bg-lake-spruce:hover,
@@ -436,10 +426,8 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-actions] a[
     background-color: var(--ba-sf-forest-hover, #1f4d30);
     border-color: var(--ba-sf-forest-hover, #1f4d30);
     color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow:
-      0 6px 0 var(--ba-sf-forest-lip, #0a1f12),
-      0 14px 26px -12px rgba(10, 31, 18, 0.48);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -10px rgba(10, 31, 18, 0.36);
   }
 
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] section[data-lk-shared-hero] a[data-lk-hero-phone].ba-sf-cta[class*="rounded-full"].border:hover,
@@ -447,16 +435,16 @@ html[data-ba-v2="1"] [data-a11y-scale-root] [data-lakeside] [data-lk-actions] a[
     background-color: var(--ba-sf-forest, #163822);
     border-color: var(--ba-sf-gold-soft, #e2c25a);
     color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 0 rgba(7, 19, 12, 0.65);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -8px rgba(7, 19, 12, 0.4);
   }
 
   html[data-ba-v2="1"] [data-a11y-scale-root] main:not([data-ba-rfp-guide]):not([data-ba-faq-page]):not(:has([data-ba-inner-hero])):not(:has([data-ba-dot-page])):not(:has(a[data-lk-booking-cta][href^="/contact"])) [data-lakeside] [data-lk-actions] a[data-lk-action-outline].ba-sf-cta[class*="rounded-full"]:hover {
     background-color: var(--ba-sf-forest, #163822);
     border-color: var(--ba-sf-forest, #163822);
     color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 0 var(--ba-sf-forest-lip, #0a1f12);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -8px rgba(14, 34, 21, 0.3);
   }
 
   /* +5px horizontal glide on internal arrows, NE nudge on external, micro-pop on modal */
@@ -523,7 +511,7 @@ html[data-ba-v2="1"] [data-ba-404-body] {
 html[data-ba-v2="1"] a[data-ba-404-home-cta] {
   gap: 8px;
   border-radius: 5px;
-  box-shadow: 0 3px 0 var(--ba-sf-forest-lip, #0a1f12);
+  box-shadow: 0 6px 16px -8px rgba(14, 34, 21, 0.28);
 }
 
 html[data-ba-v2="1"] a[data-ba-404-home-cta]::after {
@@ -539,7 +527,7 @@ html[data-ba-v2="1"] a[data-ba-404-home-cta]::after {
   }
 }
 
-/* Mobile 390x844 floater clearance on 404 ledger & home hero secondary links */
+/* Mobile 390x844 floater clearance on 404 ledger */
 @media (max-width: 639px) {
   html[data-ba-v2="1"] [data-ba-404-hero] {
     padding-top: 98px;
@@ -548,9 +536,5 @@ html[data-ba-v2="1"] a[data-ba-404-home-cta]::after {
 
   html[data-ba-v2="1"] [data-ba-404-body] {
     padding-top: 26px;
-  }
-
-  html[data-ba-v2="1"] [data-lakeside] section[data-ba-v2-section="hero"] > div.relative.z-10 {
-    padding-top: 86px;
   }
 }

@@ -7,6 +7,8 @@ import 'leaflet/dist/leaflet.css'
 import type { RestArea } from '@/data/utah-rest-areas'
 import { useBaV2 } from '@/lib/ba-preview'
 import { ExternalLinkIcon } from '@/components/ActionSymbol'
+import { buildDotPinSvg } from '@/components/maps/map-pins'
+import { AIRBNB_PARK_MAP_STYLE } from '@/lib/google-maps-loader'
 
 const REGION_COLORS: Record<number, string> = {
   1: '#1565C0', // blue
@@ -359,101 +361,6 @@ function loadGoogleMapsScript(browserKey: string): Promise<GMapNamespace> {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Highway Corridor Terrain Map Styling                                       */
-/* -------------------------------------------------------------------------- */
-
-const CORRIDOR_TERRAIN_STYLES: GMapStyleRule[] = [
-  {
-    featureType: 'landscape.natural',
-    elementType: 'geometry',
-    stylers: [{ color: '#eef3ed' }],
-  },
-  {
-    featureType: 'landscape.natural.terrain',
-    elementType: 'geometry',
-    stylers: [{ visibility: 'on' }, { color: '#dde7dc' }],
-  },
-  {
-    featureType: 'landscape.man_made',
-    elementType: 'geometry.fill',
-    stylers: [{ color: '#f4f6f3' }],
-  },
-  {
-    featureType: 'water',
-    elementType: 'geometry',
-    stylers: [{ color: '#bdd8e7' }],
-  },
-  {
-    featureType: 'water',
-    elementType: 'labels.text.fill',
-    stylers: [{ color: '#3e6980' }],
-  },
-  {
-    featureType: 'road.highway',
-    elementType: 'geometry.fill',
-    stylers: [{ color: '#f1c764' }],
-  },
-  {
-    featureType: 'road.highway',
-    elementType: 'geometry.stroke',
-    stylers: [{ color: '#c48f22' }, { weight: 1.4 }],
-  },
-  {
-    featureType: 'road.highway.controlled_access',
-    elementType: 'geometry.fill',
-    stylers: [{ color: '#eab744' }],
-  },
-  {
-    featureType: 'road.highway.controlled_access',
-    elementType: 'geometry.stroke',
-    stylers: [{ color: '#ad7a14' }, { weight: 1.6 }],
-  },
-  {
-    featureType: 'road.arterial',
-    elementType: 'geometry.fill',
-    stylers: [{ color: '#ffffff' }],
-  },
-  {
-    featureType: 'road.arterial',
-    elementType: 'geometry.stroke',
-    stylers: [{ color: '#cfd7d2' }],
-  },
-  {
-    featureType: 'road.local',
-    elementType: 'geometry.fill',
-    stylers: [{ color: '#f9fbf9' }],
-  },
-  {
-    featureType: 'poi.business',
-    stylers: [{ visibility: 'off' }],
-  },
-  {
-    featureType: 'poi.park',
-    elementType: 'geometry.fill',
-    stylers: [{ color: '#d5e6d4' }],
-  },
-  {
-    featureType: 'poi.park',
-    elementType: 'labels.text.fill',
-    stylers: [{ color: '#214d30' }],
-  },
-  {
-    featureType: 'administrative.province',
-    elementType: 'geometry.stroke',
-    stylers: [{ color: '#8ea396' }, { weight: 1.3 }],
-  },
-  {
-    featureType: 'administrative.locality',
-    elementType: 'labels.text.fill',
-    stylers: [{ color: '#1c2520' }],
-  },
-  {
-    featureType: 'transit',
-    stylers: [{ visibility: 'off' }],
-  },
-]
-
-/* -------------------------------------------------------------------------- */
 /* Helpers for Routes, Labels, SVG Markers & Spherical Heading                */
 /* -------------------------------------------------------------------------- */
 
@@ -544,32 +451,19 @@ function buildGoogleMarkerIcon(
   gm: GMapNamespace,
   color: string,
   selected: boolean,
+  hovered = false,
+  routeLabel = '',
 ): GMapIcon {
-  if (selected) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="52" height="62" viewBox="0 0 52 62">
-      <circle cx="26" cy="24" r="22" fill="#c9a227" fill-opacity="0.24"/>
-      <circle cx="26" cy="24" r="16.5" fill="#c9a227" fill-opacity="0.44"/>
-      <path d="M26 6C16.611 6 9 13.611 9 23c0 12.6 17 31 17 31s17-18.4 17-31C43 13.611 35.389 6 26 6z" fill="${color}" stroke="#c9a227" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="26" cy="22.5" r="7" fill="#ffffff"/>
-      <circle cx="26" cy="22.5" r="3.2" fill="${color}"/>
-    </svg>`
-    const url = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`
-    return {
-      url,
-      scaledSize: gm.Size ? new gm.Size(48, 57) : undefined,
-      anchor: gm.Point ? new gm.Point(24, 52) : undefined,
-    }
-  }
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="44" viewBox="0 0 32 44">
-    <path d="M16 2C8.82 2 3 7.82 3 15c0 9.8 13 25 13 25s13-15.2 13-25C29 7.82 23.18 2 16 2z" fill="${color}" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
-    <circle cx="16" cy="15" r="5.5" fill="#ffffff"/>
-  </svg>`
-  const url = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`
+  const pin = buildDotPinSvg({
+    selected,
+    hovered,
+    regionColor: color,
+    routeLabel,
+  })
   return {
-    url,
-    scaledSize: gm.Size ? new gm.Size(30, 41) : undefined,
-    anchor: gm.Point ? new gm.Point(15, 39) : undefined,
+    url: pin.url,
+    scaledSize: gm.Size ? new gm.Size(pin.scaledSize.width, pin.scaledSize.height) : undefined,
+    anchor: gm.Point ? new gm.Point(pin.anchor.x, pin.anchor.y) : undefined,
   }
 }
 
@@ -833,6 +727,11 @@ function GoogleCorridorExplorer({
   const [selectedKey, setSelectedKey] = useState<string | null>(() =>
     restAreas.length > 0 ? getRestAreaKey(restAreas[0]) : null,
   )
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null)
+  const [mobileView, setMobileView] = useState<'map' | 'list'>('list')
+  const [isDesktop, setIsDesktop] = useState(true)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const [canFullscreen, setCanFullscreen] = useState(false)
   const [inspectorOpen, setInspectorOpen] = useState<boolean>(true)
   const [streetViewOpen, setStreetViewOpen] = useState<boolean>(false)
   const [svState, setSvState] = useState<StreetViewAvailability>({ status: 'idle' })
@@ -845,6 +744,44 @@ function GoogleCorridorExplorer({
   const markersRef = useRef<Map<string, GMapMarker>>(new Map())
   const listRowRefs = useRef<Map<string, HTMLButtonElement>>(new Map())
   const svCacheRef = useRef<Map<string, StreetViewAvailability>>(new Map())
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const sync = () => setIsDesktop(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    setCanFullscreen(Boolean(document.fullscreenEnabled))
+    const onFs = () => setIsFullscreen(document.fullscreenElement === mapPaneRef.current)
+    document.addEventListener('fullscreenchange', onFs)
+    return () => {
+      mq.removeEventListener('change', sync)
+      document.removeEventListener('fullscreenchange', onFs)
+    }
+  }, [])
+
+  const handleZoomBy = useCallback((delta: number) => {
+    const map = mapInstanceRef.current
+    if (!map) return
+    const z = map.getZoom()
+    if (typeof z === 'number') map.setZoom(Math.max(3, Math.min(18, z + delta)))
+  }, [])
+
+  const toggleFullscreen = useCallback(() => {
+    const el = mapPaneRef.current
+    if (!el) return
+    if (document.fullscreenElement === el) {
+      void document.exitFullscreen()
+    } else {
+      void el.requestFullscreen()
+    }
+  }, [])
+
+  useEffect(() => {
+    const map = mapInstanceRef.current
+    if (!map || !gm.event?.trigger) return
+    const timer = window.setTimeout(() => gm.event?.trigger(map, 'resize'), 80)
+    return () => window.clearTimeout(timer)
+  }, [mobileView, isDesktop, gm])
 
   const routes = useMemo(() => deriveRoutes(restAreas), [restAreas])
 
@@ -953,13 +890,13 @@ function GoogleCorridorExplorer({
     const map = new gm.Map(container, {
       center: { lat: center[0], lng: center[1] },
       zoom,
-      mapTypeId: 'terrain',
-      styles: CORRIDOR_TERRAIN_STYLES,
+      mapTypeId: 'roadmap',
+      styles: AIRBNB_PARK_MAP_STYLE as unknown as GMapStyleRule[],
       gestureHandling: 'cooperative',
       mapTypeControl: false,
       streetViewControl: false,
-      fullscreenControl: true,
-      zoomControl: true,
+      fullscreenControl: false,
+      zoomControl: false,
       scaleControl: true,
       clickableIcons: false,
     })
@@ -986,7 +923,7 @@ function GoogleCorridorExplorer({
     if (mapLayer === 'satellite') {
       map.setOptions({ mapTypeId: 'hybrid', styles: null })
     } else {
-      map.setOptions({ mapTypeId: 'terrain', styles: CORRIDOR_TERRAIN_STYLES })
+      map.setOptions({ mapTypeId: 'roadmap', styles: AIRBNB_PARK_MAP_STYLE as unknown as GMapStyleRule[] })
     }
   }, [mapLayer])
 
@@ -1009,8 +946,9 @@ function GoogleCorridorExplorer({
     filteredRestAreas.forEach((ra, idx) => {
       const key = getRestAreaKey(ra)
       const isSelected = inspectorOpen && selectedKey === key
+      const isHovered = hoveredKey === key
       const pinColor = getPinColor(ra, showRegionColors)
-      const icon = buildGoogleMarkerIcon(gm, pinColor, isSelected)
+      const icon = buildGoogleMarkerIcon(gm, pinColor, isSelected, isHovered, ra.route || 'DOT')
       const zIndex = isSelected ? 1000 : 10 + idx
 
       const existing = markersRef.current.get(key)
@@ -1029,10 +967,14 @@ function GoogleCorridorExplorer({
         marker.addListener('click', () => {
           flyToRestArea(ra, { scrollList: true })
         })
+        marker.addListener('mouseover', () => setHoveredKey(key))
+        marker.addListener('mouseout', () => {
+          setHoveredKey((prev) => (prev === key ? null : prev))
+        })
         markersRef.current.set(key, marker)
       }
     })
-  }, [filteredRestAreas, selectedKey, inspectorOpen, showRegionColors, gm, flyToRestArea])
+  }, [filteredRestAreas, selectedKey, hoveredKey, inspectorOpen, showRegionColors, gm, flyToRestArea])
 
   /* 4. Refit bounds ONLY when filters/search actually change (never on pin selection!) */
   const selectedKeyRef = useRef<string | null>(selectedKey)
@@ -1243,36 +1185,130 @@ function GoogleCorridorExplorer({
   const selectedRegionMeta =
     selectedRestArea && showRegionColors ? REGION_META[selectedRestArea.region] : null
 
+  const showInspector = Boolean(selectedRestArea && inspectorOpen && !streetViewOpen)
+
+  const renderInspectorBody = (ra: RestArea) => {
+    const pinColor = getPinColor(ra, showRegionColors)
+    return (
+      <div className="p-4">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            <span
+              className="inline-flex items-center h-6 px-2.5 rounded-full text-[11.5px] font-semibold text-white"
+              style={{ backgroundColor: pinColor }}
+            >
+              {formatRouteDirectionBadge(ra.route, ra.direction)}
+            </span>
+            {selectedRegionMeta ? (
+              <span className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full border border-[#dddddd] bg-white text-[11.5px] font-medium text-[#222222]">
+                <i
+                  aria-hidden="true"
+                  className="inline-block shrink-0 h-2 w-2 rounded-full"
+                  style={{ backgroundColor: selectedRegionMeta.color }}
+                />
+                {selectedRegionMeta.shortLabel}
+              </span>
+            ) : (
+              <span className="inline-flex items-center h-6 px-2.5 rounded-full border border-[#dddddd] bg-white text-[11.5px] font-medium text-[#222222]">
+                {ra.route} Corridor
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setInspectorOpen(false)}
+            aria-label="Close rest area details"
+            className="shrink-0 -mr-1 -mt-1 h-8 w-8 inline-flex items-center justify-center rounded-full text-[#222222] hover:bg-[#f2f2f2] transition-colors cursor-pointer"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <h3 className="mt-2.5 text-[17px] font-semibold text-[#222222] leading-snug">{ra.name}</h3>
+
+        <div className="mt-1 space-y-0.5 text-[13px] text-[#484848]">
+          <p className="m-0">
+            <span className="font-semibold text-[#222222]">Location:</span> {ra.location}
+            {ra.city ? ` · ${ra.city}` : ''}
+          </p>
+          <p className="m-0 text-[12px] text-[#717171] tabular-nums">{formatCoords(ra.lat, ra.lng)}</p>
+        </div>
+
+        <div className="mt-3.5 flex flex-nowrap items-center gap-2">
+          {svState.status === 'available' && (
+            <button
+              type="button"
+              onClick={() => setStreetViewOpen(true)}
+              className="flex-[1.25_1_auto] sm:flex-1 min-h-[44px] px-3 rounded-[8px] border border-[#dddddd] bg-white hover:border-[#222222] text-[#222222] text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" strokeWidth={1.8} />
+                <ellipse cx="12" cy="12" rx="9" ry="3.6" strokeWidth={1.5} />
+                <ellipse cx="12" cy="12" rx="4" ry="9" strokeWidth={1.5} />
+              </svg>
+              <span>360° Street View</span>
+            </button>
+          )}
+
+          {svState.status === 'checking' && (
+            <button
+              type="button"
+              disabled
+              className="flex-[1.25_1_auto] sm:flex-1 min-h-[44px] px-3 rounded-[8px] border border-[#ebebeb] bg-[#f7f7f7] text-[#717171] text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-wait"
+            >
+              <span>Checking 360°…</span>
+            </button>
+          )}
+
+          <a
+            href={ra.googleMapsLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-[1_1_auto] sm:flex-1 min-h-[44px] px-3.5 rounded-[8px] bg-[#163822] hover:bg-[#0f2918] text-white text-[13px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-1.5 transition-colors no-underline"
+          >
+            <span>Directions</span>
+            <ExternalLinkIcon className="w-3.5 h-3.5 shrink-0" />
+          </a>
+        </div>
+      </div>
+    )
+  }
+
+  const pillBase =
+    'inline-flex items-center gap-2 h-9 px-3.5 rounded-full border text-[13px] whitespace-nowrap transition-colors cursor-pointer'
+  const pillSmBase =
+    'inline-flex items-center gap-1.5 h-8 px-3 rounded-full border text-[12.5px] whitespace-nowrap transition-colors cursor-pointer'
+  const pillOff = 'border-[#dddddd] bg-white font-medium text-[#222222] hover:border-[#222222]'
+  const pillOn =
+    'border-[#222222] bg-[#f7f7f7] font-semibold text-[#222222] shadow-[inset_0_0_0_1px_#222222]'
+
   return (
     <div
       data-ba-corridor-explorer="1"
-      className="w-full max-w-full overflow-hidden rounded-[8px] border border-[#cfd8d2] bg-white shadow-[0_18px_44px_-18px_rgba(14,34,21,0.22)]"
+      className="w-full max-w-full overflow-hidden rounded-[16px] border border-[#e5e5e5] bg-white shadow-[0_6px_24px_rgba(0,0,0,0.06)]"
       style={{
         fontFamily: "var(--font-dn-sans, 'Montserrat', 'Inter', system-ui, sans-serif)",
       }}
     >
-      {/* Top Filter & Search Toolbar */}
-      <div className="ba-dark-topo bg-[#163822] border-b-[3px] border-[#c9a227] text-white px-4 py-3.5 sm:px-5 sm:py-4 space-y-3">
-        {/* Row 1: Region filters / title + Search + Layer Toggle + Reset */}
+      {/* Clean white Airbnb-style header: search pill, region pills, corridor pills */}
+      <div className="bg-white border-b border-[#ebebeb] px-4 py-3.5 sm:px-5 space-y-3">
         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-          {/* Region Filter Pills (Utah DOT) or Corridor Identity (Iowa DOT) */}
           {showRegionColors ? (
             <div
               role="group"
               aria-label="Filter by UDOT region"
-              className="flex flex-wrap items-center gap-1.5"
+              className="flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible min-w-0"
             >
               <button
                 type="button"
                 aria-pressed={regionFilter === 'all'}
                 onClick={() => setRegionFilter('all')}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 text-[12px] font-semibold tracking-[0.04em] rounded-[9999px] transition-colors cursor-pointer ${
-                  regionFilter === 'all'
-                    ? 'bg-[#c9a227] text-[#112618] shadow-sm'
-                    : 'bg-white/10 text-white/90 border border-white/20 hover:bg-white/20'
-                }`}
+                className={`shrink-0 ${pillBase} ${regionFilter === 'all' ? pillOn : pillOff}`}
               >
-                <span>All ({restAreas.length})</span>
+                <span>All</span>
               </button>
 
               {[1, 2, 3].map((regionId) => {
@@ -1286,60 +1322,35 @@ function GoogleCorridorExplorer({
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleRegionClick(regionId)}
-                    className={`inline-flex items-center gap-2 px-3 py-2 text-[12px] font-semibold tracking-[0.03em] rounded-[9999px] transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#c9a227] text-[#112618] shadow-sm'
-                        : 'bg-white/10 text-white/90 border border-white/20 hover:bg-white/20'
-                    }`}
+                    className={`shrink-0 ${pillBase} ${active ? pillOn : pillOff}`}
                   >
                     <i
                       aria-hidden="true"
-                      className="inline-block shrink-0"
-                      style={{
-                        width: 9,
-                        height: 9,
-                        borderRadius: '9999px',
-                        backgroundColor: meta.color,
-                        boxShadow: '0 0 0 1.5px rgba(255,255,255,0.9)',
-                      }}
+                      className="inline-block shrink-0 h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: meta.color }}
                     />
                     <span>{meta.shortLabel}</span>
-                    <span
-                      className={`tabular-nums text-[11px] ${
-                        active ? 'text-[#112618]/80' : 'text-white/70'
-                      }`}
-                    >
-                      ({count})
-                    </span>
                   </button>
                 )
               })}
             </div>
           ) : (
-            <div className="flex items-center gap-2.5 min-w-0">
-              <i
-                aria-hidden="true"
-                className="inline-block shrink-0"
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: '9999px',
-                  backgroundColor: '#c9a227',
-                }}
-              />
-              <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-white/95 truncate">
-                Interstate Corridor Explorer · {restAreas.length}{' '}
-                {restAreas.length === 1 ? 'Location' : 'Locations'}
+            <div className="min-w-0">
+              <span className="block text-[15px] font-semibold text-[#222222] truncate">
+                Interstate Corridor Explorer
+              </span>
+              <span className="block text-[13px] text-[#717171] truncate">
+                {restAreas.length} {restAreas.length === 1 ? 'Location' : 'Locations'}
               </span>
             </div>
           )}
 
-          {/* Search Input + Terrain/Satellite Toggle + Reset View */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 xl:shrink-0">
-            <div className="relative flex-1 sm:w-[260px] xl:w-[244px] sm:flex-none min-w-0">
+          {/* Search pill + Reset */}
+          <div className="flex items-center gap-2 xl:shrink-0">
+            <div className="relative flex-1 sm:w-[300px] sm:flex-none min-w-0">
               <svg
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#222222]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -1357,17 +1368,16 @@ function GoogleCorridorExplorer({
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search site, route, city..."
                 aria-label="Search rest areas by name, highway, or city"
-                className={`w-full h-[40px] pl-9 ${
-                  searchQuery ? 'pr-8' : 'pr-3'
-                } rounded-[5px] bg-white/[0.12] border border-white/25 text-white placeholder:text-white/65 text-[16px] sm:text-[13px] focus:outline-none focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/40 transition-colors`}
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.12)' }}
+                className={`w-full h-[44px] pl-10 ${
+                  searchQuery ? 'pr-10' : 'pr-4'
+                } rounded-full bg-white border border-[#dddddd] text-[#222222] placeholder:text-[#717171] text-[16px] sm:text-[13.5px] shadow-[0_1px_2px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.05)] focus:outline-none focus:border-[#222222] transition-colors`}
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 inline-flex items-center justify-center rounded-[4px] text-white/80 hover:text-white hover:bg-white/15 cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 inline-flex items-center justify-center rounded-full text-[#222222] hover:bg-[#f2f2f2] cursor-pointer"
                 >
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M6 18L18 6M6 6l12 12" />
@@ -1376,83 +1386,44 @@ function GoogleCorridorExplorer({
               )}
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              {/* Terrain / Satellite Toggle */}
-              <div
-                role="group"
-                aria-label="Map layer style"
-                className="inline-flex items-center h-[40px] p-0.5 rounded-[5px] border border-white/25 bg-black/25"
-              >
-                <button
-                  type="button"
-                  aria-pressed={mapLayer === 'terrain'}
-                  onClick={() => setMapLayer('terrain')}
-                  className={`h-full px-3 rounded-[4px] text-[12px] font-semibold tracking-[0.04em] transition-colors cursor-pointer ${
-                    mapLayer === 'terrain'
-                      ? 'bg-white text-[#163822] shadow-sm'
-                      : 'text-white/85 hover:text-white'
-                  }`}
-                >
-                  Terrain
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={mapLayer === 'satellite'}
-                  onClick={() => setMapLayer('satellite')}
-                  className={`h-full px-3 rounded-[4px] text-[12px] font-semibold tracking-[0.04em] transition-colors cursor-pointer ${
-                    mapLayer === 'satellite'
-                      ? 'bg-white text-[#163822] shadow-sm'
-                      : 'text-white/85 hover:text-white'
-                  }`}
-                >
-                  Satellite
-                </button>
-              </div>
-
-              {/* Reset View */}
-              <button
-                type="button"
-                onClick={handleResetView}
-                className="inline-flex items-center justify-center gap-1.5 h-[40px] px-3 rounded-[5px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-[12px] font-semibold tracking-[0.04em] transition-colors cursor-pointer shrink-0"
-              >
-                <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                  />
-                </svg>
-                <span>Reset View</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleResetView}
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 h-[44px] px-4 rounded-full border border-[#dddddd] bg-white hover:border-[#222222] text-[#222222] text-[13px] font-semibold transition-colors cursor-pointer"
+            >
+              <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
+              </svg>
+              <span>Reset</span>
+            </button>
           </div>
         </div>
 
-        {/* Row 2: Highway Corridor Pills derived from restAreas */}
+        {/* Highway corridor pills derived from restAreas */}
         {routes.length > 0 && (
-          <div className="flex items-center gap-2 pt-2.5 border-t border-white/15 min-w-0">
-            <span className="hidden sm:inline-block shrink-0 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#e2c25a]">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="hidden sm:inline-block shrink-0 text-[12.5px] font-semibold text-[#717171]">
               Corridors
             </span>
             <div
               role="group"
               aria-label="Filter by highway corridor"
-              className="flex flex-nowrap md:flex-wrap items-center gap-1.5 overflow-x-auto md:overflow-visible pb-0.5 md:pb-0 min-w-0"
+              className="flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible pb-0.5 md:pb-0 min-w-0"
             >
               <button
                 type="button"
                 aria-pressed={routeFilter === 'all'}
                 onClick={() => setRouteFilter('all')}
-                className={`shrink-0 px-2.5 py-1.5 text-[11.5px] font-semibold tracking-[0.04em] rounded-[5px] transition-colors cursor-pointer ${
-                  routeFilter === 'all'
-                    ? 'bg-white text-[#163822]'
-                    : 'bg-white/10 text-white/85 border border-white/15 hover:bg-white/20'
-                }`}
+                className={`shrink-0 ${pillSmBase} ${routeFilter === 'all' ? pillOn : pillOff}`}
               >
                 All Routes
               </button>
-              {routes.map(({ route, count }) => {
+              {routes.map(({ route }) => {
                 const active = routeFilter === route
                 return (
                   <button
@@ -1460,22 +1431,9 @@ function GoogleCorridorExplorer({
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleRouteClick(route)}
-                    className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 text-[11.5px] font-semibold tracking-[0.04em] rounded-[5px] transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-white text-[#163822]'
-                        : 'bg-white/10 text-white/85 border border-white/15 hover:bg-white/20'
-                    }`}
+                    className={`shrink-0 ${pillSmBase} ${active ? pillOn : pillOff}`}
                   >
                     <span>{route}</span>
-                    {routes.length > 1 && (
-                      <span
-                        className={`tabular-nums text-[10.5px] ${
-                          active ? 'text-[#163822]/75' : 'text-white/60'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    )}
                   </button>
                 )
               })}
@@ -1484,344 +1442,305 @@ function GoogleCorridorExplorer({
         )}
       </div>
 
-      {/* 2-Pane Desktop Workbench / Clean Stacked Mobile Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] min-h-[580px] lg:h-[620px] bg-white">
-        {/* Left Scrollable Corridor List (order-2 on mobile below map, order-1 left on desktop) */}
-        <div className="flex flex-col bg-white border-t lg:border-t-0 lg:border-r border-[#d7ddd9] lg:h-full min-h-0 order-2 lg:order-1">
-          <div className="px-4 py-2.5 bg-[#f5f7f5] border-b border-[#d7ddd9] flex items-center justify-between gap-2 shrink-0">
-            <span className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#163822] tabular-nums">
-              {filteredRestAreas.length} of {restAreas.length}{' '}
-              {restAreas.length === 1 ? 'Site' : 'Sites'}
-            </span>
-            {hasActiveFilters ? (
-              <button
-                type="button"
-                onClick={handleResetView}
-                className="text-[11.5px] font-semibold text-[#163822] hover:text-[#0f2918] underline decoration-[#c9a227] underline-offset-4 cursor-pointer"
-              >
-                Clear filters
-              </button>
-            ) : (
-              <span className="text-[11.5px] text-[#4a544e]">Select a site to inspect</span>
-            )}
-          </div>
+      {/* 2-pane desktop workbench / mobile map + rounded bottom sheet */}
+      <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] lg:h-[640px] bg-white">
+        {/* Sites list (desktop left column / mobile rounded-top bottom sheet below the map) */}
+        <div className="relative z-[22] flex flex-col min-h-0 lg:h-full order-2 lg:order-1 bg-white -mt-4 lg:mt-0 rounded-t-[24px] lg:rounded-none border-t border-black/[0.08] lg:border-t-0 lg:border-r lg:border-[#ebebeb] shadow-[0_-6px_24px_rgba(0,0,0,0.08)] lg:shadow-none">
+          <div aria-hidden="true" className="lg:hidden mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[#d0d0d0]" />
 
-          {filteredRestAreas.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center px-6 py-10 text-center">
-              <p className="text-[14px] font-semibold text-[#163822] mb-1">
-                No matching rest areas
-              </p>
-              <p className="text-[12.5px] text-[#4a544e] mb-4">
-                Try clearing your route filter or searching another city or highway.
-              </p>
-              <button
-                type="button"
-                onClick={handleResetView}
-                className="inline-flex items-center justify-center min-h-[40px] px-4 rounded-[5px] bg-[#163822] hover:bg-[#0f2918] text-white text-[12px] font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <div
-              role="list"
-              aria-label="Rest area locations"
-              className="overflow-y-auto max-h-[290px] lg:max-h-none lg:flex-1 divide-y divide-[#e6ebe8]"
+          {/* Mobile peek bar (full-map mode) */}
+          {mobileView === 'map' && (
+            <button
+              type="button"
+              onClick={() => setMobileView('list')}
+              className="lg:hidden w-full px-4 py-3 text-center text-[13.5px] font-semibold text-[#222222] cursor-pointer"
             >
-              {filteredRestAreas.map((ra) => {
-                const key = getRestAreaKey(ra)
-                const isSelected = inspectorOpen && selectedKey === key
-                const pinColor = getPinColor(ra, showRegionColors)
-                const routeBadge = formatRouteDirectionBadge(ra.route, ra.direction)
-                const milepost = formatMilepost(ra)
+              {filteredRestAreas.length} of {restAreas.length}{' '}
+              {restAreas.length === 1 ? 'site' : 'sites'} · Show list
+            </button>
+          )}
 
-                return (
-                  <div key={key} role="listitem">
-                    <button
-                      ref={(el) => {
-                        if (el) listRowRefs.current.set(key, el)
-                        else listRowRefs.current.delete(key)
-                      }}
-                      type="button"
-                      aria-current={isSelected ? 'location' : undefined}
-                      onClick={() =>
-                        flyToRestArea(ra, { scrollList: false, scrollMapOnMobile: true })
-                      }
-                      className={`w-full text-left px-4 py-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#163822] ${
-                        isSelected ? 'bg-[#f1f6f2]' : 'bg-white hover:bg-[#f7faf8]'
-                      }`}
-                      style={
-                        isSelected
-                          ? { boxShadow: 'inset 4px 0 0 #c9a227' }
-                          : undefined
-                      }
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <i
-                            aria-hidden="true"
-                            className="inline-block shrink-0"
-                            style={{
-                              width: 9,
-                              height: 9,
-                              borderRadius: '9999px',
-                              backgroundColor: pinColor,
-                              boxShadow: isSelected
-                                ? '0 0 0 2px #c9a227'
-                                : undefined,
-                            }}
-                          />
-                          <span className="font-semibold text-[13.5px] text-[#163822] leading-snug truncate">
+          {/* Mobile selected-site card inside the sheet */}
+          {!isDesktop && mobileView === 'map' && showInspector && selectedRestArea && (
+            <div data-ba-corridor-inspector="1" className="lg:hidden border-t border-[#ebebeb]">
+              {renderInspectorBody(selectedRestArea)}
+            </div>
+          )}
+
+          <div
+            className={`${
+              mobileView === 'map' ? 'hidden lg:flex' : 'flex'
+            } flex-col flex-1 min-h-0`}
+          >
+            <div className="px-4 pt-3 pb-2 lg:pt-4 flex items-center justify-between gap-2 shrink-0">
+              <span className="text-[14px] font-semibold text-[#222222] tabular-nums">
+                {filteredRestAreas.length} of {restAreas.length}{' '}
+                {restAreas.length === 1 ? 'site' : 'sites'}
+              </span>
+              {hasActiveFilters ? (
+                <button
+                  type="button"
+                  onClick={handleResetView}
+                  className="text-[13px] font-semibold text-[#222222] underline underline-offset-4 decoration-[#222222]/40 hover:decoration-[#222222] cursor-pointer"
+                >
+                  Clear filters
+                </button>
+              ) : (
+                <span className="text-[13px] text-[#717171]">Select a site to inspect</span>
+              )}
+            </div>
+
+            {filteredRestAreas.length === 0 ? (
+              <div className="flex-1 flex flex-col items-center justify-center px-6 py-10 text-center">
+                <p className="text-[15px] font-semibold text-[#222222] mb-1">No matching rest areas</p>
+                <p className="text-[13px] text-[#717171] mb-4">
+                  Try clearing your route filter or searching another city or highway.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleResetView}
+                  className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#163822] hover:bg-[#0f2918] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                >
+                  Reset Filters
+                </button>
+              </div>
+            ) : (
+              <div
+                role="list"
+                aria-label="Rest area locations"
+                className="overflow-y-auto max-h-[420px] lg:max-h-none lg:flex-1 px-2 pb-2"
+              >
+                {filteredRestAreas.map((ra) => {
+                  const key = getRestAreaKey(ra)
+                  const isSelected = inspectorOpen && selectedKey === key
+                  const pinColor = getPinColor(ra, showRegionColors)
+                  const routeBadge = formatRouteDirectionBadge(ra.route, ra.direction)
+                  const milepost = formatMilepost(ra)
+
+                  return (
+                    <div key={key} role="listitem">
+                      <button
+                        ref={(el) => {
+                          if (el) listRowRefs.current.set(key, el)
+                          else listRowRefs.current.delete(key)
+                        }}
+                        type="button"
+                        aria-current={isSelected ? 'location' : undefined}
+                        onMouseEnter={() => setHoveredKey(key)}
+                        onMouseLeave={() => setHoveredKey((cur) => (cur === key ? null : cur))}
+                        onClick={() => {
+                          if (!isDesktop) setMobileView('map')
+                          flyToRestArea(ra, { scrollList: false, scrollMapOnMobile: true })
+                        }}
+                        className={`w-full text-left px-3 py-3 rounded-[12px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#222222] ${
+                          isSelected ? 'bg-[#f7f7f7]' : 'bg-white hover:bg-[#f7f7f7]'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="font-semibold text-[14.5px] text-[#222222] leading-snug truncate">
                             {ra.name}
                           </span>
+                          <span
+                            className="shrink-0 inline-flex items-center h-6 px-2.5 rounded-full border text-[11.5px] font-semibold"
+                            style={
+                              isSelected
+                                ? { backgroundColor: pinColor, borderColor: pinColor, color: '#ffffff' }
+                                : { backgroundColor: '#ffffff', borderColor: pinColor, color: '#222222' }
+                            }
+                          >
+                            {routeBadge}
+                          </span>
                         </div>
-                        <span
-                          className={`shrink-0 px-2 py-0.5 rounded-[4px] text-[10.5px] font-bold tracking-[0.05em] uppercase border ${
-                            isSelected
-                              ? 'bg-[#163822] text-white border-[#163822]'
-                              : 'bg-[#f4f6f4] text-[#163822] border-[#cfd8d2]'
-                          }`}
-                        >
-                          {routeBadge}
-                        </span>
-                      </div>
-                      <div className="mt-1 pl-[17px] flex items-center justify-between gap-2 text-[12px] text-[#4a544e]">
-                        <span className="truncate">
+                        <div className="mt-0.5 text-[13px] text-[#717171] truncate">
                           {ra.city}
                           {milepost && milepost !== `${ra.route} ${ra.direction}`.trim()
                             ? ` · ${milepost}`
                             : ''}
-                        </span>
-                        <svg
-                          aria-hidden="true"
-                          className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                            isSelected
-                              ? 'text-[#c9a227] translate-x-0.5'
-                              : 'text-[#8ea095]'
-                          }`}
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9 5l7 7-7 7"
-                          />
-                        </svg>
-                      </div>
-                    </button>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-
-          {/* Compact corridor summary footer on desktop for small single-corridor contracts (e.g., Iowa DOT) */}
-          {restAreas.length <= 4 && filteredRestAreas.length > 0 && (
-            <div className="hidden lg:block mt-auto border-t border-[#d7ddd9] bg-[#f7faf8] px-4 py-4 space-y-2.5 shrink-0">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#163822]">
-                Corridor Coverage
+                        </div>
+                      </button>
+                    </div>
+                  )
+                })}
               </div>
-              <dl className="grid grid-cols-2 gap-2 text-[12px]">
-                <div className="bg-white border border-[#dce3de] rounded-[5px] px-2.5 py-2">
-                  <dt className="text-[10.5px] uppercase tracking-[0.08em] text-[#5a665f]">Highway</dt>
-                  <dd className="mt-0.5 font-semibold text-[#163822]">
-                    {routes.map((r) => r.route).join(', ')}
-                  </dd>
-                </div>
-                <div className="bg-white border border-[#dce3de] rounded-[5px] px-2.5 py-2">
-                  <dt className="text-[10.5px] uppercase tracking-[0.08em] text-[#5a665f]">Locations</dt>
-                  <dd className="mt-0.5 font-semibold text-[#163822] tabular-nums">
-                    {restAreas.length} Facilities
-                  </dd>
-                </div>
-              </dl>
-              <p className="text-[12px] text-[#4a544e] leading-relaxed m-0">
-                Select any facility above or click a map pin to switch between Terrain, Satellite imagery, and 360° Google Street View.
-              </p>
+            )}
+
+            {/* Compact corridor summary footer on desktop for small single-corridor contracts (e.g., Iowa DOT) */}
+            {restAreas.length <= 4 && filteredRestAreas.length > 0 && (
+              <div className="hidden lg:block mt-auto border-t border-[#ebebeb] bg-white px-4 py-4 space-y-2.5 shrink-0">
+                <div className="text-[13px] font-semibold text-[#222222]">Corridor coverage</div>
+                <dl className="grid grid-cols-2 gap-4 text-[13px] m-0">
+                  <div>
+                    <dt className="text-[12px] text-[#717171]">Highway</dt>
+                    <dd className="mt-0.5 ml-0 font-semibold text-[#222222]">
+                      {routes.map((r) => r.route).join(', ')}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[12px] text-[#717171]">Locations</dt>
+                    <dd className="mt-0.5 ml-0 font-semibold text-[#222222] tabular-nums">
+                      {restAreas.length} Facilities
+                    </dd>
+                  </div>
+                </dl>
+                <p className="text-[12.5px] text-[#717171] leading-relaxed m-0">
+                  Select any facility above or click a map pin to switch between Map and Satellite imagery and
+                  360° Google Street View.
+                </p>
+              </div>
+            )}
+
+            {/* Mobile: back to map pill */}
+            <div className="lg:hidden sticky bottom-3 flex justify-center pb-3 pt-1 pointer-events-none">
+              <button
+                type="button"
+                onClick={() => setMobileView('map')}
+                className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#222222] px-4 py-2.5 min-h-[44px] text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.22)] cursor-pointer"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
+                  />
+                </svg>
+                <span>Map</span>
+              </button>
             </div>
-          )}
+          </div>
         </div>
 
-        {/* Right Live Google Map Canvas + Floating Inspector Card + 360° Street View */}
+        {/* Live Google map canvas (permanently mounted) + controls + inspector + 360° Street View */}
         <div
           ref={mapPaneRef}
-          className="relative flex flex-col lg:block lg:h-full min-h-0 order-1 lg:order-2 bg-[#e8eee9]"
+          className={`relative min-h-0 order-1 lg:order-2 bg-[#f3f2ee] lg:h-full ${
+            mobileView === 'map' ? 'h-[460px]' : 'h-[300px]'
+          }`}
         >
-          {/* Map & Street View Stage */}
-          <div className="relative w-full h-[380px] sm:h-[440px] lg:h-full">
-            <div
-              ref={mapContainerRef}
-              className="w-full h-full"
-              aria-label="Interactive Google Map of managed highway rest areas"
-            />
+          <div
+            ref={mapContainerRef}
+            className="absolute inset-0"
+            aria-label="Interactive Google Map of managed highway rest areas"
+          />
 
-            {/* Cooperative scroll hint (bottom-right on desktop, top-left compact on mobile) */}
-            {!streetViewOpen && (
-              <div className="pointer-events-none absolute top-3 left-3 lg:top-auto lg:left-auto lg:bottom-3 lg:right-14 z-10 bg-white/95 border border-[#d7ddd9] rounded-[4px] px-2.5 py-1 text-[11px] font-medium text-[#323a35] shadow-sm">
-                Ctrl + scroll to zoom
+          {/* Custom top-right controls (bottom-right stays free for the Chat launcher) */}
+          {!streetViewOpen && (
+            <div className="absolute top-3.5 right-3.5 z-[20] flex flex-col items-end gap-2">
+              <div
+                role="group"
+                aria-label="Map layer style"
+                className="inline-flex items-center rounded-full bg-white/95 p-1 shadow-[0_2px_8px_rgba(0,0,0,0.14)]"
+              >
+                <button
+                  type="button"
+                  aria-pressed={mapLayer === 'terrain'}
+                  onClick={() => setMapLayer('terrain')}
+                  className={`h-8 px-3.5 rounded-full text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                    mapLayer === 'terrain' ? 'bg-[#222222] text-white' : 'text-[#222222] hover:bg-[#f2f2f2]'
+                  }`}
+                >
+                  Map
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={mapLayer === 'satellite'}
+                  onClick={() => setMapLayer('satellite')}
+                  className={`h-8 px-3.5 rounded-full text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                    mapLayer === 'satellite' ? 'bg-[#222222] text-white' : 'text-[#222222] hover:bg-[#f2f2f2]'
+                  }`}
+                >
+                  Satellite
+                </button>
               </div>
-            )}
 
-            {/* 360° Google Street View Overlay inside the map frame */}
-            {streetViewOpen && selectedRestArea && svState.status === 'available' && (
-              <div className="absolute inset-0 z-30 bg-[#122418]">
-                <div
-                  ref={svContainerRef}
-                  className="w-full h-full"
-                  aria-label={`360 degree Street View of ${selectedRestArea.name}`}
-                />
-                <div className="pointer-events-none absolute top-3 left-3 right-14 z-40 flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setStreetViewOpen(false)}
-                    className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-[5px] bg-[#163822] hover:bg-[#0f2918] text-white text-[12px] font-semibold tracking-[0.06em] uppercase border-b-2 border-[#c9a227] shadow-lg transition-colors cursor-pointer"
-                  >
-                    <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-                    </svg>
-                    <span>Back to Map</span>
-                  </button>
-                  <div className="pointer-events-auto inline-flex items-center gap-2 min-h-[40px] px-3 rounded-[5px] bg-white/95 border border-[#d7ddd9] text-[#163822] text-[12px] font-semibold shadow-md max-w-full">
-                    <i
-                      aria-hidden="true"
-                      className="inline-block shrink-0"
-                      style={{
-                        width: 8,
-                        height: 8,
-                        borderRadius: '9999px',
-                        backgroundColor: getPinColor(selectedRestArea, showRegionColors),
-                      }}
+              {canFullscreen && (
+                <button
+                  type="button"
+                  onClick={toggleFullscreen}
+                  aria-label={isFullscreen ? 'Exit full screen map' : 'View map full screen'}
+                  className="h-10 w-10 inline-flex items-center justify-center rounded-full bg-white text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.14)] hover:bg-[#f7f7f7] transition-colors cursor-pointer"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d={
+                        isFullscreen
+                          ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5'
+                          : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'
+                      }
                     />
-                    <span className="truncate">
-                      {selectedRestArea.name} ·{' '}
-                      {formatRouteDirectionBadge(
-                        selectedRestArea.route,
-                        selectedRestArea.direction,
-                      )}
-                    </span>
-                  </div>
+                  </svg>
+                </button>
+              )}
+
+              <div className="flex flex-col overflow-hidden rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.14)] divide-y divide-[#ebebeb]">
+                <button
+                  type="button"
+                  onClick={() => handleZoomBy(1)}
+                  aria-label="Zoom in"
+                  className="h-10 w-10 inline-flex items-center justify-center text-[#222222] hover:bg-[#f7f7f7] transition-colors cursor-pointer"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeWidth={2} d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleZoomBy(-1)}
+                  aria-label="Zoom out"
+                  className="h-10 w-10 inline-flex items-center justify-center text-[#222222] hover:bg-[#f7f7f7] transition-colors cursor-pointer"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeWidth={2} d="M5 12h14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* 360° Google Street View overlay inside the map frame */}
+          {streetViewOpen && selectedRestArea && svState.status === 'available' && (
+            <div className="absolute inset-0 z-30 bg-[#122418]">
+              <div
+                ref={svContainerRef}
+                className="w-full h-full"
+                aria-label={`360 degree Street View of ${selectedRestArea.name}`}
+              />
+              <div className="pointer-events-none absolute top-3 left-3 right-14 z-40 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setStreetViewOpen(false)}
+                  className="pointer-events-auto inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-white hover:bg-[#f7f7f7] text-[#222222] text-[13px] font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.2)] transition-colors cursor-pointer"
+                >
+                  <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
+                  </svg>
+                  <span>Back to Map</span>
+                </button>
+                <div className="pointer-events-auto inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-full bg-white/95 text-[#222222] text-[13px] font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.2)] max-w-full">
+                  <i
+                    aria-hidden="true"
+                    className="inline-block shrink-0 h-2 w-2 rounded-full"
+                    style={{ backgroundColor: getPinColor(selectedRestArea, showRegionColors) }}
+                  />
+                  <span className="truncate">
+                    {selectedRestArea.name} ·{' '}
+                    {formatRouteDirectionBadge(selectedRestArea.route, selectedRestArea.direction)}
+                  </span>
                 </div>
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
-          {/* Selected Rest Area Floating Inspector Card (bottom-left on desktop, docked seamlessly below map on mobile) */}
-          {selectedRestArea && inspectorOpen && !streetViewOpen && (
+          {/* Desktop floating inspector card, clear of the Google logo (bottom-left) */}
+          {isDesktop && showInspector && selectedRestArea && (
             <div
               data-ba-corridor-inspector="1"
-              className="relative w-full bg-white border-t border-[#d7ddd9] lg:border lg:border-[#cfd8d2] lg:absolute lg:bottom-4 lg:left-4 lg:w-[404px] lg:max-w-[calc(100%-96px)] lg:z-20 lg:rounded-[8px] lg:overflow-hidden lg:shadow-[0_18px_42px_-12px_rgba(14,34,21,0.42)]"
+              className="absolute bottom-6 left-4 z-[25] w-[348px] max-w-[calc(100%-32px)] max-h-[calc(100%-96px)] overflow-y-auto rounded-[16px] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.20)]"
             >
-              <div
-                aria-hidden="true"
-                className="h-[3px] w-full"
-                style={{
-                  background: 'linear-gradient(90deg, #163822 0%, #2a5d3c 65%, #c9a227 100%)',
-                }}
-              />
-              <div className="p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                    {selectedRegionMeta ? (
-                      <span
-                        className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] text-[11px] font-semibold tracking-[0.04em] border"
-                        style={{
-                          backgroundColor: selectedRegionMeta.tintBg,
-                          borderColor: selectedRegionMeta.borderColor,
-                          color: selectedRegionMeta.color,
-                        }}
-                      >
-                        <i
-                          aria-hidden="true"
-                          className="inline-block shrink-0"
-                          style={{
-                            width: 7,
-                            height: 7,
-                            borderRadius: '9999px',
-                            backgroundColor: selectedRegionMeta.color,
-                          }}
-                        />
-                        {selectedRegionMeta.shortLabel}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] text-[11px] font-semibold tracking-[0.05em] uppercase bg-[#edf4ef] border border-[#c6d6cb] text-[#163822]">
-                        {selectedRestArea.route} Corridor
-                      </span>
-                    )}
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] text-[11px] font-bold tracking-[0.06em] uppercase bg-[#163822] text-white">
-                      {formatRouteDirectionBadge(
-                        selectedRestArea.route,
-                        selectedRestArea.direction,
-                      )}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setInspectorOpen(false)}
-                    aria-label="Close rest area details"
-                    className="shrink-0 w-7 h-7 inline-flex items-center justify-center rounded-[4px] text-[#4a544e] hover:text-[#163822] hover:bg-[#f1f5f2] transition-colors cursor-pointer"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-
-                <h3 className="mt-2 text-[17px] font-bold text-[#163822] leading-snug">
-                  {selectedRestArea.name}
-                </h3>
-
-                <div className="mt-1.5 space-y-0.5 text-[12.5px] text-[#3a453f]">
-                  <p className="m-0">
-                    <span className="font-semibold text-[#1c2520]">Location:</span>{' '}
-                    {selectedRestArea.location}
-                    {selectedRestArea.city ? ` · ${selectedRestArea.city}` : ''}
-                  </p>
-                  <p className="m-0 text-[11.5px] text-[#5a665f] tabular-nums">
-                    {formatCoords(selectedRestArea.lat, selectedRestArea.lng)}
-                  </p>
-                </div>
-
-                <div className="mt-3.5 flex flex-nowrap items-center gap-2">
-                  {svState.status === 'available' && (
-                    <button
-                      type="button"
-                      onClick={() => setStreetViewOpen(true)}
-                      className="flex-[1.25_1_auto] sm:flex-1 min-h-[42px] px-2.5 rounded-[5px] border border-[#163822] bg-[#f3f7f4] hover:bg-[#163822] text-[#163822] hover:text-white text-[11px] sm:text-[11.5px] font-semibold tracking-[0.03em] sm:tracking-[0.05em] uppercase whitespace-nowrap inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                    >
-                      <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9" strokeWidth={1.8} />
-                        <ellipse cx="12" cy="12" rx="9" ry="3.6" strokeWidth={1.5} />
-                        <ellipse cx="12" cy="12" rx="4" ry="9" strokeWidth={1.5} />
-                      </svg>
-                      <span>360° Street View</span>
-                    </button>
-                  )}
-
-                  {svState.status === 'checking' && (
-                    <button
-                      type="button"
-                      disabled
-                      className="flex-[1.25_1_auto] sm:flex-1 min-h-[42px] px-2.5 rounded-[5px] border border-[#cfd8d2] bg-[#f7f9f7] text-[#637068] text-[11px] sm:text-[11.5px] font-semibold tracking-[0.04em] uppercase whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-wait"
-                    >
-                      <span>Checking 360°…</span>
-                    </button>
-                  )}
-
-                  <a
-                    href={selectedRestArea.googleMapsLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-[1_1_auto] sm:flex-1 min-h-[42px] px-3 rounded-[5px] bg-[#163822] hover:bg-[#0f2918] text-white text-[11px] sm:text-[11.5px] font-semibold tracking-[0.05em] sm:tracking-[0.06em] uppercase whitespace-nowrap inline-flex items-center justify-center gap-1.5 transition-colors no-underline"
-                  >
-                    <span>Directions</span>
-                    <ExternalLinkIcon className="w-3.5 h-3.5 shrink-0" />
-                  </a>
-                </div>
-              </div>
+              {renderInspectorBody(selectedRestArea)}
             </div>
           )}
         </div>
@@ -1929,9 +1848,9 @@ export default function RestAreaMap({
         data-ba-corridor-explorer="loading"
         className="w-full max-w-full overflow-hidden rounded-[8px] border border-[#cfd8d2] bg-white shadow-sm"
       >
-        <div className="ba-dark-topo bg-[#163822] border-b-[3px] border-[#c9a227] px-5 py-4 flex items-center justify-between gap-4">
-          <div className="h-7 w-56 rounded-[4px] bg-white/15 animate-pulse" />
-          <div className="h-9 w-48 rounded-[4px] bg-white/15 animate-pulse hidden sm:block" />
+        <div className="bg-white border-b border-[#ebebeb] px-5 py-4 flex items-center justify-between gap-4">
+          <div className="h-7 w-56 rounded-[4px] bg-[#eceae4] animate-pulse" />
+          <div className="h-9 w-48 rounded-[4px] bg-[#eceae4] animate-pulse hidden sm:block" />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] min-h-[580px] lg:h-[620px]">
           <div className="hidden lg:block border-r border-[#d7ddd9] p-4 space-y-3 bg-white">

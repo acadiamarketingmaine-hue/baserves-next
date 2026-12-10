@@ -71,18 +71,18 @@ html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-meta span {
   color: rgba(255, 255, 255, 0.94);
 }
 
-/* Tactile Yosemite 4px pressed-lip gold primary CTA */
+/* Clean architectural gold primary CTA */
 html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-cta-gold {
-  border-radius: 2px;
+  border-radius: 4px;
   background-color: #c9a227;
   color: #132a1a;
-  box-shadow: 0 4px 0 #8f6f12;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
   transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-cta-gold:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #8f6f12;
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
 
 /* Square 44x44 carousel buttons */
@@ -132,9 +132,9 @@ html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-arrow {
   }
 
   html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-cta-gold:hover {
-    background-color: #dcb83a;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 #8f6f12;
+    background-color: #d8b337;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
   }
 
   html[data-ba-v2="1"] [data-ba-book-direct] .ba-bd-cta-gold:hover .ba-bd-arrow,

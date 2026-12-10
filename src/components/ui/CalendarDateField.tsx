@@ -34,6 +34,10 @@ export interface CalendarDateFieldProps {
   className?: string
   /** Optional compact styling variant for tighter inline cards */
   compact?: boolean
+  /** 'slash' renders the trigger as MM/DD/YYYY. Default keeps the long weekday format. */
+  displayFormat?: 'default' | 'slash'
+  /** 'yosemite' renders a flat sharp white rectangle trigger with a gold calendar icon. */
+  triggerVariant?: 'default' | 'yosemite'
 }
 
 const MONTH_NAMES = [
@@ -84,6 +88,12 @@ function formatTriggerDate(iso: string): string {
   return `${dow}, ${mon} ${p.d}, ${p.y}`
 }
 
+function formatSlashDate(iso: string): string {
+  const p = parseIso(iso)
+  if (!p) return ''
+  return `${String(p.m).padStart(2, '0')}/${String(p.d).padStart(2, '0')}/${String(p.y).padStart(4, '0')}`
+}
+
 function formatShortDate(iso: string): string {
   const p = parseIso(iso)
   if (!p) return ''
@@ -128,6 +138,8 @@ export default function CalendarDateField({
   dataAttr,
   className = '',
   compact = false,
+  displayFormat = 'default',
+  triggerVariant = 'default',
 }: CalendarDateFieldProps) {
   const autoId = useId()
   const fieldId = id || autoId
@@ -287,7 +299,12 @@ export default function CalendarDateField({
 
   const extraDataProps = dataAttr ? { [dataAttr]: value } : {}
 
-  const displayLabel = value ? formatTriggerDate(value) : placeholder
+  const displayLabel = value
+    ? displayFormat === 'slash'
+      ? formatSlashDate(value)
+      : formatTriggerDate(value)
+    : placeholder
+  const isYosemite = triggerVariant === 'yosemite'
 
   return (
     <div className="relative w-full">
@@ -306,15 +323,21 @@ export default function CalendarDateField({
         aria-invalid={invalid ? true : undefined}
         aria-describedby={ariaDescribedBy}
         onClick={toggleOpen}
-        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-[6px] border bg-white text-left font-medium transition-colors outline-none focus:outline-none focus-visible:outline-none ${
-          compact ? 'min-h-[42px] px-3 py-1.5 text-[14.5px]' : 'min-h-[44px] px-3.5 py-2 text-[15px]'
-        } ${
-          invalid
-            ? 'border-[#b91c1c] ring-2 ring-[#b91c1c]/15'
-            : open
-              ? 'border-[#163822] ring-2 ring-[#163822]/18'
-              : 'border-[#d1d5db] hover:border-[#163822]/65 focus-visible:border-[#163822] focus-visible:ring-2 focus-visible:ring-[#163822]/18'
-        } ${value ? 'text-[#1c2520]' : 'text-[#6b7280]'} ${className}`}
+        className={
+          isYosemite
+            ? `flex h-[48px] w-full cursor-pointer items-center justify-between gap-2 rounded-[2px] border border-white bg-white px-3.5 text-left text-[16px] font-bold tracking-[0.02em] tabular-nums transition-colors hover:bg-[#fafbfa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] sm:text-[13.5px] lg:h-[50px] ${
+                invalid ? 'outline outline-2 outline-[#b91c1c]' : ''
+              } ${value ? 'text-[#1a1f1c]' : 'text-[#6b7280]'} ${className}`
+            : `flex w-full cursor-pointer items-center justify-between gap-2 rounded-[6px] border bg-white text-left font-medium transition-colors outline-none focus:outline-none focus-visible:outline-none ${
+                compact ? 'min-h-[42px] px-3 py-1.5 text-[14.5px]' : 'min-h-[44px] px-3.5 py-2 text-[15px]'
+              } ${
+                invalid
+                  ? 'border-[#b91c1c] ring-2 ring-[#b91c1c]/15'
+                  : open
+                    ? 'border-[#163822] ring-2 ring-[#163822]/18'
+                    : 'border-[#d1d5db] hover:border-[#163822]/65 focus-visible:border-[#163822] focus-visible:ring-2 focus-visible:ring-[#163822]/18'
+              } ${value ? 'text-[#1c2520]' : 'text-[#6b7280]'} ${className}`
+        }
       >
         <span className="truncate tabular-nums">{displayLabel}</span>
         <svg
@@ -322,10 +345,12 @@ export default function CalendarDateField({
           viewBox="0 0 20 20"
           fill="none"
           stroke="currentColor"
-          strokeWidth={1.65}
+          strokeWidth={isYosemite ? 1.9 : 1.65}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`h-[18px] w-[18px] shrink-0 transition-colors ${open ? 'text-[#163822]' : 'text-[#4b564f]'}`}
+          className={`h-[18px] w-[18px] shrink-0 transition-colors ${
+            isYosemite ? 'text-[#c9a227]' : open ? 'text-[#163822]' : 'text-[#4b564f]'
+          }`}
         >
           <rect x="2.75" y="4.25" width="14.5" height="13" rx="2" />
           <path d="M6.25 2.5v3.25M13.75 2.5v3.25M2.75 8.5h14.5" />

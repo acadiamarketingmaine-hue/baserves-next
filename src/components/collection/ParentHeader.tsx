@@ -981,7 +981,7 @@ function CorporateParentHeader({
               placeholder="Search parks, cabins & services..."
               value={mobileQuery}
               onChange={(e) => setMobileQuery(e.target.value)}
-              className="h-full min-w-0 flex-1 bg-transparent text-[15.5px] text-[#1a1818] placeholder:text-[#5a625b] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-[#1a1818] placeholder:text-[#5a625b] focus:outline-none sm:text-[15.5px] [&::-webkit-search-cancel-button]:hidden"
             />
             {mobileQuery && (
               <button

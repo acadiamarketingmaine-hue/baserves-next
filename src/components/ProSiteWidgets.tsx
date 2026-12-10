@@ -79,6 +79,9 @@ export default function ProSiteWidgets({
     html.style.scrollBehavior = prevBehavior;
   }, [pathname]);
   const [open, setOpen] = useState(false);
+  // v2 mobile: keep the Reader Assist trigger out of the hero / PLAN YOUR STAY zone until the visitor scrolls.
+  // The attribute only has an effect inside html[data-ba-v2="1"] at <768px (see the scoped CSS below).
+  const [atTop, setAtTop] = useState(true);
   const [prefs, setPrefs] = useState<A11yPrefs>(DEFAULT_A11Y);
   const [guideY, setGuideY] = useState<number>(280);
   const [speaking, setSpeaking] = useState<'idle' | 'playing' | 'paused'>('idle');
@@ -138,6 +141,13 @@ export default function ProSiteWidgets({
       syncCompositeBannerLift();
     };
   }, [showConsent, customizeConsent]);
+
+  useEffect(() => {
+    const syncTop = () => setAtTop(window.scrollY < 220);
+    syncTop();
+    window.addEventListener('scroll', syncTop, { passive: true });
+    return () => window.removeEventListener('scroll', syncTop);
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -734,6 +744,8 @@ export default function ProSiteWidgets({
         }
         @media (max-width: 767px) {
           .psw-trigger-wrap { bottom: max(calc(${mobileBottomOffset}px + env(safe-area-inset-bottom, 0px)), var(--ba-cookie-lift, 0px), var(--ba-bookbar-lift, 0px), var(--ba-banner-lift, 0px)); ${position === 'left' ? 'left: 12px;' : 'right: 12px;'} }
+          html[data-ba-v2="1"] .psw-trigger-wrap[data-psw-top="true"] { display: none; }
+          html[data-ba-v2="1"] .psw-trigger { width: 38px; height: 38px; }
         }
         .psw-trigger {
           width: 44px;
@@ -886,7 +898,7 @@ export default function ProSiteWidgets({
         />
       )}
 
-      <div ref={panelRef} className="psw-trigger-wrap">
+      <div ref={panelRef} className="psw-trigger-wrap" data-psw-top={atTop && !open ? 'true' : 'false'}>
         {open && (
           <div className="psw-panel" role="dialog" aria-label="Reader Assist and Accessibility Tools">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>

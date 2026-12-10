@@ -317,6 +317,7 @@ export default function UnifiedBookingModal() {
 
   const closeRef = useRef<HTMLButtonElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
+  const fhPreferredDateRef = useRef<string | null>(null)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
 
   // Always reset modal body scroll position when changing step, park, or category
@@ -462,16 +463,31 @@ export default function UnifiedBookingModal() {
       setFhSlots([])
       setFhSelectedSlot(null)
 
-      // Apply incoming dates/guests if valid future 2027+ dates
-      if (detail.checkIn && /^\d{4}-\d{2}-\d{2}$/.test(detail.checkIn) && detail.checkIn >= '2027-01-01') {
-        setCheckIn(detail.checkIn)
-        const parts = detail.checkIn.split('-').map(Number)
+      // Apply incoming dates/guests when they are valid YYYY-MM-DD dates on/after today.
+      // Escape 2027-season parks only honor 2027+ dates (otherwise the default season dates apply).
+      const nowLocal = new Date()
+      const todayIsoLocal = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, '0')}-${String(nowLocal.getDate()).padStart(2, '0')}`
+      const isIsoDate = (v: string | undefined): v is string => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v)
+      const isEscape2027Park =
+        targetPark === 'chief-noonday-outdoor-center' || targetPark === 'long-lake-outdoor-center'
+      const incomingCheckInOk =
+        isIsoDate(detail.checkIn) &&
+        detail.checkIn >= todayIsoLocal &&
+        (!isEscape2027Park || detail.checkIn >= '2027-01-01')
+
+      // Pre-navigate the FareHarbor calendar month to the requested check-in (consumed by the FH availability effect).
+      fhPreferredDateRef.current = incomingCheckInOk ? (detail.checkIn as string) : null
+
+      if (incomingCheckInOk) {
+        const incomingCheckIn = detail.checkIn as string
+        setCheckIn(incomingCheckIn)
+        const parts = incomingCheckIn.split('-').map(Number)
         setEscapeViewYear(parts[0])
         setEscapeViewMonth(parts[1])
-        if (detail.checkOut && detail.checkOut > detail.checkIn) {
+        if (isIsoDate(detail.checkOut) && detail.checkOut > incomingCheckIn) {
           setCheckOut(detail.checkOut)
         } else {
-          setCheckOut(addDaysIso(detail.checkIn, 2))
+          setCheckOut(addDaysIso(incomingCheckIn, 2))
         }
       } else {
         const def = getDefaultSeasonDates()
@@ -939,6 +955,29 @@ export default function UnifiedBookingModal() {
 
       if (cancelled) return
       setFhNextDate(nextDate)
+
+      const preferred = fhPreferredDateRef.current
+      if (preferred && /^\d{4}-\d{2}-\d{2}$/.test(preferred)) {
+        const [py, pm] = preferred.split('-').map(Number)
+        setFhYear(py)
+        setFhMonth(pm)
+        const prefDays = await loadFareHarborCalendar(sn, pk, py, pm)
+        if (cancelled) return
+        const prefDay = prefDays.find((d) => d.date === preferred && d.isBookable)
+        if (prefDay) {
+          setFhSelectedDate(preferred)
+          setFhLoadingAvail(false)
+          await loadFareHarborSlots(sn, pk, preferred)
+          return
+        }
+        if (prefDays.some((d) => d.inMonth && d.isBookable)) {
+          // Requested month has openings: stay on it, let the guest pick a day.
+          setFhSelectedDate(null)
+          setFhLoadingAvail(false)
+          return
+        }
+        // Requested month is fully unavailable: fall through to the next available date.
+      }
 
       if (nextDate && /^\d{4}-\d{2}-\d{2}$/.test(nextDate)) {
         const [y, m] = nextDate.split('-').map(Number)
