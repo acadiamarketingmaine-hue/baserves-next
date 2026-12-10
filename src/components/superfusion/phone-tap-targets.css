@@ -31,8 +31,8 @@
 
   /* Breadcrumb links (20px tall blocks) */
   html[data-ba-v2="1"] [data-a11y-scale-root] nav[aria-label="Breadcrumb"] li > a {
-    padding-block: 12px;
-    margin-block: -12px;
+    padding: 12px 4px;
+    margin: -12px -4px;
   }
 
   /* Inline text links that stand alone as a title or list row: park and
@@ -40,15 +40,20 @@
      Inline padding grows the hit box without moving any line. */
   html[data-ba-v2="1"] [data-a11y-scale-root] main :is(h2, h3, h4) > a:only-child:not([class*="block"]):not([class*="flex"]):not([class*="grid"]),
   html[data-ba-v2="1"] [data-a11y-scale-root] main li > a:only-child[class*="underline"]:not([class*="block"]):not([class*="flex"]):not([class*="grid"]) {
-    padding-block: 11px;
+    padding-block: 13px;
   }
 
   /* Small standalone text links: "View on Google" on review cards, guide
      "read more" links */
   html[data-ba-v2="1"] [data-a11y-scale-root] article a.inline-flex.text-xs,
   html[data-ba-v2="1"] [data-a11y-scale-root] article > a.inline-block {
-    padding-block: 12px;
-    margin-block: -12px;
+    padding-block: 14px;
+    margin-block: -14px;
+  }
+
+  /* Form controls at 16px so iPhone Safari does not zoom in on focus */
+  html[data-ba-v2="1"] [data-a11y-scale-root] select#rv-finder-location {
+    font-size: 16px;
   }
 
   /* Corridor explorer route chips (32px): 44px hit area, same look */
