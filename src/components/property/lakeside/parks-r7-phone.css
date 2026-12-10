@@ -417,6 +417,8 @@
     font-size: 15px !important;
     font-weight: 400 !important;
     line-height: 25px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
     color: #3a443e !important;
   }
   html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section:not([data-lk-intro-facts]) ul[data-lk-chip-list] > li > span:first-child {
@@ -459,8 +461,8 @@
     line-height: 1.52 !important;
   }
   html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-ruled-media] {
-    width: 108px !important;
-    height: 92px !important;
+    width: 128px !important;
+    height: 98px !important;
     border-radius: 4px !important;
   }
   html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-ba-r7-table] {
@@ -551,10 +553,12 @@
     margin-inline: 0 !important;
   }
   html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-arch-wrap] {
-    max-width: 240px !important;
+    width: 100% !important;
+    max-width: 280px !important;
     margin: 0 auto 8px !important;
   }
   html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-arch] {
+    width: 100% !important;
     aspect-ratio: 4 / 4.4 !important;
     outline: 0 !important;
     box-shadow: none !important;
@@ -569,8 +573,13 @@
   }
   html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-price-box] {
     border: 0 !important;
-    padding: 24px 16px !important;
+    padding: 20px 16px !important;
     margin-inline: -16px;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-section] [data-ba-phone-lead] {
+    width: calc(100% + 32px);
+    margin: 0 -16px 20px !important;
+    aspect-ratio: 16 / 10;
   }
   html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-history-photo] {
     border: 0 !important;

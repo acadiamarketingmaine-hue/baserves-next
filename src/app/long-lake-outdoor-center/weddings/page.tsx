@@ -237,6 +237,7 @@ export default function LongLakeWeddings() {
         <section className={s.section} data-ba-r7-wed-section="" style={{ paddingTop: 0 }}>
           <div className={`${s.inner} ${s.withArch}`} data-ba-r7-wed-with-arch="">
             <div className={s.historyText}>
+              <PhoneLeadPhoto photo={photos.lodgeChimney} />
               <span className={s.script}>Since 1939</span>
               <h2 className={s.display}>Built by the Civilian Conservation Corps</h2>
               <PhoneReadMore height={108}>

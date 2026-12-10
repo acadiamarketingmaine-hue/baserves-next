@@ -163,7 +163,7 @@ export default async function LongLakePage() {
           lead={sections.about.intro ?? content.summary}
           paragraphs={content.paragraphs}
           facts={facts}
-          phonePhoto={{ src: '/images/long-lake/lake.jpg', alt: 'Calm view across Long Lake at Long Lake Outdoor Center' }}
+          phonePhoto={{ src: '/images/long-lake/lake-through-trees.jpg', alt: 'View across Long Lake through tall pines at Long Lake Outdoor Center' }}
           phoneFold
         >
           <SectionActions
@@ -299,6 +299,7 @@ export default async function LongLakePage() {
             separate things. See docs/ux-pass/kit-v2.md. */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/long-lake/lodge-porch.jpg', alt: 'Covered timber porch of the historic lodge at Long Lake Outdoor Center' }} />
             <SectionHeader heading={sections.downloads.heading ?? 'Downloads'} intro={sections.downloads.intro} />
             <RuledRows
               rows={downloads.map((d) => ({

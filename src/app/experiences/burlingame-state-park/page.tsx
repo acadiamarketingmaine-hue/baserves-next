@@ -252,7 +252,7 @@ export default function BurlingamePage() {
           heading="About Burlingame"
           lead="Rhode Island's largest camping facility, on the shores of Watchaug Pond."
           facts={stats}
-          phonePhoto={{ src: '/images/burlingame-aerial.jpg', alt: 'Aerial view of Watchaug Pond and Burlingame State Park' }}
+          phonePhoto={{ src: '/images/burlingame-aerial.jpg', alt: 'Burlingame State Park Campground entrance sign in Charlestown, Rhode Island' }}
         >
           <PhoneReadMore height={96}>
             <p className="mt-6 text-[16px] leading-[1.65] text-lake-mute md:text-[17px]">
@@ -285,11 +285,11 @@ export default function BurlingamePage() {
         {/* A Rich History: real timeline rows, the fresh-start rule for this page's story moment. */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
-            <PhoneLeadPhoto photo={{ src: '/images/burlingame-entrance-sign.jpg', alt: 'Burlingame State Park entrance sign in Charlestown, Rhode Island' }} />
+            <PhoneLeadPhoto photo={{ src: '/images/burlingame-picnic-area.png', alt: 'Shaded picnic grove and historic log building at Burlingame State Park' }} />
             <SectionHeader eyebrow="Since 1702" eyebrowRule heading="A Rich History" />
             <RuledRows
               rows={history.map((h) => ({ key: h.key, title: h.title, body: h.body, image: h.image }))}
-              phoneVisible={4}
+              phoneVisible={3}
               phoneNoun="history chapters"
             />
           </div>
@@ -298,6 +298,7 @@ export default function BurlingamePage() {
         {/* Camping Areas */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/Burlingame1-1536x1024.jpg', alt: 'Watchaug Pond shoreline and wooded camp areas at Burlingame State Park' }} />
             <SectionHeader
               heading="Camping Areas"
               intro={<>Six distinct areas across the 3,100-acre park, with sites for tents (A), small trailers (B), large trailers & motorhomes (C/M). Our <Link href="/guides/rv-camping-hookups-site-selection-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV site selection guide</Link> helps you pick the right one.</>}
