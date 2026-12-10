@@ -162,7 +162,7 @@ export default async function WashingtonStateParkPage() {
               showBridge={false}
             />
             {/* Same paragraph and spacing as the header's own intro; on phones it folds after three lines. */}
-            <div data-ba-petro-intro="" className="mb-8 md:mb-12">
+            <div data-ba-petro-intro="" data-lk-section-header="stack" className="mb-8 md:mb-12">
               <PhoneReadMore height={80}>
                 <p data-lk-section-intro="" className={`${body} mt-4 max-w-[720px] md:mt-6`}>
                   {content.sections.petroglyphs.paragraphs?.[0]}
