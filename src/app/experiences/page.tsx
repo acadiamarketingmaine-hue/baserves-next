@@ -24,6 +24,8 @@ import { siblingsFor } from '@/data/experience-links'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import LocationCard from '@/components/pages/experiences/LocationCard'
 import { listedNewForests } from '@/data/new-forests'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
 
 const locations = [
   {
@@ -135,6 +137,28 @@ const locations = [
 
 const categories = EXPERIENCE_CATEGORIES
 
+const guides = [
+  { label: '7-State Campground Planning Guide', url: '/campground-planning-guide' },
+  { label: 'RV Hookup & Group Camping Guide', url: '/guides/rv-hookup-and-group-camping-guide' },
+  { label: 'RV Camping & Site Selection Guide', url: '/guides/rv-camping-hookups-site-selection-guide' },
+  { label: 'RV Hookups, Cabins & Boat Launch Guide', url: '/guides/rv-hookups-cabin-rentals-boat-launch-access-guide' },
+  { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide' },
+  { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide' },
+  { label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide' },
+  { label: 'Maine Trail & Wildlife Safety Guide', url: '/guides/maine-trail-hiking-wildlife-safety-guide' },
+  { label: 'Reservation Timing & Peak Season Guide', url: '/guides/campground-reservation-timing-peak-season-planning-guide' },
+  { label: 'Campground Reservation & Pass Planning Guide', url: '/guides/campground-reservation-planning' },
+  { label: 'National Forest Camping Etiquette & Fire Safety Guide', url: '/guides/national-forest-camping-etiquette-fire-safety' },
+  { label: 'National Forest Group Camping & Pavilion Reservations Guide', url: '/guides/national-forest-group-camping-pavilion-reservations' },
+  { label: 'ADA-Accessible Camping & Group Pavilions Guide', url: '/guides/ada-accessible-camping-group-pavilions-multi-family-planning-guide' },
+  { label: 'Campground Host & Work Camper Guide', url: '/guides/campground-host-work-camper-guide' },
+  { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide' },
+  { label: 'Family, Pet & Accessible Maine Guide', url: '/guides/family-pet-friendly-accessible-maine-camping-guide' },
+  { label: 'Maine Winter Recreation & Snowshoeing Guide', url: '/guides/maine-winter-recreation-snowshoeing-off-season-access-guide' },
+  { label: 'Maine Shoulder-Season & Winter Cabin Guide', url: '/guides/maine-shoulder-season-winter-cabin-recreation-guide' },
+  { label: 'First-Time Tent Camping in Maine Guide', url: '/guides/first-time-tent-camping-maine-gear-checklist-guide' },
+]
+
 const bookingSteps = [
   {
     step: '01',
@@ -195,7 +219,7 @@ export default async function ExperiencesPage() {
   )
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" data-ba-exp-page="">
       <Navigation />
       <PageSchema
         url="/experiences"
@@ -285,30 +309,11 @@ export default async function ExperiencesPage() {
                 { label: 'Browse All Categories', url: '/experiences/categories', kind: 'internal', style: 'link' },
               ]}
             />
-            <div className="mt-10 rounded-xl border border-lake-line bg-white p-6 md:p-8">
+            <div data-ba-exp-flat="" data-ba-exp-guides="" className="mt-10 rounded-xl border border-lake-line bg-white p-6 md:p-8">
               <h3 className="font-lake-serif text-[20px] text-lake-ink">Planning &amp; Recreation Guides</h3>
+              <ShowAllList total={guides.length} noun="guides">
               <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3 text-[15px]">
-                {[
-                  { label: '7-State Campground Planning Guide', url: '/campground-planning-guide' },
-                  { label: 'RV Hookup & Group Camping Guide', url: '/guides/rv-hookup-and-group-camping-guide' },
-                  { label: 'RV Camping & Site Selection Guide', url: '/guides/rv-camping-hookups-site-selection-guide' },
-                  { label: 'RV Hookups, Cabins & Boat Launch Guide', url: '/guides/rv-hookups-cabin-rentals-boat-launch-access-guide' },
-                  { label: 'Maine Seasonal & Day-Use Guide', url: '/guides/maine-recreation-seasonal-access-day-use-guide' },
-                  { label: 'Maine Boating & Kayaking Guide', url: '/guides/maine-lake-access-boating-kayaking-guide' },
-                  { label: 'Maine Day-Use, Beaches & Pavilions Guide', url: '/guides/maine-day-use-parks-swimming-beaches-pavilions-guide' },
-                  { label: 'Maine Trail & Wildlife Safety Guide', url: '/guides/maine-trail-hiking-wildlife-safety-guide' },
-                  { label: 'Reservation Timing & Peak Season Guide', url: '/guides/campground-reservation-timing-peak-season-planning-guide' },
-                  { label: 'Campground Reservation & Pass Planning Guide', url: '/guides/campground-reservation-planning' },
-                  { label: 'National Forest Camping Etiquette & Fire Safety Guide', url: '/guides/national-forest-camping-etiquette-fire-safety' },
-                  { label: 'National Forest Group Camping & Pavilion Reservations Guide', url: '/guides/national-forest-group-camping-pavilion-reservations' },
-                  { label: 'ADA-Accessible Camping & Group Pavilions Guide', url: '/guides/ada-accessible-camping-group-pavilions-multi-family-planning-guide' },
-                  { label: 'Campground Host & Work Camper Guide', url: '/guides/campground-host-work-camper-guide' },
-                  { label: 'Maine Fall Foliage & Camping Guide', url: '/guides/maine-fall-foliage-shoulder-season-camping-guide' },
-                  { label: 'Family, Pet & Accessible Maine Guide', url: '/guides/family-pet-friendly-accessible-maine-camping-guide' },
-                  { label: 'Maine Winter Recreation & Snowshoeing Guide', url: '/guides/maine-winter-recreation-snowshoeing-off-season-access-guide' },
-                  { label: 'Maine Shoulder-Season & Winter Cabin Guide', url: '/guides/maine-shoulder-season-winter-cabin-recreation-guide' },
-                  { label: 'First-Time Tent Camping in Maine Guide', url: '/guides/first-time-tent-camping-maine-gear-checklist-guide' },
-                ].map((g) => (
+                {guides.map((g) => (
                   <li key={g.url}>
                     <Link
                       href={g.url}
@@ -319,6 +324,7 @@ export default async function ExperiencesPage() {
                   </li>
                 ))}
               </ul>
+              </ShowAllList>
             </div>
           </div>
         </section>
@@ -330,7 +336,7 @@ export default async function ExperiencesPage() {
               <Eyebrow label="How Booking Works" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>From Discovery to Campsite in Three Steps</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-ba-exp-steps="" className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {bookingSteps.map((s) => (
                 <div key={s.step} className="rounded-xl border border-lake-line bg-white p-6">
                   <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">{s.step}</span>
@@ -356,6 +362,7 @@ export default async function ExperiencesPage() {
                 </>
               }
             />
+            <PhoneSwipe count={locationCards.length} label="recreation areas">
             <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
               {locationCards.map((loc) => (
                 <LocationCard
@@ -370,6 +377,7 @@ export default async function ExperiencesPage() {
                 />
               ))}
             </ul>
+            </PhoneSwipe>
           </div>
         </section>
 

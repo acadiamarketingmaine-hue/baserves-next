@@ -4,6 +4,8 @@ import type { Photo } from '@/content'
 import ActionSymbol, { ModalBookingLabel, isLiveBookingModalHref } from '@/components/ActionSymbol'
 import { resolvePropertyBookingUrl } from '@/lib/property-booking-links'
 import SectionBridge from './SectionBridge'
+import PhoneSwipe from './PhoneSwipe'
+import './phone-swipe.css'
 import { externalProps, eyebrow as eyebrowClass, h3 } from './styles'
 
 export interface CardRowItem {
@@ -41,7 +43,7 @@ const sizes = {
 
 /** A row of photo or text cards; photo cards wear the global v2 kinetic hover-reveal interaction UI. */
 export default function CardRow({ items, columns = 3, shape = 'tall', showBridge = true }: CardRowProps) {
-  return (
+  const list = (
     <ul data-lk-card-row="" data-lk-card-cols={String(columns)} className={`grid gap-x-6 gap-y-12 ${cols[columns]}`}>
       {items.map((item) => {
         const directModal = item.href ? isLiveBookingModalHref(item.href) : false
@@ -163,5 +165,13 @@ export default function CardRow({ items, columns = 3, shape = 'tall', showBridge
         )
       })}
     </ul>
+  )
+  // Phones (v2): more than four cards become one swipe row with the next card peeking.
+  return items.length > 4 ? (
+    <PhoneSwipe count={items.length} label={items.some((i) => i.photo) ? 'cards' : 'items'}>
+      {list}
+    </PhoneSwipe>
+  ) : (
+    list
   )
 }

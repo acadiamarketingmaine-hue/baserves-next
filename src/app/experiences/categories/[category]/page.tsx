@@ -10,6 +10,7 @@ import { ClosingCta, Eyebrow, Hero, IntroFacts, LakesideShell, SectionActions, S
 import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import LocationCard from '@/components/pages/experiences/LocationCard'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
 import { BOOKING_ORIGIN } from '@/lib/booking'
 
 const categoryData: Record<string, any> = {
@@ -667,7 +668,7 @@ export default async function CategoryPage({ params }: { params: { category: str
     category.ctaLabel ?? (params.category === 'campground-rentals' ? 'Reserve / Check Availability' : 'Explore & Reserve')
 
   return (
-    <main data-ba-category-page="" className="min-h-screen">
+    <main data-ba-category-page="" data-ba-exp-page="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url={`/experiences/categories/${params.category}`}
@@ -756,7 +757,7 @@ export default async function CategoryPage({ params }: { params: { category: str
             ...(category.extraFacts ?? []),
           ]}
         >
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div data-ba-exp-steps="" className="mt-8 grid gap-4 md:grid-cols-3">
             {steps.map((item) => (
               <div key={item.step} className="rounded-md border border-lake-line bg-white p-5">
                 <span className="text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>
@@ -831,20 +832,32 @@ export default async function CategoryPage({ params }: { params: { category: str
         <section id="available-experiences" className={`py-14 md:py-24 lg:py-[120px] ${bandWhite} scroll-mt-28`}>
           <div className={frame}>
             <SectionHeader heading={category.gridHeading ?? 'Explore & Reserve by Location'} />
-            <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-              {cards.map((exp) => (
-                <LocationCard
-                  key={exp.name}
-                  photo={{ src: exp.image, alt: exp.name }}
-                  title={exp.name}
-                  meta={exp.location}
-                  body={`${category.detailLabel}: ${exp.duration} · ${category.priceLabel}: ${exp.price}`}
-                  exploreHref={exp.href}
-                  book={exp.book}
-                  sizes="(min-width: 1024px) 520px, (min-width: 768px) 60vw, 120vw"
-                />
-              ))}
-            </ul>
+            {(() => {
+              const list = (
+                <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+                  {cards.map((exp) => (
+                    <LocationCard
+                      key={exp.name}
+                      photo={{ src: exp.image, alt: exp.name }}
+                      title={exp.name}
+                      meta={exp.location}
+                      body={`${category.detailLabel}: ${exp.duration} · ${category.priceLabel}: ${exp.price}`}
+                      exploreHref={exp.href}
+                      book={exp.book}
+                      sizes="(min-width: 1024px) 520px, (min-width: 768px) 60vw, 120vw"
+                    />
+                  ))}
+                </ul>
+              )
+              // Phones (v2): more than four locations become one swipe row.
+              return cards.length > 4 ? (
+                <PhoneSwipe count={cards.length} label="locations">
+                  {list}
+                </PhoneSwipe>
+              ) : (
+                list
+              )
+            })()}
           </div>
         </section>
 
@@ -854,7 +867,7 @@ export default async function CategoryPage({ params }: { params: { category: str
               <Eyebrow label={category.faqEyebrow ?? 'Booking Answers'} rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
             </div>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div data-ba-exp-faq-grid="" className="grid gap-6 md:grid-cols-3">
               {categoryFaqs.map((item) => (
                 <div key={item.q} className="rounded-md border border-lake-line bg-white p-6">
                   <h3 className="font-lake-serif text-[19px] leading-snug text-lake-ink mb-2">{item.q}</h3>

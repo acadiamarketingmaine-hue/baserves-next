@@ -78,7 +78,7 @@ const categoryFaqs = [
 
 export default function CategoryIndexPage() {
   return (
-    <main data-ba-category-page="" className="min-h-screen">
+    <main data-ba-category-page="" data-ba-exp-page="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/experiences/categories"
@@ -144,7 +144,7 @@ export default function CategoryIndexPage() {
             { key: 'states', value: '7', label: 'States' },
           ]}
         >
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div data-ba-exp-steps="" className="mt-8 grid gap-4 md:grid-cols-3">
             {planningSteps.map((item) => (
               <div key={item.step} className="rounded-md border border-lake-line bg-white p-5">
                 <span className="text-xs font-semibold tracking-wider text-lake-spruce">{item.step}</span>

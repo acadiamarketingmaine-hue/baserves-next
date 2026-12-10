@@ -1,0 +1,204 @@
+/*
+ * Phone space pass (v2 only, 767px and under). Desktop and ?v=1 are untouched:
+ * every rule below sits inside the phone media query AND under html[data-ba-v2="1"].
+ * Nothing is removed from the DOM; lists swipe or fold, boxes become plain text.
+ */
+
+[data-ba-swipe-controls],
+[data-ba-showall-toggle] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* 1. Card lists longer than four: one swipe row, next card peeking. */
+  html[data-ba-v2="1"] [data-ba-swipe] > :is(ul, ol) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  html[data-ba-v2="1"] [data-ba-swipe] > :is(ul, ol)::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2="1"] [data-ba-swipe] > :is(ul, ol) > li {
+    flex: 0 0 82% !important;
+    max-width: 340px !important;
+    min-width: 0 !important;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  html[data-ba-v2="1"] [data-ba-swipe-controls] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  html[data-ba-v2="1"] [data-ba-swipe-count-label] {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: #163822;
+  }
+  html[data-ba-v2="1"] [data-ba-swipe-arrows] {
+    display: flex;
+    gap: 8px;
+  }
+  html[data-ba-v2="1"] [data-ba-swipe-arrows] > button {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c4cfc8;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #163822;
+    transition: opacity 160ms ease, background-color 160ms ease;
+  }
+  html[data-ba-v2="1"] [data-ba-swipe-arrows] > button:disabled {
+    opacity: 0.35;
+  }
+  html[data-ba-v2="1"] [data-ba-swipe-arrows] > button:focus-visible {
+    outline: 2px solid #163822;
+    outline-offset: 2px;
+  }
+
+  /* 2. Experiences pages: card text sits on the page under its photo, no box. */
+  html[data-ba-v2="1"] main[data-ba-exp-page] li.lk-card:is([data-lk-card-item="photo"], [data-ba-location-card]) {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+    padding-bottom: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] li.lk-card:is([data-lk-card-item="photo"], [data-ba-location-card]) :is([data-lk-card-media], [data-ba-location-media]) {
+    border-radius: 4px !important;
+    overflow: hidden;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] li.lk-card :is([data-lk-card-content], [data-ba-location-content]) {
+    padding: 14px 0 0 !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] li.lk-card :is([data-lk-card-meta], [data-ba-location-meta]) {
+    margin-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] li.lk-card :is(h3[data-lk-card-title], h3[data-ba-location-title]) {
+    margin-top: 6px !important;
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] li.lk-card [data-ba-location-body] {
+    margin-top: 6px !important;
+    font-size: 15px !important;
+    line-height: 23px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] li.lk-card :is([data-ba-location-actions], [data-lk-card-actions]) {
+    padding-top: 10px !important;
+    margin-top: auto !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] li.lk-card a[data-lk-card-link] {
+    padding-top: 4px !important;
+  }
+
+  /* 3. Numbered steps: a plain numbered list with hairlines. */
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-steps] {
+    gap: 0 !important;
+    border-bottom: 1px solid #d6dfd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-steps] > * {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr);
+    border: 0 !important;
+    border-top: 1px solid #d6dfd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 16px 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-steps] > * > :first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-top: 4px;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-steps] > * > :not(:first-child) {
+    grid-column: 2;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-steps] > * > h3 {
+    margin-top: 0 !important;
+  }
+
+  /* 4. Boxed text lists (guides, FAQs): plain text with hairlines. */
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-flat] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-guides] ul {
+    gap: 0 !important;
+    margin-top: 10px !important;
+    border-top: 1px solid #d6dfd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-guides] li {
+    border-bottom: 1px solid #d6dfd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-guides] li > a {
+    display: flex !important;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 0;
+    line-height: 1.35;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-faq-grid] {
+    gap: 0 !important;
+    border-bottom: 1px solid #d6dfd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-exp-page] [data-ba-exp-faq-grid] > * {
+    border: 0 !important;
+    border-top: 1px solid #d6dfd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 18px 0 !important;
+  }
+
+  /* 5. Show five, then "Show all" (items stay in the HTML). */
+  html[data-ba-v2="1"] [data-ba-showall][data-ba-showall-visible="5"]:not([data-open]) > :is(ul, ol) > li:nth-child(n + 6) {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] [data-ba-showall-toggle] {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #163822;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  html[data-ba-v2="1"] [data-ba-showall-toggle]:focus-visible {
+    outline: 2px solid #163822;
+    outline-offset: 2px;
+  }
+}
