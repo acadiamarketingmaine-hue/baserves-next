@@ -37,6 +37,7 @@ import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCatego
 import FareHarborEmbed from '@/components/FareHarborEmbed'
 import { FAREHARBOR } from '@/data/fareharbor'
 import { siblingsFor } from '@/data/experience-links'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 const SLUG = 'washington-state-park'
 
@@ -88,7 +89,7 @@ export default async function WashingtonStateParkPage() {
   const scopeOfWork = scopeItems.filter((c) => c.items)
 
   return (
-    <main data-ba-park-phone="" className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
