@@ -139,6 +139,30 @@ const CATEGORY_TABS: ReadonlyArray<{ id: NationalMapCategory; label: string; sho
   { id: 'dot', label: 'DOT Rest Areas', shortLabel: 'DOT' },
 ]
 
+const COMPACT_TERRAIN_KEYS = new Set([
+  '|geometry',
+  '|labels.text.fill',
+  'landscape.natural.landcover|geometry.fill',
+  'administrative.country|geometry.stroke',
+  'administrative.province|geometry.stroke',
+  'poi.business|',
+  'poi.park|geometry.fill',
+  'poi.park|labels.text.fill',
+  'water|geometry.fill',
+  'water|labels.text.fill',
+  'road|geometry.fill',
+  'road.highway|geometry.fill',
+  'road.highway|geometry.stroke',
+  'road.arterial|geometry.stroke',
+  'transit|',
+])
+
+// Trim BA_PARK_TERRAIN_MAP_STYLE to <=15 high-impact rules so Google Maps'
+// raster tile URL style-string length limit is never exceeded (0 console errors).
+const ACTIVE_PARK_TERRAIN_STYLE = BA_PARK_TERRAIN_MAP_STYLE.filter((rule) =>
+  COMPACT_TERRAIN_KEYS.has(`${rule.featureType || ''}|${rule.elementType || ''}`),
+)
+
 let cachedConfigPromise: Promise<GoogleMapsConfigPayload> | null = null
 
 export function fetchGoogleMapsConfig(): Promise<GoogleMapsConfigPayload> {
@@ -203,7 +227,7 @@ export function CompactGoogleOverviewMap({ onFallback }: { onFallback?: () => vo
           center: { lat: 39.2, lng: -94.0 },
           zoom: 3,
           mapTypeId: 'roadmap',
-          styles: BA_PARK_TERRAIN_MAP_STYLE,
+          styles: ACTIVE_PARK_TERRAIN_STYLE,
           disableDefaultUI: true,
           zoomControl: false,
           mapTypeControl: false,
@@ -695,7 +719,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
       minZoom: 3,
       maxZoom: 18,
       mapTypeId: 'roadmap',
-      styles: BA_PARK_TERRAIN_MAP_STYLE,
+      styles: ACTIVE_PARK_TERRAIN_STYLE,
       gestureHandling: 'cooperative',
       zoomControl: true,
       mapTypeControl: false,
@@ -782,7 +806,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     } else if (layerMode === 'road') {
       map.setOptions({ mapTypeId: 'roadmap', styles: null })
     } else {
-      map.setOptions({ mapTypeId: 'roadmap', styles: BA_PARK_TERRAIN_MAP_STYLE })
+      map.setOptions({ mapTypeId: 'roadmap', styles: ACTIVE_PARK_TERRAIN_STYLE })
     }
   }, [layerMode, mapReady])
 
@@ -1246,7 +1270,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     const dotColor = getDotPinColor(loc)
 
     return (
-      <div data-ba-explorer-inspector="1" className="flex max-h-full flex-col">
+      <div data-ba-explorer-inspector="1" className="flex min-h-0 flex-1 flex-col">
         {/* Inspector Header (pinned) */}
         <div className="flex shrink-0 items-start justify-between gap-2.5 border-b border-[#e5eae7] bg-white px-3.5 py-2.5">
           <div className="min-w-0">
@@ -1289,7 +1313,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
             <ModalPhotoSlideshow
               slides={loc.gallery}
               title={loc.name}
-              aspectClassName="aspect-[16/9]"
+              aspectClassName="aspect-[16/8.5]"
               roundedClassName="rounded-[7px]"
               showThumbnails={loc.gallery.length > 1}
             />
