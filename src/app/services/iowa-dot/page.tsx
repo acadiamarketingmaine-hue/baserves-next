@@ -192,7 +192,7 @@ export default function IowaDotPage() {
               <Image src="/images/iowa-dot-collage-web.jpg" alt="Iowa DOT rest area facilities managed by BA Services" fill sizes="(max-width: 767px) 100vw, 1px" className="object-cover" />
             </div>
             <h2 className={`${h2Class} text-lake-ink mb-8`}>Managed Facilities</h2>
-            <div data-ba-dot-list="" className="grid md:grid-cols-2 gap-6">
+            <div data-ba-dot-list="stack" className="grid md:grid-cols-2 gap-6">
               {iowaRestAreas.map((ra) => (
                 <div key={`${ra.name}-${ra.direction}`} className="rounded-md border border-lake-line bg-white p-6">
                   <div className="flex items-start justify-between mb-4 gap-4">

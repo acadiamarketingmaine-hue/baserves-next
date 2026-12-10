@@ -304,3 +304,19 @@
     display: none !important;
   }
 }
+
+@media (max-width: 767px) {
+  /* Iowa: the long "View on Google Maps" link sits under the facility. */
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list="stack"] > div {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 0 6px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list="stack"] > div > a {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+  html[data-ba-v2="1"] main[data-ba-svc-phone] [data-ba-dot-list="stack"] > div > :first-child {
+    justify-content: space-between !important;
+  }
+}
