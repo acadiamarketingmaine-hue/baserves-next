@@ -1,0 +1,74 @@
+/* Phone tap targets (v2 only, 767px and under). Dec 10 2026 phone pass:
+   every control a visitor taps gets at least a 44px tall hit area.
+   Buttons and pill links grow to 44px; text links in headings, lists and
+   breadcrumbs get the extra height as invisible padding, so nothing moves.
+   ?v=1 is untouched. */
+@media (max-width: 767px) {
+  /* 42px pill CTAs and the 42px property tabs on the home page -> 44px */
+  html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).ba-cta-gravy,
+  html[data-ba-v2="1"] [data-a11y-scale-root] :is(a, button).ba-link-gravy,
+  html[data-ba-v2="1"] [data-a11y-scale-root] [aria-label="Property categories"] > button,
+  html[data-ba-v2="1"] [data-a11y-scale-root] button[data-reader-skip][data-ba-listen] {
+    min-height: 44px !important;
+  }
+
+  /* Property microsite top bar (38px): Main Site tab and All Parks get a 44px
+     hit area that reaches into the white header row below; the bar keeps its height. */
+  html[data-ba-v2="1"] [data-ba-property-header="1"] a[data-ba-main-site-tab],
+  html[data-ba-v2="1"] [data-ba-property-header="1"] [data-ba-dark-panel="1"] button[class*="h-[38px]"] {
+    position: relative;
+  }
+  html[data-ba-v2="1"] [data-ba-property-header="1"] a[data-ba-main-site-tab]::after,
+  html[data-ba-v2="1"] [data-ba-property-header="1"] [data-ba-dark-panel="1"] button[class*="h-[38px]"]::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 -6px 0;
+  }
+  /* Park name lockup in the property header (39px) */
+  html[data-ba-v2="1"] [data-ba-property-header="1"] a.group.my-auto[aria-label$=" home"] {
+    min-height: 44px;
+  }
+
+  /* Breadcrumb links (20px tall blocks) */
+  html[data-ba-v2="1"] [data-a11y-scale-root] nav[aria-label="Breadcrumb"] li > a {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+
+  /* Inline text links that stand alone as a title or list row: park and
+     campground names in headings, state lists, news titles, location cards.
+     Inline padding grows the hit box without moving any line. */
+  html[data-ba-v2="1"] [data-a11y-scale-root] main :is(h2, h3, h4) > a:only-child:not([class*="block"]):not([class*="flex"]):not([class*="grid"]),
+  html[data-ba-v2="1"] [data-a11y-scale-root] main li > a:only-child[class*="underline"]:not([class*="block"]):not([class*="flex"]):not([class*="grid"]) {
+    padding-block: 11px;
+  }
+
+  /* Small standalone text links: "View on Google" on review cards, guide
+     "read more" links */
+  html[data-ba-v2="1"] [data-a11y-scale-root] article a.inline-flex.text-xs,
+  html[data-ba-v2="1"] [data-a11y-scale-root] article > a.inline-block {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+
+  /* Corridor explorer route chips (32px): 44px hit area, same look */
+  html[data-ba-v2="1"] [data-ba-corridor-explorer="1"] button.h-8 {
+    position: relative;
+  }
+  html[data-ba-v2="1"] [data-ba-corridor-explorer="1"] button.h-8::after {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+
+  /* Reader Assist trigger stays 38px to look; its hit area is 44px */
+  html[data-ba-v2="1"] .psw-trigger {
+    position: relative;
+  }
+  html[data-ba-v2="1"] .psw-trigger::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+  }
+}
