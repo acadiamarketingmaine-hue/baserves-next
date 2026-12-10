@@ -80,6 +80,8 @@ function persistDismissal(): void {
   }
 }
 
+const FOOTER_SELECTOR = '[data-ba-parent-footer], [data-collection-footer]'
+
 function hasActiveBlockingOverlay(): boolean {
   if (typeof document === 'undefined') return true
   const root = document.documentElement
@@ -116,6 +118,7 @@ export default function SeasonalTripPopup() {
   const [suppressed, setSuppressed] = useState(true)
   const [entered, setEntered] = useState(false)
   const [closing, setClosing] = useState(false)
+  const [footerOnScreen, setFooterOnScreen] = useState(false)
 
   const popupRef = useRef<HTMLElement | null>(null)
   const closeTimerRef = useRef<number | null>(null)
@@ -259,7 +262,61 @@ export default function SeasonalTripPopup() {
     }
   }, [eligible, dismissed, armed])
 
-  const shouldShow = eligible && armed && !dismissed && !suppressed
+  // The toast never covers the site footer: while any part of the footer is on
+  // screen it steps aside (without counting as a dismissal) and returns when the
+  // visitor scrolls back up.
+  useEffect(() => {
+    if (!eligible || dismissed || !armed) return
+    if (typeof IntersectionObserver === 'undefined') return
+    const visible = new Set<Element>()
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      setFooterOnScreen(visible.size > 0)
+    })
+    const watched = new Set<Element>()
+    const watch = () => {
+      document.querySelectorAll(FOOTER_SELECTOR).forEach((el) => {
+        if (watched.has(el)) return
+        watched.add(el)
+        io.observe(el)
+      })
+    }
+    watch()
+    // The footer is loaded with the page shell; re-check briefly in case it mounts late.
+    const retry = window.setInterval(watch, 1500)
+    const stopRetry = window.setTimeout(() => window.clearInterval(retry), 15000)
+    return () => {
+      io.disconnect()
+      window.clearInterval(retry)
+      window.clearTimeout(stopRetry)
+      setFooterOnScreen(false)
+    }
+  }, [eligible, dismissed, armed])
+
+  const showableIgnoringFooter = eligible && armed && !dismissed && !suppressed
+  const shouldShow = showableIgnoringFooter && !footerOnScreen
+
+  // When the footer scrolls into view, keep the toast mounted for its 260ms
+  // fade-out instead of cutting it off mid-frame.
+  const [footerFading, setFooterFading] = useState(false)
+  const wasShownRef = useRef(false)
+  useEffect(() => {
+    if (shouldShow) {
+      wasShownRef.current = true
+      setFooterFading(false)
+      return
+    }
+    if (wasShownRef.current && showableIgnoringFooter && footerOnScreen) {
+      wasShownRef.current = false
+      setFooterFading(true)
+      const t = window.setTimeout(() => setFooterFading(false), 300)
+      return () => window.clearTimeout(t)
+    }
+    wasShownRef.current = false
+  }, [shouldShow, showableIgnoringFooter, footerOnScreen])
 
   // Trigger CSS slide-in transition on the next animation frame after mount
   useEffect(() => {
@@ -346,7 +403,7 @@ export default function SeasonalTripPopup() {
   }, [shouldShow, dismiss])
 
   if (!eligible) return null
-  if (!shouldShow && !closing) return null
+  if (!shouldShow && !closing && !footerFading) return null
 
   const useAlleghenyPass =
     pathname.startsWith('/allegheny-national-forest') ||
@@ -382,6 +439,7 @@ export default function SeasonalTripPopup() {
       aria-label="Seasonal Trip Planner"
       data-ba-trip-popup=""
       data-open={entered && shouldShow ? 'true' : 'false'}
+      aria-hidden={footerFading && !shouldShow ? true : undefined}
       data-reader-skip=""
     >
       <span className="ba-tp-eyebrow">2027 Reservations</span>

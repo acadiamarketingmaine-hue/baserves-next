@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
+import { useState, type ReactNode } from 'react'
 import { COLLECTION_LOGO, COLLECTION_TAGLINE, sisterGroups } from './collection-data'
 import { footerLinks } from './footer-links'
 
@@ -26,8 +27,62 @@ const COMPANY_AND_SERVICE_LINKS = [
   ...SERVICE_LINKS,
 ]
 
-const sectionHeadingClass =
-  'border-b border-white/65 pb-3.5 text-[18px] font-medium uppercase tracking-[0.06em] text-white lg:text-[20px]'
+type FooterGroupId = 'company' | 'experiences' | 'legal' | 'locations'
+
+/**
+ * One footer link group. At 768px and wider it is the plain section heading
+ * with its links always shown (the desktop footer is unchanged). At 767px and
+ * under the heading becomes a closed disclosure row that opens in place; the
+ * links stay in the server HTML and in the DOM while the row is closed.
+ */
+function FooterGroup({
+  id,
+  title,
+  open,
+  onToggle,
+  children,
+}: {
+  id: FooterGroupId
+  title: string
+  open: boolean
+  onToggle: (id: FooterGroupId) => void
+  children: ReactNode
+}) {
+  const panelId = `ba-footer-group-${id}`
+  return (
+    <div data-ba-fgroup={id} data-open={open ? '1' : '0'} className="border-b border-white/25 md:border-b-0">
+      <h2 className="text-white md:border-b md:border-white/65 md:pb-3.5">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => onToggle(id)}
+          className="flex min-h-[56px] w-full items-center justify-between gap-4 py-2 text-left text-[15px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c9a227] md:hidden"
+        >
+          <span>{title}</span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className={`h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3.5 6l4.5 4.5L12.5 6" />
+          </svg>
+        </button>
+        <span className="hidden text-[18px] font-medium uppercase tracking-[0.06em] md:block lg:text-[20px]">
+          {title}
+        </span>
+      </h2>
+      <div id={panelId} className={open ? 'pb-5 md:block md:pb-0' : 'hidden md:block'}>
+        {children}
+      </div>
+    </div>
+  )
+}
 const upperLinkClass =
   'inline-flex min-h-[44px] items-center text-[13px] font-medium uppercase leading-[1.4] tracking-[0.05em] text-white/90 underline-offset-4 transition-colors hover:text-[#e0be4c] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a227] lg:min-h-0 lg:py-1 lg:text-[14px]'
 const locationLinkClass =
@@ -53,12 +108,19 @@ export default function ParentFooter({
 }) {
   const groups = sisterGroups()
   const year = new Date().getUTCFullYear()
+  const [openGroups, setOpenGroups] = useState<Record<FooterGroupId, boolean>>({
+    company: false,
+    experiences: false,
+    legal: false,
+    locations: false,
+  })
+  const toggleGroup = (id: FooterGroupId) => setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }))
 
   return (
     <div data-ba-parent-footer="">
       <footer className="bg-[#163822] text-white">
-        <div className="mx-auto max-w-[1320px] px-6 py-16 lg:px-12 lg:py-24">
-          <div className="flex flex-col gap-12 lg:flex-row lg:gap-16">
+        <div className="mx-auto max-w-[1320px] px-6 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] pt-12 md:py-16 lg:px-12 lg:py-24">
+          <div className="flex flex-col gap-10 md:gap-12 lg:flex-row lg:gap-16">
             {/* Left Brand Column */}
             <div className="lg:w-[300px] lg:shrink-0">
               <Link
@@ -150,11 +212,10 @@ export default function ParentFooter({
             </div>
 
             {/* Right Link Architecture */}
-            <div className="min-w-0 flex-1 space-y-12">
+            <div className="min-w-0 flex-1 border-t border-white/25 md:space-y-12 md:border-t-0">
               {/* Top Tier: COMPANY & SERVICES | EXPERIENCES & LEGAL */}
-              <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
-                <div>
-                  <h2 className={sectionHeadingClass}>Company</h2>
+              <div className="grid md:gap-10 lg:grid-cols-2 lg:gap-12">
+                <FooterGroup id="company" title="Company" open={openGroups.company} onToggle={toggleGroup}>
                   <ul className="mt-4 grid grid-cols-1 gap-x-6 lg:gap-y-1.5 sm:grid-cols-2">
                     {COMPANY_AND_SERVICE_LINKS.map((l) => (
                       <li key={l.href}>
@@ -164,11 +225,10 @@ export default function ParentFooter({
                       </li>
                     ))}
                   </ul>
-                </div>
+                </FooterGroup>
 
-                <div className="space-y-10">
-                  <div>
-                    <h2 className={sectionHeadingClass}>Experiences</h2>
+                <div className="md:space-y-10">
+                  <FooterGroup id="experiences" title="Experiences" open={openGroups.experiences} onToggle={toggleGroup}>
                     <ul className="mt-4 grid grid-cols-1 gap-x-6 lg:gap-y-1.5 sm:grid-cols-2">
                       {footerLinks.experiences.map((l) => (
                         <li key={l.href}>
@@ -178,10 +238,9 @@ export default function ParentFooter({
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </FooterGroup>
 
-                  <div>
-                    <h2 className={sectionHeadingClass}>Legal</h2>
+                  <FooterGroup id="legal" title="Legal" open={openGroups.legal} onToggle={toggleGroup}>
                     <ul className="mt-4 grid grid-cols-1 gap-x-6 lg:gap-y-1.5 sm:grid-cols-2">
                       {footerLinks.legal.map((l) => (
                         <li key={l.href}>
@@ -191,14 +250,13 @@ export default function ParentFooter({
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </FooterGroup>
                 </div>
               </div>
 
               {/* Second Tier: OUR LOCATIONS */}
-              <div>
-                <h2 className={sectionHeadingClass}>Our Locations</h2>
-                <div className="mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <FooterGroup id="locations" title="Our Locations" open={openGroups.locations} onToggle={toggleGroup}>
+                <div className="mt-2 md:mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                   {groups.map((g) => (
                     <div key={g.title}>
                       <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#e0be4c]">
@@ -235,12 +293,12 @@ export default function ParentFooter({
                     View All Locations
                   </Link>
                 </p>
-              </div>
+              </FooterGroup>
             </div>
           </div>
 
           {/* Bottom Bar */}
-          <div className="mt-14 border-t border-white/20 pt-8">
+          <div className="mt-10 border-t border-white/20 pt-8 md:mt-14">
             <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
               <p className="text-[14px] text-white/80">
                 &copy; {year} BA Services. All rights reserved.
