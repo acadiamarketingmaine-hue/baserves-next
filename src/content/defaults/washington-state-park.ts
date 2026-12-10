@@ -19,11 +19,11 @@ export const washingtonStatePark: PropertyContent = {
   tagline: 'Missouri State Park',
   locationLine: 'De Soto, Missouri',
   summary:
-    'Explore Washington State Park in De Soto, Missouri. 2,157 acres along the Big River with 11 lodging cabins, ancient petroglyphs, swimming pool, 9.7 miles of trails, and 140 bird species.',
+    'Explore Washington State Park in De Soto, Missouri. 2,157 acres along the Big River with 11 lodging cabins, ancient petroglyphs, swimming pool, 9.7 miles of trails, and 147 bird species.',
   seo: {
     title: 'Washington State Park Cabins | De Soto, Missouri',
     description:
-      'Stay at Washington State Park in De Soto, Missouri: 2,157 acres, 11 cabins, a swimming pool, 9.7 miles of trails, petroglyphs, and 140 bird species.',
+      'Stay at Washington State Park in De Soto, Missouri: 2,157 acres, 11 cabins, a swimming pool, 9.7 miles of trails, petroglyphs, and 147 bird species.',
   },
   hero: {
     src: '/images/washington-state-park/store.jpg',
@@ -38,7 +38,7 @@ export const washingtonStatePark: PropertyContent = {
   paragraphs: [
     'Washington State Park encompasses approximately 2,157 acres along the Big River in De Soto, Missouri, just a short drive south of St. Louis along Highway 21. Located on the border of Jefferson and Washington Counties, the park is a popular destination for both outdoor recreation and cultural heritage, welcoming more than 300,000 visitors annually.',
     'Renowned for its historical significance, the park is home to more than 350 Native American petroglyphs—some over 1,000 years old—making it one of the most important archaeological sites in the Midwest. These ancient carvings offer a rare glimpse into the spiritual and cultural practices of the region\'s earliest inhabitants.',
-    'The park\'s natural setting features rolling Ozark terrain, forested hills, and access to the Big River, providing a wide range of recreational opportunities. Visitors can enjoy hiking along nearly 10 miles of trails, fishing, swimming, floating the river, birdwatching among more than 140 recorded species, or simply relaxing in a scenic riverside environment.',
+    'The park\'s natural setting features rolling Ozark terrain, forested hills, and access to the Big River, providing a wide range of recreational opportunities. Visitors can enjoy hiking along nearly 10 miles of trails, fishing, swimming, floating the river, birdwatching among 147 recorded species, or simply relaxing in a scenic riverside environment.',
     'Washington State Park offers a variety of accommodations and visitor services. The park includes 11 lodging cabins, many originally constructed by the Civilian Conservation Corps (CCC). The recently renovated Thunderbird Lodge serves as a central hub for retail services, lodging check-in, and watercraft rentals.',
     'Additional amenities include a swimming pool, camp store, and food and beverage services. Concession operations are conducted under agreement with Missouri State Parks and include lodging, retail, food and beverage, swimming pool operations, and watercraft rentals.',
     'Washington State Park offers a balanced combination of history, recreation, and modern amenities—creating a well-rounded destination where visitors can connect with both the natural landscape and the deep cultural roots of the region.',
@@ -48,7 +48,7 @@ export const washingtonStatePark: PropertyContent = {
     'Swimming Pool',
     'Camp Store',
     '9.7 Miles of Trails',
-    '140 Bird Species',
+    '147 Bird Species',
     'Ancient Petroglyphs',
     'Big River Access',
     'Picnic Areas',
@@ -58,7 +58,7 @@ export const washingtonStatePark: PropertyContent = {
     { key: 'acres', value: '2,157', label: 'Acres' },
     { key: 'cabins', value: '11', label: 'Lodging Cabins' },
     { key: 'trails', value: '9.7 mi', label: 'Trails' },
-    { key: 'birdSpecies', value: '140', label: 'Bird Species' },
+    { key: 'birdSpecies', value: '147', label: 'Bird Species' },
   ],
   season: { isSeasonal: false },
   notices: [],
@@ -146,7 +146,7 @@ export const washingtonStatePark: PropertyContent = {
     recreation: {
       heading: 'Recreation',
       intro:
-        'From the swimming pool to 9.7 miles of trails and 140 bird species, Washington State Park offers something for every outdoor enthusiast.',
+        'From the swimming pool to 9.7 miles of trails and 147 bird species, Washington State Park offers something for every outdoor enthusiast.',
       items: [
         {
           key: 'pool',
@@ -163,8 +163,8 @@ export const washingtonStatePark: PropertyContent = {
         {
           key: 'birding',
           title: 'Birding',
-          body: 'With 140 recorded bird species, Washington State Park is a birder\'s paradise. From warblers and woodpeckers to raptors and waterfowl, there\'s always something to spot along the trails and river.',
-          badge: '140 species',
+          body: 'With 147 recorded bird species, Washington State Park is a birder\'s paradise. From warblers and woodpeckers to raptors and waterfowl, there\'s always something to spot along the trails and river.',
+          badge: '147 species',
         },
         {
           key: 'camp-store',
@@ -188,7 +188,7 @@ export const washingtonStatePark: PropertyContent = {
         {
           key: 'birding-checklist',
           title: 'Birding Checklist',
-          body: 'PDF Download — 140 Species',
+          body: 'PDF Download — 147 Species',
           href: '/downloads/washington-state-park/birding-checklist.pdf',
           badge: 'blue',
         },

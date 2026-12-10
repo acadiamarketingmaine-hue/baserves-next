@@ -101,7 +101,7 @@ const locations = [
   {
     name: 'Washington State Park',
     tagline: 'Ancient Petroglyphs & Natural Beauty',
-    description: '2,157 acres with 11 cabins, pool, 140 bird species, and Fish of the Big River series',
+    description: '2,157 acres with 11 cabins, pool, 147 bird species, and Fish of the Big River series',
     location: 'De Soto, MO',
     image: '/images/washington-thunderbird-lodge.png',
     slug: 'washington-state-park',
