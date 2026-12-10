@@ -368,8 +368,8 @@ export default function FamilyPetAccessibleMaineCampingGuidePage() {
           <div className={frame}>
             <PhoneLeadPhoto
               photo={{
-                src: '/images/canal-bridge-bath-house.jpg',
-                alt: 'Clean modern bathhouse facility at Canal Bridge Campground in Maine',
+                src: '/images/canal-bridge/entrance.jpg',
+                alt: 'Sunlit wooded entrance at Canal Bridge Campground in Fryeburg, Maine',
               }}
             />
             <div className="max-w-3xl mx-auto">

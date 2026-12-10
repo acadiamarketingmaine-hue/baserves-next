@@ -406,8 +406,8 @@ export default function AdaAccessibleCampingGroupPavilionsGuidePage() {
           <div className={frame}>
             <PhoneLeadPhoto
               photo={{
-                src: '/images/canal-bridge-bath-house.jpg',
-                alt: 'Maintained modern bathhouse facility at Canal Bridge Campground in Fryeburg, Maine',
+                src: '/images/washington-thunderbird-lodge.png',
+                alt: 'Maintained historic stone lodge and park facilities at Washington State Park',
               }}
             />
             <SectionHeader

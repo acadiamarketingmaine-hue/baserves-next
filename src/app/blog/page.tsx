@@ -25,7 +25,7 @@ export default function Blog() {
           <Link data-ba-blog-cta="" className="mt-5 inline-block underline" href="/blog/group-camping-picnic-pavilion-day-use-planning-guide">Read the guide</Link>
         </div>
         <div data-ba-blog-entry="" className="mt-12 border-t border-lake-line pt-8">
-          <PhoneLeadPhoto photo={{ src: '/images/canal-bridge-bath-house.jpg', alt: 'Maintained bathhouse facility at Canal Bridge Campground in Maine' }} />
+          <PhoneLeadPhoto photo={{ src: '/images/utah-welcome-sign-1600.jpg', alt: 'Utah highway corridor where BA Services manages public rest areas' }} />
           <h2 className="font-lake-serif text-3xl text-lake-ink"><Link className="hover:underline" href="/guides/park-and-rest-area-operations-maintenance-sla-guide">Park and rest area operations SLA guide</Link></h2>
           <p className="mt-3 max-w-2xl text-lake-mute">For agency leaders: define sanitation, fee, staffing, safety, maintenance, and reporting standards.</p>
           <Link data-ba-blog-cta="" className="mt-5 inline-block underline" href="/guides/park-and-rest-area-operations-maintenance-sla-guide">Read the agency guide</Link>

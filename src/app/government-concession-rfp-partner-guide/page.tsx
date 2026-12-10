@@ -101,8 +101,8 @@ const mechanism = [
     eyebrow: 'Daily upkeep',
     heading: 'Morning Inspections Before the First Arrival',
     photo: {
-      src: '/images/canal-bridge-bath-house.jpg',
-      alt: 'Maintained bathhouse facility at Canal Bridge Campground in Maine',
+      src: '/images/washington-thunderbird-lodge.png',
+      alt: 'Maintained historic Thunderbird Lodge and park grounds at Washington State Park',
     },
     body: (
       <>

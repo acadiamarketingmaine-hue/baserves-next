@@ -184,8 +184,8 @@ export default function FederalRecreationConcessionMobilizationGuidePage() {
         <section className={`${bandTint} ${frame}`}>
           <PhoneLeadPhoto
             photo={{
-              src: '/images/canal-bridge-bath-house.jpg',
-              alt: 'Maintained bathhouse and facility grounds at Canal Bridge Campground in Maine',
+              src: '/images/washington-thunderbird-lodge.png',
+              alt: 'Maintained historic stone lodge and public recreation grounds at Washington State Park',
             }}
           />
           <SectionHeader
