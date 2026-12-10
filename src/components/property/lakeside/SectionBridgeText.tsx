@@ -89,9 +89,11 @@ export default function SectionBridgeText({
   const { link, cls } = classesFor(tone)
 
   if (v2) {
-    // Every other section only; rotate so neighbouring bridges never repeat.
+    // Every other section only, and each line once per page, so no sentence
+    // ever repeats on the same page.
     if (slot % 2 !== 0) return null
-    const line = V2_LINES[(slot / 2) % V2_LINES.length]
+    const line = V2_LINES[slot / 2]
+    if (!line) return null
     return <p className={cls}>{line(link)}</p>
   }
 
