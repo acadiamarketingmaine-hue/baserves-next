@@ -111,10 +111,10 @@ interface DriveTimesPayload {
 }
 
 const USA_DEFAULT_BOUNDS = {
-  north: 46.8,
-  south: 29.5,
-  east: -68.8,
-  west: -115.6,
+  north: 44.6,
+  south: 33.6,
+  east: -70.8,
+  west: -113.9,
 }
 
 const COMPACT_USA_BOUNDS = {
@@ -317,6 +317,16 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   // Guided Tour + AI Assistant Tour integration
   const [guidedTourIndex, setGuidedTourIndex] = useState<number | null>(null)
   const [assistantTourMode, setAssistantTourMode] = useState(false)
+  const [isDesktopViewport, setIsDesktopViewport] = useState(true)
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const sync = () => setIsDesktopViewport(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   // DOM & Google Maps imperative refs
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
@@ -439,7 +449,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   // Fit bounds helper for continental US
   const fitContinentalUsa = useCallback((map: GoogleMap | null) => {
     if (!map) return
-    map.fitBounds(USA_DEFAULT_BOUNDS, { top: 36, right: 32, bottom: 36, left: 32 })
+    map.fitBounds(USA_DEFAULT_BOUNDS, { top: 28, right: 24, bottom: 28, left: 24 })
   }, [])
 
   // Smoothly scroll ONLY the sidebar container to keep the selected card visible
@@ -1154,7 +1164,8 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     }
   }, [mapsApi, fitContinentalUsa])
 
-  // Category switch handler: automatically clear state filter if chosen category has 0 matches in that state
+  // Category switch handler: automatically clear state filter if chosen category has 0 matches in that state,
+  // and close the inspector if the selected destination is filtered out.
   const handleCategoryChange = useCallback(
     (nextCat: NationalMapCategory) => {
       setCategory(nextCat)
@@ -1166,13 +1177,25 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
           setSelectedState('ALL')
         }
       }
+      if (selectedLocation && !matchesNationalMapCategory(selectedLocation, nextCat)) {
+        setSelectedId(null)
+        setStreetViewOpen(false)
+        setActiveRoute(null)
+        clearRoutePolylines()
+      }
     },
-    [selectedState],
+    [selectedState, selectedLocation, clearRoutePolylines],
   )
 
   const handleStateChange = useCallback(
     (code: string) => {
       setSelectedState(code)
+      if (code !== 'ALL' && selectedLocation && selectedLocation.stateCode !== code) {
+        setSelectedId(null)
+        setStreetViewOpen(false)
+        setActiveRoute(null)
+        clearRoutePolylines()
+      }
       if (!mapInstanceRef.current || !mapsApi) return
       if (code === 'ALL') {
         fitContinentalUsa(mapInstanceRef.current)
@@ -1197,7 +1220,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
         mapInstanceRef.current.fitBounds(bounds, { top: 64, right: 56, bottom: 64, left: 56 })
       }
     },
-    [category, fitContinentalUsa, mapsApi],
+    [category, clearRoutePolylines, fitContinentalUsa, mapsApi, selectedLocation],
   )
 
   const handleResetUsa = useCallback(() => {
@@ -1223,9 +1246,9 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     const dotColor = getDotPinColor(loc)
 
     return (
-      <div data-ba-explorer-inspector="1" className="flex flex-col">
-        {/* Inspector Header */}
-        <div className="flex items-start justify-between gap-2.5 border-b border-[#e5eae7] px-4 py-3">
+      <div data-ba-explorer-inspector="1" className="flex max-h-full flex-col">
+        {/* Inspector Header (pinned) */}
+        <div className="flex shrink-0 items-start justify-between gap-2.5 border-b border-[#e5eae7] bg-white px-3.5 py-2.5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <span
@@ -1238,7 +1261,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
                 {loc.regionLabel}
               </span>
             </div>
-            <h3 className="mt-1 text-[16px] font-bold leading-snug text-[#162b1d]">
+            <h3 className="mt-1 text-[15.5px] font-bold leading-snug text-[#162b1d]">
               {loc.name}
             </h3>
           </div>
@@ -1251,7 +1274,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
               clearRoutePolylines()
             }}
             aria-label="Close location details"
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[#d6dfd9] bg-white text-[#34443a] transition-colors hover:border-[#163822] hover:bg-[#f4f7f5] hover:text-[#163822] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
+            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[#d6dfd9] bg-white text-[#34443a] transition-colors hover:border-[#163822] hover:bg-[#f4f7f5] hover:text-[#163822] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
           >
             <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
@@ -1259,8 +1282,8 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
           </button>
         </div>
 
-        {/* Inspector Body */}
-        <div className="space-y-3 p-4">
+        {/* Inspector Scrollable Body */}
+        <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-3.5 py-3">
           {/* Interactive Multi-Photo Slideshow (Recreation) or Corridor Photo Card (DOT) */}
           {isRec ? (
             <ModalPhotoSlideshow
@@ -1299,7 +1322,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
           {intelLoading ? (
             <div
               aria-live="polite"
-              className="flex items-center gap-2 rounded-[6px] border border-[#dce4df] bg-[#f4f7f5] px-3 py-2 text-[12px] text-[#4a5a50]"
+              className="flex items-center gap-2 rounded-[6px] border border-[#dce4df] bg-[#f4f7f5] px-3 py-1.5 text-[12px] text-[#4a5a50]"
             >
               <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#163822]/25 border-t-[#163822]" />
               Loading live weather &amp; elevation...
@@ -1307,7 +1330,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
           ) : parkIntel && (parkIntel.weather || parkIntel.elevationFt !== null) ? (
             <div
               data-ba-park-intel-strip="1"
-              className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[6px] border border-[#dce4df] bg-[#f4f7f5] px-3 py-2 text-[12px] font-medium text-[#1c2b21]"
+              className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-[6px] border border-[#dce4df] bg-[#f4f7f5] px-3 py-1.5 text-[12px] font-medium text-[#1c2b21]"
             >
               {parkIntel.weather ? (
                 <span className="inline-flex items-center gap-1.5 tabular-nums">
@@ -1337,7 +1360,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
           {driveOrigin && (selectedDriveTime || routeLoading) ? (
             <div
               data-ba-drive-time-badge="1"
-              className="flex items-center justify-between gap-2 rounded-[6px] border border-[#c9a227]/60 bg-[#fef9e7] px-3 py-2 text-[12px] font-semibold text-[#5c4503]"
+              className="flex items-center justify-between gap-2 rounded-[6px] border border-[#c9a227]/60 bg-[#fef9e7] px-3 py-1.5 text-[12px] font-semibold text-[#5c4503]"
             >
               <span className="inline-flex items-center gap-1.5 tabular-nums">
                 <svg className="h-4 w-4 shrink-0 text-[#9c780d]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
@@ -1376,14 +1399,14 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
           ) : null}
 
           {/* Description & Highlights */}
-          <p className="text-[13px] leading-[1.55] text-[#3a4840]">{loc.excerpt}</p>
+          <p className="text-[12.5px] leading-[1.5] text-[#3a4840]">{loc.excerpt}</p>
 
           {loc.highlights.length > 0 ? (
             <div className="flex flex-wrap gap-1.5">
               {loc.highlights.slice(0, 4).map((h) => (
                 <span
                   key={h}
-                  className="rounded-[4px] border border-[#dce4df] bg-[#f8faf9] px-2 py-0.5 text-[11px] font-semibold text-[#2a3b31]"
+                  className="rounded-[4px] border border-[#dce4df] bg-[#f8faf9] px-2 py-0.5 text-[10.5px] font-semibold text-[#2a3b31]"
                 >
                   {h}
                 </span>
@@ -1397,7 +1420,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
               type="button"
               data-ba-street-view-btn="1"
               onClick={() => setStreetViewOpen(true)}
-              className="inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] border border-[#163822]/25 bg-[#eef5f0] px-3.5 py-2 text-[12.5px] font-bold text-[#163822] transition-colors hover:border-[#163822] hover:bg-[#163822] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
+              className="inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] border border-[#163822]/25 bg-[#eef5f0] px-3 py-1.5 text-[12px] font-bold text-[#163822] transition-colors hover:border-[#163822] hover:bg-[#163822] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
             >
               <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
@@ -1407,44 +1430,44 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
               Open 360&deg; Street View
             </button>
           ) : null}
+        </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            {loc.bookingUrl ? (
-              <a
-                href={loc.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ba-explorer-book-btn="1"
-                className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[5px] bg-[#163822] px-4 py-2 text-[13px] font-bold uppercase tracking-[0.06em] text-white shadow-sm transition-colors hover:bg-[#0f2918] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] focus-visible:ring-offset-2"
-              >
-                <ModalBookingLabel href={loc.bookingUrl} fallback="Book Now" variant="book-now" />
-                <ActionSymbol href={loc.bookingUrl} className="h-4 w-4 shrink-0" />
-              </a>
-            ) : null}
-
-            <Link
-              href={loc.href}
-              className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[5px] border px-3.5 py-2 text-[12.5px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] ${
-                loc.bookingUrl
-                  ? 'border-[#cfd9d2] bg-white text-[#163822] hover:border-[#163822] hover:bg-[#f4f7f5]'
-                  : 'flex-1 border-[#163822] bg-[#163822] text-white hover:bg-[#0f2918]'
-              }`}
-            >
-              <span>{isRec ? 'Explore' : 'View Contract'}</span>
-              <ActionSymbol href={loc.href} className="h-3.5 w-3.5 shrink-0" />
-            </Link>
-
+        {/* Pinned Action Footer (always visible without scrolling!) */}
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[#e5eae7] bg-[#fbfcfb] px-3.5 py-2.5">
+          {loc.bookingUrl ? (
             <a
-              href={directionsUrl}
+              href={loc.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[5px] border border-[#cfd9d2] bg-white px-3 py-2 text-[12.5px] font-semibold text-[#23352a] transition-colors hover:border-[#163822] hover:bg-[#f4f7f5] hover:text-[#163822] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
+              data-ba-explorer-book-btn="1"
+              className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-[5px] bg-[#163822] px-3.5 py-2 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white shadow-sm transition-colors hover:bg-[#0f2918] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] focus-visible:ring-offset-2"
             >
-              <span>Directions</span>
-              <ActionSymbol directExternal className="h-3.5 w-3.5 shrink-0" />
+              <ModalBookingLabel href={loc.bookingUrl} fallback="Book Now" variant="book-now" />
+              <ActionSymbol href={loc.bookingUrl} className="h-4 w-4 shrink-0" />
             </a>
-          </div>
+          ) : null}
+
+          <Link
+            href={loc.href}
+            className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[5px] border px-3 py-2 text-[12px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] ${
+              loc.bookingUrl
+                ? 'border-[#cfd9d2] bg-white text-[#163822] hover:border-[#163822] hover:bg-[#f4f7f5]'
+                : 'flex-1 border-[#163822] bg-[#163822] text-white hover:bg-[#0f2918]'
+            }`}
+          >
+            <span>{isRec ? 'Explore' : 'View Contract'}</span>
+            <ActionSymbol href={loc.href} className="h-3.5 w-3.5 shrink-0" />
+          </Link>
+
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[5px] border border-[#cfd9d2] bg-white px-2.5 py-2 text-[12px] font-semibold text-[#23352a] transition-colors hover:border-[#163822] hover:bg-[#f4f7f5] hover:text-[#163822] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
+          >
+            <span>Directions</span>
+            <ActionSymbol href={directionsUrl} directExternal className="h-3.5 w-3.5 shrink-0" />
+          </a>
         </div>
       </div>
     )
@@ -1491,7 +1514,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
                       void submitDriveOrigin({ originText: originInput })
                     }
                   }}
-                  placeholder="Enter your city or ZIP for real drive times..."
+                  placeholder="City or ZIP for drive times..."
                   aria-label="Enter your starting city or ZIP code"
                   className="h-10 w-full rounded-[5px] border border-white/25 bg-white px-3 pr-14 text-[16px] font-medium text-[#162b1d] placeholder:text-[#65756b] shadow-inner focus:border-[#c9a227] focus:outline-none focus:ring-2 focus:ring-[#c9a227]/60 sm:text-[13px]"
                 />
@@ -1939,39 +1962,41 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
             </div>
           ) : null}
 
-          {/* Subtle Initial Hint Pill (hidden once any location is selected) */}
+          {/* Subtle Initial Hint Pill (hidden once any location is selected, clear of Google logo) */}
           {mapReady && !selectedLocation && !streetViewOpen ? (
-            <div className="pointer-events-none absolute bottom-4 left-3 z-[18] hidden max-w-[360px] rounded-[7px] border border-[#d6dfd9] bg-white/95 px-3.5 py-2 text-[12px] font-medium text-[#2c3d32] shadow-[0_8px_24px_rgba(10,24,15,0.14)] backdrop-blur-sm lg:block">
+            <div className="pointer-events-none absolute bottom-8 left-3 z-[18] hidden max-w-[360px] rounded-[7px] border border-[#d6dfd9] bg-white/95 px-3.5 py-2 text-[12px] font-medium text-[#2c3d32] shadow-[0_8px_24px_rgba(10,24,15,0.14)] backdrop-blur-sm lg:block">
               Click any pin, cluster badge, or park in the list for live weather, elevation, 360&deg; Street View, and instant booking.
             </div>
           ) : null}
 
-          {/* Desktop Selected Destination Inspector Drawer (anchored bottom-left, clear of zoom controls) */}
-          {selectedLocation && !streetViewOpen ? (
-            <div className="absolute bottom-3 left-3 z-[25] hidden max-h-[calc(100%-70px)] w-[360px] max-w-[calc(100%-76px)] overflow-y-auto rounded-[10px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white shadow-[0_20px_48px_rgba(10,24,15,0.24)] lg:block">
+          {/* Desktop Selected Destination Inspector Drawer (clear of top legend & bottom Google logo, pinned CTA footer) */}
+          {isDesktopViewport && selectedLocation && !streetViewOpen ? (
+            <div className="absolute top-[56px] left-3 z-[25] flex max-h-[calc(100%-86px)] w-[372px] max-w-[calc(100%-76px)] flex-col overflow-hidden rounded-[10px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white shadow-[0_20px_48px_rgba(10,24,15,0.24)]">
               {renderInspectorContent(selectedLocation)}
             </div>
           ) : null}
 
-          {/* Live 360° Google Street View Overlay */}
+          {/* Live 360° Google Street View Overlay (wrapped in absolute inset-0 so GoogleStreetViewPanel's relative root fills the canvas) */}
           {streetViewOpen && selectedLocation && mapsApi ? (
-            <GoogleStreetViewPanel
-              googleMaps={mapsApi}
-              lat={parkIntel?.streetView?.lat ?? selectedLocation.lat}
-              lng={parkIntel?.streetView?.lng ?? selectedLocation.lng}
-              panoId={parkIntel?.streetView?.panoId}
-              title={selectedLocation.name}
-              subtitle={selectedLocation.regionLabel}
-              onClose={() => setStreetViewOpen(false)}
-              className="absolute inset-0 z-[35]"
-            />
+            <div className="absolute inset-0 z-[35] h-full w-full">
+              <GoogleStreetViewPanel
+                googleMaps={mapsApi}
+                lat={parkIntel?.streetView?.lat ?? selectedLocation.lat}
+                lng={parkIntel?.streetView?.lng ?? selectedLocation.lng}
+                panoId={parkIntel?.streetView?.panoId}
+                title={selectedLocation.name}
+                subtitle={selectedLocation.regionLabel}
+                onClose={() => setStreetViewOpen(false)}
+                className="h-full w-full"
+              />
+            </div>
           ) : null}
         </div>
       </div>
 
-      {/* Mobile Selected Destination Inspector Drawer (docked cleanly below map canvas on <1024px) */}
-      {selectedLocation && !streetViewOpen ? (
-        <div className="border-t-[3px] border-t-[#163822] bg-white lg:hidden">
+      {/* Mobile Selected Destination Inspector Drawer (single DOM instance, docked cleanly below map canvas on <1024px) */}
+      {!isDesktopViewport && selectedLocation && !streetViewOpen ? (
+        <div className="border-t-[3px] border-t-[#163822] bg-white">
           {renderInspectorContent(selectedLocation)}
         </div>
       ) : null}
