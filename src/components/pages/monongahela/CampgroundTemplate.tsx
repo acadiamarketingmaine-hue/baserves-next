@@ -24,6 +24,8 @@ import {
   telHref,
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import '@/components/property/lakeside/parks-r7-phone.css'
 import type { SiblingCampground } from './siblings'
 import { siblingsFor } from '@/data/experience-links'
 
@@ -58,7 +60,7 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
   const faqs = PARK_FAQS[content.slug] ?? []
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url={url}
@@ -106,6 +108,8 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          phonePhoto={{ src: '/images/monongahela/spruce-knob-panorama.jpg', alt: 'Highland ridgeline across Monongahela National Forest, West Virginia' }}
+          phoneFold
         >
           <SectionActions
             className="mt-8 md:mt-10"
@@ -135,12 +139,14 @@ export default function CampgroundTemplate({ content, phone, siblings }: Campgro
         {siblings.length > 0 && (
           <section className={`${block} ${bandTint}`}>
             <div className={frame}>
+              <PhoneLeadPhoto photo={{ src: '/images/monongahela/scenic-drive.jpg', alt: 'Scenic mountain road through the Monongahela National Forest' }} />
               <SectionHeader
                 heading="More Campgrounds in the Monongahela"
                 intro="Explore the other campgrounds and recreation areas in the Monongahela National Forest."
               />
               <CardRow
                 columns={3}
+                phoneSwipe
                 items={siblings.map((s) => ({
                   key: s.slug,
                   title: s.name,

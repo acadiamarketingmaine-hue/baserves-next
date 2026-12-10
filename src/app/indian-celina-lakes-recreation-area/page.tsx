@@ -32,6 +32,9 @@ import {
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 const SLUG = 'indian-celina-lakes-recreation-area'
 
@@ -67,7 +70,7 @@ export default async function IndianCelinaLakesPage() {
   const activities = sections.activities.items ?? []
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
@@ -117,6 +120,8 @@ export default async function IndianCelinaLakesPage() {
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          phonePhoto={{ src: '/images/indian-celina/lake-view.jpg', alt: 'Forested shoreline view across Indian-Celina Lakes Recreation Area' }}
+          phoneFold
         >
           <IconChipList items={content.features} className="mt-8" />
           <ActivityCategoryLinks features={content.features} className="mt-6" />
@@ -133,44 +138,55 @@ export default async function IndianCelinaLakesPage() {
             second and last ember rule marking this fresh start. */}
         <section className={`${block} ${bandWhite} pt-14 md:pt-24 lg:pt-[120px]`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/indian-celina/campsite2.jpg', alt: 'Wooded campsite at Indian-Celina Lakes Recreation Area' }} />
             <SectionHeader eyebrowRule eyebrow={content.tagline} heading={sections.campgroundFacilities.heading ?? 'Campground Facilities'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.campgroundFacilities.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={92}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.campgroundFacilities.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.recreationAmenities.heading ?? 'Recreation Amenities'}</h3>
             <SectionBridge heading={sections.recreationAmenities.heading ?? 'Recreation Amenities'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.recreationAmenities.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.recreationAmenities.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
+            <PhoneLeadPhoto photo={{ src: '/images/indian-celina/two-lakes-loop-sign.jpg', alt: 'Two Lakes Loop trailhead sign at Indian-Celina Lakes' }} />
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.culturalAndNatural.heading ?? 'Cultural and Natural Features'}</h3>
             <SectionBridge heading={sections.culturalAndNatural.heading ?? 'Cultural and Natural Features'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.culturalAndNatural.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.culturalAndNatural.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
+            <PhoneLeadPhoto photo={{ src: '/images/indian-celina/gatehouse.jpg', alt: 'Entrance gatehouse at Indian-Celina Lakes Recreation Area' }} />
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.operationsAndAccess.heading ?? 'Operations and Access'}</h3>
             <SectionBridge heading={sections.operationsAndAccess.heading ?? 'Operations and Access'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.operationsAndAccess.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.operationsAndAccess.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
             <SectionActions className="mt-12" primary={ctas.sidebar} />
           </div>
@@ -180,7 +196,7 @@ export default async function IndianCelinaLakesPage() {
         <section className={`${block} ${bandTint} pt-14 md:pt-24 lg:pt-[120px]`}>
           <div className={frame}>
             <SectionHeader heading={sections.facilities.heading ?? 'Facilities'} intro={sections.facilities.intro} />
-            <CardRow columns={2} shape="wide" items={facilities.map((f) => ({ key: f.key, title: f.title, body: f.body, photo: f.photo }))} />
+            <CardRow columns={2} shape="wide" phoneSwipe items={facilities.map((f) => ({ key: f.key, title: f.title, body: f.body, photo: f.photo }))} />
             <SectionActions className="mt-10" primary={ctas.sidebar} />
           </div>
         </section>
@@ -188,8 +204,9 @@ export default async function IndianCelinaLakesPage() {
         {/* Activities */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/indian-celina/fall-road.jpg', alt: 'Autumn trees along the road into Indian-Celina Lakes Recreation Area' }} />
             <SectionHeader heading={sections.activities.heading ?? 'Activities'} intro={sections.activities.intro} />
-            <CardRow columns={3} items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
+            <CardRow columns={3} phoneSwipe items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
             <SectionActions
               className="mt-10"
               primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}

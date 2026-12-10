@@ -32,6 +32,9 @@ import {
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 const SLUG = 'monongahela-national-forest'
 
@@ -90,7 +93,7 @@ export default async function MonongahelaNationalForestPage() {
   const scopeOfWork = scopeItems.filter((c) => c.items)
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
@@ -124,24 +127,28 @@ export default async function MonongahelaNationalForestPage() {
           lead={content.summary}
           paragraphs={content.paragraphs.slice(0, 3)}
           facts={content.stats}
+          phonePhoto={{ src: '/images/monongahela/scenic-drive.jpg', alt: 'Scenic mountain road winding through Monongahela National Forest' }}
+          phoneFold
         >
-          <div className="mt-8 max-w-[760px] md:mt-12">
-            <p className={body}>{content.paragraphs[3]}</p>
-            <ul className="mt-4 list-disc space-y-1.5 pl-5 marker:text-lake-moss">
-              {aboutLinks.map((link) => (
-                <li key={link.key}>
-                  <Link
-                    href={link.href!}
-                    className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                  >
-                    {link.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className={`${body} mt-6`}>{content.paragraphs[4]}</p>
-            <p className={`${body} mt-6`}>{content.paragraphs[5]}</p>
-          </div>
+          <PhoneReadMore height={116} label="Read full forest overview">
+            <div className="mt-8 max-w-[760px] md:mt-12">
+              <p className={body}>{content.paragraphs[3]}</p>
+              <ul className="mt-4 list-disc space-y-1.5 pl-5 marker:text-lake-moss">
+                {aboutLinks.map((link) => (
+                  <li key={link.key}>
+                    <Link
+                      href={link.href!}
+                      className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                    >
+                      {link.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className={`${body} mt-6`}>{content.paragraphs[4]}</p>
+              <p className={`${body} mt-6`}>{content.paragraphs[5]}</p>
+            </div>
+          </PhoneReadMore>
           <SectionActions
             className="mt-8 md:mt-10"
             primary={{ label: 'Get Directions', url: mapsUrl(COORDS.lat, COORDS.lng), kind: 'external' }}
@@ -154,6 +161,7 @@ export default async function MonongahelaNationalForestPage() {
             white band marks the shift from the About prose above. */}
         <section className={`${block} ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/monongahela/spruce-treetops.jpg', alt: 'High-elevation red spruce forest in Monongahela National Forest' }} />
             <SectionHeader heading={sections.ecologicalDiversity.heading ?? 'Ecological Diversity'} intro={sections.ecologicalDiversity.paragraphs?.[0]} />
             <IconChipList items={ecologyHighlights} />
 
@@ -167,10 +175,12 @@ export default async function MonongahelaNationalForestPage() {
         {/* Wilderness Areas */}
         <section className={`${block} ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/monongahela/spruce-knob-panorama.jpg', alt: 'Highland ridges across Monongahela National Forest' }} />
             <SectionHeader heading={sections.wildernessAreas.heading ?? 'Five Federally Designated Wilderness Areas'} intro={sections.wildernessAreas.intro} />
             <CardRow
               columns={3}
               shape="wide"
+              phoneSwipe
               items={wildernessAreas.map((area) => ({ key: area.key, title: area.title, body: area.body }))}
             />
           </div>
@@ -183,6 +193,7 @@ export default async function MonongahelaNationalForestPage() {
             <CardRow
               columns={2}
               shape="wide"
+              phoneSwipe
               items={notableDestinations.map((dest) => ({
                 key: dest.key,
                 title: dest.title,
@@ -198,7 +209,7 @@ export default async function MonongahelaNationalForestPage() {
         <section className={block}>
           <div className={frame}>
             <SectionHeader heading={sections.bloomingSchedule.heading ?? 'Blooming Schedule'} intro={sections.bloomingSchedule.intro} />
-            <RuledRows rows={bloomingSchedule.map((entry) => ({ key: entry.key, title: entry.title, body: entry.body }))} />
+            <RuledRows rows={bloomingSchedule.map((entry) => ({ key: entry.key, title: entry.title, body: entry.body }))} phoneVisible={4} phoneNoun="months" />
             <SectionActions className="mt-10" primary={ctas.bloomingGuide} />
           </div>
         </section>
@@ -223,9 +234,11 @@ export default async function MonongahelaNationalForestPage() {
             which rather than help tell them apart. */}
         <section id="campgrounds" className={`${block} ${bandTint} scroll-mt-28`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/monongahela/entrance-sign.jpg', alt: 'Monongahela National Forest entrance sign' }} />
             <SectionHeader eyebrow={content.tagline} eyebrowRule heading={sections.readyToExplore.heading ?? 'Ready to Explore?'} intro={sections.readyToExplore.intro} />
             <CardRow
               columns={3}
+              phoneSwipe
               items={campgroundLinks.map((cg) => ({ key: cg.key, title: cg.title, href: cg.href, linkLabel: 'Explore' }))}
             />
           </div>
@@ -234,6 +247,7 @@ export default async function MonongahelaNationalForestPage() {
         {/* Resources & Downloads */}
         <section className={`${block} ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/monongahela/seneca-rocks-sign.jpg', alt: 'Seneca Rocks Discovery Center sign in Monongahela National Forest' }} />
             <SectionHeader heading={sections.resources.heading ?? 'Resources & Downloads'} intro={sections.resources.intro} />
 
             <h3 className={`${h3} mt-2 mb-6 text-lake-ink`}>{sections.campgroundMaps.heading ?? 'Campground Maps'}</h3>

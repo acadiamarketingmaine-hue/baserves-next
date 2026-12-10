@@ -7,6 +7,11 @@ import { BOOKING_URL, PHONE, photos, included, tiers, faqs, history } from '@/da
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ID, ORIGIN, faq, offer, ref } from '@/lib/schema'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import ParkFaqRow from '@/components/property/lakeside/ParkFaqRow'
+import '@/components/property/lakeside/parks-r7-phone.css'
 import s from './weddings.module.css'
 
 const cormorant = Cormorant_Garamond({
@@ -43,9 +48,9 @@ export const metadata: Metadata = {
 
 type Pic = { src: string; alt: string }
 
-function Photo({ pic, className, sizes }: { pic: Pic; className: string; sizes: string }) {
+function Photo({ pic, className, sizes, dataAttr }: { pic: Pic; className: string; sizes: string; dataAttr?: Record<string, string> }) {
   return (
-    <div className={`${s.photo} ${className}`}>
+    <div className={`${s.photo} ${className}`} {...dataAttr}>
       <Image src={pic.src} alt={pic.alt} fill sizes={sizes} />
     </div>
   )
@@ -53,9 +58,9 @@ function Photo({ pic, className, sizes }: { pic: Pic; className: string; sizes: 
 
 function Arch({ pic, caption, priority }: { pic: Pic; caption?: string; priority?: boolean }) {
   return (
-    <div className={s.archSticky}>
+    <div className={s.archSticky} data-ba-r7-wed-arch-wrap="">
       <div className={s.archWrap}>
-        <div className={s.arch}>
+        <div className={s.arch} data-ba-r7-wed-arch="">
           <Image src={pic.src} alt={pic.alt} fill sizes="(max-width: 1040px) 340px, 340px" priority={priority} />
         </div>
       </div>
@@ -137,13 +142,13 @@ export default function LongLakeWeddings() {
         ]}
       />
 
-      <main className={`${s.page} ${cormorant.variable} ${garamond.variable} ${pinyon.variable}`}>
+      <main data-ba-r7-weddings="" className={`${s.page} ${cormorant.variable} ${garamond.variable} ${pinyon.variable}`}>
         {/* Hero */}
-        <section className={s.hero}>
+        <section className={s.hero} data-ba-r7-wed-hero="">
           <Photo pic={photos.lakeDockWide} className={s.heroA} sizes="230px" />
           <Photo pic={photos.brideCabin} className={s.heroB} sizes="230px" />
 
-          <div className={s.heroBox}>
+          <div className={s.heroBox} data-ba-r7-wed-hero-box="">
             <span className={s.caps}>Yankee Springs, Michigan</span>
             <h1 className={s.display}>Long Lake Outdoor Center Weddings</h1>
             <span className={s.script}>where memories take root</span>
@@ -161,17 +166,17 @@ export default function LongLakeWeddings() {
             </div>
           </div>
 
-          <Photo pic={photos.coupleLakeshore} className={s.heroC} sizes="(max-width: 720px) 100vw, 320px" />
+          <Photo pic={photos.coupleLakeshore} className={s.heroC} sizes="(max-width: 720px) 100vw, 320px" dataAttr={{ 'data-ba-r7-wed-hero-photo': '' }} />
         </section>
 
         {/* The spaces, on deep green */}
-        <section className={s.kraft}>
+        <section className={s.kraft} data-ba-r7-wed-spaces="">
           <span className={`${s.script} ${s.kraftIntro}`}>a glimpse into the pines</span>
-          <div className={s.kraftGrid}>
+          <div className={s.kraftGrid} data-ba-r7-wed-spaces-grid="">
             {spaces.map((space) => (
               <div key={space.name} className={s.kraftCard}>
                 <h2 className={s.display}>{space.name}</h2>
-                <div className={s.kraftFrame}>
+                <div className={s.kraftFrame} data-ba-r7-wed-space-frame="">
                   <Image src={space.pic.src} alt={space.pic.alt} fill sizes="(max-width: 1040px) 100vw, 340px" />
                 </div>
                 <p>{space.body}</p>
@@ -181,26 +186,28 @@ export default function LongLakeWeddings() {
         </section>
 
         {/* The package */}
-        <section className={s.section}>
+        <section className={s.section} data-ba-r7-wed-section="">
           <div className={s.inner}>
-            <div className={s.sectionHead}>
+            <div className={s.sectionHead} data-ba-r7-wed-head="">
               <span className={s.script}>The weekend is yours</span>
               <h2 className={s.display}>The Wedding Package</h2>
               <p>The whole camp is yours from Friday at 3pm until 11am Sunday. Or book one evening, 3pm to midnight.</p>
             </div>
 
-            <div className={`${s.withArch} ${s.withArchLeft}`}>
+            <div className={`${s.withArch} ${s.withArchLeft}`} data-ba-r7-wed-with-arch="">
               <Arch pic={photos.brideCanoe} caption="friday to sunday" />
               <div className={s.packageStack}>
-                <div className={s.packageBox}>
+                <div className={s.packageBox} data-ba-r7-wed-package-box="">
                   <h3 className={s.display}>What’s Included</h3>
-                  <ul className={s.list}>
-                    {included.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                  <ShowAllList total={included.length} visible={4} noun="inclusions">
+                    <ul className={s.list}>
+                      {included.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </ShowAllList>
                 </div>
-                <div className={s.priceBox}>
+                <div className={s.priceBox} data-ba-r7-wed-price-box="">
                   <h3 className={s.display}>Pricing</h3>
                   <div className={s.tiers}>
                     {tiers.map((tier) => (
@@ -227,19 +234,21 @@ export default function LongLakeWeddings() {
         </section>
 
         {/* History */}
-        <section className={s.section} style={{ paddingTop: 0 }}>
-          <div className={`${s.inner} ${s.withArch}`}>
+        <section className={s.section} data-ba-r7-wed-section="" style={{ paddingTop: 0 }}>
+          <div className={`${s.inner} ${s.withArch}`} data-ba-r7-wed-with-arch="">
             <div className={s.historyText}>
               <span className={s.script}>Since 1939</span>
               <h2 className={s.display}>Built by the Civilian Conservation Corps</h2>
-              {history.map((para) => (
-                <p key={para.slice(0, 24)}>{para}</p>
-              ))}
+              <PhoneReadMore height={108}>
+                {history.map((para) => (
+                  <p key={para.slice(0, 24)}>{para}</p>
+                ))}
+              </PhoneReadMore>
               <div className={s.historyPhotos}>
-                <div className={s.historyPhoto}>
+                <div className={s.historyPhoto} data-ba-r7-wed-history-photo="">
                   <Image src={photos.lodgePorch.src} alt={photos.lodgePorch.alt} fill sizes="(max-width: 1040px) 50vw, 360px" />
                 </div>
-                <div className={s.historyPhoto}>
+                <div className={s.historyPhoto} data-ba-r7-wed-history-photo="">
                   <Image src={photos.lodgeFront.src} alt={photos.lodgeFront.alt} fill sizes="(max-width: 1040px) 50vw, 360px" />
                 </div>
               </div>
@@ -249,14 +258,14 @@ export default function LongLakeWeddings() {
         </section>
 
         {/* Camp map */}
-        <section className={s.section} style={{ paddingTop: 0 }}>
+        <section className={s.section} data-ba-r7-wed-section="" style={{ paddingTop: 0 }}>
           <div className={s.inner}>
-            <div className={s.sectionHead}>
+            <div className={s.sectionHead} data-ba-r7-wed-head="">
               <span className={s.script}>Find your way</span>
               <h2 className={s.display}>The Camp Map</h2>
               <p>The ceremony spot by the lake, the lodge and kitchen, the bath house, and where everyone sleeps.</p>
             </div>
-            <div className={s.mapFrame}>
+            <div className={s.mapFrame} data-ba-r7-wed-map-frame="">
               <Image
                 src={photos.campMap.src}
                 alt={photos.campMap.alt}
@@ -269,28 +278,34 @@ export default function LongLakeWeddings() {
         </section>
 
         {/* FAQ */}
-        <section className={s.section} style={{ paddingTop: 0 }}>
+        <section className={s.section} data-ba-r7-wed-section="" style={{ paddingTop: 0 }}>
           <div className={s.inner}>
-            <div className={s.sectionHead}>
+            <div className={s.sectionHead} data-ba-r7-wed-head="">
               <span className={s.script}>Good to know</span>
               <h2 className={s.display}>Questions Couples Ask</h2>
             </div>
-            <div className={`${s.withArch} ${s.withArchLeft}`}>
+            <div className={`${s.withArch} ${s.withArchLeft}`} data-ba-r7-wed-with-arch="">
               <Arch pic={photos.canoeVeil} caption="by the water" />
-              <div>
-                {faqs.map((faq) => (
-                  <div key={faq.q} className={s.faqItem}>
-                    <h3>{faq.q}</h3>
-                    <p>{faq.a}</p>
-                  </div>
+              <dl data-ba-r7-wed-faq-list="">
+                {faqs.map((item) => (
+                  <ParkFaqRow
+                    key={item.q}
+                    question={item.q}
+                    className={s.faqItem}
+                    titleClass=""
+                    answerClass="m-0"
+                  >
+                    <p>{item.a}</p>
+                  </ParkFaqRow>
                 ))}
-              </div>
+              </dl>
             </div>
           </div>
         </section>
 
         {/* Your story */}
-        <section className={s.story}>
+        <section className={s.story} data-ba-r7-wed-story="">
+          <PhoneLeadPhoto photo={photos.firePit} />
           <Photo pic={photos.fireplaceTall} className={s.storyA} sizes="120px" />
           <Photo pic={photos.cabinsLawn} className={s.storyB} sizes="220px" />
           <Photo pic={photos.firePit} className={s.storyC} sizes="180px" />

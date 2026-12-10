@@ -33,6 +33,8 @@ import { siblingsFor } from '@/data/experience-links'
 import { FAREHARBOR } from '@/data/fareharbor'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import FareHarborEmbed from '@/components/FareHarborEmbed'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 const SLUG = 'meramec-state-park'
 
@@ -85,7 +87,7 @@ export default async function MeramecStateParkPage() {
   const scopeOfWork = scopeItems.filter((c) => c.items)
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/experiences/meramec-state-park"
@@ -140,6 +142,8 @@ export default async function MeramecStateParkPage() {
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          phonePhoto={{ src: '/images/meramec-state-park/meramec-river.jpg', alt: 'Clear water along the Meramec River at Meramec State Park' }}
+          phoneFold
         >
           <SectionActions
             className="mt-8 md:mt-10"
@@ -179,6 +183,7 @@ export default async function MeramecStateParkPage() {
         {/* Meramec Upland Forest Natural Area */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/meramec-state-park/overlook-pavilion.jpg', alt: 'Overlook Pavilion overlooking the upland forest at Meramec State Park' }} />
             <SectionHeader
               heading={content.sections.naturalArea.heading ?? 'Meramec Upland Forest Natural Area'}
               intro={content.sections.naturalArea.paragraphs?.[0]}
@@ -193,6 +198,7 @@ export default async function MeramecStateParkPage() {
             <SectionHeader heading={content.sections.cabinLodging.heading ?? 'Cabin Lodging'} intro={content.sections.cabinLodging.intro} />
             <CardRow
               columns={3}
+              phoneSwipe
               items={cabinCategories.map((c) => ({ key: c.key, title: c.title, body: c.body, meta: c.meta ? `${c.meta}/night` : undefined, photo: c.photo }))}
             />
             <SectionActions className="mt-10" primary={content.ctas.cabins} />
@@ -209,7 +215,7 @@ export default async function MeramecStateParkPage() {
           paragraphs={content.sections.fisherCave.paragraphs}
         />
         {caveChipLabels.length > 0 && (
-          <section className="py-10">
+          <section data-ba-r7-compact-band="" className="py-10">
             <div className={frame}>
               <IconChipList items={caveChipLabels} />
             </div>
@@ -227,7 +233,7 @@ export default async function MeramecStateParkPage() {
                 (p): p is string => Boolean(p),
               )}
             >
-              <div className="mt-6 overflow-hidden rounded-md border border-lake-line">
+              <div data-ba-r7-table="" className="mt-6 overflow-hidden rounded-md border border-lake-line">
                 <table className="w-full text-left text-[14px]">
                   <thead>
                     <tr className="bg-white">
@@ -260,6 +266,7 @@ export default async function MeramecStateParkPage() {
             <SectionHeader heading={content.sections.facilities.heading ?? 'Park Facilities'} intro={content.sections.facilities.intro} />
             <CardRow
               columns={3}
+              phoneSwipe
               items={facilities.map((f) => ({ key: f.key, title: f.title, body: f.body, photo: f.photo }))}
             />
             <ActivityCategoryLinks
@@ -281,6 +288,7 @@ export default async function MeramecStateParkPage() {
         {/* Resources & Booking */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/meramec-state-park/riverstop-store.jpg', alt: 'Riverstop Store at Meramec State Park' }} />
             <SectionHeader heading={content.sections.resources.heading ?? 'Resources & Booking'} />
             <RuledRows
               rows={[

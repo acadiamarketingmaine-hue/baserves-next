@@ -33,6 +33,9 @@ import {
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 export const metadata: Metadata = {
   title: { absolute: 'Burlingame State Park Camping | Charlestown, RI' },
@@ -200,7 +203,7 @@ const scopeOfWork = [
 
 export default function BurlingamePage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/experiences/burlingame-state-park"
@@ -244,13 +247,21 @@ export default function BurlingamePage() {
           <AvailabilityCheck bookingUrl={RESERVE.url} phone={PHONE} place="Burlingame State Park" />
         </div>
 
-        <IntroFacts eyebrowRule heading="About Burlingame" lead="Rhode Island's largest camping facility, on the shores of Watchaug Pond." facts={stats}>
-          <p className="mt-6 text-[16px] leading-[1.65] text-lake-mute md:text-[17px]">
-            Named after Edwin A. Burlingame, the long-standing chair of the Metropolitan Park Commission, the park has evolved from a wildlife preserve in 1930 to Rhode Island&apos;s premier campground with 755 campsites and 20 rustic cabins.
-          </p>
-          <p className="mt-4 text-[16px] leading-[1.65] text-lake-mute md:text-[17px]">
-            Located next to Watchaug Pond, the spacious campground features a boat ramp, freshwater beach, hiking trails, playground, and a recreation center with arcade games. Six distinct camping areas &mdash; Main Camp, 400 Area, 500 Area, Legiontown, Mills Camp, and Fish Camp &mdash; offer sites for tents, small trailers, large RVs, and motorhomes. The area north of Buckeye Brook Road, abutting the Pawcatuck River, is primarily a hunting area, and Watchaug Pond has become notable in recent years as a place to spot wintering bald eagles.
-          </p>
+        <IntroFacts
+          eyebrowRule
+          heading="About Burlingame"
+          lead="Rhode Island's largest camping facility, on the shores of Watchaug Pond."
+          facts={stats}
+          phonePhoto={{ src: '/images/burlingame-aerial.jpg', alt: 'Aerial view of Watchaug Pond and Burlingame State Park' }}
+        >
+          <PhoneReadMore height={96}>
+            <p className="mt-6 text-[16px] leading-[1.65] text-lake-mute md:text-[17px]">
+              Named after Edwin A. Burlingame, the long-standing chair of the Metropolitan Park Commission, the park has evolved from a wildlife preserve in 1930 to Rhode Island&apos;s premier campground with 755 campsites and 20 rustic cabins.
+            </p>
+            <p className="mt-4 text-[16px] leading-[1.65] text-lake-mute md:text-[17px]">
+              Located next to Watchaug Pond, the spacious campground features a boat ramp, freshwater beach, hiking trails, playground, and a recreation center with arcade games. Six distinct camping areas &mdash; Main Camp, 400 Area, 500 Area, Legiontown, Mills Camp, and Fish Camp &mdash; offer sites for tents, small trailers, large RVs, and motorhomes. The area north of Buckeye Brook Road, abutting the Pawcatuck River, is primarily a hunting area, and Watchaug Pond has become notable in recent years as a place to spot wintering bald eagles.
+            </p>
+          </PhoneReadMore>
           <SectionActions
             className="mt-8"
             primary={RESERVE}
@@ -261,6 +272,7 @@ export default function BurlingamePage() {
         {/* Activities */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/burlingame-kayaks.png', alt: 'Kayaks along the shore of Watchaug Pond at Burlingame State Park' }} />
             <SectionHeader heading="Activities" />
             <IconChipList items={activities} />
             <ActivityCategoryLinks
@@ -273,9 +285,12 @@ export default function BurlingamePage() {
         {/* A Rich History: real timeline rows, the fresh-start rule for this page's story moment. */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/burlingame-entrance-sign.jpg', alt: 'Burlingame State Park entrance sign in Charlestown, Rhode Island' }} />
             <SectionHeader eyebrow="Since 1702" eyebrowRule heading="A Rich History" />
             <RuledRows
               rows={history.map((h) => ({ key: h.key, title: h.title, body: h.body, image: h.image }))}
+              phoneVisible={4}
+              phoneNoun="history chapters"
             />
           </div>
         </section>
@@ -287,12 +302,13 @@ export default function BurlingamePage() {
               heading="Camping Areas"
               intro={<>Six distinct areas across the 3,100-acre park, with sites for tents (A), small trailers (B), large trailers & motorhomes (C/M). Our <Link href="/guides/rv-camping-hookups-site-selection-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV site selection guide</Link> helps you pick the right one.</>}
             />
-            <CardRow columns={3} items={campAreas} />
+            <CardRow columns={3} phoneSwipe items={campAreas} />
 
             <a
               href="/images/burlingame-campground-map.png"
               target="_blank"
               rel="noopener noreferrer"
+              data-ba-r7-map-link=""
               className="mt-12 block overflow-hidden rounded-md border border-lake-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
             >
               <span className="relative block aspect-[16/10] w-full bg-white">
@@ -331,24 +347,27 @@ export default function BurlingamePage() {
         {/* Wildlife */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/burlingame-swimming.png', alt: 'Watchaug Pond shoreline and forested habitat at Burlingame State Park' }} />
             <SectionHeader heading="Wildlife at Burlingame" intro={<>With 80+ nesting bird species and diverse mammals, reptiles, and amphibians, Burlingame is a wildlife haven for visitors who enjoy <Link href="/experiences/categories/hiking" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">hiking</Link>.</>} />
-            <div className="grid gap-10 md:grid-cols-3">
-              <div>
-                <h3 className={`${h3} mb-4 text-lake-ink`}>Mammals</h3>
-                <SectionBridge heading="Mammals" />
-                <IconChipList items={mammals} />
+            <PhoneReadMore height={160} label="See all wildlife species">
+              <div className="grid gap-10 md:grid-cols-3">
+                <div>
+                  <h3 className={`${h3} mb-4 text-lake-ink`}>Mammals</h3>
+                  <SectionBridge heading="Mammals" />
+                  <IconChipList items={mammals} />
+                </div>
+                <div>
+                  <h3 className={`${h3} mb-4 text-lake-ink`}>Birds (80+ nesting species)</h3>
+                  <SectionBridge heading="Birds (80+ nesting species)" />
+                  <IconChipList items={birds} />
+                </div>
+                <div>
+                  <h3 className={`${h3} mb-4 text-lake-ink`}>Amphibians & Reptiles</h3>
+                  <SectionBridge heading="Amphibians & Reptiles" />
+                  <IconChipList items={reptiles} />
+                </div>
               </div>
-              <div>
-                <h3 className={`${h3} mb-4 text-lake-ink`}>Birds (80+ nesting species)</h3>
-                <SectionBridge heading="Birds (80+ nesting species)" />
-                <IconChipList items={birds} />
-              </div>
-              <div>
-                <h3 className={`${h3} mb-4 text-lake-ink`}>Amphibians & Reptiles</h3>
-                <SectionBridge heading="Amphibians & Reptiles" />
-                <IconChipList items={reptiles} />
-              </div>
-            </div>
+            </PhoneReadMore>
           </div>
         </section>
 
@@ -363,17 +382,19 @@ export default function BurlingamePage() {
         {/* Key Policies */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/burlingame-cabin.png', alt: 'Rustic log cabin at Burlingame State Park' }} />
             <SectionHeader heading="Key Campground Policies" intro="Important policies for your visit to Burlingame State Campground." />
-            <RuledRows rows={keyPolicies} />
+            <RuledRows rows={keyPolicies} phoneVisible={4} phoneNoun="policies" />
             <h3 className={`${h3} mb-4 mt-16 text-lake-ink md:mt-20`}>Additional Notes</h3>
             <SectionBridge heading="Additional Notes" />
-            <RuledRows twoUp={false} rows={additionalNotes} />
+            <RuledRows twoUp={false} rows={additionalNotes} phoneVisible={4} phoneNoun="notes" />
           </div>
         </section>
 
         {/* Resources & Downloads */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/burlingame-beach.png', alt: 'Freshwater swimming beach on Watchaug Pond at Burlingame State Park' }} />
             <SectionHeader heading="Resources & Downloads" intro="Download maps, policies, and other helpful documents for your visit." />
             <RuledRows rows={downloads.map((d) => ({ ...d, linkLabel: 'Download PDF' }))} />
           </div>

@@ -1,0 +1,613 @@
+/*
+ * Remaining park, forest & campground detail pages, phone space pass (r7).
+ * Strictly gated to phones (<= 767px) AND html[data-ba-v2="1"] AND owned
+ * pages marked with data-ba-r7-park or data-ba-r7-weddings.
+ * Desktop (>= 768px) and ?v=1 stay 100% pixel-unchanged; nothing leaves the DOM.
+ */
+
+[data-ba-r7-phone-only] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] main[data-ba-r7-park] {
+    overflow-x: clip;
+  }
+
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-ba-r7-phone-only],
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-phone-only] {
+    display: block;
+  }
+
+  /* 1. Tighter phone band padding (40-56px) and readable heading scale. */
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section:is([data-lk-intro-facts], [data-lk-faq-band], [data-ba-related-parks], [data-fh-embed-section], [class*="py-14"]) {
+    padding-top: 44px !important;
+    padding-bottom: 44px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section[class*="pt-14"]:not([data-lk-hero-section]) {
+    padding-top: 44px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section[class*="pb-14"]:not([data-lk-hero-section]) {
+    padding-bottom: 44px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section[data-ba-r7-compact-band] {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section[data-lk-heritage] {
+    padding-top: 44px !important;
+    padding-bottom: 44px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section[data-lk-closing] {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+    min-height: 360px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section:not([data-lk-hero-section]):not([data-lk-closing]) h2.font-lake-serif,
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section[data-fh-embed-section] h2[data-lk-section-heading],
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section[data-lk-heritage] h2 {
+    font-size: 28px !important;
+    line-height: 1.16 !important;
+    letter-spacing: -0.015em !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section[data-lk-closing] h2.font-lake-serif {
+    font-size: 30px !important;
+    line-height: 1.14 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-section-header] {
+    margin-bottom: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-section-header]:has(+ p.max-w-\[680px\].text-lake-mute) {
+    margin-bottom: 10px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-section-header] + p.max-w-\[680px\].text-lake-mute {
+    margin-bottom: 20px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-section-intro] {
+    margin-top: 12px !important;
+    padding-left: 14px !important;
+    font-size: 16px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] h3[class*="mt-16"] {
+    margin-top: 28px !important;
+    margin-bottom: 10px !important;
+    font-size: 21px !important;
+    line-height: 1.24 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-actions] {
+    margin-top: 20px !important;
+  }
+
+  /* 2. Full-bleed section-leading real photos on phones. */
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-ba-phone-lead] {
+    aspect-ratio: 16 / 10;
+    margin: 0 -20px 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-ba-phone-lead]:not(:first-child) {
+    margin-top: 28px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-ba-phone-lead] + h3 {
+    margin-top: 0 !important;
+  }
+
+  /* 3. SplitFeature & HeritageBand: photo always leads first on phones. */
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-split] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-split] > [data-lk-split-photo] {
+    order: -1 !important;
+    width: calc(100% + 40px) !important;
+    max-width: none !important;
+    margin: 0 -20px !important;
+    aspect-ratio: 16 / 10 !important;
+    border-radius: 0 !important;
+    transform: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-split] > [data-lk-split-photo]::before,
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-split] > [data-lk-split-photo]::after {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-split-lead] {
+    margin-top: 12px !important;
+    padding-left: 14px !important;
+    font-size: 16px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-split-body] {
+    margin-top: 12px !important;
+    font-size: 15.5px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-heritage] [data-lk-heritage-body] > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-heritage] [data-lk-heritage-photo] {
+    order: -1 !important;
+    width: calc(100% + 40px) !important;
+    max-width: none !important;
+    margin: 0 -20px !important;
+    aspect-ratio: 16 / 10 !important;
+    border-radius: 0 !important;
+  }
+
+  /* 4. Remove boxy card borders & heavy dark shells on CardRow & RelatedParksBand. */
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"],
+    article[data-ba-related-park-card]
+  ),
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"],
+    article[data-ba-related-park-card]
+  ) {
+    border: 0 !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    color: #1c2520 !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-media],
+    article[data-ba-related-park-card] [data-ba-related-media]
+  ),
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-media],
+    article[data-ba-related-park-card] [data-ba-related-media]
+  ) {
+    border-radius: 4px !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-badge],
+    article[data-ba-related-park-card] [data-ba-related-badge]
+  ) {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-content],
+    article[data-ba-related-park-card] [data-ba-related-content]
+  ),
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-content],
+    article[data-ba-related-park-card] [data-ba-related-content]
+  ) {
+    padding: 12px 0 0 !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #1c2520 !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-meta],
+    article[data-ba-related-park-card] [data-ba-related-meta]
+  ),
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-meta],
+    article[data-ba-related-park-card] [data-ba-related-meta]
+  ) {
+    margin-top: 0 !important;
+    color: #163822 !important;
+    font-size: 11px !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-title],
+    article[data-ba-related-park-card] [data-ba-related-title]
+  ),
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-title],
+    article[data-ba-related-park-card] [data-ba-related-title]
+  ) {
+    margin-top: 4px !important;
+    font-size: 19px !important;
+    line-height: 1.24 !important;
+    color: #163822 !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-body],
+    article[data-ba-related-park-card] [data-ba-related-body]
+  ),
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-body],
+    article[data-ba-related-park-card] [data-ba-related-body]
+  ) {
+    margin-top: 6px !important;
+    font-size: 14.5px !important;
+    line-height: 1.52 !important;
+    color: #3a443e !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-actions],
+    article[data-ba-related-park-card] [data-ba-related-actions]
+  ) {
+    padding-top: 12px !important;
+    gap: 10px 16px !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] a[data-lk-card-book],
+    article[data-ba-related-park-card] a[data-ba-related-book]
+  ),
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] a[data-lk-card-book],
+    article[data-ba-related-park-card] a[data-ba-related-book]
+  ) {
+    background-color: #163822 !important;
+    color: #ffffff !important;
+    min-height: 44px !important;
+  }
+  html[data-ba-v2="1"] [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] a[data-lk-card-link]:not([data-lk-card-book]),
+    article[data-ba-related-park-card] a[data-ba-related-explore]
+  ),
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-a11y-scale-root] main[data-ba-r7-park] [data-lakeside] :is(
+    li.lk-card[data-lk-card-item="photo"] a[data-lk-card-link]:not([data-lk-card-book]),
+    article[data-ba-related-park-card] a[data-ba-related-explore]
+  ) {
+    color: #163822 !important;
+    min-height: 44px !important;
+  }
+
+  /* Text-only CardRow items: crisp hairline items on the page, zero dark boxes. */
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"],
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] {
+    border: 0 !important;
+    border-top: 2px solid #163822 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    padding: 14px 0 4px !important;
+    color: #1c2520 !important;
+  }
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] > * {
+    padding-inline: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] [data-lk-card-meta],
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] [data-lk-card-meta] {
+    color: #163822 !important;
+    margin-top: 0 !important;
+    font-size: 11px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] [data-lk-card-title],
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] [data-lk-card-title] {
+    color: #163822 !important;
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+    margin-top: 4px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] [data-lk-card-body],
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] [data-lk-card-body] {
+    color: #3a443e !important;
+    font-size: 14.5px !important;
+    line-height: 1.52 !important;
+    margin-top: 6px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] [data-lk-card-link],
+  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) main[data-ba-r7-park] [data-lakeside] [data-lk-card-row] > li[data-lk-card-item="text"] [data-lk-card-link] {
+    color: #163822 !important;
+    padding-top: 8px !important;
+  }
+
+  /* Contain swipe rows so page width stays strictly 390px (0 horizontal overflow). */
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-ba-swipe] {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-ba-swipe] > :is(ul, ol) {
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+  }
+
+  /* 5. RelatedParksBand: horizontal swipe row with next park peeking, zero boxes. */
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-ba-related-parks] .grid:has(> article[data-ba-related-park-card]) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 0 !important;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-ba-related-parks] .grid:has(> article[data-ba-related-park-card])::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-ba-related-parks] article[data-ba-related-park-card] {
+    flex: 0 0 82% !important;
+    max-width: 320px !important;
+    min-width: 0 !important;
+    scroll-snap-align: start;
+  }
+
+  /* 6. FareHarborEmbed (#book-online): borderless swipe row of live offering cards. */
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-frame] {
+    border: 0 !important;
+    border-top: 2px solid #163822 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-header] {
+    margin-inline: -20px;
+    padding: 14px 20px !important;
+    gap: 10px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-tabs] {
+    margin-inline: -20px;
+    padding-inline: 12px;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-frame] [id$="-panel"] {
+    padding: 18px 0 8px !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-frame] [id$="-panel"] > .grid:has(> article:nth-child(2)) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-frame] [id$="-panel"] > .grid:has(> article:nth-child(2))::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-frame] article {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-frame] [id$="-panel"] > .grid:has(> article:nth-child(2)) > article {
+    flex: 0 0 84% !important;
+    max-width: 330px !important;
+    min-width: 0 !important;
+    scroll-snap-align: start;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-frame] article > div:first-child {
+    border-radius: 4px !important;
+    overflow: hidden;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-frame] article > div:last-child {
+    padding: 12px 0 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-fh-embed-frame] > div:last-child {
+    padding: 12px 0 0 !important;
+    background: transparent !important;
+  }
+
+  /* 7. IconChipList outside IntroFacts: clean inline dot-separated list (no multi-line pill stacks). */
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section:not([data-lk-intro-facts]) ul[data-lk-chip-list] {
+    display: block !important;
+    margin-top: 10px !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    line-height: 25px !important;
+    color: #3a443e !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section:not([data-lk-intro-facts]) ul[data-lk-chip-list] > li {
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 25px !important;
+    color: #3a443e !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section:not([data-lk-intro-facts]) ul[data-lk-chip-list] > li > span:first-child {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section:not([data-lk-intro-facts]) ul[data-lk-chip-list] > li:not(:last-child)::after {
+    content: ' \00B7  ';
+    white-space: pre;
+    color: #163822;
+    font-weight: 600;
+  }
+
+  /* 8. AvailabilityCheck, RuledRows, pricing tables & map frames: hairlines only, no boxes. */
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-availability] {
+    border: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    background: transparent !important;
+    padding: 18px 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] section[data-lk-closing] [data-lk-availability] {
+    border: 0 !important;
+    border-top: 3px solid #163822 !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    padding: 18px 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] li[data-lk-ruled-item] > div {
+    padding-block: 14px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-ruled-title] {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-ruled-body] {
+    margin-top: 4px !important;
+    font-size: 15px !important;
+    line-height: 1.52 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-lk-ruled-media] {
+    width: 108px !important;
+    height: 92px !important;
+    border-radius: 4px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-ba-r7-table] {
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-park] [data-lakeside] [data-ba-r7-map-link] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    margin-top: 24px !important;
+  }
+
+  /* 9. Long Lake Weddings (/long-lake-outdoor-center/weddings) phone-only v2 polish. */
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] {
+    overflow-x: clip;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-hero] {
+    padding: 104px 16px 44px !important;
+    gap: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-hero] [data-ba-r7-wed-hero-photo] {
+    order: -1;
+    border: 0 !important;
+    box-shadow: none !important;
+    height: 290px !important;
+    margin-inline: -16px;
+    width: calc(100% + 32px) !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-hero-box] {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    text-align: left !important;
+    max-width: 100% !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-hero-box] h1 {
+    font-size: 30px !important;
+    line-height: 1.12 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-hero-box] > div {
+    justify-content: flex-start !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-spaces] {
+    padding: 44px 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-spaces-grid] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    max-width: none !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: -16px !important;
+    padding-inline: 16px !important;
+    scroll-padding-inline: 16px;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-spaces-grid]::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-spaces-grid] > div {
+    flex: 0 0 82% !important;
+    max-width: 310px !important;
+    min-width: 0 !important;
+    scroll-snap-align: start;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-space-frame] {
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 4px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-section] {
+    padding: 44px 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-with-arch] {
+    gap: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-head] {
+    margin-bottom: 24px !important;
+    text-align: left !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-head] p {
+    margin-inline: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-arch-wrap] {
+    max-width: 240px !important;
+    margin: 0 auto 8px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-arch] {
+    aspect-ratio: 4 / 4.4 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-package-box] {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-package-box] ul {
+    border-bottom: 1px solid rgba(58, 61, 42, 0.35);
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-price-box] {
+    border: 0 !important;
+    padding: 24px 16px !important;
+    margin-inline: -16px;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-history-photo] {
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 4px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-map-frame] {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-faq-list] {
+    margin: 0;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-faq-list] [data-lk-faq-row] {
+    padding: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-faq-list] dt {
+    position: relative;
+    padding: 14px 44px 14px 0;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-faq-list] [data-lk-faq-row]:not([data-open]) > dd {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-faq-list] dd {
+    padding-bottom: 16px;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-story] {
+    flex-direction: column !important;
+    padding: 44px 16px !important;
+    gap: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-r7-weddings] [data-ba-r7-wed-story] [data-ba-phone-lead] {
+    width: calc(100% + 32px);
+    margin: 0 -16px 4px !important;
+    aspect-ratio: 16 / 10;
+  }
+}

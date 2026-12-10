@@ -32,6 +32,9 @@ import {
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 const SLUG = 'hardin-ridge-recreation-area'
 
@@ -67,7 +70,7 @@ export default async function HardinRidgePage() {
   const activities = sections.activities.items ?? []
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
@@ -117,6 +120,8 @@ export default async function HardinRidgePage() {
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          phonePhoto={{ src: '/images/hardin-ridge/overlook.jpg', alt: 'Scenic overlook of Monroe Lake at Hardin Ridge Recreation Area' }}
+          phoneFold
         >
           <IconChipList items={content.features} className="mt-8" />
           <ActivityCategoryLinks features={content.features} className="mt-6" />
@@ -134,54 +139,67 @@ export default async function HardinRidgePage() {
             this fresh start. */}
         <section className={`${block} ${bandWhite} pt-14 md:pt-24 lg:pt-[120px]`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/hardin-ridge/cabin-front.jpg', alt: 'Cabin exterior among trees at Hardin Ridge Recreation Area' }} />
             <SectionHeader eyebrowRule eyebrow={content.tagline} heading={sections.campgroundFacilities.heading ?? 'Campground Facilities'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.campgroundFacilities.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={92}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.campgroundFacilities.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.recreationAmenities.heading ?? 'Recreation Amenities'}</h3>
             <SectionBridge heading={sections.recreationAmenities.heading ?? 'Recreation Amenities'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.recreationAmenities.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.recreationAmenities.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
+            <PhoneLeadPhoto photo={{ src: '/images/hardin-ridge/boat-dock.jpg', alt: 'Boat dock and ramp on Monroe Lake at Hardin Ridge Recreation Area' }} />
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.additionalFeatures.heading ?? 'Additional Features'}</h3>
             <SectionBridge heading={sections.additionalFeatures.heading ?? 'Additional Features'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.additionalFeatures.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.additionalFeatures.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.hoosierCallout.heading ?? 'Hoosier National Forest'}</h3>
             <SectionBridge heading={sections.hoosierCallout.heading ?? 'Hoosier National Forest'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.hoosierCallout.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.hoosierCallout.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
+            <PhoneLeadPhoto photo={{ src: '/images/hardin-ridge/shelter.jpg', alt: 'Covered picnic shelter at Hardin Ridge Recreation Area' }} />
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.accessAndOperations.heading ?? 'Access and Operations'}</h3>
             <SectionBridge heading={sections.accessAndOperations.heading ?? 'Access and Operations'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.accessAndOperations.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.accessAndOperations.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
             <SectionActions className="mt-12" primary={ctas.sidebar} />
           </div>
@@ -191,7 +209,7 @@ export default async function HardinRidgePage() {
         <section className={`${block} ${bandTint} pt-14 md:pt-24 lg:pt-[120px]`}>
           <div className={frame}>
             <SectionHeader heading={sections.facilities.heading ?? 'Facilities'} intro={sections.facilities.intro} />
-            <CardRow columns={2} shape="wide" items={facilities.map((f) => ({ key: f.key, title: f.title, body: f.body, photo: f.photo }))} />
+            <CardRow columns={2} shape="wide" phoneSwipe items={facilities.map((f) => ({ key: f.key, title: f.title, body: f.body, photo: f.photo }))} />
             <SectionActions className="mt-10" primary={ctas.sidebar} />
           </div>
         </section>
@@ -199,8 +217,9 @@ export default async function HardinRidgePage() {
         {/* Activities */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/hardin-ridge/beach.jpg', alt: 'Swimming beach on Monroe Lake at Hardin Ridge Recreation Area' }} />
             <SectionHeader heading={sections.activities.heading ?? 'Activities'} intro={sections.activities.intro} />
-            <CardRow columns={3} items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
+            <CardRow columns={3} phoneSwipe items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
             <SectionActions
               className="mt-10"
               primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}

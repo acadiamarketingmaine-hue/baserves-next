@@ -31,6 +31,9 @@ import {
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 const SLUG = 'yankee-springs-recreation-area'
 
@@ -69,7 +72,7 @@ export default async function YankeeSpringsPage() {
   const activities = sections.activities.items ?? []
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/yankee-springs-recreation-area"
@@ -117,6 +120,8 @@ export default async function YankeeSpringsPage() {
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          phonePhoto={{ src: '/images/yankee-springs/lake-cabins-shore.jpg', alt: 'Picnic tables under tall pines along the shoreline at Yankee Springs Recreation Area' }}
+          phoneFold
         >
           <IconChipList items={content.features} className="mt-8" />
           <ActivityCategoryLinks features={content.features} className="mt-6" />
@@ -138,6 +143,7 @@ export default async function YankeeSpringsPage() {
             <CardRow
               columns={2}
               shape="wide"
+              phoneSwipe
               items={subProperties.map((p) => ({ key: p.key, title: p.title, meta: p.badge, body: p.body, photo: p.photo, href: p.href }))}
             />
           </div>
@@ -151,6 +157,7 @@ export default async function YankeeSpringsPage() {
             <CardRow
               columns={2}
               shape="wide"
+              phoneSwipe
               items={lodging.map((c) => ({ key: c.key, title: c.title, body: c.body, photo: c.photo }))}
             />
 
@@ -179,8 +186,11 @@ export default async function YankeeSpringsPage() {
             topic change worth its own tinted seam. */}
         <section className={`${block} ${bandTint} pt-14 md:pt-24 lg:pt-[120px]`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/yankee-springs/lake-cabins-picnic.jpg', alt: 'Pine grove and rolling glacial hills at Yankee Springs Recreation Area' }} />
             <SectionHeader heading={sections.glacialCallout.heading ?? 'Glacial Landscape'} />
-            <p className={`${body} max-w-3xl`}>{sections.glacialCallout.paragraphs?.[0]}</p>
+            <PhoneReadMore height={88}>
+              <p className={`${body} max-w-3xl`}>{sections.glacialCallout.paragraphs?.[0]}</p>
+            </PhoneReadMore>
           </div>
         </section>
 
@@ -188,7 +198,7 @@ export default async function YankeeSpringsPage() {
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
             <SectionHeader heading={sections.activities.heading ?? 'Activities'} intro={sections.activities.intro} />
-            <CardRow columns={3} items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
+            <CardRow columns={3} phoneSwipe items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
             <SectionActions
               className="mt-10"
               primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}

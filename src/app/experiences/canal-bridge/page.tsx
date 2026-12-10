@@ -32,6 +32,8 @@ import {
 import { siblingsFor } from '@/data/experience-links'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import FareHarborEmbed from '@/components/FareHarborEmbed'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 export const metadata: Metadata = {
   title: { absolute: 'Canal Bridge Campground in Fryeburg, Maine | BA Services' },
@@ -133,7 +135,7 @@ const scopeOfWork = [
 
 export default function CanalBridgePage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/experiences/canal-bridge"
@@ -187,6 +189,8 @@ export default function CanalBridgePage() {
             "Beyond the river, Canal Bridge is framed by stunning views of the White Mountains. From your campsite, you can watch the sun set over the peaks — a daily reminder of why Maine's western highlands are one of New England's best-kept secrets.",
           ]}
           facts={stats}
+          phonePhoto={{ src: '/images/canal-bridge/entrance.jpg', alt: 'Entrance to Canal Bridge Campground in Fryeburg, Maine' }}
+          phoneFold
         >
           <SectionActions
             className="mt-8 md:mt-10"
@@ -230,6 +234,7 @@ export default function CanalBridgePage() {
             <CardRow
               columns={2}
               shape="wide"
+              phoneSwipe
               items={[
                 { key: 'beach-1', title: 'Saco River Beach', photo: { src: '/images/canal-bridge/beach-1.jpg', alt: 'Beach area along the Saco River at Canal Bridge' } },
                 { key: 'beach-2', title: 'River Access Point', photo: { src: '/images/canal-bridge/beach-2.jpg', alt: 'Sandy river beach for swimming and kayaking' } },
@@ -238,6 +243,7 @@ export default function CanalBridgePage() {
             <div className="mt-12 md:mt-16">
               <CardRow
                 columns={3}
+                phoneSwipe
                 items={[
                   { key: 'kayaking', title: 'Kayaking & Canoeing', body: "Paddle the Saco right from your campsite. Launch directly from the campground and paddle the Saco's gentle currents. The river is perfect for all skill levels, from beginners to experienced paddlers." },
                   { key: 'fishing', title: 'Fishing', body: 'The Saco River is home to trout and bass. Cast your line from the bank or wade into the shallows for a true Maine fishing experience.' },
@@ -251,6 +257,7 @@ export default function CanalBridgePage() {
         {/* Amenities */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/canal-bridge-bath-house.jpg', alt: 'Bath house and storm shelter at Canal Bridge Campground' }} />
             <SectionHeader heading="Amenities" />
             <IconChipList items={amenities} />
             <ActivityCategoryLinks
@@ -264,15 +271,16 @@ export default function CanalBridgePage() {
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
             <SectionHeader heading="Our Campsites" intro={<>36 numbered sites (including 30a) spread across the campground along the Saco River. New to camping? Our <Link href="/guides/first-time-tent-camping-maine-gear-checklist-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">first-time tent camping checklist</Link> covers what to pack.</>} />
-            <RuledRows rows={campsiteImages} />
+            <RuledRows rows={campsiteImages} phoneVisible={4} phoneNoun="campsite photos" />
           </div>
         </section>
 
         {/* Campground Rules */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/Canal-Bridge-Entrance-10-2048x1365.jpg', alt: 'Wooded campsites at Canal Bridge Campground along the Saco River' }} />
             <SectionHeader heading="Campground Rules" intro="Please review and follow these rules during your stay at Canal Bridge Campground." />
-            <RuledRows rows={rules} />
+            <RuledRows rows={rules} phoneVisible={4} phoneNoun="rules" />
           </div>
         </section>
 

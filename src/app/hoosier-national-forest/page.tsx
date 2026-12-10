@@ -28,6 +28,8 @@ import {
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 const SLUG = 'hoosier-national-forest'
 
@@ -73,7 +75,7 @@ export default async function HoosierNationalForestPage() {
   const closingPhoto = { src: '/images/indian-celina/fishing-pier.jpg', alt: 'Accessible fishing pier and forested shoreline in Hoosier National Forest' }
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
@@ -121,6 +123,8 @@ export default async function HoosierNationalForestPage() {
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          phonePhoto={{ src: '/images/hardin-ridge/overlook.jpg', alt: 'Forested hills overlooking Monroe Lake in Hoosier National Forest' }}
+          phoneFold
         >
           <IconChipList items={content.features} className="mt-8" />
           <ActivityCategoryLinks features={content.features} className="mt-6" />
@@ -148,6 +152,7 @@ export default async function HoosierNationalForestPage() {
             <SectionHeader heading={sections.recreationAreas.heading ?? 'Recreation Areas'} intro={sections.recreationAreas.intro} />
             <CardRow
               columns={3}
+              phoneSwipe
               items={recreationAreas.map((r) => ({ key: r.key, title: r.title, meta: r.badge, body: r.body, photo: r.photo, href: r.href }))}
             />
             <SectionActions
@@ -161,8 +166,9 @@ export default async function HoosierNationalForestPage() {
         {/* Activities */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/tipsaw-lake/twin-oaks.jpg', alt: 'Woodland trails and shaded picnic area in Hoosier National Forest' }} />
             <SectionHeader heading={sections.activities.heading ?? 'Activities'} intro={sections.activities.intro} />
-            <CardRow columns={3} items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
+            <CardRow columns={3} phoneSwipe items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
             <SectionActions
               className="mt-10"
               primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}

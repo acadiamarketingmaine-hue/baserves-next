@@ -30,6 +30,9 @@ import {
 } from '@/components/property/lakeside'
 import { siblingsFor } from '@/data/experience-links'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 export const metadata: Metadata = {
   title: { absolute: 'Corinth Camping on Lewis Smith Lake | Alabama' },
@@ -108,7 +111,7 @@ const downloads = [
 
 export default function CorinthPage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/experiences/corinth-recreation-area"
@@ -154,6 +157,8 @@ export default function CorinthPage() {
             'Originally constructed in the 1960s and extensively renovated in 1998, the area offers a full range of recreational opportunities, including camping, picnicking, swimming, boating, and hiking in a scenic lakeside setting.',
           ]}
           facts={stats}
+          phonePhoto={{ src: '/images/Corinth-Entrance-2048x1365.jpg', alt: 'Entrance road into Corinth Recreation Area in Bankhead National Forest' }}
+          phoneFold
         >
           <SectionActions
             className="mt-8 md:mt-10"
@@ -166,15 +171,18 @@ export default function CorinthPage() {
         {/* Campground Facilities & Directions */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/Corinth-Camp-2048x1365.jpg', alt: 'Full-hookup RV campsites at Corinth Recreation Area' }} />
             <SectionHeader heading="Campground Facilities" />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                The campground is organized into two paved loops and includes 52 campsites, all designed to accommodate RV and family camping. Each site features water, 30-amp and 50-amp electrical service, and sewer hookups, along with paved parking spurs, picnic tables, fire rings, and lantern posts. Most sites are level, spacious, and capable of accommodating larger RVs.
-              </p>
-              <p className={body}>
-                In addition to the RV sites, Corinth offers eight rustic tent-only campsites, supported by nearby community water hydrants and bathhouse access for a more traditional camping experience. ADA-accessible sites are available throughout the campground.
-              </p>
-            </div>
+            <PhoneReadMore height={96}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  The campground is organized into two paved loops and includes 52 campsites, all designed to accommodate RV and family camping. Each site features water, 30-amp and 50-amp electrical service, and sewer hookups, along with paved parking spurs, picnic tables, fire rings, and lantern posts. Most sites are level, spacious, and capable of accommodating larger RVs.
+                </p>
+                <p className={body}>
+                  In addition to the RV sites, Corinth offers eight rustic tent-only campsites, supported by nearby community water hydrants and bathhouse access for a more traditional camping experience. ADA-accessible sites are available throughout the campground.
+                </p>
+              </div>
+            </PhoneReadMore>
             <IconChipList className="mt-10" items={fullHookupAmenities} />
             <ActivityCategoryLinks
               features={['Fishing', 'Swimming beach', 'Boat ramp', 'Group pavilion', 'Picnic sites']}
@@ -215,7 +223,7 @@ export default function CorinthPage() {
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
             <SectionHeader heading="Camping Loops" intro={<>52 full-hookup campsites across two loops, plus 10 tent-only sites. Sites can accommodate RVs of any size, and our <Link href="/guides/rv-camping-hookups-site-selection-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">RV hookup and site selection guide</Link> shows how to match a pad to your rig.</>} />
-            <CardRow columns={2} shape="wide" items={campingLoops} />
+            <CardRow columns={2} shape="wide" phoneSwipe items={campingLoops} />
             <p className={`${body} mt-10`}>
               10 dedicated tent campsites are also available for those who prefer a more traditional camping experience. These sites offer a quieter, more natural setting while still providing access to all of the campground&apos;s facilities. The same kind of stay is listed in the{' '}
               <Link href="/experiences" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">recreation directory</Link>
@@ -228,24 +236,27 @@ export default function CorinthPage() {
         {/* Day-Use Area & Activities */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/corinth-swimming.jpg', alt: 'Swimming beach on Lewis Smith Lake at Corinth Recreation Area' }} />
             <SectionHeader heading="Day-Use Area & Activities" intro={<>Swimming, <Link href="/experiences/categories/boating-and-boat-launches" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">boating</Link>, picnicking, and hiking — all on the shores of Lewis Smith Lake.</>} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              <p className={body}>
-                The day-use area centers around a popular swimming beach, supported by a bathhouse with showers and changing facilities. Nearby, 29 family picnic sites are connected by paved access paths, offering convenient and comfortable day-use opportunities.
-              </p>
-              <p className={body}>
-                A reservable group picnic pavilion accommodates up to 100 people and includes a nearby flush restroom. Additional amenities include a year-round boat launch with boat and trailer parking, as well as a separate launch available for campground users.
-              </p>
-              <p className={body}>
-                Visitors can also enjoy a scenic 1.25-mile shoreline trail, often referred to as the Bobwhite Trail, which provides opportunities for walking and nature observation. Interpretive programs are offered during the summer months, enhancing the visitor experience.
-              </p>
-            </div>
-            <CardRow columns={3} items={dayUseFeatures} />
+            <PhoneReadMore height={96}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                <p className={body}>
+                  The day-use area centers around a popular swimming beach, supported by a bathhouse with showers and changing facilities. Nearby, 29 family picnic sites are connected by paved access paths, offering convenient and comfortable day-use opportunities.
+                </p>
+                <p className={body}>
+                  A reservable group picnic pavilion accommodates up to 100 people and includes a nearby flush restroom. Additional amenities include a year-round boat launch with boat and trailer parking, as well as a separate launch available for campground users.
+                </p>
+                <p className={body}>
+                  Visitors can also enjoy a scenic 1.25-mile shoreline trail, often referred to as the Bobwhite Trail, which provides opportunities for walking and nature observation. Interpretive programs are offered during the summer months, enhancing the visitor experience.
+                </p>
+              </div>
+            </PhoneReadMore>
+            <CardRow columns={3} phoneSwipe items={dayUseFeatures} />
           </div>
         </section>
 
         {/* Overview */}
-        <section className="py-14 md:py-24 lg:py-[120px]">
+        <section data-ba-r7-compact-band="" className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
             <p className={body}>
               With its combination of modern infrastructure, lakeside access, and diverse recreational offerings, Corinth Recreation Area serves as a premier destination within Bankhead National Forest. Its well-maintained facilities and convenient location make it an ideal base for both overnight stays and day-use activities. Corinth opens on the second Friday of March and closes October 31st. More of the forest is on the{' '}
@@ -267,8 +278,9 @@ export default function CorinthPage() {
         {/* Nearby Attractions / Other Recreation */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/Corinth-Pavillion-2048x1365.jpg', alt: 'Group picnic pavilion at Corinth Recreation Area' }} />
             <SectionHeader heading="Nearby Attractions" />
-            <CardRow columns={3} items={attractions} />
+            <CardRow columns={3} phoneSwipe items={attractions} />
             <h3 className="mt-16 font-lake-serif text-[26px] leading-tight text-lake-ink md:mt-20">More in Bankhead National Forest</h3>
             <SectionBridge heading="More in Bankhead National Forest" />
             <IconChipList className="mt-6" items={otherRecreation} />
@@ -278,14 +290,16 @@ export default function CorinthPage() {
         {/* Campground Rules */}
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/corinth-campground.jpg', alt: 'Fee and rules information board at Corinth Recreation Area' }} />
             <SectionHeader heading="Campground Rules" intro="Please review and follow these rules during your stay at Corinth Recreation Area." />
-            <RuledRows rows={rules.map((r, i) => ({ key: `rule-${i}`, body: r }))} />
+            <RuledRows rows={rules.map((r, i) => ({ key: `rule-${i}`, body: r }))} phoneVisible={4} phoneNoun="rules" />
           </div>
         </section>
 
         {/* Resources & Downloads */}
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/corinth-pavilion.jpg', alt: 'Lakeside pavilion and trees at Corinth Recreation Area' }} />
             <SectionHeader heading="Resources & Downloads" intro={<>Download maps and guides for your visit to the <Link href="/bankhead-national-forest" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">Bankhead National Forest</Link>.</>} />
             <RuledRows rows={downloads.map((d) => ({ ...d, linkLabel: 'Download PDF' }))} />
           </div>

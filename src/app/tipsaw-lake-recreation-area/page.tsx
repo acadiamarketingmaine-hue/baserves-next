@@ -32,6 +32,9 @@ import {
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 const SLUG = 'tipsaw-lake-recreation-area'
 
@@ -68,7 +71,7 @@ export default async function TipsawLakePage() {
   const activities = sections.activities.items ?? []
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
@@ -118,6 +121,8 @@ export default async function TipsawLakePage() {
           lead={content.summary}
           paragraphs={content.paragraphs}
           facts={content.stats}
+          phonePhoto={{ src: '/images/tipsaw-lake/lake-view.jpg', alt: 'Scenic view across Tipsaw Lake in Hoosier National Forest' }}
+          phoneFold
         >
           <IconChipList items={content.features} className="mt-8" />
           <ActivityCategoryLinks features={content.features} className="mt-6" />
@@ -134,55 +139,68 @@ export default async function TipsawLakePage() {
             rule marking this fresh start. */}
         <section className={`${block} ${bandWhite} pt-14 md:pt-24 lg:pt-[120px]`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/tipsaw-lake/campsite1.jpg', alt: 'Shaded campsite among hardwoods at Tipsaw Lake Recreation Area' }} />
             <SectionHeader eyebrowRule eyebrow={content.tagline} heading={sections.campgroundFacilities.heading ?? 'Campground Facilities'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.campgroundFacilities.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={92}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.campgroundFacilities.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.dayUseAmenities.heading ?? 'Day-Use Amenities'}</h3>
             <SectionBridge heading={sections.dayUseAmenities.heading ?? 'Day-Use Amenities'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.dayUseAmenities.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.dayUseAmenities.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
+            <PhoneLeadPhoto photo={{ src: '/images/tipsaw-lake/twin-oaks.jpg', alt: 'Shaded woodland picnic area and trail near Twin Oaks at Tipsaw Lake' }} />
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.trailsAndRecreation.heading ?? 'Trails and Recreation'}</h3>
             <SectionBridge heading={sections.trailsAndRecreation.heading ?? 'Trails and Recreation'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.trailsAndRecreation.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.trailsAndRecreation.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.fishing.heading ?? 'Fishing at Tipsaw Lake'}</h3>
             <SectionBridge heading={sections.fishing.heading ?? 'Fishing at Tipsaw Lake'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.fishing.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.fishing.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
             {fishSpecies.length > 0 && <IconChipList items={fishSpecies} className="mt-6" />}
 
+            <PhoneLeadPhoto photo={{ src: '/images/tipsaw-lake/amphitheater.jpg', alt: 'Outdoor amphitheater nestled in the trees at Tipsaw Lake Recreation Area' }} />
             <h3 className={`${h3} mt-16 mb-4 text-lake-ink`}>{sections.accessAndOperations.heading ?? 'Access and Operations'}</h3>
             <SectionBridge heading={sections.accessAndOperations.heading ?? 'Access and Operations'} />
-            <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
-              {(sections.accessAndOperations.paragraphs ?? []).map((p) => (
-                <p key={p} className={body}>
-                  {p}
-                </p>
-              ))}
-            </div>
+            <PhoneReadMore height={88}>
+              <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">
+                {(sections.accessAndOperations.paragraphs ?? []).map((p) => (
+                  <p key={p} className={body}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </PhoneReadMore>
 
             <SectionActions className="mt-12" primary={ctas.sidebar} />
           </div>
@@ -192,7 +210,7 @@ export default async function TipsawLakePage() {
         <section className={`${block} ${bandTint} pt-14 md:pt-24 lg:pt-[120px]`}>
           <div className={frame}>
             <SectionHeader heading={sections.facilities.heading ?? 'Facilities'} intro={sections.facilities.intro} />
-            <CardRow columns={3} items={facilities.map((f) => ({ key: f.key, title: f.title, body: f.body, photo: f.photo }))} />
+            <CardRow columns={3} phoneSwipe items={facilities.map((f) => ({ key: f.key, title: f.title, body: f.body, photo: f.photo }))} />
             <SectionActions className="mt-10" primary={ctas.sidebar} />
           </div>
         </section>
@@ -201,7 +219,7 @@ export default async function TipsawLakePage() {
         <section className="py-14 md:py-24 lg:py-[120px]">
           <div className={frame}>
             <SectionHeader heading={sections.activities.heading ?? 'Activities'} intro={sections.activities.intro} />
-            <CardRow columns={3} items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
+            <CardRow columns={3} phoneSwipe items={activities.map((a) => ({ key: a.key, title: a.title, body: a.body }))} />
             <SectionActions
               className="mt-10"
               primary={{ label: 'Explore All Experiences', url: '/experiences', kind: 'internal' }}

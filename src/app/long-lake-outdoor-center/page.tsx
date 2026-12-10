@@ -39,6 +39,8 @@ import {
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import { siblingsFor } from '@/data/experience-links'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import '@/components/property/lakeside/parks-r7-phone.css'
 
 const SLUG = 'long-lake-outdoor-center'
 
@@ -106,7 +108,7 @@ export default async function LongLakePage() {
   const closingPhoto = (sections.closingCta.items ?? []).find((i) => i.key === 'photo')?.photo
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-park-phone="" data-ba-r7-park="" className="min-h-screen">
       <Navigation />
       <PageSchema
         crumbs={stateHub ? [{ name: 'States', url: '/states' }, { name: stateHub.name, url: stateHub.href }] : undefined}
@@ -161,6 +163,8 @@ export default async function LongLakePage() {
           lead={sections.about.intro ?? content.summary}
           paragraphs={content.paragraphs}
           facts={facts}
+          phonePhoto={{ src: '/images/long-lake/lake.jpg', alt: 'Calm view across Long Lake at Long Lake Outdoor Center' }}
+          phoneFold
         >
           <SectionActions
             className="mt-8 md:mt-10"
@@ -182,9 +186,11 @@ export default async function LongLakePage() {
             <CardRow
               columns={2}
               shape="wide"
+              phoneSwipe
               items={lodgingCabins.map((c) => ({ key: c.key, title: c.title, body: c.body, photo: c.photo }))}
             />
 
+            <PhoneLeadPhoto photo={{ src: '/images/long-lake/cabins.jpg', alt: 'Historic cabins and bunkhouses among pines at Long Lake Outdoor Center' }} />
             <h3 className={`${h3} mt-16 mb-6 text-lake-ink md:mt-20`}>{sections.bunkhouses.heading}</h3>
             <SectionBridge heading={sections.bunkhouses.heading} />
             <RuledRows
@@ -231,6 +237,7 @@ export default async function LongLakePage() {
             <SectionHeader heading={sections.eventTypes.heading ?? 'Events'} intro={sections.eventTypes.intro} />
             <CardRow
               columns={4}
+              phoneSwipe
               items={eventTypes.map((e) => ({ key: e.key, title: e.title, body: e.body, photo: e.photo, href: e.href }))}
             />
             <SectionActions
