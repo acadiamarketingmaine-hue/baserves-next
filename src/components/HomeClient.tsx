@@ -2323,13 +2323,13 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   Find Us Across America
                 </h2>
                 <p className="mt-4 text-[17px] leading-[28px] text-[#343a36] md:text-[18px]">
-                  Click a pin to explore our recreation areas
+                  Search by park, town or ZIP, or choose a place on the map
                 </p>
               </div>
             </div>
             <div
               id="property-map-container"
-              className="overflow-hidden rounded-[8px] border border-[#d6dfd9] border-t-[3px] border-t-[#163822] bg-white shadow-[0_20px_52px_rgba(10,24,15,0.11)] transition-all duration-700 [&_.leaflet-container]:!shadow-none"
+              className="-mx-6 bg-white sm:-mx-8 lg:mx-0 lg:rounded-[6px] lg:border lg:border-[#dfe4e1] lg:shadow-[0_1px_3px_rgba(16,24,20,0.06)] [&_.leaflet-container]:!shadow-none"
             >
               <PropertyMap />
             </div>

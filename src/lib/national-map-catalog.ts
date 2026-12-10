@@ -21,6 +21,10 @@ export interface NationalMapDotMeta {
 export interface NationalMapLocation {
   id: string
   name: string
+  /** Pin label: 16 characters or fewer, never cut. */
+  shortName: string
+  /** "Town, ST · forest" line for list rows and cards. */
+  where: string
   kind: 'recreation' | 'dot'
   stateCode: string
   stateName: string
@@ -315,10 +319,55 @@ function slugifyId(raw: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
+// Pin labels and "where" lines (towns only where the site already names them).
+const RECREATION_DISPLAY: Record<string, { shortName: string; where: string }> = {
+  'bankhead-national-forest': { shortName: 'Bankhead NF', where: 'Northwest AL · National Forest' },
+  'clear-creek-recreation-area': { shortName: 'Clear Creek', where: 'Near Jasper, AL · Bankhead NF' },
+  'corinth-recreation-area': { shortName: 'Corinth', where: 'Bankhead NF, AL' },
+  'hardin-ridge-recreation-area': { shortName: 'Hardin Ridge', where: 'Hoosier NF, IN · Monroe Lake' },
+  'indian-celina-lakes-recreation-area': { shortName: 'Indian-Celina', where: 'Hoosier NF, IN' },
+  'tipsaw-lake-recreation-area': { shortName: 'Tipsaw Lake', where: 'Hoosier NF, IN' },
+  'canal-bridge': { shortName: 'Canal Bridge', where: 'Fryeburg, ME · Saco River' },
+  'yankee-springs-recreation-area': { shortName: 'Yankee Springs', where: 'Middleville, MI · Barry County' },
+  'chief-noonday-outdoor-center': { shortName: 'Chief Noonday', where: 'Middleville, MI · Yankee Springs' },
+  'long-lake-outdoor-center': { shortName: 'Long Lake', where: 'Middleville, MI · Yankee Springs' },
+  'meramec-state-park': { shortName: 'Meramec SP', where: 'Sullivan, MO · Meramec River' },
+  'washington-state-park': { shortName: 'Washington SP', where: 'De Soto, MO · Big River' },
+  'burlingame-state-park': { shortName: 'Burlingame SP', where: 'Charlestown, RI · Watchaug Pond' },
+  'monongahela-national-forest': { shortName: 'Monongahela NF', where: 'Allegheny Highlands, WV' },
+}
+
+const DOT_SHORT_OVERRIDES: Record<string, string> = {
+  'Bear Lake Overlook': 'Bear Lk Overlook',
+  'Crescent Junction': 'Crescent Jct',
+}
+
+function dotShortName(raw: string): string {
+  if (DOT_SHORT_OVERRIDES[raw]) return DOT_SHORT_OVERRIDES[raw]
+  const m = raw.match(/^(.*?)\s+(North|South|East|West)bound$/i)
+  if (m) {
+    const withDir = `${m[1]} ${m[2][0].toUpperCase()}B`
+    if (withDir.length <= 16) return withDir
+    if (m[1].length <= 16) return m[1]
+  }
+  if (raw.length <= 16) return raw
+  const words = raw.split(/\s+/)
+  let out = ''
+  for (const w of words) {
+    const next = out ? `${out} ${w}` : w
+    if (next.length > 16) break
+    out = next
+  }
+  return out || raw.slice(0, 16)
+}
+
 function buildRecreationLocation(entry: RawRecreationEntry): NationalMapLocation {
+  const display = RECREATION_DISPLAY[entry.id]
   return {
     id: entry.id,
     name: entry.name,
+    shortName: display?.shortName ?? entry.name.replace(/\s+(Recreation Area|Outdoor Center|Campground)$/i, ''),
+    where: display?.where ?? entry.regionLabel,
     kind: 'recreation',
     stateCode: entry.stateCode,
     stateName: entry.stateName,
@@ -354,6 +403,8 @@ function buildDotLocation(
   return {
     id,
     name: `${ra.name} Rest Area`,
+    shortName: dotShortName(ra.name),
+    where: `${ra.city}, ${opts.stateCode} · ${ra.route}`,
     kind: 'dot',
     stateCode: opts.stateCode,
     stateName: opts.stateName,

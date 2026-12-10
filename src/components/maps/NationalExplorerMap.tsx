@@ -1,41 +1,58 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   NATIONAL_MAP_LOCATIONS,
   findNationalMapLocation,
   getGoogleDirectionsUrl,
-  getNationalMapStates,
   matchesNationalMapCategory,
   type NationalMapCategory,
   type NationalMapLocation,
 } from '@/lib/national-map-catalog'
 import {
   AIRBNB_PARK_MAP_STYLE,
-  clusterMapPoints,
   decodeGooglePolyline,
   loadGoogleMapsApi,
   type GoogleMap,
+  type GoogleMapOptions,
   type GoogleMapsApi,
-  type GoogleMapsEventListener,
   type GoogleMarker,
   type GooglePolyline,
-  type MapClusterItem,
 } from '@/lib/google-maps-loader'
 import {
-  buildClusterBadgeSvg,
-  buildDotPinSvg,
-  buildOriginPinSvg,
-  buildRecreationPinSvg,
-  toGoogleMapsIcon,
-} from '@/components/maps/map-pins'
+  BackIcon,
+  ChevronDownIcon,
+  CloseIcon,
+  EXPLORER_MAP_STYLE,
+  EXPLORER_PLAIN_STYLE,
+  FiltersIcon,
+  LayersIcon,
+  LocateIcon,
+  MinusIcon,
+  PinLayer,
+  PlusIcon,
+  RecentreIcon,
+  SearchIcon,
+  clearLabelWidthCache,
+  computeFit,
+  layoutPins,
+  makePinMetrics,
+  mapControlClass,
+  mapControlTouchClass,
+  projectWorld,
+  zoomToSplit,
+  type FitPadding,
+  type PinInput,
+  type PinNodeCluster,
+} from '@/components/maps/explorer-kit'
 import { GoogleStreetViewPanel } from '@/components/maps/GoogleStreetViewPanel'
 import ModalPhotoSlideshow from '@/components/ui/ModalPhotoSlideshow'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { tourStops } from '@/data/property-tour'
 
 type MapLayerMode = 'terrain' | 'satellite' | 'road'
+type ChipCategory = Exclude<NationalMapCategory, 'dot'>
 
 interface GoogleMapsConfigPayload {
   browserKey: string | null
@@ -110,11 +127,22 @@ interface DriveTimesPayload {
   error?: string
 }
 
-const USA_DEFAULT_BOUNDS = {
-  north: 44.6,
-  south: 33.6,
-  east: -70.8,
-  west: -113.9,
+interface DriveOrigin {
+  lat: number
+  lng: number
+  formattedAddress: string
+}
+
+interface PlacePrediction {
+  description: string
+  place_id: string
+}
+
+type AutocompleteServiceCtor = new () => {
+  getPlacePredictions(
+    req: { input: string; types?: string[]; componentRestrictions?: { country: string } },
+    cb: (preds: PlacePrediction[] | null, status: string) => void,
+  ): void
 }
 
 const COMPACT_USA_BOUNDS = {
@@ -124,40 +152,16 @@ const COMPACT_USA_BOUNDS = {
   west: -116.5,
 }
 
-const UTAH_REGION_COLORS: Record<number, string> = {
-  1: '#1565C0',
-  2: '#D95319',
-  3: '#2E7D32',
-}
-
-const CATEGORY_TABS: ReadonlyArray<{ id: NationalMapCategory; label: string; shortLabel: string }> = [
-  { id: 'all', label: 'All', shortLabel: 'All' },
-  { id: 'recreation', label: 'Parks & Campgrounds', shortLabel: 'Parks' },
-  { id: 'cabins', label: 'Cabins', shortLabel: 'Cabins' },
-  { id: 'rv', label: 'RV Hookups', shortLabel: 'RV' },
-  { id: 'water', label: 'Lakes & Boating', shortLabel: 'Lakes' },
-  { id: 'dot', label: 'DOT Rest Areas', shortLabel: 'DOT' },
+const CHIPS: ReadonlyArray<{ id: ChipCategory; label: string; short: string }> = [
+  { id: 'all', label: 'All', short: 'All' },
+  { id: 'recreation', label: 'Parks & Campgrounds', short: 'Parks' },
+  { id: 'cabins', label: 'Cabins', short: 'Cabins' },
+  { id: 'rv', label: 'RV Hookups', short: 'RV' },
+  { id: 'water', label: 'Lakes & Boating', short: 'Lakes' },
 ]
 
-// Soft pastel Airbnb basemap (<=15 rules, so Google Maps' raster tile URL
-// style-string length limit is never exceeded: 0 console errors).
-const ACTIVE_PARK_TERRAIN_STYLE = AIRBNB_PARK_MAP_STYLE
-
-const SHORT_NAME_STRIP_RE =
-  /\s+(State Park|State Recreation Area|State Forest|Recreation Area|Campground|Campgrounds|Rest Area|Park)$/i
-
-function getShortPillName(name: string): string {
-  const stripped = name.replace(SHORT_NAME_STRIP_RE, '').trim()
-  return stripped || name
-}
-
-function getCardTag(loc: NationalMapLocation): string {
-  if (loc.kind === 'dot') return 'Rest Area'
-  if (loc.facets.includes('cabins')) return 'Cabins'
-  if (loc.facets.includes('water')) return 'Lakeside'
-  if (loc.facets.includes('rv')) return 'RV hookups'
-  return 'Park'
-}
+const MAX_FIT_ZOOM = 11
+const PREVIEW_ROWS = 6
 
 let cachedConfigPromise: Promise<GoogleMapsConfigPayload> | null = null
 
@@ -187,14 +191,55 @@ function formatShortOrigin(address: string): string {
     const compact = `${parts[0]}, ${parts[1]}`
     if (compact.length <= 32) return compact
   }
-  return `${cleaned.slice(0, 27)}...`
+  return parts[0] || cleaned
 }
 
-function getDotPinColor(loc: NationalMapLocation): string {
-  if (loc.stateCode === 'UT' && loc.dotMeta?.region) {
-    return UTAH_REGION_COLORS[loc.dotMeta.region] || '#1b4d7e'
+function driveLabel(dt: DriveTimeEstimate | undefined): string | null {
+  if (!dt) return null
+  return `${dt.estimated ? 'About ' : ''}${dt.durationText} drive`
+}
+
+function locationHaystack(loc: NationalMapLocation): string {
+  return [
+    loc.name,
+    loc.shortName,
+    loc.where,
+    loc.stateName,
+    loc.stateCode,
+    loc.regionLabel,
+    loc.excerpt,
+    ...loc.highlights,
+    loc.dotMeta?.route || '',
+    loc.dotMeta?.city || '',
+    loc.dotMeta?.location || '',
+  ]
+    .join(' ')
+    .toLowerCase()
+}
+
+function placeFacts(loc: NationalMapLocation): string[] {
+  if (loc.kind === 'dot') {
+    return [
+      [loc.dotMeta?.route, loc.dotMeta?.direction].filter(Boolean).join(' '),
+      loc.dotMeta?.region ? `Region ${loc.dotMeta.region}` : '',
+      'Rest area',
+    ].filter(Boolean)
   }
-  return '#1b4d7e'
+  return loc.highlights.slice(0, 3)
+}
+
+/** One line of facts; items that do not fit drop whole (never cut mid-word). */
+function FactsLine({ facts, className = '' }: { facts: string[]; className?: string }) {
+  return (
+    <p className={`flex h-[20px] flex-wrap items-center overflow-hidden text-[13px] leading-[20px] text-[#3d4a42] ${className}`}>
+      {facts.map((f, i) => (
+        <span key={f} className="whitespace-nowrap">
+          {i > 0 ? <span aria-hidden="true" className="px-1.5 text-[#9aa49e]">·</span> : null}
+          {f}
+        </span>
+      ))}
+    </p>
+  )
 }
 
 /**
@@ -223,7 +268,7 @@ export function CompactGoogleOverviewMap({ onFallback }: { onFallback?: () => vo
           center: { lat: 39.2, lng: -94.0 },
           zoom: 3,
           mapTypeId: 'roadmap',
-          styles: ACTIVE_PARK_TERRAIN_STYLE,
+          styles: AIRBNB_PARK_MAP_STYLE,
           disableDefaultUI: true,
           zoomControl: false,
           mapTypeControl: false,
@@ -298,76 +343,168 @@ export interface NationalExplorerMapProps {
   onFallback?: () => void
 }
 
+type Suggestion =
+  | { kind: 'place'; key: string; loc: NationalMapLocation }
+  | { kind: 'drive'; key: string; text: string; label: string }
+
 export default function NationalExplorerMap({ onFallback }: NationalExplorerMapProps = {}) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const [mapsApi, setMapsApi] = useState<GoogleMapsApi | null>(null)
-  const [mapReady, setMapReady] = useState(false)
+  const [map, setMap] = useState<GoogleMap | null>(null)
   const [mapLoadError, setMapLoadError] = useState<string | null>(null)
 
-  // Filter & search state
-  const [category, setCategory] = useState<NationalMapCategory>('all')
+  // Filters
+  const [category, setCategory] = useState<ChipCategory>('all')
   const [selectedState, setSelectedState] = useState<string>('ALL')
-  const [filterQuery, setFilterQuery] = useState('')
+  const [showRestAreas, setShowRestAreas] = useState(false)
+  const [inputText, setInputText] = useState('')
   const [layerMode, setLayerMode] = useState<MapLayerMode>('terrain')
-  const [currentZoom, setCurrentZoom] = useState<number>(4)
 
-  // Selection, hover, inspector & Street View
+  // Camera
+  const [zoom, setZoom] = useState(4)
+  const [view, setView] = useState({ w: 0, h: 0 })
+  const [moved, setMoved] = useState(false)
+  const [fontsTick, setFontsTick] = useState(0)
+  const [cameraTick, setCameraTick] = useState(0)
+
+  // Selection
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [panel, setPanel] = useState<'card' | 'detail' | null>(null)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const [streetViewOpen, setStreetViewOpen] = useState(false)
 
-  // Live Park Intel (weather, elevation, Street View metadata)
+  // Live park intel
   const [parkIntel, setParkIntel] = useState<ParkIntelPayload | null>(null)
   const [intelLoading, setIntelLoading] = useState(false)
   const intelCacheRef = useRef<Map<string, ParkIntelPayload>>(new Map())
 
-  // Drive Time From You & live driving route polyline
-  const [originInput, setOriginInput] = useState('')
-  const [driveOrigin, setDriveOrigin] = useState<{
-    lat: number
-    lng: number
-    formattedAddress: string
-  } | null>(null)
+  // Drive times
+  const [driveOrigin, setDriveOrigin] = useState<DriveOrigin | null>(null)
   const [driveTimesById, setDriveTimesById] = useState<Record<string, DriveTimeEstimate>>({})
   const [activeRoute, setActiveRoute] = useState<DrivingRouteResult | null>(null)
   const [driveLoading, setDriveLoading] = useState(false)
   const [routeLoading, setRouteLoading] = useState(false)
   const [driveError, setDriveError] = useState<string | null>(null)
   const [geoLoading, setGeoLoading] = useState(false)
+  const [predictions, setPredictions] = useState<PlacePrediction[]>([])
 
-  // Guided Tour + AI Assistant Tour integration
+  // Tours
   const [guidedTourIndex, setGuidedTourIndex] = useState<number | null>(null)
   const [assistantTourMode, setAssistantTourMode] = useState(false)
-  const [isDesktopViewport, setIsDesktopViewport] = useState(true)
+  // Outside the home module (e.g. the small square on /about) the map renders on its own.
+  const [embedded, setEmbedded] = useState(false)
 
-  // UI-only state (Airbnb-style Filters sheet + mobile map/list sheet)
+  // Layout / UI
+  const [isDesktop, setIsDesktop] = useState(true)
+  const [touch, setTouch] = useState(false)
+  const [headerH, setHeaderH] = useState(110)
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [mobileSheetExpanded, setMobileSheetExpanded] = useState(true)
+  const [stateMenuOpen, setStateMenuOpen] = useState(false)
+  const [layersOpen, setLayersOpen] = useState(false)
+  const [suggestOpen, setSuggestOpen] = useState(false)
+  const [activeSuggest, setActiveSuggest] = useState(-1)
+  const [showAll, setShowAll] = useState(false)
+  const [cardSize, setCardSize] = useState({ w: 300, h: 300 })
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return
-    const mq = window.matchMedia('(min-width: 1024px)')
-    const sync = () => setIsDesktopViewport(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
-
-  // DOM & Google Maps imperative refs
+  const rootRef = useRef<HTMLDivElement | null>(null)
   const mapContainerRef = useRef<HTMLDivElement | null>(null)
-  const mapInstanceRef = useRef<GoogleMap | null>(null)
-  const markersRef = useRef<Map<string, GoogleMarker>>(new Map())
-  const originMarkerRef = useRef<GoogleMarker | null>(null)
+  const mapBoxRef = useRef<HTMLDivElement | null>(null)
+  const listTopRef = useRef<HTMLDivElement | null>(null)
+  const searchWrapRef = useRef<HTMLDivElement | null>(null)
+  const searchInputRef = useRef<HTMLInputElement | null>(null)
+  const filtersWrapRef = useRef<HTMLDivElement | null>(null)
+  const stateWrapRef = useRef<HTMLDivElement | null>(null)
+  const stateBtnRef = useRef<HTMLButtonElement | null>(null)
+  const layersWrapRef = useRef<HTMLDivElement | null>(null)
+  const cardRef = useRef<HTMLDivElement | null>(null)
+  const cardHeadingRef = useRef<HTMLHeadingElement | null>(null)
+  const detailHeadingRef = useRef<HTMLHeadingElement | null>(null)
+  const lastPinElRef = useRef<HTMLElement | null>(null)
   const routeLinesRef = useRef<GooglePolyline[]>([])
-  const autocompleteInputRef = useRef<HTMLInputElement | null>(null)
-  const sidebarListRef = useRef<HTMLDivElement | null>(null)
-  const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map())
+  const fittedRef = useRef<{ zoom: number; x: number; y: number } | null>(null)
   const driveReqSeqRef = useRef(0)
   const routeReqSeqRef = useRef(0)
   const tourTimersRef = useRef<number[]>([])
+  const cameraRafRef = useRef<number | null>(null)
 
-  const statesList = useMemo(() => getNationalMapStates(NATIONAL_MAP_LOCATIONS), [])
+  const metrics = useMemo(() => makePinMetrics(touch), [touch])
+  const mapOnly = assistantTourMode || embedded
 
-  // Guided Tour stops: order flagship recreation areas matching tourStops + remaining recreation areas
+  // ---------------------------------------------------------------- viewport
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mqDesk = window.matchMedia('(min-width: 1024px)')
+    const mqCoarse = window.matchMedia('(pointer: coarse)')
+    const mqNarrow = window.matchMedia('(max-width: 767px)')
+    const sync = () => {
+      setIsDesktop(mqDesk.matches)
+      setTouch(mqCoarse.matches || mqNarrow.matches)
+    }
+    sync()
+    mqDesk.addEventListener('change', sync)
+    mqCoarse.addEventListener('change', sync)
+    mqNarrow.addEventListener('change', sync)
+    return () => {
+      mqDesk.removeEventListener('change', sync)
+      mqCoarse.removeEventListener('change', sync)
+      mqNarrow.removeEventListener('change', sync)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    const el = rootRef.current
+    if (el) setEmbedded(!el.closest('#property-map-container'))
+  }, [])
+
+  // Fixed site header height (the sticky map sits just below it).
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>('[data-ba-parent-header]')
+    if (!header) return
+    const read = () => {
+      const r = header.getBoundingClientRect()
+      if (r.height > 0) setHeaderH(Math.round(r.bottom > 0 ? r.bottom : r.height))
+    }
+    read()
+    const ro = new ResizeObserver(read)
+    ro.observe(header)
+    return () => ro.disconnect()
+  }, [])
+
+  // Webfont loads change pin label widths: re-measure once fonts are in.
+  useEffect(() => {
+    if (typeof document === 'undefined' || !document.fonts?.ready) return
+    let alive = true
+    document.fonts.ready.then(() => {
+      if (!alive) return
+      clearLabelWidthCache()
+      setFontsTick((t) => t + 1)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  // Phone: Reader Assist and chat launcher step aside while the module is on screen.
+  useEffect(() => {
+    const el = rootRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const html = document.documentElement
+    const io = new IntersectionObserver(
+      (entries) => {
+        const on = entries.some((e) => e.isIntersecting)
+        if (on) html.setAttribute('data-ba-explorer-onscreen', '1')
+        else html.removeAttribute('data-ba-explorer-onscreen')
+      },
+      { rootMargin: '-60px 0px -60px 0px' },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      html.removeAttribute('data-ba-explorer-onscreen')
+    }
+  }, [])
+
+  // ---------------------------------------------------------------- data
   const guidedTourStops = useMemo(() => {
     const ordered: NationalMapLocation[] = []
     const seen = new Set<string>()
@@ -387,49 +524,26 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     return ordered
   }, [])
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<NationalMapCategory, number> = {
-      all: NATIONAL_MAP_LOCATIONS.length,
-      recreation: 0,
-      cabins: 0,
-      rv: 0,
-      water: 0,
-      dot: 0,
-    }
-    for (const loc of NATIONAL_MAP_LOCATIONS) {
-      if (matchesNationalMapCategory(loc, 'recreation')) counts.recreation += 1
-      if (matchesNationalMapCategory(loc, 'cabins')) counts.cabins += 1
-      if (matchesNationalMapCategory(loc, 'rv')) counts.rv += 1
-      if (matchesNationalMapCategory(loc, 'water')) counts.water += 1
-      if (matchesNationalMapCategory(loc, 'dot')) counts.dot += 1
-    }
-    return counts
-  }, [])
+  const restAreaCount = useMemo(() => NATIONAL_MAP_LOCATIONS.filter((l) => l.kind === 'dot').length, [])
+  const recreationCount = useMemo(() => NATIONAL_MAP_LOCATIONS.filter((l) => l.kind === 'recreation').length, [])
 
-  const filteredLocations = useMemo(() => {
-    const q = filterQuery.trim().toLowerCase()
-    const matches = NATIONAL_MAP_LOCATIONS.filter((loc) => {
+  const originLabel = driveOrigin ? formatShortOrigin(driveOrigin.formattedAddress) : null
+  const filterQuery = driveOrigin && inputText === originLabel ? '' : inputText.trim()
+
+  const matchesBase = useCallback(
+    (loc: NationalMapLocation, q: string) => {
+      if (loc.kind === 'dot' && !showRestAreas) return false
       if (!matchesNationalMapCategory(loc, category)) return false
-      if (selectedState !== 'ALL' && loc.stateCode !== selectedState) return false
-      if (q) {
-        const hay = [
-          loc.name,
-          loc.stateName,
-          loc.stateCode,
-          loc.regionLabel,
-          loc.excerpt,
-          ...loc.highlights,
-          loc.dotMeta?.route || '',
-          loc.dotMeta?.city || '',
-          loc.dotMeta?.location || '',
-        ]
-          .join(' ')
-          .toLowerCase()
-        if (!hay.includes(q)) return false
-      }
+      if (q && !locationHaystack(loc).includes(q.toLowerCase())) return false
       return true
-    })
+    },
+    [category, showRestAreas],
+  )
 
+  const shownLocations = useMemo(() => {
+    const matches = NATIONAL_MAP_LOCATIONS.filter(
+      (loc) => matchesBase(loc, filterQuery) && (selectedState === 'ALL' || loc.stateCode === selectedState),
+    )
     if (driveOrigin && Object.keys(driveTimesById).length > 0) {
       return [...matches].sort((a, b) => {
         const da = driveTimesById[a.id]?.durationMinutes ?? Number.POSITIVE_INFINITY
@@ -438,151 +552,443 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
         return a.name.localeCompare(b.name)
       })
     }
-
     return matches
-  }, [category, selectedState, filterQuery, driveOrigin, driveTimesById])
+  }, [matchesBase, filterQuery, selectedState, driveOrigin, driveTimesById])
 
-  const filteredStateCount = useMemo(
-    () => new Set(filteredLocations.map((loc) => loc.stateCode)).size,
-    [filteredLocations],
+  const stateOptions = useMemo(() => {
+    const counts = new Map<string, { code: string; name: string; count: number }>()
+    for (const loc of NATIONAL_MAP_LOCATIONS) {
+      if (!matchesBase(loc, filterQuery)) continue
+      const e = counts.get(loc.stateCode)
+      if (e) e.count += 1
+      else counts.set(loc.stateCode, { code: loc.stateCode, name: loc.stateName, count: 1 })
+    }
+    return Array.from(counts.values()).sort((a, b) => a.name.localeCompare(b.name))
+  }, [matchesBase, filterQuery])
+
+  const allInBase = useMemo(
+    () => NATIONAL_MAP_LOCATIONS.filter((loc) => matchesBase(loc, filterQuery)).length,
+    [matchesBase, filterQuery],
   )
 
+  const shownIdsKey = useMemo(() => shownLocations.map((l) => l.id).sort().join(','), [shownLocations])
+  const shownStateCount = useMemo(() => new Set(shownLocations.map((l) => l.stateCode)).size, [shownLocations])
   const selectedLocation = useMemo(
     () => (selectedId ? NATIONAL_MAP_LOCATIONS.find((l) => l.id === selectedId) ?? null : null),
     [selectedId],
   )
+  const selectedStateName = stateOptions.find((s) => s.code === selectedState)?.name
+    ?? NATIONAL_MAP_LOCATIONS.find((l) => l.stateCode === selectedState)?.stateName
+    ?? selectedState
 
-  const selectedDriveTime = useMemo(() => {
-    if (!selectedLocation) return null
-    return driveTimesById[selectedLocation.id] ?? null
-  }, [selectedLocation, driveTimesById])
+  const countHeading = useMemo(() => {
+    const n = shownLocations.length
+    const noun = n === 1 ? 'place' : 'places'
+    if (filterQuery) return `${n} ${noun} match “${filterQuery}”`
+    if (selectedState !== 'ALL') return `${n} ${noun} in ${selectedStateName}`
+    return `${n} ${noun} in ${shownStateCount} ${shownStateCount === 1 ? 'state' : 'states'}`
+  }, [shownLocations.length, filterQuery, selectedState, selectedStateName, shownStateCount])
 
-  // Clear route polyline helper
-  const clearRoutePolylines = useCallback(() => {
-    for (const line of routeLinesRef.current) {
-      line.setMap(null)
+  const pinInputs = useMemo<PinInput[]>(
+    () =>
+      shownLocations.map((loc) => ({
+        id: loc.id,
+        lat: loc.lat,
+        lng: loc.lng,
+        label: loc.shortName,
+        name: `${loc.name}, ${loc.where}`,
+      })),
+    [shownLocations],
+  )
+
+  const nodes = useMemo(
+    () => layoutPins(pinInputs, zoom, metrics),
+    // fontsTick re-measures labels once the webfont is in
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pinInputs, zoom, metrics, fontsTick],
+  )
+
+  // ---------------------------------------------------------------- map setup
+  useEffect(() => {
+    let cancelled = false
+    fetchGoogleMapsConfig()
+      .then((cfg) => {
+        if (cancelled) return null
+        if (!cfg.browserKey) throw new Error('Google Maps key unavailable')
+        return loadGoogleMapsApi(cfg.browserKey)
+      })
+      .then((api) => {
+        if (cancelled || !api) return
+        setMapsApi(api)
+      })
+      .catch(() => {
+        if (cancelled) return
+        setMapLoadError('Interactive map fallback active.')
+        onFallback?.()
+      })
+    return () => {
+      cancelled = true
     }
+  }, [onFallback])
+
+  useEffect(() => {
+    if (!mapsApi || !mapContainerRef.current) return
+    const options: GoogleMapOptions & { cameraControl?: boolean } = {
+      center: { lat: 39.2, lng: -88.0 },
+      zoom: 4,
+      minZoom: 3,
+      maxZoom: 17,
+      mapTypeId: 'roadmap',
+      styles: EXPLORER_MAP_STYLE,
+      gestureHandling: 'cooperative',
+      disableDefaultUI: true,
+      zoomControl: false,
+      mapTypeControl: false,
+      scaleControl: false,
+      streetViewControl: false,
+      rotateControl: false,
+      fullscreenControl: false,
+      cameraControl: false,
+      clickableIcons: false,
+      keyboardShortcuts: false,
+      backgroundColor: '#f3f2ee',
+    }
+    const m = new mapsApi.Map(mapContainerRef.current, options)
+    const zl = m.addListener('zoom_changed', () => {
+      const z = m.getZoom()
+      if (typeof z === 'number' && Number.isFinite(z)) setZoom(Math.round(z))
+    })
+    const il = m.addListener('idle', () => {
+      const f = fittedRef.current
+      const z = m.getZoom()
+      const c = m.getCenter()
+      if (!f || typeof z !== 'number' || !c) return
+      if (Math.round(z) !== f.zoom) {
+        setMoved(true)
+        return
+      }
+      const w = projectWorld(c.lat(), c.lng(), f.zoom)
+      setMoved(Math.hypot(w.x - f.x, w.y - f.y) > 3)
+    })
+    setMap(m)
+    return () => {
+      zl.remove()
+      il.remove()
+      for (const line of routeLinesRef.current) line.setMap(null)
+      routeLinesRef.current = []
+      setMap(null)
+    }
+  }, [mapsApi])
+
+  // Track the map's size.
+  useEffect(() => {
+    const el = mapBoxRef.current
+    if (!el) return
+    const read = () => {
+      const r = el.getBoundingClientRect()
+      setView((v) => (Math.round(r.width) === v.w && Math.round(r.height) === v.h ? v : { w: Math.round(r.width), h: Math.round(r.height) }))
+    }
+    read()
+    const ro = new ResizeObserver(read)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!map || !mapsApi || view.w === 0) return
+    mapsApi.event.trigger(map, 'resize')
+  }, [map, mapsApi, view.w, view.h])
+
+  // Map layer
+  useEffect(() => {
+    if (!map) return
+    if (layerMode === 'satellite') map.setOptions({ mapTypeId: 'hybrid', styles: EXPLORER_PLAIN_STYLE })
+    else if (layerMode === 'road') map.setOptions({ mapTypeId: 'roadmap', styles: EXPLORER_PLAIN_STYLE })
+    else map.setOptions({ mapTypeId: 'roadmap', styles: EXPLORER_MAP_STYLE })
+  }, [layerMode, map])
+
+  // ---------------------------------------------------------------- fit
+  const tourBarH = touch ? 60 : 52
+  const fitPadding = useMemo<FitPadding>(() => {
+    const bottomBase = 28 + (guidedTourIndex !== null ? tourBarH + 10 : 0)
+    return {
+      top: (assistantTourMode ? 64 : 0) + 16,
+      right: (touch ? 44 : 40) + 24,
+      bottom: bottomBase,
+      left: 16,
+    }
+  }, [touch, guidedTourIndex, assistantTourMode, tourBarH])
+
+  const applyCamera = useCallback(
+    (z: number, center: { lat: number; lng: number }) => {
+      if (!map) return
+      const w = projectWorld(center.lat, center.lng, z)
+      fittedRef.current = { zoom: z, x: w.x, y: w.y }
+      setMoved(false)
+      map.setOptions({ center, zoom: z })
+      setZoom(z)
+    },
+    [map],
+  )
+
+  const fitTo = useCallback(
+    (items: PinInput[], extra: Array<{ lat: number; lng: number }> = []) => {
+      if (!map || view.w === 0 || view.h === 0) return
+      const fit = computeFit(items, view, fitPadding, metrics, {
+        minZoom: 3,
+        maxZoom: MAX_FIT_ZOOM,
+        extraPoints: extra,
+      })
+      if (fit) applyCamera(fit.zoom, fit.center)
+    },
+    [map, view, fitPadding, metrics, applyCamera],
+  )
+
+  const fitShown = useCallback(() => {
+    if (driveOrigin && Object.keys(driveTimesById).length > 0 && pinInputs.length > 0) {
+      const nearest = pinInputs.slice(0, Math.min(3, pinInputs.length))
+      fitTo(nearest, [{ lat: driveOrigin.lat, lng: driveOrigin.lng }])
+      return
+    }
+    if (pinInputs.length > 0) fitTo(pinInputs)
+  }, [driveOrigin, driveTimesById, pinInputs, fitTo])
+
+  const fitShownRef = useRef(fitShown)
+  fitShownRef.current = fitShown
+
+  // Fit on load, after every filter change and when the map is resized (unless the visitor moved it).
+  const lastFitKeyRef = useRef('')
+  useEffect(() => {
+    if (!map || view.w === 0) return
+    const key = `${shownIdsKey}|${driveOrigin?.lat ?? ''}|${Object.keys(driveTimesById).length > 0}|${assistantTourMode}|${guidedTourIndex !== null}|${touch}|${fontsTick}`
+    const sizeKey = `${view.w}x${view.h}`
+    const prev = lastFitKeyRef.current
+    const [prevKey, prevSize] = prev.split('#')
+    lastFitKeyRef.current = `${key}#${sizeKey}`
+    if (guidedTourIndex !== null) return
+    if (prevKey === key && prevSize !== sizeKey && moved) return
+    if (prevKey === key && prevSize === sizeKey) return
+    const t = window.setTimeout(() => fitShownRef.current(), filterQuery ? 220 : 0)
+    return () => window.clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, view.w, view.h, shownIdsKey, driveOrigin, driveTimesById, assistantTourMode, guidedTourIndex, touch, fontsTick])
+
+  // ---------------------------------------------------------------- camera follow for the pin card
+  const onCameraMove = useCallback(() => {
+    if (panel !== 'card') return
+    if (cameraRafRef.current !== null) return
+    cameraRafRef.current = window.requestAnimationFrame(() => {
+      cameraRafRef.current = null
+      setCameraTick((t) => t + 1)
+    })
+  }, [panel])
+
+  // ---------------------------------------------------------------- routes
+  const clearRoutePolylines = useCallback(() => {
+    for (const line of routeLinesRef.current) line.setMap(null)
     routeLinesRef.current = []
   }, [])
 
-  // Fit bounds helper for continental US
-  const fitContinentalUsa = useCallback((map: GoogleMap | null) => {
-    if (!map) return
-    map.fitBounds(USA_DEFAULT_BOUNDS, { top: 28, right: 24, bottom: 28, left: 24 })
-  }, [])
+  useEffect(() => {
+    clearRoutePolylines()
+    if (!map || !mapsApi || !activeRoute?.encodedPolyline) return
+    const path = decodeGooglePolyline(activeRoute.encodedPolyline)
+    if (path.length < 2) return
+    const casing = new mapsApi.Polyline({ map, path, strokeColor: '#163822', strokeOpacity: 0.9, strokeWeight: 6, zIndex: 60, clickable: false })
+    const line = new mapsApi.Polyline({ map, path, strokeColor: '#c9a227', strokeOpacity: 1, strokeWeight: 3, zIndex: 65, clickable: false })
+    routeLinesRef.current = [casing, line]
+    return () => clearRoutePolylines()
+  }, [activeRoute, map, mapsApi, clearRoutePolylines])
 
-  // Smoothly scroll ONLY the sidebar container to keep the selected card visible
-  const scrollSidebarToCard = useCallback((id: string) => {
-    const container = sidebarListRef.current
-    const card = cardRefs.current.get(id)
-    if (!container || !card) return
-    const cRect = container.getBoundingClientRect()
-    const elRect = card.getBoundingClientRect()
-    if (elRect.top < cRect.top || elRect.bottom > cRect.bottom) {
-      const targetTop = container.scrollTop + (elRect.top - cRect.top) - Math.max(12, (cRect.height - elRect.height) / 3)
-      container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' })
+  const fetchRouteForDestination = useCallback(async (origin: DriveOrigin, loc: NationalMapLocation) => {
+    const reqId = ++routeReqSeqRef.current
+    setRouteLoading(true)
+    try {
+      const res = await fetch('/api/google-maps/drive-times', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          originLat: origin.lat,
+          originLng: origin.lng,
+          originText: origin.formattedAddress,
+          targetId: loc.id,
+          includeRestAreas: true,
+        }),
+      })
+      if (!res.ok) return
+      const data = (await res.json()) as DriveTimesPayload
+      if (reqId !== routeReqSeqRef.current) return
+      if (data.byId && Object.keys(data.byId).length > 0) setDriveTimesById((prev) => ({ ...prev, ...data.byId }))
+      setActiveRoute(data.route ?? null)
+    } catch {
+      // drive time stays from the matrix
+    } finally {
+      if (reqId === routeReqSeqRef.current) setRouteLoading(false)
     }
   }, [])
 
-  // Fetch route polyline for a specific destination when origin is already active
-  const fetchRouteForDestination = useCallback(
-    async (
-      origin: { lat: number; lng: number; formattedAddress: string },
-      loc: NationalMapLocation,
-      shouldFitBounds: boolean,
-    ) => {
-      const reqId = ++routeReqSeqRef.current
-      setRouteLoading(true)
-      try {
-        const res = await fetch('/api/google-maps/drive-times', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            originLat: origin.lat,
-            originLng: origin.lng,
-            originText: origin.formattedAddress,
-            targetId: loc.id,
-            includeRestAreas: true,
-          }),
-        })
-        if (!res.ok) return
-        const data = (await res.json()) as DriveTimesPayload
-        if (reqId !== routeReqSeqRef.current) return
+  const showRouteOnMap = useCallback(() => {
+    if (!map || !activeRoute?.viewport) return
+    const p = fitPadding
+    map.fitBounds(activeRoute.viewport, { top: p.top + 24, right: p.right + 12, bottom: p.bottom + 24, left: p.left + 24 })
+  }, [map, activeRoute, fitPadding])
 
-        if (data.byId && Object.keys(data.byId).length > 0) {
-          setDriveTimesById((prev) => ({ ...prev, ...data.byId }))
-        }
-        setActiveRoute(data.route ?? null)
-
-        if (shouldFitBounds && data.route?.viewport && mapInstanceRef.current) {
-          mapInstanceRef.current.fitBounds(data.route.viewport, {
-            top: 64,
-            right: 52,
-            bottom: 84,
-            left: 52,
-          })
-        }
-      } catch {
-        // Non-blocking: drive time badge still displays from cached matrix
-      } finally {
-        if (reqId === routeReqSeqRef.current) {
-          setRouteLoading(false)
-        }
-      }
-    },
-    [],
-  )
-
-  // Select a location from sidebar card, map marker, or guided tour
-  const selectLocation = useCallback(
-    (
-      loc: NationalMapLocation,
-      opts: { focusMap?: boolean; zoom?: number; scrollCard?: boolean; fitRoute?: boolean } = {},
-    ) => {
-      const focusMap = opts.focusMap !== false
-      setSelectedId(loc.id)
-      setStreetViewOpen(false)
-
-      if (opts.scrollCard) {
-        window.requestAnimationFrame(() => scrollSidebarToCard(loc.id))
-      }
-
-      if (focusMap && mapInstanceRef.current) {
-        const map = mapInstanceRef.current
-        const targetZoom = opts.zoom ?? (loc.kind === 'dot' ? 12 : 10)
+  // ---------------------------------------------------------------- selection
+  const panToIfHidden = useCallback(
+    (loc: NationalMapLocation) => {
+      if (!map || view.w === 0) return
+      const c = map.getCenter()
+      if (!c) return
+      const cw = projectWorld(c.lat(), c.lng(), zoom)
+      const pw = projectWorld(loc.lat, loc.lng, zoom)
+      const sx = view.w / 2 + (pw.x - cw.x)
+      const sy = view.h / 2 + (pw.y - cw.y)
+      const inset = 60
+      if (sx < inset || sx > view.w - inset || sy < inset || sy > view.h - inset) {
         map.panTo({ lat: loc.lat, lng: loc.lng })
-        const curZ = map.getZoom() ?? 4
-        if (curZ < targetZoom) {
-          map.setZoom(targetZoom)
-        }
-      }
-
-      if (driveOrigin) {
-        void fetchRouteForDestination(driveOrigin, loc, Boolean(opts.fitRoute))
       }
     },
-    [driveOrigin, fetchRouteForDestination, scrollSidebarToCard],
+    [map, view, zoom],
   )
 
-  // Submit Drive Time origin lookup (from text input, Places Autocomplete, or GPS)
+  const closePanel = useCallback(() => {
+    setPanel(null)
+    setSelectedId(null)
+    setStreetViewOpen(false)
+    setActiveRoute(null)
+  }, [])
+
+  const openCard = useCallback(
+    (loc: NationalMapLocation) => {
+      setSelectedId(loc.id)
+      setPanel('card')
+      setStreetViewOpen(false)
+      if (driveOrigin) void fetchRouteForDestination(driveOrigin, loc)
+    },
+    [driveOrigin, fetchRouteForDestination],
+  )
+
+  const openDetail = useCallback(
+    (loc: NationalMapLocation, opts: { scroll?: boolean } = {}) => {
+      setSelectedId(loc.id)
+      setPanel('detail')
+      setStreetViewOpen(false)
+      panToIfHidden(loc)
+      if (driveOrigin) void fetchRouteForDestination(driveOrigin, loc)
+      window.requestAnimationFrame(() => {
+        const top = listTopRef.current
+        if (top && opts.scroll !== false) {
+          const r = top.getBoundingClientRect()
+          const limit = headerH + 8
+          if (r.top < limit || r.top > window.innerHeight * 0.6) {
+            window.scrollTo({ top: window.scrollY + r.top - limit - 8, behavior: 'smooth' })
+          }
+        }
+        detailHeadingRef.current?.focus({ preventScroll: true })
+      })
+    },
+    [driveOrigin, fetchRouteForDestination, panToIfHidden, headerH],
+  )
+
+  const backToResults = useCallback(() => {
+    const id = selectedId
+    closePanel()
+    window.requestAnimationFrame(() => {
+      const row = id ? document.querySelector<HTMLElement>(`[data-ba-explorer-row="${id}"] [data-row-open]`) : null
+      if (row) {
+        row.focus({ preventScroll: true })
+        const r = row.getBoundingClientRect()
+        if (r.top < headerH + 8 || r.bottom > window.innerHeight) {
+          window.scrollTo({ top: window.scrollY + r.top - headerH - 80, behavior: 'smooth' })
+        }
+      }
+    })
+  }, [selectedId, closePanel, headerH])
+
+  const handlePin = useCallback(
+    (id: string, el: HTMLButtonElement) => {
+      const loc = NATIONAL_MAP_LOCATIONS.find((l) => l.id === id)
+      if (!loc) return
+      lastPinElRef.current = el
+      if (panel === 'detail') {
+        openDetail(loc, { scroll: false })
+        return
+      }
+      openCard(loc)
+      window.requestAnimationFrame(() => cardHeadingRef.current?.focus({ preventScroll: true }))
+    },
+    [panel, openCard, openDetail],
+  )
+
+  const handleCluster = useCallback(
+    (node: PinNodeCluster) => {
+      if (!map) return
+      const z = zoomToSplit(node, zoom, metrics, 16)
+      map.setOptions({ center: { lat: node.lat, lng: node.lng }, zoom: z })
+    },
+    [map, zoom, metrics],
+  )
+
+  // Close the selection when it is filtered out.
+  useEffect(() => {
+    if (selectedId && !shownLocations.some((l) => l.id === selectedId) && guidedTourIndex === null) {
+      closePanel()
+    }
+  }, [shownLocations, selectedId, guidedTourIndex, closePanel])
+
+  // Live weather, elevation and Street View metadata for the open place.
+  useEffect(() => {
+    if (!selectedLocation || !panel) {
+      setParkIntel(null)
+      setIntelLoading(false)
+      return
+    }
+    const cacheKey = `${selectedLocation.lat.toFixed(3)},${selectedLocation.lng.toFixed(3)}`
+    const hit = intelCacheRef.current.get(cacheKey)
+    if (hit) {
+      setParkIntel(hit)
+      setIntelLoading(false)
+      return
+    }
+    let cancelled = false
+    setParkIntel(null)
+    setIntelLoading(true)
+    fetch(
+      `/api/google-maps/park-intel?lat=${encodeURIComponent(String(selectedLocation.lat))}&lng=${encodeURIComponent(String(selectedLocation.lng))}`,
+      { headers: { Accept: 'application/json' } },
+    )
+      .then(async (res) => (res.ok ? ((await res.json()) as ParkIntelPayload) : null))
+      .then((data) => {
+        if (cancelled) return
+        if (data) {
+          intelCacheRef.current.set(cacheKey, data)
+          setParkIntel(data)
+        }
+        setIntelLoading(false)
+      })
+      .catch(() => {
+        if (!cancelled) setIntelLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [selectedLocation, panel])
+
+  // ---------------------------------------------------------------- drive times
   const submitDriveOrigin = useCallback(
     async (params: { originText?: string; originLat?: number; originLng?: number }) => {
       const text = (params.originText || '').trim()
       const hasCoords =
-        typeof params.originLat === 'number' &&
-        Number.isFinite(params.originLat) &&
-        typeof params.originLng === 'number' &&
-        Number.isFinite(params.originLng)
-
+        typeof params.originLat === 'number' && Number.isFinite(params.originLat) &&
+        typeof params.originLng === 'number' && Number.isFinite(params.originLng)
       if (!hasCoords && text.length < 2) {
-        setDriveError('Enter a city, state, or ZIP code to calculate drive times.')
+        setDriveError('Type a city, state or ZIP code to see drive times.')
         return
       }
-
       const reqId = ++driveReqSeqRef.current
       setDriveLoading(true)
       setDriveError(null)
-
+      setSuggestOpen(false)
       try {
         const res = await fetch('/api/google-maps/drive-times', {
           method: 'POST',
@@ -596,50 +1002,30 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
         })
         const data = (await res.json()) as DriveTimesPayload
         if (reqId !== driveReqSeqRef.current) return
-
         if (!res.ok || !data.origin) {
-          setDriveError(data.error || 'Could not calculate drive times for that starting point.')
+          setDriveError(data.error || `We could not find “${text}”. Try a city and state, or a ZIP code.`)
           return
         }
-
-        setDriveOrigin(data.origin)
-        setOriginInput(formatShortOrigin(data.origin.formattedAddress))
+        const origin = hasCoords && text === 'Your location'
+          ? { ...data.origin, formattedAddress: 'Your location' }
+          : data.origin
+        setDriveOrigin(origin)
+        setInputText(formatShortOrigin(origin.formattedAddress))
         setDriveTimesById(data.byId || {})
-        setActiveRoute(data.route ?? null)
-
-        const map = mapInstanceRef.current
-        if (map && mapsApi) {
-          if (data.route?.viewport) {
-            map.fitBounds(data.route.viewport, { top: 64, right: 52, bottom: 84, left: 52 })
-          } else if (data.destinations?.length > 0) {
-            const nearest = NATIONAL_MAP_LOCATIONS.find((l) => l.id === data.destinations[0]?.id)
-            if (nearest) {
-              const bounds = new mapsApi.LatLngBounds()
-              bounds.extend({ lat: data.origin.lat, lng: data.origin.lng })
-              bounds.extend({ lat: nearest.lat, lng: nearest.lng })
-              // Include second nearest too for balanced overview
-              const second = NATIONAL_MAP_LOCATIONS.find((l) => l.id === data.destinations[1]?.id)
-              if (second) bounds.extend({ lat: second.lat, lng: second.lng })
-              map.fitBounds(bounds, { top: 64, right: 52, bottom: 64, left: 52 })
-            }
-          }
-        }
+        setActiveRoute(selectedLocation ? data.route ?? null : null)
+        setShowAll(false)
       } catch {
-        if (reqId === driveReqSeqRef.current) {
-          setDriveError('Unable to reach drive-time service right now. Please try again.')
-        }
+        if (reqId === driveReqSeqRef.current) setDriveError('Drive times are not available right now. Please try again.')
       } finally {
-        if (reqId === driveReqSeqRef.current) {
-          setDriveLoading(false)
-        }
+        if (reqId === driveReqSeqRef.current) setDriveLoading(false)
       }
     },
-    [mapsApi, selectedLocation],
+    [selectedLocation],
   )
 
   const handleNearMe = useCallback(() => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      setDriveError('Location access is not available in this browser. Enter a city or ZIP instead.')
+      setDriveError('Location is not available in this browser. Type a city or ZIP instead.')
       return
     }
     setGeoLoading(true)
@@ -647,15 +1033,11 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setGeoLoading(false)
-        void submitDriveOrigin({
-          originLat: pos.coords.latitude,
-          originLng: pos.coords.longitude,
-          originText: 'Your Location',
-        })
+        void submitDriveOrigin({ originLat: pos.coords.latitude, originLng: pos.coords.longitude, originText: 'Your location' })
       },
       () => {
         setGeoLoading(false)
-        setDriveError('Location permission declined. Enter any US city or ZIP code instead.')
+        setDriveError('Location permission was declined. Type a city or ZIP instead.')
       },
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 },
     )
@@ -664,509 +1046,196 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   const clearDriveOrigin = useCallback(() => {
     driveReqSeqRef.current += 1
     routeReqSeqRef.current += 1
-    setOriginInput('')
     setDriveOrigin(null)
     setDriveTimesById({})
     setActiveRoute(null)
     setDriveError(null)
     setDriveLoading(false)
     setRouteLoading(false)
-    clearRoutePolylines()
-    if (originMarkerRef.current) {
-      originMarkerRef.current.setMap(null)
-      originMarkerRef.current = null
-    }
-  }, [clearRoutePolylines])
+  }, [])
 
-  // Load Google Maps API via /api/google-maps/config
+  const clearSearch = useCallback(() => {
+    setInputText('')
+    setPredictions([])
+    setSuggestOpen(false)
+    setDriveError(null)
+    if (driveOrigin) clearDriveOrigin()
+  }, [driveOrigin, clearDriveOrigin])
+
+  // Google place predictions for "Drive times from …"
   useEffect(() => {
-    let cancelled = false
-    fetchGoogleMapsConfig()
-      .then((cfg) => {
-        if (cancelled) return null
-        if (!cfg.browserKey) {
-          throw new Error('Google Maps key unavailable')
-        }
-        return loadGoogleMapsApi(cfg.browserKey)
-      })
-      .then((api) => {
-        if (cancelled || !api) return
-        setMapsApi(api)
-      })
-      .catch(() => {
-        if (cancelled) return
-        setMapLoadError('Interactive map fallback active.')
-        onFallback?.()
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [onFallback])
-
-  // Initialize Google Map instance
-  useEffect(() => {
-    if (!mapsApi || !mapContainerRef.current || mapInstanceRef.current) return
-
-    const map = new mapsApi.Map(mapContainerRef.current, {
-      center: { lat: 39.2, lng: -94.0 },
-      zoom: 4,
-      minZoom: 3,
-      maxZoom: 18,
-      mapTypeId: 'roadmap',
-      styles: ACTIVE_PARK_TERRAIN_STYLE,
-      gestureHandling: 'cooperative',
-      zoomControl: false,
-      mapTypeControl: false,
-      scaleControl: false,
-      streetViewControl: false,
-      rotateControl: false,
-      fullscreenControl: false,
-      clickableIcons: false,
-      backgroundColor: '#f3f2ee',
-    })
-
-    mapInstanceRef.current = map
-    fitContinentalUsa(map)
-    setMapReady(true)
-
-    const zoomListener = map.addListener('zoom_changed', () => {
-      const z = map.getZoom()
-      if (typeof z === 'number' && Number.isFinite(z)) {
-        setCurrentZoom(Math.round(z * 2) / 2)
-      }
-    })
-
-    const idleListener = map.addListener('idle', () => {
-      const z = map.getZoom()
-      if (typeof z === 'number' && Number.isFinite(z)) {
-        setCurrentZoom(Math.round(z * 2) / 2)
-      }
-    })
-
-    return () => {
-      zoomListener.remove()
-      idleListener.remove()
-      markersRef.current.forEach((m) => m.setMap(null))
-      markersRef.current.clear()
-      if (originMarkerRef.current) {
-        originMarkerRef.current.setMap(null)
-        originMarkerRef.current = null
-      }
-      clearRoutePolylines()
-      mapInstanceRef.current = null
-      setMapReady(false)
-    }
-  }, [mapsApi, fitContinentalUsa, clearRoutePolylines])
-
-  // Wire Google Places Autocomplete to the "Drive Time From You" input
-  const submitDriveOriginRef = useRef(submitDriveOrigin)
-  submitDriveOriginRef.current = submitDriveOrigin
-
-  useEffect(() => {
-    if (!mapsApi?.places?.Autocomplete || !autocompleteInputRef.current) return
-    const input = autocompleteInputRef.current
-    const autocomplete = new mapsApi.places.Autocomplete(input, {
-      types: ['geocode'],
-      componentRestrictions: { country: 'us' },
-      fields: ['formatted_address', 'geometry', 'name'],
-    })
-
-    const listener: GoogleMapsEventListener = autocomplete.addListener('place_changed', () => {
-      const place = autocomplete.getPlace()
-      const loc = place?.geometry?.location
-      const addr = place?.formatted_address || place?.name || input.value
-      if (loc && typeof loc.lat === 'function' && typeof loc.lng === 'function') {
-        void submitDriveOriginRef.current({
-          originText: addr,
-          originLat: loc.lat(),
-          originLng: loc.lng(),
-        })
-      } else if (addr && addr.trim().length >= 2) {
-        void submitDriveOriginRef.current({ originText: addr })
-      }
-    })
-
-    return () => {
-      listener.remove()
-    }
-  }, [mapsApi])
-
-  // Sync map layer mode (Park Terrain / Satellite / Road)
-  useEffect(() => {
-    const map = mapInstanceRef.current
-    if (!map) return
-    if (layerMode === 'satellite') {
-      map.setOptions({ mapTypeId: 'hybrid', styles: null })
-    } else if (layerMode === 'road') {
-      map.setOptions({ mapTypeId: 'roadmap', styles: null })
-    } else {
-      map.setOptions({ mapTypeId: 'roadmap', styles: ACTIVE_PARK_TERRAIN_STYLE })
-    }
-  }, [layerMode, mapReady])
-
-  // Sync origin gold marker
-  useEffect(() => {
-    const map = mapInstanceRef.current
-    if (!map || !mapsApi) return
-    if (!driveOrigin) {
-      if (originMarkerRef.current) {
-        originMarkerRef.current.setMap(null)
-        originMarkerRef.current = null
-      }
+    const q = filterQuery
+    if (!mapsApi || q.length < 3 || !suggestOpen) {
+      setPredictions([])
       return
     }
-    const icon = toGoogleMapsIcon(mapsApi, buildOriginPinSvg())
-    if (!originMarkerRef.current) {
-      originMarkerRef.current = new mapsApi.Marker({
-        map,
-        position: { lat: driveOrigin.lat, lng: driveOrigin.lng },
-        title: `Starting point: ${driveOrigin.formattedAddress}`,
-        icon,
-        zIndex: 950,
-      })
-    } else {
-      originMarkerRef.current.setPosition({ lat: driveOrigin.lat, lng: driveOrigin.lng })
-      originMarkerRef.current.setTitle(`Starting point: ${driveOrigin.formattedAddress}`)
-      originMarkerRef.current.setIcon(icon)
-      originMarkerRef.current.setMap(map)
-    }
-  }, [driveOrigin, mapsApi, mapReady])
-
-  // Sync live driving Route Polyline (double-stroke forest outer + gold inner highway line)
-  useEffect(() => {
-    const map = mapInstanceRef.current
-    clearRoutePolylines()
-    if (!map || !mapsApi || !activeRoute?.encodedPolyline) return
-
-    const path = decodeGooglePolyline(activeRoute.encodedPolyline)
-    if (path.length < 2) return
-
-    const casing = new mapsApi.Polyline({
-      map,
-      path,
-      strokeColor: '#163822',
-      strokeOpacity: 0.92,
-      strokeWeight: 7,
-      zIndex: 60,
-      clickable: false,
-    })
-    const highlight = new mapsApi.Polyline({
-      map,
-      path,
-      strokeColor: '#c9a227',
-      strokeOpacity: 1,
-      strokeWeight: 3.5,
-      zIndex: 65,
-      clickable: false,
-    })
-    routeLinesRef.current = [casing, highlight]
-
-    return () => {
-      clearRoutePolylines()
-    }
-  }, [activeRoute, mapsApi, mapReady, clearRoutePolylines])
-
-  // Compute zoom-aware clusters
-  const clusteredItems = useMemo<Array<MapClusterItem<NationalMapLocation>>>(() => {
-    return clusterMapPoints(filteredLocations, currentZoom)
-  }, [filteredLocations, currentZoom])
-
-  // Keep latest selectLocation ref for imperative Google Maps click listeners
-  const selectLocationRef = useRef(selectLocation)
-  selectLocationRef.current = selectLocation
-
-  // Render & reconcile clustered markers without flicker
-  useEffect(() => {
-    const map = mapInstanceRef.current
-    if (!map || !mapsApi || !mapReady) return
-
-    const existing = markersRef.current
-    const nextKeys = new Set<string>()
-
-    // Detect co-located single markers at zoom >= 12 (e.g. Yankee Springs + Chief Noonday)
-    const coordCounts = new Map<string, number>()
-    const coordSeen = new Map<string, number>()
-    if (currentZoom >= 12) {
-      for (const item of clusteredItems) {
-        if (item.type === 'single') {
-          const ck = `${item.point.lat.toFixed(4)},${item.point.lng.toFixed(4)}`
-          coordCounts.set(ck, (coordCounts.get(ck) || 0) + 1)
-        }
-      }
-    }
-
-    for (const item of clusteredItems) {
-      if (item.type === 'cluster') {
-        const key = `cluster:${item.id}`
-        nextKeys.add(key)
-
-        const icon = toGoogleMapsIcon(
-          mapsApi,
-          buildClusterBadgeSvg({
-            count: item.count,
-            kind: item.kind,
-            label: item.label,
-          }),
+    const Ctor = (mapsApi as unknown as { places?: { AutocompleteService?: AutocompleteServiceCtor } }).places?.AutocompleteService
+    if (!Ctor) return
+    let alive = true
+    const t = window.setTimeout(() => {
+      try {
+        new Ctor().getPlacePredictions(
+          { input: q, types: ['(regions)'], componentRestrictions: { country: 'us' } },
+          (preds, status) => {
+            if (!alive) return
+            setPredictions(status === 'OK' && preds ? preds.slice(0, 3) : [])
+          },
         )
+      } catch {
+        setPredictions([])
+      }
+    }, 220)
+    return () => {
+      alive = false
+      window.clearTimeout(t)
+    }
+  }, [mapsApi, filterQuery, suggestOpen])
 
-        let marker = existing.get(key)
-        if (!marker) {
-          marker = new mapsApi.Marker({
-            map,
-            position: { lat: item.lat, lng: item.lng },
-            title: `${item.label} (${item.count} locations — click to expand)`,
-            icon,
-            zIndex: item.kind === 'recreation' ? 300 : 250,
-          })
-          existing.set(key, marker)
-        } else {
-          marker.setPosition({ lat: item.lat, lng: item.lng })
-          marker.setIcon(icon)
-          marker.setTitle(`${item.label} (${item.count} locations — click to expand)`)
-          marker.setMap(map)
+  const suggestions = useMemo<Suggestion[]>(() => {
+    const q = filterQuery.toLowerCase()
+    if (q.length < 1) return []
+    const places = NATIONAL_MAP_LOCATIONS.filter((loc) => (loc.kind === 'recreation' || showRestAreas) && locationHaystack(loc).includes(q))
+      .slice(0, 5)
+      .map<Suggestion>((loc) => ({ kind: 'place', key: `p-${loc.id}`, loc }))
+    const drives: Suggestion[] = []
+    if (filterQuery.length >= 2) {
+      if (predictions.length > 0) {
+        for (const p of predictions) {
+          drives.push({ kind: 'drive', key: `g-${p.place_id}`, text: p.description, label: formatShortOrigin(p.description) })
         }
-
-        mapsApi.event.clearInstanceListeners(marker)
-        marker.addListener('click', () => {
-          const spanLat = Math.abs(item.bounds.north - item.bounds.south)
-          const spanLng = Math.abs(item.bounds.east - item.bounds.west)
-          if (spanLat < 0.025 && spanLng < 0.025) {
-            map.panTo({ lat: item.lat, lng: item.lng })
-            const z = map.getZoom() ?? 4
-            map.setZoom(Math.max(z + 3, 13))
-          } else {
-            map.fitBounds(item.bounds, { top: 68, right: 56, bottom: 68, left: 56 })
-          }
-        })
       } else {
-        const loc = item.point
-        const key = `single:${loc.id}`
-        nextKeys.add(key)
-
-        const isSelected = selectedId === loc.id
-        const isHovered = hoveredId === loc.id
-
-        let renderLat = loc.lat
-        let renderLng = loc.lng
-        if (currentZoom >= 12) {
-          const ck = `${loc.lat.toFixed(4)},${loc.lng.toFixed(4)}`
-          const totalAtCoord = coordCounts.get(ck) || 1
-          if (totalAtCoord > 1) {
-            const idx = coordSeen.get(ck) || 0
-            coordSeen.set(ck, idx + 1)
-            const offset = (idx - (totalAtCoord - 1) / 2) * 0.0045
-            renderLng = loc.lng + offset
-          }
-        }
-
-        const pinDesc =
-          loc.kind === 'recreation'
-            ? buildRecreationPinSvg({
-                selected: isSelected,
-                hovered: isHovered,
-                hasBookable: Boolean(loc.bookingUrl),
-                pillText: driveTimesById[loc.id]
-                  ? `${driveTimesById[loc.id].estimated ? '~' : ''}${driveTimesById[loc.id].durationText}`
-                  : getShortPillName(loc.name),
-              })
-            : buildDotPinSvg({
-                selected: isSelected,
-                hovered: isHovered,
-                regionColor: getDotPinColor(loc),
-                routeLabel: loc.dotMeta?.route || 'DOT',
-              })
-
-        const icon = toGoogleMapsIcon(mapsApi, pinDesc)
-        const zIndex = isSelected ? 800 : isHovered ? 700 : loc.kind === 'recreation' ? 180 : 120
-
-        let marker = existing.get(key)
-        if (!marker) {
-          marker = new mapsApi.Marker({
-            map,
-            position: { lat: renderLat, lng: renderLng },
-            title: `${loc.name} — ${loc.regionLabel}`,
-            icon,
-            zIndex,
-          })
-          existing.set(key, marker)
-        } else {
-          marker.setPosition({ lat: renderLat, lng: renderLng })
-          marker.setIcon(icon)
-          marker.setZIndex(zIndex)
-          marker.setTitle(`${loc.name} — ${loc.regionLabel}`)
-          marker.setMap(map)
-        }
-
-        mapsApi.event.clearInstanceListeners(marker)
-        marker.addListener('click', () => {
-          selectLocationRef.current(loc, {
-            focusMap: true,
-            scrollCard: true,
-            fitRoute: Boolean(driveOrigin),
-          })
-        })
+        drives.push({ kind: 'drive', key: 'typed', text: filterQuery, label: filterQuery })
       }
     }
+    return [...places, ...drives]
+  }, [filterQuery, predictions, showRestAreas])
 
-    // Remove markers no longer present in this zoom/filter view
-    existing.forEach((marker, key) => {
-      if (!nextKeys.has(key)) {
-        mapsApi.event.clearInstanceListeners(marker)
-        marker.setMap(null)
-        existing.delete(key)
+  const pickSuggestion = useCallback(
+    (s: Suggestion) => {
+      setSuggestOpen(false)
+      setActiveSuggest(-1)
+      if (s.kind === 'place') {
+        setInputText('')
+        if (driveOrigin) setInputText(formatShortOrigin(driveOrigin.formattedAddress))
+        openDetail(s.loc)
+      } else {
+        void submitDriveOrigin({ originText: s.text })
       }
-    })
-  }, [clusteredItems, mapsApi, mapReady, selectedId, hoveredId, currentZoom, driveOrigin, driveTimesById])
+    },
+    [driveOrigin, openDetail, submitDriveOrigin],
+  )
 
-  // Keep the always-mounted map canvas correctly sized whenever its height changes
-  // (mobile split sheet <-> full map, viewport switch, preview open/close).
-  const mapIsShort =
-    !isDesktopViewport && (mobileSheetExpanded || Boolean(selectedLocation)) && !streetViewOpen
-  useEffect(() => {
-    if (!mapsApi || !mapReady) return
-    const fire = () => {
-      if (mapInstanceRef.current) mapsApi.event.trigger(mapInstanceRef.current, 'resize')
-    }
-    const t1 = window.setTimeout(fire, 60)
-    const t2 = window.setTimeout(fire, 360)
-    return () => {
-      window.clearTimeout(t1)
-      window.clearTimeout(t2)
-    }
-  }, [mapIsShort, isDesktopViewport, mapsApi, mapReady, assistantTourMode, streetViewOpen])
+  // ---------------------------------------------------------------- filters
+  const handleCategory = useCallback(
+    (next: ChipCategory) => {
+      setCategory(next)
+      setShowAll(false)
+      if (selectedState !== 'ALL') {
+        const has = NATIONAL_MAP_LOCATIONS.some(
+          (loc) => loc.stateCode === selectedState && (loc.kind === 'recreation' || showRestAreas) && matchesNationalMapCategory(loc, next),
+        )
+        if (!has) setSelectedState('ALL')
+      }
+    },
+    [selectedState, showRestAreas],
+  )
 
-  // Escape closes the Filters sheet
-  useEffect(() => {
-    if (!filtersOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setFiltersOpen(false)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [filtersOpen])
+  const handleState = useCallback((code: string) => {
+    setSelectedState(code)
+    setStateMenuOpen(false)
+    setShowAll(false)
+  }, [])
 
-  // Fetch live Weather, Elevation & Street View metadata for selected destination
-  useEffect(() => {
-    if (!selectedLocation) {
-      setParkIntel(null)
-      setIntelLoading(false)
-      return
-    }
+  const handleRestAreas = useCallback(
+    (on: boolean) => {
+      setShowRestAreas(on)
+      setShowAll(false)
+      if (!on && selectedState !== 'ALL') {
+        const has = NATIONAL_MAP_LOCATIONS.some((l) => l.stateCode === selectedState && l.kind === 'recreation')
+        if (!has) setSelectedState('ALL')
+      }
+    },
+    [selectedState],
+  )
 
-    const cacheKey = `${selectedLocation.lat.toFixed(3)},${selectedLocation.lng.toFixed(3)}`
-    const hit = intelCacheRef.current.get(cacheKey)
-    if (hit) {
-      setParkIntel(hit)
-      setIntelLoading(false)
-      return
-    }
-
-    let cancelled = false
-    setParkIntel(null)
-    setIntelLoading(true)
-
-    fetch(
-      `/api/google-maps/park-intel?lat=${encodeURIComponent(String(selectedLocation.lat))}&lng=${encodeURIComponent(
-        String(selectedLocation.lng),
-      )}`,
-      { headers: { Accept: 'application/json' } },
-    )
-      .then(async (res) => {
-        if (!res.ok) return null
-        return (await res.json()) as ParkIntelPayload
-      })
-      .then((data) => {
-        if (cancelled) return
-        if (data) {
-          intelCacheRef.current.set(cacheKey, data)
-          setParkIntel(data)
-        }
-        setIntelLoading(false)
-      })
-      .catch(() => {
-        if (!cancelled) setIntelLoading(false)
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [selectedLocation])
-
-  // Guided Tour controls
-  const startGuidedTour = useCallback(() => {
-    if (guidedTourStops.length === 0) return
+  const clearAll = useCallback(() => {
     setCategory('all')
     setSelectedState('ALL')
-    setFilterQuery('')
-    setGuidedTourIndex(0)
-    const first = guidedTourStops[0]
-    if (first) {
-      selectLocation(first, { focusMap: true, zoom: 10, scrollCard: true })
-    }
-  }, [guidedTourStops, selectLocation])
+    setShowRestAreas(false)
+    setShowAll(false)
+    setGuidedTourIndex(null)
+    closePanel()
+    clearSearch()
+  }, [closePanel, clearSearch])
+
+  // ---------------------------------------------------------------- guided tour
+  const goTourStop = useCallback(
+    (idx: number) => {
+      const stop = guidedTourStops[idx]
+      if (!stop || !map) return
+      setGuidedTourIndex(idx)
+      setSelectedId(stop.id)
+      setPanel('card')
+      setStreetViewOpen(false)
+      const z = Math.max(8, Math.min(zoom, 10))
+      applyCamera(z, { lat: stop.lat, lng: stop.lng })
+    },
+    [guidedTourStops, map, zoom, applyCamera],
+  )
+
+  const startGuidedTour = useCallback(() => {
+    setFiltersOpen(false)
+    setCategory('all')
+    setSelectedState('ALL')
+    setInputText(driveOrigin ? formatShortOrigin(driveOrigin.formattedAddress) : '')
+    window.setTimeout(() => goTourStop(0), 0)
+    window.requestAnimationFrame(() => {
+      const box = mapBoxRef.current
+      if (!box) return
+      const r = box.getBoundingClientRect()
+      if (r.top < headerH || r.bottom > window.innerHeight) {
+        window.scrollTo({ top: window.scrollY + r.top - headerH - 12, behavior: 'smooth' })
+      }
+    })
+  }, [driveOrigin, goTourStop, headerH])
 
   const stepGuidedTour = useCallback(
     (delta: number) => {
-      if (guidedTourStops.length === 0) return
-      setGuidedTourIndex((prev) => {
-        const base = prev === null ? 0 : prev
-        const nextIdx = (base + delta + guidedTourStops.length) % guidedTourStops.length
-        const stop = guidedTourStops[nextIdx]
-        if (stop) {
-          selectLocation(stop, { focusMap: true, zoom: 10, scrollCard: true })
-        }
-        return nextIdx
-      })
+      if (guidedTourIndex === null) return
+      const n = guidedTourStops.length
+      goTourStop((guidedTourIndex + delta + n) % n)
     },
-    [guidedTourStops, selectLocation],
+    [guidedTourIndex, guidedTourStops.length, goTourStop],
   )
 
   const stopGuidedTour = useCallback(() => {
     setGuidedTourIndex(null)
-  }, [])
+    closePanel()
+  }, [closePanel])
 
-  // Handle AssistantPanel AI Chat Tour events (assistant-tour-start / focus / end)
+  // ---------------------------------------------------------------- AI assistant tour (AssistantPanel events)
   useEffect(() => {
-    const clearTourTimers = () => {
-      for (const t of tourTimersRef.current) {
-        window.clearTimeout(t)
-      }
+    const clearTimers = () => {
+      for (const t of tourTimersRef.current) window.clearTimeout(t)
       tourTimersRef.current = []
     }
-
     const onStart = () => {
-      clearTourTimers()
+      clearTimers()
       setAssistantTourMode(true)
       setGuidedTourIndex(null)
       setStreetViewOpen(false)
-      const t = window.setTimeout(() => {
-        if (mapInstanceRef.current && mapsApi) {
-          mapsApi.event.trigger(mapInstanceRef.current, 'resize')
-        }
-      }, 450)
-      tourTimersRef.current.push(t)
     }
-
     const onEnd = () => {
-      clearTourTimers()
+      clearTimers()
       setAssistantTourMode(false)
-      const t = window.setTimeout(() => {
-        if (mapInstanceRef.current && mapsApi) {
-          mapsApi.event.trigger(mapInstanceRef.current, 'resize')
-          fitContinentalUsa(mapInstanceRef.current)
-        }
-      }, 450)
-      tourTimersRef.current.push(t)
+      setPanel(null)
+      setSelectedId(null)
     }
-
     const onFocus = (event: Event) => {
-      const detail = (event as CustomEvent<{ lat?: number; lng?: number; slug?: string; changingState?: boolean }>)
-        .detail
-      if (!detail) return
-      clearTourTimers()
+      const detail = (event as CustomEvent<{ lat?: number; lng?: number; slug?: string; changingState?: boolean }>).detail
+      if (!detail || !map) return
+      clearTimers()
       setStreetViewOpen(false)
-
       const matched =
         (detail.slug ? findNationalMapLocation(detail.slug) : undefined) ||
         (typeof detail.lat === 'number' && typeof detail.lng === 'number'
@@ -1177,894 +1246,993 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
               return d < bd ? cand : best
             }, null)
           : undefined)
-
-      const map = mapInstanceRef.current
-      const targetLat = detail.lat ?? matched?.lat
-      const targetLng = detail.lng ?? matched?.lng
-
-      if (map && typeof targetLat === 'number' && typeof targetLng === 'number') {
-        if (detail.changingState) {
-          map.setZoom(5)
-          map.panTo({ lat: 39.2, lng: -94.0 })
-          const t1 = window.setTimeout(() => {
-            map.panTo({ lat: targetLat, lng: targetLng })
-            map.setZoom(10)
-            if (matched) setSelectedId(matched.id)
-          }, 900)
-          tourTimersRef.current.push(t1)
-        } else {
-          map.panTo({ lat: targetLat, lng: targetLng })
-          map.setZoom(10)
-          if (matched) setSelectedId(matched.id)
+      const lat = detail.lat ?? matched?.lat
+      const lng = detail.lng ?? matched?.lng
+      if (typeof lat !== 'number' || typeof lng !== 'number') return
+      const go = () => {
+        map.setOptions({ center: { lat, lng }, zoom: 10 })
+        if (matched) {
+          setSelectedId(matched.id)
+          setPanel('card')
         }
-      } else if (matched) {
-        setSelectedId(matched.id)
+      }
+      if (detail.changingState) {
+        map.setOptions({ center: { lat: 39.2, lng: -94.0 }, zoom: 5 })
+        tourTimersRef.current.push(window.setTimeout(go, 900))
+      } else {
+        go()
       }
     }
-
     window.addEventListener('assistant-tour-start', onStart)
     window.addEventListener('assistant-tour-end', onEnd)
     window.addEventListener('assistant-tour-focus', onFocus)
-
     return () => {
-      clearTourTimers()
+      clearTimers()
       window.removeEventListener('assistant-tour-start', onStart)
       window.removeEventListener('assistant-tour-end', onEnd)
       window.removeEventListener('assistant-tour-focus', onFocus)
     }
-  }, [mapsApi, fitContinentalUsa])
+  }, [map])
 
-  // Category switch handler: automatically clear state filter if chosen category has 0 matches in that state,
-  // and close the inspector if the selected destination is filtered out.
-  const handleCategoryChange = useCallback(
-    (nextCat: NationalMapCategory) => {
-      setCategory(nextCat)
-      if (selectedState !== 'ALL') {
-        const hasMatchInState = NATIONAL_MAP_LOCATIONS.some(
-          (loc) => loc.stateCode === selectedState && matchesNationalMapCategory(loc, nextCat),
-        )
-        if (!hasMatchInState) {
-          setSelectedState('ALL')
-        }
+  // ---------------------------------------------------------------- dismissers
+  useEffect(() => {
+    if (!filtersOpen && !stateMenuOpen && !layersOpen && !suggestOpen && panel !== 'card') return
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Node
+      if (stateMenuOpen && !stateWrapRef.current?.contains(t) && !stateBtnRef.current?.contains(t)) setStateMenuOpen(false)
+      if (layersOpen && layersWrapRef.current && !layersWrapRef.current.contains(t)) setLayersOpen(false)
+      if (suggestOpen && searchWrapRef.current && !searchWrapRef.current.contains(t)) setSuggestOpen(false)
+      if (filtersOpen && isDesktop && filtersWrapRef.current && !filtersWrapRef.current.contains(t)) setFiltersOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (filtersOpen) setFiltersOpen(false)
+      else if (stateMenuOpen) setStateMenuOpen(false)
+      else if (layersOpen) setLayersOpen(false)
+      else if (suggestOpen) setSuggestOpen(false)
+      else if (panel === 'card') {
+        closePanel()
+        lastPinElRef.current?.focus({ preventScroll: true })
       }
-      if (selectedLocation && !matchesNationalMapCategory(selectedLocation, nextCat)) {
-        setSelectedId(null)
-        setStreetViewOpen(false)
-        setActiveRoute(null)
-        clearRoutePolylines()
-      }
-    },
-    [selectedState, selectedLocation, clearRoutePolylines],
-  )
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [filtersOpen, stateMenuOpen, layersOpen, suggestOpen, panel, isDesktop, closePanel])
 
-  const handleStateChange = useCallback(
-    (code: string) => {
-      setSelectedState(code)
-      if (code !== 'ALL' && selectedLocation && selectedLocation.stateCode !== code) {
-        setSelectedId(null)
-        setStreetViewOpen(false)
-        setActiveRoute(null)
-        clearRoutePolylines()
-      }
-      if (!mapInstanceRef.current || !mapsApi) return
-      if (code === 'ALL') {
-        fitContinentalUsa(mapInstanceRef.current)
-        return
-      }
-      const inState = NATIONAL_MAP_LOCATIONS.filter(
-        (loc) => loc.stateCode === code && matchesNationalMapCategory(loc, category),
-      )
-      const fallbackInState =
-        inState.length > 0 ? inState : NATIONAL_MAP_LOCATIONS.filter((loc) => loc.stateCode === code)
-      if (inState.length === 0 && fallbackInState.length > 0) {
-        setCategory('all')
-      }
-      if (fallbackInState.length === 1) {
-        mapInstanceRef.current.panTo({ lat: fallbackInState[0].lat, lng: fallbackInState[0].lng })
-        mapInstanceRef.current.setZoom(10)
-      } else if (fallbackInState.length > 1) {
-        const bounds = new mapsApi.LatLngBounds()
-        for (const loc of fallbackInState) {
-          bounds.extend({ lat: loc.lat, lng: loc.lng })
-        }
-        mapInstanceRef.current.fitBounds(bounds, { top: 64, right: 56, bottom: 64, left: 56 })
-      }
-    },
-    [category, clearRoutePolylines, fitContinentalUsa, mapsApi, selectedLocation],
-  )
+  // Phone filter sheet locks page scroll while open.
+  useEffect(() => {
+    if (!filtersOpen || isDesktop) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [filtersOpen, isDesktop])
 
-  const handleResetUsa = useCallback(() => {
-    setStreetViewOpen(false)
-    setGuidedTourIndex(null)
-    setSelectedId(null)
-    setCategory('all')
-    setSelectedState('ALL')
-    setFilterQuery('')
-    setActiveRoute(null)
-    clearRoutePolylines()
-    fitContinentalUsa(mapInstanceRef.current)
-  }, [clearRoutePolylines, fitContinentalUsa])
+  // ---------------------------------------------------------------- pin card geometry
+  useLayoutEffect(() => {
+    const el = cardRef.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    if (Math.abs(r.width - cardSize.w) > 1 || Math.abs(r.height - cardSize.h) > 1) {
+      setCardSize({ w: Math.round(r.width), h: Math.round(r.height) })
+    }
+  })
 
-  const renderInspectorContent = (loc: NationalMapLocation) => {
-    const isRec = loc.kind === 'recreation'
-    const directionsUrl = getGoogleDirectionsUrl(
-      loc.lat,
-      loc.lng,
-      loc.name,
-      driveOrigin?.formattedAddress,
-    )
-    const dotColor = getDotPinColor(loc)
+  const cardStyle = useMemo(() => {
+    if (panel !== 'card' || !selectedLocation || view.w === 0 || !map) return null
+    const bottomReserve = guidedTourIndex !== null ? tourBarH + 30 + 10 : 12
+    if (!isDesktop) {
+      return { left: 12, right: 12, bottom: bottomReserve } as const
+    }
+    const c = map.getCenter()
+    if (!c) return null
+    const cw = projectWorld(c.lat(), c.lng(), zoom)
+    const pw = projectWorld(selectedLocation.lat, selectedLocation.lng, zoom)
+    const px = view.w / 2 + (pw.x - cw.x)
+    const py = view.h / 2 + (pw.y - cw.y)
+    const w = Math.min(300, view.w - 24)
+    const h = cardSize.h
+    const maxLeft = Math.max(12, view.w - w - 12 - 52)
+    const left = Math.min(Math.max(px - w / 2, 12), maxLeft)
+    const gap = metrics.pinH / 2 + 10
+    let top = py - gap - h
+    if (top < 12) top = py + gap
+    const maxTop = view.h - bottomReserve - h
+    if (top > maxTop) top = Math.max(12, maxTop)
+    return { left, top, width: w } as const
+    // cameraTick re-runs this while the map moves
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [panel, selectedLocation, view, map, zoom, cardSize.h, isDesktop, guidedTourIndex, tourBarH, metrics.pinH, cameraTick])
 
-    return (
-      <div data-ba-explorer-inspector="1" className="flex min-h-0 flex-1 flex-col">
-        {/* Inspector Header (pinned) */}
-        <div className="flex shrink-0 items-start justify-between gap-2.5 border-b border-[#e5eae7] bg-white px-3.5 py-2.5">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span
-                className={`inline-block rounded-[4px] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.07em] ${
-                  isRec
-                    ? 'bg-[#eef5f0] text-[#163822]'
-                    : 'bg-[#edf4fc] text-[#1b4d7e]'
-                }`}
-              >
-                {loc.regionLabel}
-              </span>
-            </div>
-            <h3 className="mt-1 text-[15.5px] font-bold leading-snug text-[#162b1d]">
-              {loc.name}
-            </h3>
-          </div>
+  // ---------------------------------------------------------------- render helpers
+  const nudgeZoom = (delta: number) => {
+    if (!map) return
+    const z = map.getZoom()
+    if (typeof z !== 'number') return
+    map.setZoom(Math.max(3, Math.min(17, Math.round(z) + delta)))
+  }
+
+  const ctlClass = touch ? mapControlTouchClass : mapControlClass
+  const chipBase =
+    'inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] focus-visible:ring-offset-1'
+  const chipH = touch ? 'h-11' : 'h-9'
+  const chipOff = `${chipBase} ${chipH} border-[#d6dcd8] bg-white text-[#1c2520] hover:border-[#1c2520]`
+  const chipOn = `${chipBase} ${chipH} border-[#163822] bg-[#163822] text-white`
+  const plainBtn =
+    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-[#cfd6d2] bg-white px-4 text-[14px] font-semibold text-[#1c2520] transition-colors hover:border-[#1c2520] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] focus-visible:ring-offset-1'
+  const primaryBtn =
+    'inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[4px] bg-[#163822] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#0f2918] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] focus-visible:ring-offset-2'
+
+  const visibleRows = showAll ? shownLocations : shownLocations.slice(0, PREVIEW_ROWS)
+  const listId = `ba-explorer-suggest-${uid}`
+  const activeSuggestion = activeSuggest >= 0 ? suggestions[activeSuggest] : undefined
+  const placeSuggestions = suggestions.filter((s) => s.kind === 'place')
+  const driveSuggestions = suggestions.filter((s) => s.kind === 'drive')
+  const filtersActiveCount = (showRestAreas ? 1 : 0) + (category !== 'all' ? 1 : 0) + (selectedState !== 'ALL' ? 1 : 0)
+
+  const renderSearch = () => (
+    <div ref={searchWrapRef} className="relative min-w-0 flex-1">
+      <div
+        className={`flex items-center rounded-full border bg-white pl-4 pr-1 transition-colors ${
+          suggestOpen ? 'border-[#1c2520]' : 'border-[#cfd6d2] hover:border-[#9aa49e]'
+        } ${touch ? 'h-[52px]' : 'h-12'}`}
+      >
+        <SearchIcon className="h-4 w-4 shrink-0 text-[#1c2520]" />
+        <input
+          ref={searchInputRef}
+          type="text"
+          role="combobox"
+          aria-expanded={suggestOpen && suggestions.length > 0}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={activeSuggestion ? `${listId}-${activeSuggestion.key}` : undefined}
+          aria-label="Search a park, lake, city or ZIP"
+          placeholder="Search a park, lake, city or ZIP"
+          value={inputText}
+          onChange={(e) => {
+            setInputText(e.target.value)
+            setSuggestOpen(true)
+            setActiveSuggest(-1)
+            setDriveError(null)
+            setShowAll(false)
+          }}
+          onFocus={() => {
+            if (filterQuery) setSuggestOpen(true)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault()
+              setSuggestOpen(true)
+              setActiveSuggest((i) => Math.min(suggestions.length - 1, i + 1))
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault()
+              setActiveSuggest((i) => Math.max(-1, i - 1))
+            } else if (e.key === 'Enter') {
+              e.preventDefault()
+              if (activeSuggestion) pickSuggestion(activeSuggestion)
+              else if (filterQuery && shownLocations.length === 0) void submitDriveOrigin({ originText: filterQuery })
+              else setSuggestOpen(false)
+            }
+          }}
+          className="h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] text-[#1c2520] placeholder:text-[#6b746f] focus:outline-none"
+        />
+        {inputText ? (
           <button
             type="button"
             onClick={() => {
-              setSelectedId(null)
-              setStreetViewOpen(false)
-              setActiveRoute(null)
-              clearRoutePolylines()
+              clearSearch()
+              searchInputRef.current?.focus()
             }}
-            aria-label="Close location details"
-            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[#d6dfd9] bg-white text-[#34443a] transition-colors hover:border-[#163822] hover:bg-[#f4f7f5] hover:text-[#163822] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
+            aria-label={driveOrigin ? 'Clear drive times' : 'Clear search'}
+            className={`inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-[#1c2520] hover:bg-[#f1f3f2] ${touch ? 'h-11 w-11' : 'h-10 w-10'}`}
           >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
-            </svg>
+            <CloseIcon className="h-4 w-4" />
           </button>
-        </div>
+        ) : null}
+        <button
+          type="button"
+          onClick={handleNearMe}
+          disabled={geoLoading || driveLoading}
+          aria-label="Use my location for drive times"
+          title="Use my location for drive times"
+          className={`inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-[#163822] hover:bg-[#eef3ef] disabled:opacity-50 ${touch ? 'h-11 w-11' : 'h-10 w-10'}`}
+        >
+          {geoLoading || driveLoading ? (
+            <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-[#163822]/25 border-t-[#163822]" />
+          ) : (
+            <LocateIcon />
+          )}
+        </button>
+      </div>
 
-        {/* Inspector Scrollable Body */}
-        <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-3.5 py-3">
-          {/* Interactive Multi-Photo Slideshow (Recreation) or Corridor Photo Card (DOT) */}
+      {suggestOpen && suggestions.length > 0 ? (
+        <div
+          id={listId}
+          role="listbox"
+          aria-label="Suggestions"
+          className="absolute left-0 right-0 top-[calc(100%+6px)] z-[60] overflow-hidden rounded-[4px] border border-[#d6dcd8] bg-white py-1.5 shadow-[0_8px_24px_rgba(16,24,20,0.12)]"
+        >
+          {placeSuggestions.length > 0 ? (
+            <div role="group" aria-label="Our places">
+              <p className="px-4 pb-1 pt-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6b746f]">Our places</p>
+              {placeSuggestions.map((s) => {
+                if (s.kind !== 'place') return null
+                const idx = suggestions.indexOf(s)
+                return (
+                  <div
+                    key={s.key}
+                    id={`${listId}-${s.key}`}
+                    role="option"
+                    aria-selected={idx === activeSuggest}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => pickSuggestion(s)}
+                    onMouseEnter={() => setActiveSuggest(idx)}
+                    className={`flex min-h-[44px] cursor-pointer flex-col justify-center px-4 py-1.5 ${idx === activeSuggest ? 'bg-[#f1f4f2]' : ''}`}
+                  >
+                    <span className="text-[14px] font-semibold text-[#1c2520]">{s.loc.name}</span>
+                    <span className="text-[12.5px] text-[#5b6660]">{s.loc.where}</span>
+                  </div>
+                )
+              })}
+            </div>
+          ) : null}
+          {driveSuggestions.length > 0 ? (
+            <div role="group" aria-label="Drive times" className={placeSuggestions.length > 0 ? 'mt-1 border-t border-[#eceeed] pt-1' : ''}>
+              <p className="px-4 pb-1 pt-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#6b746f]">Drive times</p>
+              {driveSuggestions.map((s) => {
+                if (s.kind !== 'drive') return null
+                const idx = suggestions.indexOf(s)
+                return (
+                  <div
+                    key={s.key}
+                    id={`${listId}-${s.key}`}
+                    role="option"
+                    aria-selected={idx === activeSuggest}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => pickSuggestion(s)}
+                    onMouseEnter={() => setActiveSuggest(idx)}
+                    className={`flex min-h-[44px] cursor-pointer items-center px-4 py-1.5 text-[14px] text-[#1c2520] ${idx === activeSuggest ? 'bg-[#f1f4f2]' : ''}`}
+                  >
+                    Drive times from <strong className="ml-1 font-semibold">{s.label}</strong>
+                  </div>
+                )
+              })}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  )
+
+  const renderStateMenu = (position: string) => (
+    <div
+      role="menu"
+      aria-label="Choose a state"
+      className={`${position} z-[60] w-[240px] max-w-[calc(100vw-32px)] rounded-[4px] border border-[#d6dcd8] bg-white py-1.5 shadow-[0_8px_24px_rgba(16,24,20,0.12)]`}
+    >
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked={selectedState === 'ALL'}
+        onClick={() => handleState('ALL')}
+        className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between px-4 text-left text-[14px] hover:bg-[#f1f4f2] ${selectedState === 'ALL' ? 'font-semibold text-[#163822]' : 'text-[#1c2520]'}`}
+      >
+        <span>All states</span>
+        <span className="tabular-nums text-[#6b746f]">{allInBase}</span>
+      </button>
+      {stateOptions.map((st) => (
+        <button
+          key={st.code}
+          type="button"
+          role="menuitemradio"
+          aria-checked={selectedState === st.code}
+          onClick={() => handleState(st.code)}
+          className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between px-4 text-left text-[14px] hover:bg-[#f1f4f2] ${selectedState === st.code ? 'font-semibold text-[#163822]' : 'text-[#1c2520]'}`}
+        >
+          <span>{st.name}</span>
+          <span className="tabular-nums text-[#6b746f]">{st.count}</span>
+        </button>
+      ))}
+    </div>
+  )
+
+  const restAreaSwitch = (
+    <div className="flex items-start justify-between gap-4">
+      <div>
+        <p id={`${uid}-ra`} className="text-[14.5px] font-semibold text-[#1c2520]">
+          Highway rest areas <span className="font-normal text-[#6b746f]">({restAreaCount})</span>
+        </p>
+        <p className="mt-0.5 text-[13px] leading-snug text-[#5b6660]">The rest areas we run for the Utah and Iowa DOT.</p>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={showRestAreas}
+        aria-labelledby={`${uid}-ra`}
+        onClick={() => handleRestAreas(!showRestAreas)}
+        className="relative inline-flex h-11 w-[52px] shrink-0 cursor-pointer items-center focus-visible:outline-none"
+      >
+        <span className={`block h-7 w-[48px] rounded-full transition-colors ${showRestAreas ? 'bg-[#163822]' : 'bg-[#cfd6d2]'}`} />
+        <span
+          className={`absolute top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.25)] transition-transform ${
+            showRestAreas ? 'translate-x-[24px]' : 'translate-x-[2px]'
+          }`}
+        />
+      </button>
+    </div>
+  )
+
+  const tourBlock = (
+    <div className="flex items-start justify-between gap-4">
+      <div>
+        <p className="text-[14.5px] font-semibold text-[#1c2520]">Guided tour</p>
+        <p className="mt-0.5 text-[13px] leading-snug text-[#5b6660]">Visit our {recreationCount} recreation areas one at a time on the map.</p>
+      </div>
+      {guidedTourIndex === null ? (
+        <button type="button" data-ba-guided-tour-btn="1" onClick={startGuidedTour} className={`${plainBtn} h-11 shrink-0`}>
+          Start tour
+        </button>
+      ) : (
+        <button type="button" onClick={() => { stopGuidedTour(); setFiltersOpen(false) }} className={`${plainBtn} h-11 shrink-0`}>
+          End tour
+        </button>
+      )}
+    </div>
+  )
+
+  const renderPhoneSheet = () => (
+    <div className="fixed inset-0 z-[10040] flex flex-col bg-white" role="dialog" aria-modal="true" aria-label="Filters">
+      <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e5e8e6] px-4">
+        <h2 className="text-[17px] font-semibold text-[#1c2520]">Filters</h2>
+        <button type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters" className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[4px] text-[#1c2520] hover:bg-[#f1f3f2]">
+          <CloseIcon className="h-5 w-5" />
+        </button>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-6">
+        <section className="border-b border-[#eceeed] py-5">
+          <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#6b746f]">Drive times</h3>
+          <p className="mb-3 text-[14px] text-[#3d4a42]">
+            {driveOrigin ? <>Sorted by drive time from <strong className="font-semibold">{originLabel}</strong>.</> : 'Type a city or ZIP in the search box, or use your location.'}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => { handleNearMe(); setFiltersOpen(false) }} className={`${plainBtn} h-11`}>
+              <LocateIcon className="h-4 w-4" /> Use my location
+            </button>
+            {driveOrigin ? (
+              <button type="button" onClick={clearSearch} className={`${plainBtn} h-11`}>Clear drive times</button>
+            ) : null}
+          </div>
+        </section>
+        <section className="border-b border-[#eceeed] py-5">
+          <h3 className="mb-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#6b746f]">Type of place</h3>
+          <div role="radiogroup" aria-label="Type of place">
+            {CHIPS.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                role="radio"
+                aria-checked={category === c.id}
+                onClick={() => handleCategory(c.id)}
+                className="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] text-[#1c2520]"
+              >
+                <span>{c.label}</span>
+                <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${category === c.id ? 'border-[#163822]' : 'border-[#b7bfba]'}`}>
+                  {category === c.id ? <span className="h-2.5 w-2.5 rounded-full bg-[#163822]" /> : null}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section className="border-b border-[#eceeed] py-5">
+          <h3 className="mb-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#6b746f]">State</h3>
+          <div role="radiogroup" aria-label="State">
+            {[{ code: 'ALL', name: 'All states', count: allInBase }, ...stateOptions].map((st) => (
+              <button
+                key={st.code}
+                type="button"
+                role="radio"
+                aria-checked={selectedState === st.code}
+                onClick={() => handleState(st.code)}
+                className="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] text-[#1c2520]"
+              >
+                <span>
+                  {st.name} <span className="tabular-nums text-[#6b746f]">({st.count})</span>
+                </span>
+                <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${selectedState === st.code ? 'border-[#163822]' : 'border-[#b7bfba]'}`}>
+                  {selectedState === st.code ? <span className="h-2.5 w-2.5 rounded-full bg-[#163822]" /> : null}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section className="border-b border-[#eceeed] py-5">{restAreaSwitch}</section>
+        <section className="py-5">{tourBlock}</section>
+      </div>
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[#e5e8e6] px-4 py-3" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+        <button type="button" onClick={clearAll} className="inline-flex h-11 cursor-pointer items-center px-1 text-[15px] font-semibold text-[#1c2520] underline underline-offset-4">
+          Clear all
+        </button>
+        <button type="button" onClick={() => setFiltersOpen(false)} className={`${primaryBtn} h-12 px-6`}>
+          Show {shownLocations.length} {shownLocations.length === 1 ? 'place' : 'places'}
+        </button>
+      </div>
+    </div>
+  )
+
+  const renderDesktopFilters = () => (
+    <div
+      role="dialog"
+      aria-label="Filters"
+      className="absolute left-0 top-[calc(100%+8px)] z-[60] w-[380px] rounded-[4px] border border-[#d6dcd8] bg-white shadow-[0_8px_24px_rgba(16,24,20,0.12)]"
+    >
+      <div className="space-y-5 px-5 py-5">
+        {restAreaSwitch}
+        <div className="border-t border-[#eceeed] pt-5">{tourBlock}</div>
+      </div>
+      <div className="flex items-center justify-between gap-3 border-t border-[#eceeed] px-5 py-3">
+        <button type="button" onClick={clearAll} className="inline-flex h-10 cursor-pointer items-center text-[14px] font-semibold text-[#1c2520] underline underline-offset-4">
+          Clear all
+        </button>
+        <button type="button" onClick={() => setFiltersOpen(false)} className={`${primaryBtn} h-10`}>
+          Show {shownLocations.length} {shownLocations.length === 1 ? 'place' : 'places'}
+        </button>
+      </div>
+    </div>
+  )
+
+  const renderRow = (loc: NationalMapLocation) => {
+    const dt = driveLabel(driveTimesById[loc.id])
+    const hovered = hoveredId === loc.id
+    return (
+      <li
+        key={loc.id}
+        data-ba-explorer-row={loc.id}
+        onMouseEnter={() => setHoveredId(loc.id)}
+        onMouseLeave={() => setHoveredId((p) => (p === loc.id ? null : p))}
+        className={`relative grid gap-4 border-b border-[#e8ebe9] py-4 transition-colors ${touch ? 'grid-cols-[96px_minmax(0,1fr)]' : 'grid-cols-[128px_minmax(0,1fr)]'} ${hovered ? 'bg-[#f6f8f7]' : ''}`}
+      >
+        <div className={`overflow-hidden rounded-[4px] bg-[#eef0ee] ${touch ? 'h-[76px]' : 'h-[96px]'}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={loc.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+        </div>
+        <div className="flex min-w-0 flex-col">
+          <h3 className="text-[15.5px] font-semibold leading-[21px] text-[#1c2520]">
+            <button
+              type="button"
+              data-row-open=""
+              onClick={() => openDetail(loc)}
+              onFocus={() => setHoveredId(loc.id)}
+              onBlur={() => setHoveredId((p) => (p === loc.id ? null : p))}
+              className="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] hover:underline focus-visible:outline-none focus-visible:underline"
+            >
+              {loc.name}
+            </button>
+          </h3>
+          <p className="mt-0.5 text-[13px] leading-[19px] text-[#5b6660]">{loc.where}</p>
+          <FactsLine facts={placeFacts(loc)} className="mt-1" />
+          <div className="mt-2 flex items-center justify-between gap-3">
+            <span className="text-[13px] font-semibold text-[#163822]">{dt ?? ''}</span>
+            {loc.bookingUrl ? (
+              <a
+                href={loc.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ba-explorer-book-btn="1"
+                className={`${primaryBtn} relative z-[1] h-11 min-w-[88px]`}
+              >
+                <ModalBookingLabel href={loc.bookingUrl} fallback="Book" variant="book" />
+                <ActionSymbol href={loc.bookingUrl} className="h-3.5 w-3.5 shrink-0" />
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </li>
+    )
+  }
+
+  const renderDetail = (loc: NationalMapLocation) => {
+    const isRec = loc.kind === 'recreation'
+    const directionsOrigin = driveOrigin
+      ? driveOrigin.formattedAddress === 'Your location'
+        ? `${driveOrigin.lat},${driveOrigin.lng}`
+        : driveOrigin.formattedAddress
+      : undefined
+    const directionsUrl = getGoogleDirectionsUrl(loc.lat, loc.lng, loc.name, directionsOrigin)
+    const dt = driveTimesById[loc.id]
+    return (
+      <div data-ba-explorer-detail={loc.id} className="pb-2">
+        <button type="button" onClick={backToResults} className={`${plainBtn} h-11 pl-3`}>
+          <BackIcon /> Back to results
+        </button>
+        <div className="mt-4">
           {isRec ? (
             <ModalPhotoSlideshow
               slides={loc.gallery}
               title={loc.name}
-              aspectClassName="aspect-[16/8.5]"
-              roundedClassName="rounded-[7px]"
+              aspectClassName="aspect-[16/10]"
+              roundedClassName="rounded-[4px]"
               showThumbnails={loc.gallery.length > 1}
             />
           ) : (
-            <div className="flex items-center gap-3 rounded-[7px] border border-[#d8e5f3] bg-[#f4f8fc] p-3">
-              <div
-                style={{ backgroundColor: dotColor }}
-                className="flex h-12 w-16 shrink-0 flex-col items-center justify-center rounded-[6px] text-white shadow-sm"
-              >
-                <span className="text-[12px] font-extrabold leading-none tracking-tight">
-                  {loc.dotMeta?.route || 'DOT'}
-                </span>
-                <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-wider text-white/85">
-                  {loc.dotMeta?.direction || loc.stateCode}
-                </span>
-              </div>
-              <div className="min-w-0 text-[12.5px] leading-snug text-[#27394c]">
-                <p className="font-semibold text-[#162b1d]">
-                  {loc.dotMeta?.location || loc.dotMeta?.route}
-                </p>
-                <p className="mt-0.5 text-[#4b5f73]">
-                  {loc.dotMeta?.city}, {loc.stateCode}
-                  {loc.dotMeta?.region ? ` · Region ${loc.dotMeta.region}` : ''}
-                </p>
-              </div>
+            <div className="rounded-[4px] border border-[#dfe4e1] bg-[#f7f8f7] p-4">
+              <p className="text-[14px] font-semibold text-[#1c2520]">{loc.dotMeta?.location || loc.dotMeta?.route}</p>
+              <p className="mt-1 text-[13.5px] text-[#5b6660]">
+                {loc.dotMeta?.route}
+                {loc.dotMeta?.direction ? ` ${loc.dotMeta.direction}` : ''} · {loc.dotMeta?.city}, {loc.stateCode}
+                {loc.dotMeta?.region ? ` · Region ${loc.dotMeta.region}` : ''}
+              </p>
             </div>
           )}
+        </div>
+        <p className="mt-5 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#5b6660]">{loc.where}</p>
+        <h3 ref={detailHeadingRef} tabIndex={-1} className="mt-1 text-[24px] font-semibold leading-[30px] text-[#1c2520] focus:outline-none">
+          {loc.name}
+        </h3>
 
-          {/* Live Weather & Elevation Strip */}
+        <div className="mt-3 space-y-1 text-[14px] text-[#3d4a42]" aria-live="polite">
           {intelLoading ? (
-            <div
-              aria-live="polite"
-              className="flex items-center gap-2 rounded-[6px] border border-[#dce4df] bg-[#f4f7f5] px-3 py-1.5 text-[12px] text-[#4a5a50]"
-            >
-              <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#163822]/25 border-t-[#163822]" />
-              Loading live weather &amp; elevation...
-            </div>
-          ) : parkIntel && (parkIntel.weather || parkIntel.elevationFt !== null) ? (
-            <div
-              data-ba-park-intel-strip="1"
-              className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-[6px] border border-[#dce4df] bg-[#f4f7f5] px-3 py-1.5 text-[12px] font-medium text-[#1c2b21]"
-            >
+            <p className="text-[#6b746f]">Loading today’s weather…</p>
+          ) : parkIntel && (parkIntel.weather || typeof parkIntel.elevationFt === 'number') ? (
+            <p data-ba-park-intel-strip="1" className="tabular-nums">
               {parkIntel.weather ? (
-                <span className="inline-flex items-center gap-1.5 tabular-nums">
-                  <svg className="h-4 w-4 shrink-0 text-[#c9a227]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4" />
-                    <path strokeLinecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                  </svg>
-                  <strong className="font-bold text-[#162b1d]">{Math.round(parkIntel.weather.tempF)}&deg;F</strong>
-                  <span>&middot; {parkIntel.weather.condition}</span>
-                  {typeof parkIntel.weather.windMph === 'number' ? (
-                    <span className="text-[#4a5a50]">&middot; Wind {Math.round(parkIntel.weather.windMph)} mph</span>
-                  ) : null}
-                </span>
+                <>
+                  Now <strong className="font-semibold text-[#1c2520]">{Math.round(parkIntel.weather.tempF)}°F</strong>, {parkIntel.weather.condition.toLowerCase()}
+                  {typeof parkIntel.weather.windMph === 'number' ? `, wind ${Math.round(parkIntel.weather.windMph)} mph` : ''}
+                </>
               ) : null}
-              {typeof parkIntel.elevationFt === 'number' ? (
-                <span className="inline-flex items-center gap-1 tabular-nums text-[#304538]">
-                  <svg className="h-3.5 w-3.5 shrink-0 text-[#163822]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 19l6.5-11 4.5 7 3-4.5L21 19H3z" />
-                  </svg>
-                  {parkIntel.elevationFt.toLocaleString()} ft elev.
-                </span>
-              ) : null}
-            </div>
+              {parkIntel.weather && typeof parkIntel.elevationFt === 'number' ? ' · ' : ''}
+              {typeof parkIntel.elevationFt === 'number' ? `${parkIntel.elevationFt.toLocaleString()} ft elevation` : ''}
+            </p>
           ) : null}
-
-          {/* Drive Time Badge (when user origin is active) */}
-          {driveOrigin && (selectedDriveTime || routeLoading) ? (
-            <div
-              data-ba-drive-time-badge="1"
-              className="flex items-center justify-between gap-2 rounded-[6px] border border-[#c9a227]/60 bg-[#fef9e7] px-3 py-1.5 text-[12px] font-semibold text-[#5c4503]"
-            >
-              <span className="inline-flex items-center gap-1.5 tabular-nums">
-                <svg className="h-4 w-4 shrink-0 text-[#9c780d]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1" />
-                </svg>
-                {selectedDriveTime ? (
+          {driveOrigin && (dt || routeLoading) ? (
+            <p data-ba-drive-time-badge="1" className="flex flex-wrap items-center gap-x-3">
+              <span>
+                {dt ? (
                   <>
-                    {selectedDriveTime.estimated ? '~' : ''}
-                    {selectedDriveTime.durationText} &middot; {selectedDriveTime.distanceText} from{' '}
-                    {formatShortOrigin(driveOrigin.formattedAddress)}
+                    <strong className="font-semibold text-[#163822]">{dt.estimated ? 'About ' : ''}{dt.durationText}</strong> ({dt.distanceText}) from {originLabel}
                   </>
                 ) : (
-                  'Calculating live route...'
+                  'Working out the drive…'
                 )}
               </span>
-              {activeRoute?.viewport ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (mapInstanceRef.current && activeRoute.viewport) {
-                      mapInstanceRef.current.fitBounds(activeRoute.viewport, {
-                        top: 64,
-                        right: 52,
-                        bottom: 84,
-                        left: 52,
-                      })
-                    }
-                  }}
-                  className="shrink-0 cursor-pointer rounded-[4px] bg-[#163822] px-2 py-0.5 text-[10.5px] font-semibold text-white hover:bg-[#0f2918]"
-                >
-                  Fit Route
+              {activeRoute?.viewport && activeRoute.targetId === loc.id ? (
+                <button type="button" onClick={showRouteOnMap} className="inline-flex h-11 cursor-pointer items-center text-[14px] font-semibold text-[#163822] underline underline-offset-4">
+                  Show route on map
                 </button>
               ) : null}
-            </div>
-          ) : null}
-
-          {/* Description & Highlights */}
-          <p className="text-[12.5px] leading-[1.5] text-[#3a4840]">{loc.excerpt}</p>
-
-          {loc.highlights.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5">
-              {loc.highlights.slice(0, 4).map((h) => (
-                <span
-                  key={h}
-                  className="rounded-[4px] border border-[#dce4df] bg-[#f8faf9] px-2 py-0.5 text-[10.5px] font-semibold text-[#2a3b31]"
-                >
-                  {h}
-                </span>
-              ))}
-            </div>
-          ) : null}
-
-          {/* 360° Street View Trigger (shown when verified available by Google Street View Metadata API) */}
-          {parkIntel?.streetView?.available && mapsApi ? (
-            <button
-              type="button"
-              data-ba-street-view-btn="1"
-              onClick={() => setStreetViewOpen(true)}
-              className="inline-flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] border border-[#163822]/25 bg-[#eef5f0] px-3 py-1.5 text-[12px] font-bold text-[#163822] transition-colors hover:border-[#163822] hover:bg-[#163822] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
-            >
-              <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <ellipse cx="12" cy="12" rx="9" ry="3.8" />
-                <path d="M12 3a12 12 0 0 1 0 18M12 3a12 12 0 0 0 0 18" />
-              </svg>
-              Open 360&deg; Street View
-            </button>
+            </p>
           ) : null}
         </div>
 
-        {/* Pinned Action Footer (always visible without scrolling!) */}
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[#e5eae7] bg-[#fbfcfb] px-3.5 py-2.5">
+        <p className="mt-4 text-[15px] leading-[24px] text-[#2f3a33]">{loc.excerpt}</p>
+        {loc.highlights.length > 0 ? (
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Highlights">
+            {loc.highlights.map((h) => (
+              <li key={h} className="rounded-[3px] border border-[#dfe4e1] px-2.5 py-1 text-[13px] text-[#2f3a33]">
+                {h}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <div className="mt-6 flex flex-wrap gap-2.5">
           {loc.bookingUrl ? (
-            <a
-              href={loc.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-ba-explorer-book-btn="1"
-              className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-[5px] bg-[#163822] px-3.5 py-2 text-[12.5px] font-bold uppercase tracking-[0.06em] text-white shadow-sm transition-colors hover:bg-[#0f2918] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] focus-visible:ring-offset-2"
-            >
+            <a href={loc.bookingUrl} target="_blank" rel="noopener noreferrer" data-ba-explorer-book-btn="1" className={`${primaryBtn} h-12 px-6`}>
               <ModalBookingLabel href={loc.bookingUrl} fallback="Book Now" variant="book-now" />
               <ActionSymbol href={loc.bookingUrl} className="h-4 w-4 shrink-0" />
             </a>
           ) : null}
-
-          <Link
-            href={loc.href}
-            className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[5px] border px-3 py-2 text-[12px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822] ${
-              loc.bookingUrl
-                ? 'border-[#cfd9d2] bg-white text-[#163822] hover:border-[#163822] hover:bg-[#f4f7f5]'
-                : 'flex-1 border-[#163822] bg-[#163822] text-white hover:bg-[#0f2918]'
-            }`}
-          >
-            <span>{isRec ? 'Explore' : 'View Contract'}</span>
+          <Link href={loc.href} className={`${plainBtn} h-12`}>
+            {isRec ? 'Explore' : 'View contract'}
             <ActionSymbol href={loc.href} className="h-3.5 w-3.5 shrink-0" />
           </Link>
-
-          <a
-            href={directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-[5px] border border-[#cfd9d2] bg-white px-2.5 py-2 text-[12px] font-semibold text-[#23352a] transition-colors hover:border-[#163822] hover:bg-[#f4f7f5] hover:text-[#163822] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
-          >
-            <span>Directions</span>
+          <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className={`${plainBtn} h-12`}>
+            Directions
             <ActionSymbol href={directionsUrl} directExternal className="h-3.5 w-3.5 shrink-0" />
           </a>
+          {parkIntel?.streetView?.available && mapsApi ? (
+            <button
+              type="button"
+              data-ba-street-view-btn="1"
+              onClick={() => {
+                setStreetViewOpen(true)
+                const box = mapBoxRef.current
+                if (box && !isDesktop) {
+                  const r = box.getBoundingClientRect()
+                  window.scrollTo({ top: window.scrollY + r.top - headerH - 12, behavior: 'smooth' })
+                }
+              }}
+              className={`${plainBtn} h-12`}
+            >
+              Street View
+            </button>
+          ) : null}
         </div>
       </div>
     )
   }
 
-  const filtersAreActive =
-    category !== 'all' ||
-    selectedState !== 'ALL' ||
-    filterQuery.length > 0 ||
-    layerMode !== 'terrain' ||
-    Boolean(driveOrigin) ||
-    Boolean(selectedId)
-  const showPlaceList = isDesktopViewport || (mobileSheetExpanded && !selectedLocation)
-  const showMobilePeek = !isDesktopViewport && !mobileSheetExpanded && !selectedLocation
-  const showMobileInspector = !isDesktopViewport && Boolean(selectedLocation) && !streetViewOpen
-  const mobileMapClass = streetViewOpen ? 'h-[70vh]' : mapIsShort ? 'h-[280px]' : 'h-[460px]'
+  const renderCard = (loc: NationalMapLocation) => (
+    <div
+      ref={cardRef}
+      data-ba-explorer-card={loc.id}
+      role="dialog"
+      aria-labelledby={`${uid}-card-title`}
+      className="absolute z-[30] overflow-hidden rounded-[6px] bg-white shadow-[0_6px_24px_rgba(16,24,20,0.2)]"
+      style={cardStyle ?? undefined}
+    >
+      <div className="relative">
+        {loc.kind === 'recreation' ? (
+          <ModalPhotoSlideshow slides={loc.gallery} title={loc.name} aspectClassName="aspect-[16/9]" roundedClassName="rounded-none" showThumbnails={false} />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={loc.image} alt="" className="aspect-[16/9] w-full object-cover" />
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            closePanel()
+            if (guidedTourIndex !== null) setGuidedTourIndex(null)
+            lastPinElRef.current?.focus({ preventScroll: true })
+          }}
+          aria-label="Close"
+          className={`absolute right-2 top-2 z-[5] inline-flex cursor-pointer items-center justify-center rounded-full bg-white text-[#1c2520] shadow-[0_1px_3px_rgba(0,0,0,0.25)] hover:bg-[#f1f3f2] ${touch ? 'h-11 w-11' : 'h-8 w-8'}`}
+        >
+          <CloseIcon className="h-4 w-4" />
+        </button>
+      </div>
+      <div className="px-4 pb-4 pt-3">
+        <p className="text-[12.5px] text-[#5b6660]">{loc.where}</p>
+        <h3 id={`${uid}-card-title`} ref={cardHeadingRef} tabIndex={-1} className="mt-0.5 text-[16px] font-semibold leading-[22px] text-[#1c2520] focus:outline-none">
+          {loc.name}
+        </h3>
+        <FactsLine facts={placeFacts(loc)} className="mt-1" />
+        {driveTimesById[loc.id] ? (
+          <p className="mt-1 text-[13px] font-semibold text-[#163822]">{driveLabel(driveTimesById[loc.id])}</p>
+        ) : null}
+        <div className="mt-3 flex gap-2">
+          {loc.bookingUrl ? (
+            <a href={loc.bookingUrl} target="_blank" rel="noopener noreferrer" data-ba-explorer-book-btn="1" className={`${primaryBtn} h-11 flex-1`}>
+              <ModalBookingLabel href={loc.bookingUrl} fallback="Book Now" variant="book-now" />
+              <ActionSymbol href={loc.bookingUrl} className="h-3.5 w-3.5 shrink-0" />
+            </a>
+          ) : null}
+          {mapOnly ? (
+            <Link href={loc.href} className={`${plainBtn} h-11 ${loc.bookingUrl ? '' : 'flex-1'}`}>
+              Details
+            </Link>
+          ) : (
+            <button type="button" onClick={() => openDetail(loc)} className={`${plainBtn} h-11 ${loc.bookingUrl ? '' : 'flex-1'}`}>
+              Details
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
 
-  const nudgeZoom = (delta: number) => {
-    const map = mapInstanceRef.current
-    if (!map) return
-    const z = map.getZoom()
-    if (typeof z !== 'number') return
-    map.setZoom(Math.max(3, Math.min(18, z + delta)))
-  }
+  const tourStop = guidedTourIndex !== null ? guidedTourStops[guidedTourIndex] : null
 
-  const pillOff =
-    'inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full border border-[#dddddd] bg-white px-3.5 text-[13px] font-medium text-[#222222] transition-colors hover:border-[#222222]'
-  const pillOn =
-    'inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full border-[1.5px] border-[#222222] bg-[#f7f7f7] px-3.5 text-[13px] font-semibold text-[#222222]'
-
+  // ---------------------------------------------------------------- render
   return (
     <div
+      ref={rootRef}
       data-ba-national-explorer="1"
-      className={`relative flex w-full flex-col bg-white text-[#222222] ${
-        assistantTourMode ? 'h-screen' : ''
-      }`}
+      data-ba-explorer-v="3"
+      className={`relative w-full bg-white text-[#1c2520] ${assistantTourMode ? 'flex h-screen flex-col' : embedded ? 'flex h-full min-h-[320px] flex-col' : ''}`}
     >
-      <header className="border-b border-[#ebebeb] bg-white px-4 py-3 sm:px-5">
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
-          <div className="relative min-w-0 flex-1">
-            <svg
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#222222]"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path strokeLinecap="round" d="M20 20l-3.5-3.5" />
-            </svg>
-            <input
-              type="text"
-              value={filterQuery}
-              onChange={(e) => setFilterQuery(e.target.value)}
-              placeholder="Search parks, lakes, cities..."
-              aria-label="Search parks, lakes, and cities"
-              className="h-12 w-full rounded-full border border-[#dddddd] bg-white pl-11 pr-10 text-[16px] text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.06)] placeholder:text-[#717171] focus:border-[#222222] focus:outline-none sm:text-[14px]"
-            />
-            {filterQuery ? (
+      <style
+        // Phone: Reader Assist and chat launcher step aside while the map module is on screen,
+        // so they never cover a map control or a list title.
+        dangerouslySetInnerHTML={{
+          __html: `@media (max-width: 1023px){html[data-ba-explorer-onscreen="1"] .psw-trigger-wrap:not(:has([aria-expanded="true"])),html[data-ba-explorer-onscreen="1"] [data-assistant-dock]:not(:has([aria-expanded="true"])){opacity:0!important;pointer-events:none!important;transform:translateY(16px);transition:opacity .2s ease,transform .2s ease}}`,
+        }}
+      />
+
+      {/* Bar */}
+      {!mapOnly ? (
+        <div className={`${isDesktop ? 'px-6 pt-6' : 'px-4 pt-4'}`}>
+          <div className="flex items-center gap-2">
+            {renderSearch()}
+            {!isDesktop ? (
               <button
                 type="button"
-                onClick={() => setFilterQuery('')}
-                aria-label="Clear search"
-                className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[#222222] hover:bg-[#f2f2f2]"
+                onClick={() => setFiltersOpen(true)}
+                aria-label={`Filters${filtersActiveCount ? `, ${filtersActiveCount} on` : ''}`}
+                aria-haspopup="dialog"
+                aria-expanded={filtersOpen}
+                className="relative inline-flex h-[52px] w-[52px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-[#cfd6d2] bg-white text-[#1c2520]"
               >
-                <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
-                </svg>
+                <FiltersIcon className="h-5 w-5" />
+                {filtersActiveCount ? (
+                  <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#163822] px-1 text-[11px] font-semibold text-white">
+                    {filtersActiveCount}
+                  </span>
+                ) : null}
               </button>
             ) : null}
           </div>
 
-          <div
-            role="search"
-            aria-label="Calculate driving time from your starting location"
-            className="flex min-w-0 flex-1 items-center gap-1 rounded-full border border-[#dddddd] bg-white py-1 pl-4 pr-1 shadow-[0_1px_2px_rgba(0,0,0,0.06)] lg:max-w-[480px]"
-          >
-            <span className="shrink-0 text-[12px] font-semibold text-[#717171]">Drive time</span>
-            <input
-              ref={autocompleteInputRef}
-              type="text"
-              value={originInput}
-              onChange={(e) => setOriginInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault()
-                  void submitDriveOrigin({ originText: originInput })
-                }
-              }}
-              placeholder="City or ZIP"
-              aria-label="Enter your starting city or ZIP code"
-              className="h-10 min-w-0 flex-1 bg-transparent text-[16px] text-[#222222] placeholder:text-[#717171] focus:outline-none sm:text-[14px]"
-            />
-            <button
-              type="button"
-              disabled={geoLoading || driveLoading}
-              onClick={handleNearMe}
-              className="inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full px-2.5 text-[12px] font-semibold text-[#222222] hover:bg-[#f2f2f2] disabled:opacity-50"
+          <div className="relative mt-3">
+            <div
+              className={`flex items-center gap-2 ${isDesktop ? 'flex-wrap' : 'overflow-x-auto pb-1 [mask-image:linear-gradient(to_right,#000_calc(100%-28px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'}`}
+              aria-label="Filter places"
+              role="toolbar"
             >
-              {geoLoading ? 'Locating' : 'Near Me'}
-            </button>
-            <button
-              type="button"
-              disabled={driveLoading}
-              onClick={() => void submitDriveOrigin({ originText: originInput })}
-              aria-label="Calculate drive times"
-              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#163822] text-white hover:bg-[#0f2918] disabled:opacity-50"
-            >
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path strokeLinecap="round" d="M20 20l-3.5-3.5" />
-              </svg>
-            </button>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              aria-expanded={filtersOpen}
-              onClick={() => setFiltersOpen(true)}
-              className={pillOff}
-            >
-              <svg className="mr-1.5 h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" d="M4 6h16M7 12h10M10 18h4" />
-              </svg>
-              Filters
-            </button>
-            {guidedTourIndex === null ? (
-              <button
-                type="button"
-                data-ba-guided-tour-btn="1"
-                onClick={startGuidedTour}
-                className={pillOff}
-              >
-                Guided Tour
-              </button>
-            ) : (
-              <button type="button" onClick={stopGuidedTour} className={pillOn}>
-                Stop Tour
-              </button>
-            )}
-            {filtersAreActive ? (
-              <button type="button" onClick={handleResetUsa} className={pillOff}>
-                Reset
-              </button>
-            ) : null}
-            {driveOrigin ? (
-              <button type="button" onClick={clearDriveOrigin} className={pillOff}>
-                Clear drive
-              </button>
+              {isDesktop ? (
+                <div ref={filtersWrapRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFiltersOpen((v) => !v)
+                      setStateMenuOpen(false)
+                    }}
+                    aria-haspopup="dialog"
+                    aria-expanded={filtersOpen}
+                    className={`${plainBtn} h-9 px-3.5 text-[13.5px]`}
+                  >
+                    <FiltersIcon /> Filters
+                    {showRestAreas || guidedTourIndex !== null ? (
+                      <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#163822] px-1 text-[11px] font-semibold text-white">
+                        {(showRestAreas ? 1 : 0) + (guidedTourIndex !== null ? 1 : 0)}
+                      </span>
+                    ) : null}
+                  </button>
+                  {filtersOpen ? renderDesktopFilters() : null}
+                </div>
+              ) : null}
+              {isDesktop ? <span aria-hidden="true" className="mx-1 h-6 w-px bg-[#dfe4e1]" /> : null}
+              {CHIPS.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-pressed={category === c.id}
+                  onClick={() => handleCategory(c.id)}
+                  className={category === c.id ? chipOn : chipOff}
+                >
+                  {isDesktop ? c.label : c.short}
+                </button>
+              ))}
+              <div ref={isDesktop ? stateWrapRef : undefined} className={isDesktop ? 'relative' : ''}>
+                <button
+                  ref={stateBtnRef}
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={stateMenuOpen}
+                  onClick={() => {
+                    setStateMenuOpen((v) => !v)
+                    setFiltersOpen(false)
+                  }}
+                  className={selectedState !== 'ALL' ? chipOn : chipOff}
+                >
+                  {selectedState !== 'ALL' ? selectedStateName : 'State'}
+                  <ChevronDownIcon />
+                </button>
+                {isDesktop && stateMenuOpen ? renderStateMenu('absolute left-0 top-[calc(100%+6px)]') : null}
+              </div>
+              {!isDesktop ? <span aria-hidden="true" className="w-6 shrink-0" /> : null}
+            </div>
+            {!isDesktop && stateMenuOpen ? (
+              <div ref={stateWrapRef} className="absolute right-0 top-[calc(100%+4px)] z-[60]">
+                {renderStateMenu('relative')}
+              </div>
             ) : null}
           </div>
-        </div>
 
-        {driveError ? (
-          <p role="alert" className="mt-2 text-[13px] font-medium text-[#9b2c2c]">
-            {driveError}
-          </p>
-        ) : driveOrigin ? (
-          <p className="mt-2 text-[12.5px] text-[#717171]">
-            Sorted nearest to {formatShortOrigin(driveOrigin.formattedAddress)}. Select a place to draw the driving route.
-          </p>
-        ) : null}
-
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Location categories and states">
-          {CATEGORY_TABS.map((tab) => {
-            const active = category === tab.id
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => handleCategoryChange(tab.id)}
-                className={active ? pillOn : pillOff}
-              >
-                {tab.label}
-              </button>
-            )
-          })}
-          <button
-            type="button"
-            aria-pressed={selectedState === 'ALL'}
-            onClick={() => handleStateChange('ALL')}
-            className={selectedState === 'ALL' ? pillOn : pillOff}
-          >
-            All states
-          </button>
-          {statesList.map((st) => {
-            const active = selectedState === st.code
-            return (
-              <button
-                key={st.code}
-                type="button"
-                aria-pressed={active}
-                title={st.name}
-                onClick={() => handleStateChange(st.code)}
-                className={active ? pillOn : pillOff}
-              >
-                {st.code}
-              </button>
-            )
-          })}
-        </div>
-      </header>
-
-      {filtersOpen ? (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/40 sm:items-center" role="presentation">
-          <button
-            type="button"
-            aria-label="Close filters"
-            className="absolute inset-0 cursor-pointer"
-            onClick={() => setFiltersOpen(false)}
-          />
-          <div
-            role="dialog"
-            aria-label="Filters"
-            className="relative z-[1] max-h-[86vh] w-full max-w-[440px] overflow-y-auto rounded-t-[20px] bg-white p-5 shadow-[0_16px_50px_rgba(0,0,0,0.2)] sm:rounded-[20px]"
-          >
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-[18px] font-semibold text-[#222222]">Filters</h2>
-              <button
-                type="button"
-                onClick={() => setFiltersOpen(false)}
-                aria-label="Close"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:bg-[#f2f2f2]"
-              >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </button>
-            </div>
-            <p className="mb-2 text-[13px] font-semibold text-[#222222]">Category</p>
-            <div className="mb-4 space-y-1">
-              {CATEGORY_TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-pressed={category === tab.id}
-                  onClick={() => handleCategoryChange(tab.id)}
-                  className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2 py-2 text-left text-[14px] text-[#222222] hover:bg-[#f7f7f7]"
-                >
-                  <span>{tab.label}</span>
-                  <span className={`h-4 w-4 rounded-full border ${category === tab.id ? 'border-[#222222] bg-[#222222]' : 'border-[#cccccc]'}`} />
-                </button>
-              ))}
-            </div>
-            <p className="mb-2 text-[13px] font-semibold text-[#222222]">State</p>
-            <div className="mb-4 max-h-[180px] space-y-1 overflow-y-auto">
-              <button
-                type="button"
-                aria-pressed={selectedState === 'ALL'}
-                onClick={() => handleStateChange('ALL')}
-                className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2 py-2 text-left text-[14px] hover:bg-[#f7f7f7]"
-              >
-                <span>All states</span>
-                <span className={`h-4 w-4 rounded-[4px] border ${selectedState === 'ALL' ? 'border-[#222222] bg-[#222222]' : 'border-[#cccccc]'}`} />
-              </button>
-              {statesList.map((st) => (
-                <button
-                  key={st.code}
-                  type="button"
-                  aria-pressed={selectedState === st.code}
-                  onClick={() => handleStateChange(st.code)}
-                  className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2 py-2 text-left text-[14px] hover:bg-[#f7f7f7]"
-                >
-                  <span>{st.name}</span>
-                  <span className={`h-4 w-4 rounded-[4px] border ${selectedState === st.code ? 'border-[#222222] bg-[#222222]' : 'border-[#cccccc]'}`} />
-                </button>
-              ))}
-            </div>
-            <p className="mb-2 text-[13px] font-semibold text-[#222222]">Map layer</p>
-            <div className="mb-5 space-y-1" role="radiogroup" aria-label="Map layer">
-              {(
-                [
-                  { id: 'terrain', label: 'Map' },
-                  { id: 'satellite', label: 'Satellite' },
-                  { id: 'road', label: 'Road' },
-                ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={layerMode === opt.id}
-                  onClick={() => setLayerMode(opt.id)}
-                  className="flex w-full cursor-pointer items-center justify-between rounded-[10px] px-2 py-2 text-left text-[14px] hover:bg-[#f7f7f7]"
-                >
-                  <span>{opt.label}</span>
-                  <span className={`h-4 w-4 rounded-full border ${layerMode === opt.id ? 'border-[#222222] bg-[#222222]' : 'border-[#cccccc]'}`} />
-                </button>
-              ))}
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  handleResetUsa()
-                  setLayerMode('terrain')
-                  clearDriveOrigin()
-                  setFiltersOpen(false)
-                }}
-                className="cursor-pointer text-[14px] font-semibold text-[#222222] underline"
-              >
-                Clear all
-              </button>
-              <button
-                type="button"
-                onClick={() => setFiltersOpen(false)}
-                className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#222222] px-5 text-[14px] font-semibold text-white"
-              >
-                Show {filteredLocations.length} places
-              </button>
-            </div>
-          </div>
+          {driveError ? (
+            <p role="alert" className="mt-3 text-[14px] font-medium text-[#9b2c2c]">
+              {driveError}
+            </p>
+          ) : null}
         </div>
       ) : null}
 
+      {filtersOpen && !isDesktop ? renderPhoneSheet() : null}
+
+      {/* List + map */}
       <div
-        className={`grid min-h-0 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] ${
-          assistantTourMode ? 'min-h-0 flex-1' : 'lg:h-[720px]'
-        }`}
+        className={
+          mapOnly
+            ? 'relative min-h-0 flex-1'
+            : isDesktop
+              ? 'grid grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] items-start gap-6 px-6 pb-6 pt-5'
+              : 'flex flex-col pt-4'
+        }
       >
-        <aside
-          aria-label="Places"
-          className="relative z-[22] order-2 flex min-h-0 flex-col bg-white max-lg:-mt-4 max-lg:rounded-t-[24px] max-lg:border-t max-lg:border-black/[0.08] max-lg:shadow-[0_-6px_24px_rgba(0,0,0,0.08)] lg:order-1 lg:border-r lg:border-[#ebebeb]"
-        >
-          <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-[#d0d0d0] lg:hidden" />
-
-          {showMobilePeek ? (
-            <button
-              type="button"
-              onClick={() => setMobileSheetExpanded(true)}
-              className="w-full cursor-pointer px-4 py-3 text-center text-[14px] font-semibold text-[#222222] lg:hidden"
-            >
-              {filteredLocations.length} places within map area · Show list
-            </button>
-          ) : null}
-
-          {showMobileInspector && selectedLocation ? (
-            <div className="max-h-[54vh] overflow-y-auto lg:hidden">{renderInspectorContent(selectedLocation)}</div>
-          ) : null}
-
-          {showPlaceList ? (
-            <>
-              <div className="px-4 pb-1 pt-3 text-[15px] font-semibold text-[#222222] lg:pt-4">
-                {filteredLocations.length} {filteredLocations.length === 1 ? 'place' : 'places'} across {filteredStateCount}{' '}
-                {filteredStateCount === 1 ? 'state' : 'states'}
-              </div>
-              <div ref={sidebarListRef} className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 max-lg:max-h-[52vh]">
-                {filteredLocations.length === 0 ? (
-                  <div className="px-2 py-10 text-center">
-                    <p className="text-[14px] font-semibold text-[#222222]">No places match those filters.</p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCategory('all')
-                        setSelectedState('ALL')
-                        setFilterQuery('')
-                      }}
-                      className="mt-3 inline-flex h-10 cursor-pointer items-center rounded-full bg-[#222222] px-4 text-[13px] font-semibold text-white"
-                    >
-                      Show all places
-                    </button>
+        {/* List column */}
+        {!mapOnly ? (
+          <div ref={listTopRef} className={`${isDesktop ? 'order-1 min-w-0' : 'order-2 px-4 pb-4 pt-5'}`} style={{ scrollMarginTop: headerH + 12 }}>
+            {panel === 'detail' && selectedLocation ? (
+              renderDetail(selectedLocation)
+            ) : (
+              <>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-[18px] font-semibold text-[#1c2520]" aria-live="polite">
+                    {countHeading}
+                  </h3>
+                  {driveOrigin ? (
+                    <p className="text-[13.5px] text-[#5b6660]">
+                      Nearest first from <strong className="font-semibold text-[#1c2520]">{originLabel}</strong>
+                    </p>
+                  ) : null}
+                </div>
+                {shownLocations.length === 0 ? (
+                  <div className="mt-6 border-t border-[#e8ebe9] pt-6">
+                    <p className="text-[15px] text-[#3d4a42]">
+                      {filterQuery ? <>None of our places match “{filterQuery}”.</> : 'No places match these filters.'}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2.5">
+                      <button type="button" onClick={clearAll} className={`${primaryBtn} h-11`}>
+                        Show all places
+                      </button>
+                      {filterQuery.length >= 2 ? (
+                        <button type="button" onClick={() => void submitDriveOrigin({ originText: filterQuery })} className={`${plainBtn} h-11`}>
+                          Drive times from “{filterQuery}”
+                        </button>
+                      ) : null}
+                    </div>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
-                    {filteredLocations.map((loc) => {
-                      const isSelected = selectedId === loc.id
-                      const dt = driveTimesById[loc.id]
-                      const badge = dt
-                        ? `${dt.estimated ? '~' : ''}${dt.durationText}`
-                        : loc.kind === 'dot'
-                          ? loc.dotMeta?.route || 'DOT'
-                          : loc.regionLabel
-                      return (
-                        <div
-                          key={loc.id}
-                          ref={(el) => {
-                            if (el) cardRefs.current.set(loc.id, el)
-                            else cardRefs.current.delete(loc.id)
-                          }}
-                          data-ba-explorer-card={loc.id}
-                          role="button"
-                          tabIndex={0}
-                          onClick={() =>
-                            selectLocation(loc, {
-                              focusMap: true,
-                              fitRoute: Boolean(driveOrigin),
-                            })
-                          }
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault()
-                              selectLocation(loc, {
-                                focusMap: true,
-                                fitRoute: Boolean(driveOrigin),
-                              })
-                            }
-                          }}
-                          onMouseEnter={() => setHoveredId(loc.id)}
-                          onMouseLeave={() => setHoveredId((prev) => (prev === loc.id ? null : prev))}
-                          className={`cursor-pointer text-left ${isSelected ? 'opacity-100' : ''}`}
-                        >
-                          <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-[#f3f2ee]">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={loc.image} alt="" className="h-full w-full object-cover" />
-                            <span className="absolute left-2 top-2 rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.12)]">
-                              {badge}
-                            </span>
-                          </div>
-                          <div className="px-0.5 pt-2">
-                            <div className="truncate text-[15px] font-semibold text-[#222222]">{loc.name}</div>
-                            <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-[#717171]">
-                              {loc.excerpt || loc.highlights.slice(0, 2).join(' · ')}
-                            </p>
-                            {loc.bookingUrl ? (
-                              <a
-                                href={loc.bookingUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-ba-explorer-book-btn="1"
-                                onClick={(e) => e.stopPropagation()}
-                                className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-[#222222] underline"
-                              >
-                                <ModalBookingLabel href={loc.bookingUrl} fallback="Book" variant="book" />
-                              </a>
-                            ) : null}
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
+                  <>
+                    <ul className="mt-2 border-t border-[#e8ebe9]">{visibleRows.map(renderRow)}</ul>
+                    {shownLocations.length > PREVIEW_ROWS ? (
+                      <button type="button" onClick={() => setShowAll((v) => !v)} className={`${plainBtn} mt-4 h-11 w-full`}>
+                        {showAll ? 'Show fewer places' : `Show all ${shownLocations.length} places`}
+                      </button>
+                    ) : null}
+                  </>
                 )}
-              </div>
-              {!isDesktopViewport ? (
-                <div className="pointer-events-none sticky bottom-3 flex justify-center pb-3 lg:hidden">
-                  <button
-                    type="button"
-                    onClick={() => setMobileSheetExpanded(false)}
-                    className="pointer-events-auto inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-[#222222] px-4 text-[13px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.22)]"
-                  >
-                    Map
-                  </button>
-                </div>
-              ) : null}
-            </>
-          ) : null}
-        </aside>
+              </>
+            )}
+          </div>
+        ) : null}
 
-        <div className="relative order-1 min-h-[280px] lg:order-2 lg:min-h-0">
-          <div className={`relative w-full overflow-hidden bg-[#f3f2ee] lg:absolute lg:inset-3 lg:h-auto lg:rounded-[16px] ${mobileMapClass}`}>
+        {/* Map column */}
+        <div
+          className={mapOnly ? 'absolute inset-0' : isDesktop ? 'sticky order-2' : 'order-1'}
+          style={
+            mapOnly
+              ? undefined
+              : isDesktop
+                ? { top: headerH + 16, height: `clamp(520px, calc(100vh - ${headerH + 32}px), 780px)` }
+                : { height: 'max(440px, 62svh)' }
+          }
+        >
+          <div
+            ref={mapBoxRef}
+            data-ba-explorer-map=""
+            className={`relative h-full w-full overflow-hidden bg-[#f3f2ee] ${isDesktop && !mapOnly ? 'rounded-[6px]' : ''}`}
+          >
             <div ref={mapContainerRef} data-ba-gmaps-canvas="1" className="absolute inset-0" />
 
-            {!mapReady && !mapLoadError ? (
-              <div aria-live="polite" className="absolute inset-0 z-10 flex items-center justify-center bg-[#f3f2ee] text-[13px] font-medium text-[#717171]">
+            <PinLayer
+              map={map}
+              mapsApi={mapsApi}
+              zoom={zoom}
+              view={view}
+              nodes={map ? nodes : []}
+              metrics={metrics}
+              selectedId={selectedId}
+              hoveredId={hoveredId}
+              onPin={handlePin}
+              onCluster={handleCluster}
+              onHover={setHoveredId}
+              onCameraMove={onCameraMove}
+              origin={driveOrigin ? { lat: driveOrigin.lat, lng: driveOrigin.lng, label: originLabel || '' } : null}
+            />
+
+            {!map && !mapLoadError ? (
+              <div aria-live="polite" className="absolute inset-0 z-10 flex items-center justify-center bg-[#f3f2ee] text-[14px] text-[#5b6660]">
                 Loading map…
               </div>
             ) : null}
             {mapLoadError ? (
-              <div className="absolute inset-x-3 top-3 z-10 rounded-[12px] bg-white px-3 py-2 text-[13px] text-[#222222] shadow-sm">
-                {mapLoadError}
-              </div>
+              <div className="absolute inset-x-3 top-3 z-10 rounded-[4px] bg-white px-3 py-2 text-[13px] text-[#1c2520] shadow-sm">{mapLoadError}</div>
             ) : null}
 
-            {guidedTourIndex !== null && guidedTourStops[guidedTourIndex] ? (
-              <div
-                data-ba-guided-tour-bar="1"
-                className="absolute left-3 right-16 top-3 z-[24] flex flex-wrap items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[#222222] shadow-[0_4px_16px_rgba(0,0,0,0.14)]"
-              >
-                <span className="text-[12px] font-semibold tabular-nums">
-                  {guidedTourIndex + 1}/{guidedTourStops.length}
-                </span>
-                <span className="max-w-[160px] truncate text-[12px]">{guidedTourStops[guidedTourIndex].name}</span>
-                <button type="button" onClick={() => stepGuidedTour(-1)} className="cursor-pointer rounded-full px-2 py-1 text-[12px] font-semibold hover:bg-[#f2f2f2]">
-                  Prev
-                </button>
-                <button type="button" onClick={() => stepGuidedTour(1)} className="cursor-pointer rounded-full bg-[#222222] px-2.5 py-1 text-[12px] font-semibold text-white">
-                  Next
-                </button>
-                <button type="button" onClick={stopGuidedTour} className="cursor-pointer rounded-full px-2 py-1 text-[12px] font-semibold hover:bg-[#f2f2f2]">
-                  Stop
-                </button>
-              </div>
-            ) : null}
-
-            {!streetViewOpen ? (
+            {/* Controls */}
+            {map && !streetViewOpen ? (
               <>
-                <div
-                  role="group"
-                  aria-label="Map style"
-                  className={`absolute left-3 z-[20] inline-flex items-center rounded-full bg-white p-1 shadow-[0_2px_8px_rgba(0,0,0,0.14)] ${
-                    guidedTourIndex !== null ? 'top-16' : 'top-3'
-                  }`}
-                >
+                {isDesktop && moved ? (
                   <button
                     type="button"
-                    aria-pressed={layerMode === 'terrain'}
-                    onClick={() => setLayerMode('terrain')}
-                    className={`h-8 cursor-pointer rounded-full px-3 text-[12.5px] font-semibold ${
-                      layerMode !== 'satellite' ? 'bg-[#222222] text-white' : 'text-[#222222] hover:bg-[#f2f2f2]'
-                    }`}
+                    onClick={() => fitShownRef.current()}
+                    className="absolute left-3 z-[20] inline-flex h-10 cursor-pointer items-center gap-2 rounded-[4px] border border-[#d9dedb] bg-white px-3 text-[13.5px] font-semibold text-[#1c2520] shadow-[0_1px_3px_rgba(0,0,0,0.12)] hover:bg-[#f4f6f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
+                    style={{ top: assistantTourMode ? 76 : 12 }}
                   >
-                    Map
+                    <RecentreIcon className="h-4 w-4" /> Reset view
                   </button>
-                  <button
-                    type="button"
-                    aria-pressed={layerMode === 'satellite'}
-                    onClick={() => setLayerMode('satellite')}
-                    className={`h-8 cursor-pointer rounded-full px-3 text-[12.5px] font-semibold ${
-                      layerMode === 'satellite' ? 'bg-[#222222] text-white' : 'text-[#222222] hover:bg-[#f2f2f2]'
-                    }`}
-                  >
-                    Satellite
-                  </button>
-                </div>
-                <div className="absolute right-3 top-3 z-[20] flex flex-col items-end gap-2">
-                  <button
-                    type="button"
-                    onClick={handleResetUsa}
-                    aria-label="Reset map"
-                    className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-[#222222] shadow-[0_2px_8px_rgba(0,0,0,0.14)] hover:bg-[#f7f7f7]"
-                  >
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" />
-                    </svg>
-                  </button>
-                  <div className="flex flex-col divide-y divide-[#ebebeb] overflow-hidden rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.14)]">
-                    <button type="button" onClick={() => nudgeZoom(1)} aria-label="Zoom in" className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#222222] hover:bg-[#f7f7f7]">
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" d="M12 5v14M5 12h14" />
-                      </svg>
+                ) : null}
+                <div className="absolute right-3 z-[20] flex flex-col items-end gap-2" style={{ top: assistantTourMode ? 76 : 12 }}>
+                  <div ref={layersWrapRef} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setLayersOpen((v) => !v)}
+                      aria-haspopup="menu"
+                      aria-expanded={layersOpen}
+                      aria-label="Map layers"
+                      title="Map layers"
+                      className={ctlClass}
+                    >
+                      <LayersIcon />
                     </button>
-                    <button type="button" onClick={() => nudgeZoom(-1)} aria-label="Zoom out" className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#222222] hover:bg-[#f7f7f7]">
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" d="M5 12h14" />
-                      </svg>
-                    </button>
+                    {layersOpen ? (
+                      <div role="menu" aria-label="Map layers" className="absolute right-0 top-[calc(100%+6px)] z-[40] w-[172px] rounded-[4px] border border-[#d6dcd8] bg-white py-1.5 shadow-[0_8px_24px_rgba(16,24,20,0.14)]">
+                        {(
+                          [
+                            { id: 'terrain', label: 'Park map' },
+                            { id: 'satellite', label: 'Satellite' },
+                            { id: 'road', label: 'Road map' },
+                          ] as const
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={layerMode === opt.id}
+                            onClick={() => {
+                              setLayerMode(opt.id)
+                              setLayersOpen(false)
+                            }}
+                            className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between px-4 text-left text-[14px] hover:bg-[#f1f4f2] ${layerMode === opt.id ? 'font-semibold text-[#163822]' : 'text-[#1c2520]'}`}
+                          >
+                            {opt.label}
+                            {layerMode === opt.id ? <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#163822]" /> : null}
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
+                  {isDesktop ? (
+                    <div className="flex flex-col overflow-hidden rounded-[4px] border border-[#d9dedb] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+                      <button type="button" onClick={() => nudgeZoom(1)} aria-label="Zoom in" className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#1c2520] hover:bg-[#f4f6f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#163822]">
+                        <PlusIcon />
+                      </button>
+                      <span aria-hidden="true" className="h-px bg-[#e5e8e6]" />
+                      <button type="button" onClick={() => nudgeZoom(-1)} aria-label="Zoom out" className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#1c2520] hover:bg-[#f4f6f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#163822]">
+                        <MinusIcon />
+                      </button>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => fitShownRef.current()} aria-label="Recentre map on the places shown" title="Recentre" className={ctlClass}>
+                      <RecentreIcon />
+                    </button>
+                  )}
                 </div>
               </>
             ) : null}
 
-            {isDesktopViewport && selectedLocation && !streetViewOpen ? (
-              <div className="absolute bottom-8 left-4 z-[25] flex max-h-[calc(100%-120px)] w-[340px] max-w-[calc(100%-32px)] flex-col overflow-hidden rounded-[16px] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.18)]">
-                {renderInspectorContent(selectedLocation)}
+            {/* Pin card */}
+            {panel === 'card' && selectedLocation && cardStyle && !streetViewOpen ? renderCard(selectedLocation) : null}
+
+            {/* Guided tour, docked along the bottom of the map */}
+            {tourStop && guidedTourIndex !== null && !streetViewOpen ? (
+              <div
+                data-ba-guided-tour-bar="1"
+                className="absolute inset-x-3 z-[25] flex items-center gap-2 rounded-[6px] border border-[#d9dedb] bg-white px-2 shadow-[0_2px_10px_rgba(0,0,0,0.12)]"
+                style={{ bottom: 30, height: tourBarH }}
+              >
+                <button type="button" onClick={() => stepGuidedTour(-1)} aria-label="Previous stop" className={`inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#1c2520] hover:bg-[#f1f3f2] ${touch ? 'h-11 w-11' : 'h-10 w-10'}`}>
+                  <BackIcon />
+                </button>
+                <p className="min-w-0 flex-1 truncate text-center text-[14px] text-[#1c2520]" aria-live="polite">
+                  <span className="tabular-nums text-[#5b6660]">
+                    {guidedTourIndex + 1} of {guidedTourStops.length}
+                  </span>
+                  <span className="px-1.5 text-[#9aa49e]">·</span>
+                  <strong className="font-semibold">{tourStop.shortName}</strong>
+                </p>
+                <button type="button" onClick={() => stepGuidedTour(1)} className={`${primaryBtn} shrink-0 ${touch ? 'h-11' : 'h-10'}`}>
+                  Next
+                </button>
+                <button type="button" onClick={stopGuidedTour} aria-label="End tour" className={`inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-[#1c2520] hover:bg-[#f1f3f2] ${touch ? 'h-11 w-11' : 'h-10 w-10'}`}>
+                  <CloseIcon />
+                </button>
               </div>
             ) : null}
 
@@ -2076,7 +2244,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
                   lng={parkIntel?.streetView?.lng ?? selectedLocation.lng}
                   panoId={parkIntel?.streetView?.panoId}
                   title={selectedLocation.name}
-                  subtitle={selectedLocation.regionLabel}
+                  subtitle={selectedLocation.where}
                   onClose={() => setStreetViewOpen(false)}
                   className="h-full w-full"
                 />
