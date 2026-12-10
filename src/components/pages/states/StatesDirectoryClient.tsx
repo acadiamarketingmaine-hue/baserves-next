@@ -7,6 +7,9 @@ import type { Cta } from '@/content'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import Arrow from '@/components/property/lakeside/Arrow'
 import { externalProps, eyebrow as eyebrowClass, h3, textLink } from '@/components/property/lakeside'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import '@/components/property/lakeside/hubs-phone.css'
 
 export interface StateDestination {
   name: string
@@ -98,42 +101,10 @@ export default function StatesDirectoryClient({ groups }: { groups: StateGroup[]
       </div>
 
       {/* State Sections */}
+      <ShowAllList key={selected} total={visibleGroups.length} visible={4} noun="states">
       <div data-ba-state-groups="" className="mt-10 space-y-14">
-        {visibleGroups.map((group) => (
-          <div
-            key={group.code}
-            id={`state-${group.code.toLowerCase()}`}
-            data-ba-state-group=""
-            className="scroll-mt-28 border-t border-lake-line pt-10 first:border-t-0 first:pt-0"
-          >
-            <div data-ba-state-group-head="" className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 data-ba-state-heading="" className={`${h3} text-lake-ink`}>
-                {group.href ? (
-                  <Link
-                    href={group.href}
-                    className="underline decoration-lake-line decoration-1 underline-offset-[8px] transition-colors hover:decoration-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                  >
-                    {group.name}
-                  </Link>
-                ) : (
-                  group.name
-                )}
-              </h2>
-              <p data-ba-state-summary="" className="text-[14px] font-medium text-lake-moss">{group.summary}</p>
-            </div>
-            {group.href && (
-              <p className="mt-3">
-                <Link
-                  href={group.href}
-                  data-ba-state-hub-link=""
-                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-lake-spruce underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                >
-                  All {group.name} parks &amp; campgrounds
-                  <Arrow className="h-4 w-4" />
-                </Link>
-              </p>
-            )}
-
+        {visibleGroups.map((group) => {
+          const grid = (
             <ul data-ba-state-grid="" className="mt-6 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
               {group.destinations.map((dest) => {
                 const hasRealBooking = dest.book.kind === 'booking' && Boolean(dest.book.url) && dest.book.url !== dest.href
@@ -198,9 +169,54 @@ export default function StatesDirectoryClient({ groups }: { groups: StateGroup[]
                 )
               })}
             </ul>
+          )
+          return (
+          <div
+            key={group.code}
+            id={`state-${group.code.toLowerCase()}`}
+            data-ba-state-group=""
+            className="scroll-mt-28 border-t border-lake-line pt-10 first:border-t-0 first:pt-0"
+          >
+            <div data-ba-state-group-head="" className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 data-ba-state-heading="" className={`${h3} text-lake-ink`}>
+                {group.href ? (
+                  <Link
+                    href={group.href}
+                    className="underline decoration-lake-line decoration-1 underline-offset-[8px] transition-colors hover:decoration-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                  >
+                    {group.name}
+                  </Link>
+                ) : (
+                  group.name
+                )}
+              </h2>
+              <p data-ba-state-summary="" className="text-[14px] font-medium text-lake-moss">{group.summary}</p>
+            </div>
+            {group.href && (
+              <p className="mt-3">
+                <Link
+                  href={group.href}
+                  data-ba-state-hub-link=""
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-lake-spruce underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                >
+                  All {group.name} parks &amp; campgrounds
+                  <Arrow className="h-4 w-4" />
+                </Link>
+              </p>
+            )}
+
+            {group.destinations.length > 1 ? (
+              <PhoneSwipe count={group.destinations.length} label={`${group.name} parks`}>
+                {grid}
+              </PhoneSwipe>
+            ) : (
+              grid
+            )}
           </div>
-        ))}
+          )
+        })}
       </div>
+      </ShowAllList>
     </div>
   )
 }

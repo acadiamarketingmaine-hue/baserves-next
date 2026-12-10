@@ -22,6 +22,9 @@ import {
   BA_GOOGLE_WRITE_REVIEW_URL,
   VERIFIED_GOOGLE_REVIEWS,
 } from '@/data/reviews'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import { PhoneFaqItem } from '@/components/PhoneFold'
+import '@/components/property/lakeside/hubs-phone.css'
 
 export const metadata = {
   title: { absolute: 'BA Services Reviews | Camper & Guest Feedback on Google' },
@@ -135,7 +138,7 @@ function GoogleMark() {
 
 export default function ReviewsPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-white">
+    <main id="main-content" data-ba-hubs-phone="" className="min-h-screen bg-white">
       <Navigation />
       <PageSchema
         url="/reviews"
@@ -219,13 +222,19 @@ export default function ReviewsPage() {
         {/* Band 2 — Verified Google Reviews */}
         <section className="py-16 md:py-20 bg-white">
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/tipsaw-lake/beach-swimming.jpg',
+                alt: 'Swimmers and wooded shoreline at Tipsaw Lake Recreation Area in Hoosier National Forest, Indiana',
+              }}
+            />
             <SectionHeader
               eyebrow="Google Business Profile"
               heading="Verified Reviews From Google"
               intro="Quoted verbatim from the BA Services Google profile, with a direct link to each original review."
             />
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-ba-reviews-grid="" className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
               {VERIFIED_GOOGLE_REVIEWS.map((review) => (
                 <article
                   key={review.id}
@@ -274,13 +283,19 @@ export default function ReviewsPage() {
         {/* Band 3 — Peak Interest: What Visitors Mention */}
         <section className={`py-16 md:py-20 ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Corinth-Entrance-2048x1365.jpg',
+                alt: 'Wooded entrance road and campground grounds at Corinth Recreation Area on Lewis Smith Lake, Alabama',
+              }}
+            />
             <SectionHeader
               eyebrow="On the Ground"
               heading="What Guests Notice at Our Parks"
               intro="From Indiana national forest campgrounds to Alabama lakeshores, our crews live and work on site."
             />
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-ba-reviews-themes="" className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
               {REVIEW_THEMES.map((item) => (
                 <div
                   key={item.title}
@@ -304,17 +319,23 @@ export default function ReviewsPage() {
         {/* Band 4 — Authority: How We Handle Feedback + FAQs */}
         <section className="py-16 md:py-20 bg-white">
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge/beach-1.jpg',
+                alt: 'Sandy Saco River beach and maintained shoreline at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <SectionHeader
               eyebrow="Accountability"
               heading="How We Respond to Every Review"
               intro="Every public review and direct visit survey goes straight to the operations team."
             />
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-ba-hubs-steps="" className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
               {FEEDBACK_STEPS.map((item) => (
                 <div key={item.step} className="rounded-2xl border border-stone-200 p-6">
                   <span className="text-xs font-semibold tracking-wider text-lake-spruce">
-                    STEP {item.step}
+                    <span data-ba-step-word="">STEP </span>{item.step}
                   </span>
                   <h3 className="mt-2 font-lake-serif text-xl font-semibold text-stone-900">
                     {item.title}
@@ -324,16 +345,25 @@ export default function ReviewsPage() {
               ))}
             </div>
 
-            <div className="mt-16 max-w-3xl">
+            <div data-ba-reviews-faq-block="" className="mt-16 max-w-3xl">
+              <PhoneLeadPhoto
+                photo={{
+                  src: '/images/yankee-springs/lake-cabins-shore.jpg',
+                  alt: 'Tall pines and sunlit dock overlooking Long Lake at Yankee Springs Recreation Area, Michigan',
+                }}
+              />
               <h2 className="font-lake-serif text-2xl md:text-3xl font-semibold text-stone-900">
                 Frequently Asked Questions About BA Services Reviews
               </h2>
-              <div className="mt-6 divide-y divide-stone-200 border-t border-b border-stone-200">
+              <div data-ba-hubs-faq="" className="mt-6 divide-y divide-stone-200 border-t border-b border-stone-200">
                 {REVIEWS_FAQS.map((item) => (
-                  <div key={item.question} className="py-5">
-                    <h3 className="text-base font-semibold text-stone-900">{item.question}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone-600">{item.answer}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.question}
+                    q={item.question}
+                    a={<p className="mt-2 text-sm leading-relaxed text-stone-600">{item.answer}</p>}
+                    className="py-5"
+                    headingClassName="text-base font-semibold text-stone-900"
+                  />
                 ))}
               </div>
             </div>
@@ -356,18 +386,21 @@ export default function ReviewsPage() {
               title: 'All Recreation Areas',
               description: 'Browse campgrounds, lakes, and national forest sites we manage.',
               href: '/experiences',
+              image: { src: '/images/clear-creek-swimming.jpg', alt: 'Swimming beach at Clear Creek Recreation Area, Alabama' },
             },
             {
               meta: 'Rates',
               title: 'Published Pricing',
               description: 'See cabin, motel, watercraft, shelter, and wedding rates in one place.',
               href: '/pricing',
+              image: { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'Cabin at Meramec State Park, Missouri' },
             },
             {
               meta: 'Direct Feedback',
               title: 'Leave a Review',
               description: 'Send visit feedback directly to the campground or rest area manager.',
               href: '/leave-a-review',
+              image: { src: '/images/long-lake/fall-aerial.jpg', alt: 'Aerial view of Long Lake Outdoor Center in Michigan' },
             },
           ]}
         />

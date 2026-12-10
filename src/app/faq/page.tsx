@@ -19,6 +19,9 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import { PhoneFaqItem } from '@/components/PhoneFold'
+import '@/components/property/lakeside/hubs-phone.css'
 
 const TITLE = 'Frequently Asked Questions | BA Services'
 const DESCRIPTION =
@@ -42,6 +45,7 @@ interface FaqGroup {
   eyebrow: string
   heading: string
   lead: string
+  photo: { src: string; alt: string }
   items: FaqItem[]
 }
 
@@ -51,6 +55,10 @@ const FAQ_GROUPS: FaqGroup[] = [
     eyebrow: 'For Campers & Guests',
     heading: 'Campground Reservations & Guest Stays',
     lead: 'Booking cabins, full-hookup RV pads, and tent sites across our 12 managed national forest and state park campgrounds.',
+    photo: {
+      src: '/images/clear-creek-camping.jpg',
+      alt: 'Shaded campsites in a wooded loop at Clear Creek Recreation Area in Bankhead National Forest, Alabama',
+    },
     items: [
       {
         q: 'How do I reserve a campsite, cabin, or RV pad with BA Services?',
@@ -79,6 +87,10 @@ const FAQ_GROUPS: FaqGroup[] = [
     eyebrow: 'On-Site Standards',
     heading: 'Park Operations, Facilities & On-Site Hosts',
     lead: 'Every recreation area is staffed with local hosts and maintenance crews dedicated to clean bathhouses, safe grounds, and responsive guest support.',
+    photo: {
+      src: '/images/meramec-state-park/overlook-pavilion.jpg',
+      alt: 'Timber overlook pavilion framed by Ozark hardwood forest at Meramec State Park, Missouri',
+    },
     items: [
       {
         q: 'Are on-site hosts available during my stay?',
@@ -103,6 +115,10 @@ const FAQ_GROUPS: FaqGroup[] = [
     eyebrow: 'For Government & Agency Partners',
     heading: 'Government Agency & RFP Partnerships',
     lead: 'Full-service campground concessionaire, state park operations, and DOT highway rest area management since 2001.',
+    photo: {
+      src: '/images/utah-welcome-sign-1600.jpg',
+      alt: 'Welcome to Utah scenic highway rest area managed by BA Services',
+    },
     items: [
       {
         q: 'What recreation and DOT facility services does BA Services provide?',
@@ -128,7 +144,7 @@ const ALL_FAQS: FaqItem[] = FAQ_GROUPS.flatMap((group) => group.items)
 
 export default function FaqPage() {
   return (
-    <main data-ba-faq-page="" className="min-h-screen">
+    <main data-ba-faq-page="" data-ba-hubs-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/faq"
@@ -176,6 +192,10 @@ export default function FaqPage() {
           eyebrowRule
           heading="Quick Navigation by Topic"
           lead="Select the section that matches your visit or agency inquiry, or contact our team directly in Bangor, Maine."
+          phonePhoto={{
+            src: '/images/long-lake/fall-aerial.jpg',
+            alt: 'Aerial view of Long Lake Outdoor Center cabins and wooded lakeshore in Michigan',
+          }}
           facts={[
             { key: 'states', value: '9', label: 'States Served' },
             { key: 'sites', value: '1,400+', label: 'Campsites & Cabins' },
@@ -201,16 +221,20 @@ export default function FaqPage() {
             className={`py-14 md:py-20 scroll-mt-28 ${idx % 2 === 0 ? bandWhite : bandTint}`}
           >
             <div className={frame}>
+              <PhoneLeadPhoto photo={group.photo} />
               <div data-ba-faq-head="" className="max-w-3xl mb-10">
                 <Eyebrow label={group.eyebrow} rule className="mb-4" />
                 <h2 className={`${h2Class} text-lake-ink`}>{group.heading}</h2>
                 <p data-ba-faq-lead="" className="mt-3 text-[16px] leading-[1.6] text-lake-mute">{group.lead}</p>
               </div>
-              <div data-ba-faq-grid="" className="grid gap-6 md:grid-cols-2">
+              <div data-ba-faq-grid="" data-ba-hubs-faq="" className="grid gap-6 md:grid-cols-2">
                 {group.items.map((item) => (
                   <article key={item.q} data-ba-faq-item="" className="rounded-md border border-lake-line bg-white p-6">
-                    <h3 className="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2.5">{item.q}</h3>
-                    <p className="text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>
+                    <PhoneFaqItem
+                      q={item.q}
+                      a={<p className="text-[15px] leading-[1.65] text-lake-mute">{item.a}</p>}
+                      headingClassName="font-lake-serif text-[20px] leading-snug text-lake-ink mb-2.5"
+                    />
                   </article>
                 ))}
               </div>

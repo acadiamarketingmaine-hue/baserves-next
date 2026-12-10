@@ -22,6 +22,9 @@ import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import { COMPATIBILITY_PARKS } from '@/lib/rv-group-finder'
 import RvGroupFinderClient from '@/components/pages/experiences/RvGroupFinderClient'
 import { siblingsFor } from '@/data/experience-links'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import { PhoneFaqItem } from '@/components/PhoneFold'
+import '@/components/property/lakeside/hubs-phone.css'
 
 const PAGE_PATH = '/experiences/rv-and-group-finder'
 const TITLE = 'RV & Group Campsite Finder | 7 States | BA Services'
@@ -93,7 +96,7 @@ export default async function RvAndGroupFinderPage() {
   )
 
   return (
-    <main data-ba-finder-page="" className="min-h-screen">
+    <main data-ba-finder-page="" data-ba-hubs-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url={PAGE_PATH}
@@ -180,7 +183,13 @@ export default async function RvAndGroupFinderPage() {
         {/* Peak Interest & Mechanism — 3 Steps */}
         <section className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line`}>
           <div className={frame}>
-            <div className="max-w-2xl mb-10">
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/clear-creek-shelter.jpg',
+                alt: 'Covered group shelter and shaded campground loop at Clear Creek Recreation Area in Bankhead National Forest, Alabama',
+              }}
+            />
+            <div data-ba-finder-steps-head="" className="max-w-2xl mb-10">
               <Eyebrow label="How It Works" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>How to Pick the Right Site Before You Book</h2>
               <p className="mt-4 text-[16px] leading-[1.65] text-lake-mute">
@@ -201,7 +210,7 @@ export default async function RvAndGroupFinderPage() {
                 .
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div data-ba-hubs-steps="" className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {planningSteps.map((item) => (
                 <div key={item.step} className="rounded-xl border border-lake-line bg-white p-6">
                   <span className="font-mono text-xs font-semibold tracking-wider text-lake-spruce">
@@ -218,10 +227,16 @@ export default async function RvAndGroupFinderPage() {
         {/* AI-Ready FAQs */}
         <section className={`py-14 md:py-20 ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Corinth-Pavillion-2048x1365.jpg',
+                alt: 'Shaded group pavilion and campground grounds at Corinth Recreation Area on Lewis Smith Lake, Alabama',
+              }}
+            />
             <div className="max-w-3xl">
               <Eyebrow label="Site & Hookup Answers" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>RV Hookup &amp; Group Site Questions</h2>
-              <p className="mb-8 text-[15.5px] leading-[1.65] text-lake-mute">
+              <p data-ba-finder-faq-intro="" className="mb-8 text-[15.5px] leading-[1.65] text-lake-mute">
                 Planning a multi-state trip? See our{' '}
                 <Link
                   href="/campground-planning-guide"
@@ -238,12 +253,15 @@ export default async function RvAndGroupFinderPage() {
                 </Link>{' '}
                 with group roster questions.
               </p>
-              <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-hubs-faq="" className="divide-y divide-lake-line border-t border-b border-lake-line">
                 {finderFaqs.map((item) => (
-                  <div key={item.question} className="py-6">
-                    <h3 className="font-lake-serif text-[21px] text-lake-ink">{item.question}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.answer}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={item.question}
+                    q={item.question}
+                    a={<p className="mt-2 text-[15px] leading-[1.65] text-lake-mute">{item.answer}</p>}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[21px] text-lake-ink"
+                  />
                 ))}
               </div>
             </div>

@@ -13,6 +13,10 @@ import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import Arrow from '@/components/property/lakeside/Arrow'
 import TerrainDivider from '@/components/superfusion/TerrainDivider'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import '@/components/property/lakeside/hubs-phone.css'
 import {
   Breadcrumb,
   ClosingCta,
@@ -206,8 +210,84 @@ export default async function StateHubPage({ params }: { params: { state: string
   // Only states with a curated landscape photo get the split; the rest keep the single text column.
   const scenicPhoto = STATE_SCENIC_MEDIA[group.code]
 
+  const parkCardsGrid = (
+    <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+      {cards.map((card) => {
+        const hasRealBooking = card.book.kind === 'booking' && Boolean(card.book.url) && card.book.url !== card.href
+        return (
+        <li key={card.href} data-ba-state-card="" className="lk-card flex flex-col">
+          <Link
+            href={card.href}
+            data-ba-state-media=""
+            className="lk-zoom relative block aspect-[3/2] overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+          >
+            <Image
+              src={card.image}
+              alt={card.imageAlt}
+              fill
+              loading="eager"
+              sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
+              className="object-cover"
+            />
+          </Link>
+          <div data-ba-state-content="" className="flex flex-1 flex-col">
+            <span data-ba-v2-only="" data-ba-state-badge="" aria-hidden="true">
+              <ActionSymbol href={hasRealBooking ? card.book.url : card.href} className="h-4 w-4 shrink-0" />
+            </span>
+            <p data-ba-state-meta="" className={`${eyebrowClass} mt-5 text-lake-moss`}>{card.meta}</p>
+            <h3 data-ba-state-card-title="" className={`${h3} mt-2 text-[24px] text-lake-ink md:text-[26px]`}>
+              <Link
+                href={card.href}
+                className="hover:underline hover:decoration-lake-line hover:underline-offset-4"
+              >
+                {card.name}
+              </Link>
+            </h3>
+            <div data-ba-state-reveal="">
+              <div data-ba-state-reveal-inner="">
+                <p data-ba-state-card-body="" className="mt-2.5 text-[15px] leading-[1.6] text-lake-mute">{card.description}</p>
+                {card.season && (
+                  <p className="mt-2 text-[13.5px] leading-[1.45] text-lake-mute">
+                    <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-lake-moss">
+                      Season
+                    </span>{' '}
+                    {card.season}
+                  </p>
+                )}
+                <div data-ba-state-card-actions="" className="mt-4 flex flex-wrap items-center gap-3 pt-1">
+                  {hasRealBooking && (
+                    <a
+                      href={card.book.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Book ${card.name}`}
+                      data-ba-state-reserve=""
+                      className="ba-cta-gravy inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                    >
+                      <ModalBookingLabel href={card.book.url} fallback="Reserve" variant="book" />
+                      <ActionSymbol href={card.book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  )}
+                  <Link
+                    href={card.href}
+                    data-ba-state-explore=""
+                    className="ba-link-gravy inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
+                  >
+                    <span className="ba-link-text">Explore park</span>
+                    <ActionSymbol href={card.href} v2Only className="h-4 w-4 shrink-0" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        )
+      })}
+    </ul>
+  )
+
   return (
-    <main data-ba-state-hub-page="" className="min-h-screen">
+    <main data-ba-state-hub-page="" data-ba-hubs-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url={`/states/${group.slug}`}
@@ -265,87 +345,28 @@ export default async function StateHubPage({ params }: { params: { state: string
                 itemList.length === 1 ? 'property' : 'properties'
               } in ${group.name}, each with its own campsites, cabins, and amenities.`}
             />
-            <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
-              {cards.map((card) => {
-                const hasRealBooking = card.book.kind === 'booking' && Boolean(card.book.url) && card.book.url !== card.href
-                return (
-                <li key={card.href} data-ba-state-card="" className="lk-card flex flex-col">
-                  <Link
-                    href={card.href}
-                    data-ba-state-media=""
-                    className="lk-zoom relative block aspect-[3/2] overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                  >
-                    <Image
-                      src={card.image}
-                      alt={card.imageAlt}
-                      fill
-                      loading="eager"
-                      sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
-                      className="object-cover"
-                    />
-                  </Link>
-                  <div data-ba-state-content="" className="flex flex-1 flex-col">
-                    <span data-ba-v2-only="" data-ba-state-badge="" aria-hidden="true">
-                      <ActionSymbol href={hasRealBooking ? card.book.url : card.href} className="h-4 w-4 shrink-0" />
-                    </span>
-                    <p data-ba-state-meta="" className={`${eyebrowClass} mt-5 text-lake-moss`}>{card.meta}</p>
-                    <h3 data-ba-state-card-title="" className={`${h3} mt-2 text-[24px] text-lake-ink md:text-[26px]`}>
-                      <Link
-                        href={card.href}
-                        className="hover:underline hover:decoration-lake-line hover:underline-offset-4"
-                      >
-                        {card.name}
-                      </Link>
-                    </h3>
-                    <div data-ba-state-reveal="">
-                      <div data-ba-state-reveal-inner="">
-                        <p data-ba-state-card-body="" className="mt-2.5 text-[15px] leading-[1.6] text-lake-mute">{card.description}</p>
-                        {card.season && (
-                          <p className="mt-2 text-[13.5px] leading-[1.45] text-lake-mute">
-                            <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-lake-moss">
-                              Season
-                            </span>{' '}
-                            {card.season}
-                          </p>
-                        )}
-                        <div data-ba-state-card-actions="" className="mt-4 flex flex-wrap items-center gap-3 pt-1">
-                          {hasRealBooking && (
-                            <a
-                              href={card.book.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`Book ${card.name}`}
-                              data-ba-state-reserve=""
-                              className="ba-cta-gravy inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lake-spruce px-5 text-[14px] font-medium text-lake-paper transition-colors hover:bg-lake-spruce-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                            >
-                              <ModalBookingLabel href={card.book.url} fallback="Reserve" variant="book" />
-                              <ActionSymbol href={card.book.url} v2Only className="h-3.5 w-3.5 shrink-0" />
-                            </a>
-                          )}
-                          <Link
-                            href={card.href}
-                            data-ba-state-explore=""
-                            className="ba-link-gravy inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
-                          >
-                            <span className="ba-link-text">Explore park</span>
-                            <ActionSymbol href={card.href} v2Only className="h-4 w-4 shrink-0" />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-                )
-              })}
-            </ul>
+            {cards.length > 1 ? (
+              <PhoneSwipe count={cards.length} label={`${group.name} parks`}>
+                {parkCardsGrid}
+              </PhoneSwipe>
+            ) : (
+              parkCardsGrid
+            )}
 
             {/* Campgrounds that sit under their forest's page, listed as text */}
             {extraCampgrounds.length > 0 && (
               <div className="mt-14 border-t border-lake-line pt-10">
+                <PhoneLeadPhoto
+                  photo={{
+                    src: '/images/monongahela/spruce-treetops.jpg',
+                    alt: 'High-elevation spruce forest in Monongahela National Forest, West Virginia',
+                  }}
+                />
                 <h3 className="font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">
                   Campgrounds inside {group.name}
                 </h3>
-                <ul className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
+                <ShowAllList total={extraCampgrounds.length} visible={4} noun="campgrounds">
+                <ul data-ba-state-extra-list="" className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
                   {extraCampgrounds.map((campground) => (
                     <li key={campground.href}>
                       <h4 className="text-[19px] font-semibold leading-[1.3] text-lake-ink">
@@ -368,6 +389,7 @@ export default async function StateHubPage({ params }: { params: { state: string
                     </li>
                   ))}
                 </ul>
+                </ShowAllList>
               </div>
             )}
           </div>
@@ -378,6 +400,14 @@ export default async function StateHubPage({ params }: { params: { state: string
           <TerrainDivider variant="mountain-horizon" position="top" />
           <div data-ba-state-overview-body="">
             <div className={frame}>
+              {!scenicPhoto && (
+                <PhoneLeadPhoto
+                  photo={{
+                    src: group.hero.src,
+                    alt: group.hero.alt,
+                  }}
+                />
+              )}
               <div
                 data-ba-state-overview-grid=""
                 data-ba-has-scenic={scenicPhoto ? '1' : undefined}
@@ -465,6 +495,7 @@ export default async function StateHubPage({ params }: { params: { state: string
               description:
                 'Every published rate for these parks — cabins, motel rooms, watercraft, range passes, shelters, and weddings.',
               cta: 'See the rate board',
+              image: { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'Cabin at Meramec State Park, Missouri' },
             },
             {
               href: '/experiences',
@@ -473,6 +504,7 @@ export default async function StateHubPage({ params }: { params: { state: string
               description:
                 'Compare every BA Services campground, forest, and cabin property across nine states in one list.',
               cta: 'Browse experiences',
+              image: { src: '/images/Corinth-Camp-2048x1365.jpg', alt: 'Shaded lakeside campsites at Corinth Recreation Area, Alabama' },
             },
             {
               href: '/contact',
@@ -481,6 +513,7 @@ export default async function StateHubPage({ params }: { params: { state: string
               description:
                 'Questions about group camping, accessibility, or agency partnerships go straight to the team that runs these sites.',
               cta: 'Contact BA Services',
+              image: { src: '/images/long-lake/lodge-porch.jpg', alt: 'Dining lodge porch at Long Lake Outdoor Center, Michigan' },
             },
           ]}
         />

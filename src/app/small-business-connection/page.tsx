@@ -15,6 +15,9 @@ import {
   pillLight,
   pillGhostLight,
 } from '@/components/property/lakeside'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
+import '@/components/property/lakeside/hubs-phone.css'
 
 export const metadata: Metadata = {
   title: { absolute: 'Small Business Connection | BA Services' },
@@ -128,7 +131,7 @@ const partners = [
 
 export default function SmallBusinessConnectionPage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-hubs-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/small-business-connection"
@@ -184,6 +187,12 @@ export default function SmallBusinessConnectionPage() {
         {/* Band 2: Authority & Shared Standards */}
         <section className={`py-14 md:py-20 ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/canal-bridge-bath-house.jpg',
+                alt: 'Maintained campground bathhouse and wooded grounds at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <div className="max-w-3xl mb-10">
               <Eyebrow label="Maine & New England" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>
@@ -193,7 +202,7 @@ export default function SmallBusinessConnectionPage() {
                 Operating parks and facilities across the region depends on reliable local trades and service providers. Every partner listed below reflects that same standard.
               </p>
             </div>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div data-ba-sbc-pillars="" className="grid md:grid-cols-3 gap-6">
               {pillars.map((pillar) => (
                 <div key={pillar.title} className="bg-white border border-lake-line rounded-md p-6">
                   <h3 className="font-lake-serif text-xl text-lake-ink mb-2">
@@ -211,6 +220,12 @@ export default function SmallBusinessConnectionPage() {
         {/* Band 3: Partner Directory */}
         <section id="partner-directory" className="py-16 md:py-24 bg-white">
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Burlingame1-2048x1365.jpg',
+                alt: 'Calm shoreline on Watchaug Pond at Burlingame State Park in Charlestown, Rhode Island',
+              }}
+            />
             <div className="max-w-3xl mb-10">
               <Eyebrow label="Partner Directory" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>
@@ -220,6 +235,7 @@ export default function SmallBusinessConnectionPage() {
                 Explore trusted local contractors, home service specialists, and small businesses serving Maine and New England.
               </p>
             </div>
+            <ShowAllList total={partners.length} visible={5} noun="businesses">
             <ul className="grid md:grid-cols-2 gap-4 list-none p-0 m-0">
               {partners.map((partner) => (
                 <li key={partner.href}>
@@ -245,12 +261,19 @@ export default function SmallBusinessConnectionPage() {
                 </li>
               ))}
             </ul>
+            </ShowAllList>
           </div>
         </section>
 
         {/* Band 4: Inspire Frictionless Action */}
         <section data-ba-dark-closing="" className="py-16 md:py-20 bg-lake-spruce text-white">
           <div className={`${frame} text-center`}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/Canal-Bridge-Entrance-1-2048x1365.jpg',
+                alt: 'Pine-lined entrance road at Canal Bridge Campground in Fryeburg, Maine',
+              }}
+            />
             <h2 className="font-lake-serif text-3xl md:text-5xl text-white mb-4">
               Need Recreation Facility Management?
             </h2>

@@ -1,0 +1,668 @@
+/*
+ * Directory, hub, and company pages phone-space pass (v2 only, 767px and under):
+ * /experiences/rv-and-group-finder, /states, /states/[state], /reviews, /faq,
+ * and /small-business-connection.
+ *
+ * Desktop (>= 768px) and ?v=1 are untouched: every visible rule sits inside
+ * @media (max-width: 767px) AND under html[data-ba-v2="1"] main[data-ba-hubs-phone].
+ * Nothing is removed from the DOM: long lists swipe or fold behind Show all,
+ * FAQs open in place with 44px+ tap targets, boxes become hairline rows, and
+ * real BA park photography leads major sections.
+ */
+
+[data-ba-hubs-phone-only] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-phone-only],
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-core-phone-only] {
+    display: block;
+  }
+
+  /* ---- Shared rhythm, overflow guard & full-bleed lead photos ------------ */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-inner-hero]):not([data-lk-closing]):not([data-ba-dark-closing]) {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+    overflow-x: clip;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section[data-lk-closing] {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+    overflow-x: clip;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section:not([data-lk-hero-section]):not([data-ba-hero]):not([data-ba-inner-hero]) h2:not([data-ba-hero-subhead]):not([data-ba-state-heading]) {
+    font-size: 30px !important;
+    line-height: 34px !important;
+    letter-spacing: -0.015em !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] [data-lk-section-header] {
+    margin-bottom: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section:not([data-ba-hero]):not([data-ba-inner-hero]) [data-lk-section-intro] {
+    font-size: 15.5px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-phone-lead] {
+    display: block !important;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin: 0 -20px 20px !important;
+    overflow: hidden;
+    border-radius: 0 !important;
+    background: #e6ece8;
+  }
+
+  /* ---- Horizontal swipe strips & ShowAllList containment ----------------- */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-swipe] {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-swipe] > :is(ul, ol) {
+    margin-inline: -20px !important;
+    padding-inline: 20px !important;
+    scroll-padding-inline: 20px;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-swipe] > :is(ul, ol) > li {
+    flex: 0 0 84% !important;
+    max-width: 340px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-swipe][data-ba-swipe-count="1"] > :is(ul, ol) > li {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-swipe][data-ba-swipe-count="1"] [data-ba-swipe-controls] {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-showall][data-ba-showall-visible="4"]:not([data-open]) > :not([data-ba-showall-toggle]) > :nth-child(n + 5),
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-showall][data-ba-showall-visible="5"]:not([data-open]) > :not([data-ba-showall-toggle]) > :nth-child(n + 6) {
+    display: none !important;
+  }
+
+  /* ---- Phone folds & FAQ disclosure rows (PhoneFaqItem & ParkFaqRow) ----- */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-phone-fold-more][data-closed],
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-phone-faq-answer][data-closed] {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-phone-fold-toggle] {
+    display: inline-flex !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-faq] {
+    display: block !important;
+    gap: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-bottom: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-faq] > :is([data-ba-phone-faq], article[data-ba-faq-item]) {
+    margin: 0 !important;
+    padding: 6px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-faq] h3 {
+    margin: 0 !important;
+    font-size: 17.5px !important;
+    line-height: 24px !important;
+    font-weight: 500 !important;
+    color: #163822 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-faq] [data-ba-phone-faq-answer] {
+    padding: 4px 0 14px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-faq] [data-ba-phone-faq-answer] p {
+    margin: 0 !important;
+    font-size: 15.5px !important;
+    line-height: 25px !important;
+    color: #323234 !important;
+  }
+
+  /* <dl> disclosure FAQ rows (using ParkFaqRow on /states) */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-dl-faq] {
+    margin-top: 16px !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-dl-faq] > [data-lk-faq-row] {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-dl-faq] > [data-lk-faq-row]:first-child {
+    border-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-dl-faq] dt {
+    position: relative;
+    padding: 14px 44px 14px 0;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-dl-faq] dt h3 {
+    margin: 0 !important;
+    font-size: 17.5px !important;
+    line-height: 24px !important;
+    font-weight: 500 !important;
+    color: #163822 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-dl-faq] > [data-lk-faq-row]:not([data-open]) > dd {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-dl-faq] dd {
+    margin-top: 0 !important;
+    padding-bottom: 14px !important;
+    font-size: 15.5px !important;
+    line-height: 25px !important;
+    color: #323234 !important;
+  }
+
+  /* ---- Numbered steps: clean hairline list instead of boxed cards -------- */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-steps] {
+    display: block !important;
+    gap: 0 !important;
+    margin-top: 16px !important;
+    border-top: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-steps] > * {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 12px;
+    margin: 0 !important;
+    padding: 14px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-steps] > * > :first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0 !important;
+    padding-top: 3px;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    color: #163822 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-steps] [data-ba-step-word] {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-steps] > * > :not(:first-child) {
+    grid-column: 2;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-steps] > * > h3 {
+    margin: 0 0 4px !important;
+    font-size: 19px !important;
+    line-height: 25px !important;
+    font-weight: 500 !important;
+    color: #163822 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-hubs-steps] > * > p {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 23px !important;
+    color: #323234 !important;
+  }
+
+  /* ---- RelatedPagesBand: hairline rows led by real BA photos ------------- */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section[data-ba-related-pages] [data-ba-related-grid] {
+    display: block !important;
+    margin-top: 0 !important;
+    border-top: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section[data-ba-related-pages] [data-ba-related-grid] > a {
+    display: grid !important;
+    grid-template-columns: 136px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    padding: 16px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section[data-ba-related-pages] [data-ba-related-grid] > a:not(:has([data-ba-related-photo])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section[data-ba-related-pages] [data-ba-related-grid] > a > :not([data-ba-related-photo]) {
+    grid-column: -2;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section[data-ba-related-pages] [data-ba-related-photo] {
+    display: block !important;
+    position: relative;
+    grid-row: 1 / span 4;
+    width: 136px;
+    height: 116px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #e6ece8;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section[data-ba-related-pages] [data-ba-related-grid] > a h3 {
+    margin-top: 2px !important;
+    font-size: 19px !important;
+    line-height: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section[data-ba-related-pages] [data-ba-related-grid] > a p {
+    margin-top: 4px !important;
+    font-size: 14.5px !important;
+    line-height: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] section[data-ba-related-pages] [data-ba-related-grid] > a > span:last-child {
+    display: inline-flex !important;
+    width: auto !important;
+    justify-content: flex-start !important;
+    justify-self: start;
+    min-height: 40px !important;
+    padding-top: 2px !important;
+    font-size: 13.5px !important;
+    white-space: nowrap;
+  }
+
+  /* ========================================================================
+     1. /experiences/rv-and-group-finder
+     ======================================================================== */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-console] {
+    border: 0 !important;
+    border-top: 1px solid #1c2520 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 16px 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-console] legend,
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-console] label {
+    margin-bottom: 8px !important;
+    font-size: 11px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-setup-row],
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-amenity-row] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    padding-bottom: 2px;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-setup-row]::-webkit-scrollbar,
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-amenity-row]::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-setup-row] > button,
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-amenity-row] > button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 44px !important;
+    padding: 8px 13px !important;
+    font-size: 13.5px !important;
+    border-radius: 4px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-secondary-row] {
+    margin-top: 16px !important;
+    padding-top: 14px !important;
+    gap: 14px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-select] {
+    min-height: 44px !important;
+    border-radius: 4px !important;
+    font-size: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-status] {
+    margin-top: 16px !important;
+    min-height: 36px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-status] p {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-rv-finder] [data-ba-rv-empty] {
+    border: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 24px 0 !important;
+    text-align: left !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-lakeside] li[data-ba-rv-card] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-lakeside] li[data-ba-rv-card] [data-ba-rv-media] {
+    border-radius: 4px !important;
+    overflow: hidden !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-lakeside] li[data-ba-rv-card] [data-ba-rv-content] {
+    padding: 12px 0 0 !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-lakeside] li[data-ba-rv-card] [data-ba-rv-title] {
+    margin-top: 4px !important;
+    font-size: 19px !important;
+    line-height: 1.2 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-lakeside] li[data-ba-rv-card] [data-ba-rv-hookups] {
+    margin-top: 10px !important;
+    padding: 2px 0 2px 12px !important;
+    border: 0 !important;
+    border-left: 2px solid #163822 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-lakeside] li[data-ba-rv-card] [data-ba-rv-tags] {
+    margin-top: 10px !important;
+    gap: 5px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-lakeside] li[data-ba-rv-card] [data-ba-rv-tags] > span {
+    padding: 2px 7px !important;
+    font-size: 11px !important;
+    border-radius: 3px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-lakeside] li[data-ba-rv-card] [data-ba-rv-actions] {
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid #e3e7e4 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-finder-steps-head] {
+    margin-bottom: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-finder-page] [data-ba-finder-faq-intro] {
+    margin-bottom: 16px !important;
+  }
+
+  /* ========================================================================
+     2 & 3. /states and /states/[state]
+     ======================================================================== */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] [data-ba-states-filters] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: -20px;
+    padding: 0 20px 14px !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] [data-ba-states-filters]::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] [data-ba-states-dir] button[data-ba-states-filter-btn] {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    border-radius: 4px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] [data-ba-state-groups] {
+    margin-top: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] [data-ba-state-groups] > [data-ba-state-group] {
+    margin-top: 28px !important;
+    padding-top: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] [data-ba-state-groups] > [data-ba-state-group]:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] [data-ba-state-group] ul[data-ba-state-grid] {
+    margin-top: 14px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] li.lk-card[data-ba-state-card] {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+    padding-bottom: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] li.lk-card[data-ba-state-card] [data-ba-state-media] {
+    border-radius: 4px !important;
+    overflow: hidden !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] li.lk-card[data-ba-state-card] [data-ba-state-content] {
+    padding: 12px 0 0 !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] li.lk-card[data-ba-state-card] [data-ba-state-card-title] {
+    margin-top: 4px !important;
+    font-size: 19px !important;
+    line-height: 1.2 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] li.lk-card[data-ba-state-card] [data-ba-state-card-body] {
+    margin-top: 6px !important;
+    font-size: 14.5px !important;
+    line-height: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-lakeside] li.lk-card[data-ba-state-card] [data-ba-state-card-actions] {
+    padding-top: 12px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] #state-parks > div > div.border-t {
+    margin-top: 32px !important;
+    padding-top: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] [data-ba-state-extra-list] {
+    display: block !important;
+    gap: 0 !important;
+    margin-top: 14px !important;
+    border-top: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] [data-ba-state-extra-list] > li {
+    padding: 14px 0 !important;
+    border-bottom: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] [data-lakeside] section[data-ba-state-overview] {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] [data-lakeside] section[data-ba-state-overview] [data-ba-state-overview-body] {
+    padding-top: 0 !important;
+    padding-bottom: 40px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] [data-lakeside] section[data-ba-state-overview] [data-ba-state-overview-grid] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] [data-lakeside] section[data-ba-state-overview] figure[data-ba-state-scenic] {
+    order: -1 !important;
+    margin: 0 -20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] [data-lakeside] section[data-ba-state-overview] figure[data-ba-state-scenic] [data-ba-state-scenic-frame].lk-zoom.relative.overflow-hidden {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    aspect-ratio: 16 / 10;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] [data-lakeside] section[data-ba-state-overview] figure[data-ba-state-scenic] [data-ba-state-scenic-frame].lk-zoom.relative.overflow-hidden::after {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-state-hub-page] [data-lakeside] section[data-ba-state-overview] [data-ba-state-scenic-caption] {
+    margin-top: 8px !important;
+    padding-inline: 20px;
+    font-size: 12.5px !important;
+  }
+
+  /* ========================================================================
+     4. /reviews
+     ======================================================================== */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-grid],
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-themes] {
+    display: block !important;
+    gap: 0 !important;
+    margin-top: 16px !important;
+    border-top: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] section:not([data-ba-hero]):not([data-lk-closing]) :is(article, [data-ba-reviews-themes] > div)[class*="rounded-2xl"] {
+    margin: 0 !important;
+    padding: 18px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-grid] article blockquote {
+    margin-top: 10px !important;
+    font-size: 15.5px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-grid] article > div:last-child {
+    margin-top: 12px !important;
+    padding-top: 10px !important;
+    border-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-themes] h3 {
+    font-size: 19px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-themes] p {
+    margin-top: 6px !important;
+    font-size: 15px !important;
+    line-height: 23px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-faq-block] {
+    margin-top: 32px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-reviews-page] [data-ba-reviews-faq-block] [data-ba-hubs-faq] {
+    margin-top: 16px !important;
+  }
+
+  /* ========================================================================
+     5. /faq
+     ======================================================================== */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] section[data-lk-intro-facts] [data-reveal="up"] > p.font-lake-serif,
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] section[data-lk-intro-facts] p.font-lake-serif {
+    font-size: 21px !important;
+    line-height: 28px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] section[data-lk-intro-facts] [data-lk-actions] {
+    margin-top: 18px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] section[data-lk-intro-facts] dl[data-lk-facts-grid][data-lk-facts-count] {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin-top: 22px !important;
+    padding: 12px 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    column-gap: 12px;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] section[data-lk-intro-facts] dl[data-lk-facts-grid] [data-lk-fact-cell] {
+    display: flex !important;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 0 !important;
+    border: 0 !important;
+    min-width: 0;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] section[data-lk-intro-facts] dl[data-lk-facts-grid] dd[data-lk-fact-value] {
+    margin: 0 !important;
+    font-size: 24px !important;
+    line-height: 1.1 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] section[data-lk-intro-facts] dl[data-lk-facts-grid] dt[data-lk-fact-label] {
+    margin: 0 !important;
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] [data-ba-faq-head] {
+    margin-bottom: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] [data-ba-faq-lead] {
+    margin-top: 10px !important;
+    padding-left: 14px !important;
+    font-size: 15.5px !important;
+    line-height: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone][data-ba-faq-page] [data-ba-faq-actions] {
+    margin-top: 20px !important;
+    gap: 12px 20px !important;
+  }
+
+  /* ========================================================================
+     6. /small-business-connection
+     ======================================================================== */
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] section:not([data-ba-hero]):not([data-ba-dark-closing]) .mb-10 {
+    margin-bottom: 18px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] section:not([data-ba-hero]):not([data-ba-dark-closing]) p.text-lg {
+    font-size: 15.5px !important;
+    line-height: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] [data-ba-sbc-pillars] {
+    display: block !important;
+    gap: 0 !important;
+    border-top: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] section:not([data-ba-hero]):not([data-ba-dark-closing]) [data-ba-sbc-pillars] > div[class*="rounded-md"] {
+    margin: 0 !important;
+    padding: 14px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] [data-ba-sbc-pillars] h3 {
+    margin-bottom: 4px !important;
+    font-size: 19px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] [data-ba-sbc-pillars] p {
+    font-size: 15px !important;
+    line-height: 23px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] #partner-directory ul {
+    display: block !important;
+    gap: 0 !important;
+    border-top: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] #partner-directory ul a {
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 13px 0 !important;
+    min-height: 48px !important;
+    font-size: 15px !important;
+    line-height: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] section[data-ba-dark-closing] {
+    padding-top: 0 !important;
+    padding-bottom: 48px !important;
+    overflow-x: clip;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] section[data-ba-dark-closing] > div {
+    text-align: left !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] section[data-ba-dark-closing] [data-ba-phone-lead] {
+    margin-bottom: 28px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] section[data-ba-dark-closing] p {
+    font-size: 15.5px !important;
+    line-height: 24px !important;
+    margin-bottom: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-hubs-phone] [data-ba-sbc-page] section[data-ba-dark-closing] > div > div:last-child {
+    align-items: flex-start !important;
+  }
+}

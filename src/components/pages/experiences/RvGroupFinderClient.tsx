@@ -6,6 +6,8 @@ import Link from 'next/link'
 import type { Cta } from '@/content'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import { pillGhost, pillPrimary } from '@/components/property/lakeside'
+import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import '@/components/property/lakeside/hubs-phone.css'
 import {
   AMENITY_OPTIONS,
   REGION_OPTIONS,
@@ -117,7 +119,7 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
           <legend className="mb-3 block text-xs font-semibold uppercase tracking-[0.14em] text-lake-moss">
             1. Camping Setup
           </legend>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
+          <div data-ba-rv-setup-row="" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
             <button
               type="button"
               aria-pressed={setup === 'all'}
@@ -176,13 +178,13 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
           </div>
         </fieldset>
 
-        <div className="mt-6 grid gap-6 border-t border-lake-line pt-6 lg:grid-cols-[1fr_290px] lg:items-start">
+        <div data-ba-rv-secondary-row="" className="mt-6 grid gap-6 border-t border-lake-line pt-6 lg:grid-cols-[1fr_290px] lg:items-start">
           {/* Step 2: Hookups & Amenities */}
           <fieldset>
             <legend className="mb-3 block text-xs font-semibold uppercase tracking-[0.14em] text-lake-moss">
               2. Hookup &amp; Amenity Needs
             </legend>
-            <div className="flex flex-wrap gap-2.5">
+            <div data-ba-rv-amenity-row="" className="flex flex-wrap gap-2.5">
               {AMENITY_OPTIONS.map((opt) => {
                 const active = amenities.includes(opt.id)
                 const count = aCounts[opt.id]
@@ -306,6 +308,7 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
           </div>
         </div>
       ) : (
+        <PhoneSwipe key={`${setup}|${amenities.join(',')}|${location}`} count={matches.length} label="Compatible parks">
         <ul className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {matches.map((park) => {
             const hasRealBooking = park.book.kind === 'booking' && Boolean(park.book.url) && park.book.url !== park.href
@@ -354,7 +357,7 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
                   </p>
 
                   {/* Factual Hookup / Utility Box */}
-                  <div className="mt-4 rounded-xl border border-lake-line bg-lake-paper px-3.5 py-2.5">
+                  <div data-ba-rv-hookups="" className="mt-4 rounded-xl border border-lake-line bg-lake-paper px-3.5 py-2.5">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-lake-moss">
                       Hookups &amp; Utilities
                     </p>
@@ -431,6 +434,7 @@ export default function RvGroupFinderClient({ parks }: { parks: ParkWithBooking[
             )
           })}
         </ul>
+        </PhoneSwipe>
       )}
     </div>
   )

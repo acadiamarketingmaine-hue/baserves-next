@@ -21,6 +21,9 @@ import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import { BOOKING_ORIGIN } from '@/lib/booking'
 import StatesDirectoryClient, { type StateGroup } from '@/components/pages/states/StatesDirectoryClient'
 import { STATE_GROUPS } from '@/content/state-directory'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import ParkFaqRow from '@/components/property/lakeside/ParkFaqRow'
+import '@/components/property/lakeside/hubs-phone.css'
 
 const bookingSteps = [
   {
@@ -92,7 +95,7 @@ export default async function StatesPage() {
   const allDestinations = groups.flatMap((g) => g.destinations)
 
   return (
-    <main className="min-h-screen">
+    <main data-ba-states-page="" data-ba-hubs-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/states"
@@ -170,6 +173,12 @@ export default async function StatesPage() {
         {/* Peak Interest & Mechanism */}
         <section className={`py-14 md:py-24 lg:py-[104px] ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/meramec-state-park/watercraft-rentals.jpg',
+                alt: 'Kayaks and canoes lined up along the Meramec River at Meramec State Park, Missouri',
+              }}
+            />
             <SectionHeader
               eyebrowRule
               eyebrow="Simple Booking"
@@ -184,7 +193,7 @@ export default async function StatesPage() {
                 </>
               }
             />
-            <ol className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <ol data-ba-hubs-steps="" className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
               {bookingSteps.map((item) => (
                 <li
                   key={item.step}
@@ -206,21 +215,26 @@ export default async function StatesPage() {
         {/* AI-Ready FAQs */}
         <section className={`py-14 md:py-24 lg:py-[104px] ${bandWhite}`}>
           <div className={frame}>
+            <PhoneLeadPhoto
+              photo={{
+                src: '/images/long-lake/lake-through-trees.jpg',
+                alt: 'Sunlit Long Lake viewed through tall pines at Yankee Springs Recreation Area, Michigan',
+              }}
+            />
             <div className="max-w-3xl">
               <Eyebrow label="Questions" />
               <h2 className={`${h2Class} mt-3 text-lake-ink`}>Frequently Asked Questions</h2>
-              <dl className="mt-8 divide-y divide-lake-line">
+              <dl data-ba-hubs-dl-faq="" className="mt-8 divide-y divide-lake-line">
                 {stateFaqs.map((item) => (
-                  <div key={item.question} className="py-6 first:pt-0">
-                    <dt>
-                      <h3 className="font-serif text-[20px] font-medium leading-[1.35] text-lake-ink">
-                        {item.question}
-                      </h3>
-                    </dt>
-                    <dd className="mt-2.5 text-[15px] leading-[1.65] text-lake-mute">
-                      {item.answer}
-                    </dd>
-                  </div>
+                  <ParkFaqRow
+                    key={item.question}
+                    question={item.question}
+                    className="py-6 first:pt-0"
+                    titleClass="font-serif text-[20px] font-medium leading-[1.35] text-lake-ink"
+                    answerClass="mt-2.5 text-[15px] leading-[1.65] text-lake-mute"
+                  >
+                    {item.answer}
+                  </ParkFaqRow>
                 ))}
               </dl>
             </div>
@@ -240,6 +254,7 @@ export default async function StatesPage() {
               title: 'Cabins, campsites & rental rates',
               description: 'Every published rate for these parks — cabins, motel rooms, watercraft, range passes, shelters, and weddings.',
               cta: 'See the rate board',
+              image: { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'Cabin at Meramec State Park, Missouri' },
             },
             {
               href: '/services',
@@ -247,6 +262,7 @@ export default async function StatesPage() {
               title: 'Facility & grounds management',
               description: 'How BA Services staffs, maintains, and reports on federal forests, state parks, and DOT rest areas.',
               cta: 'See the services',
+              image: { src: '/images/utah-welcome-sign-1600.jpg', alt: 'Welcome to Utah rest area managed by BA Services' },
             },
             {
               href: '/careers',
@@ -254,6 +270,7 @@ export default async function StatesPage() {
               title: 'Careers with BA Services',
               description: 'Seasonal and full-time roles at the campgrounds, parks, and rest areas in this directory.',
               cta: 'See open roles',
+              image: { src: '/images/long-lake/lodge-porch.jpg', alt: 'Historic dining lodge porch at Long Lake Outdoor Center, Michigan' },
             },
           ]}
         />
