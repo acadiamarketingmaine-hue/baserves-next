@@ -37,6 +37,7 @@ import {
   SearchIcon,
   clearLabelWidthCache,
   computeFit,
+  findCleanCamera,
   layoutPins,
   makePinMetrics,
   mapControlClass,
@@ -46,6 +47,7 @@ import {
   type FitPadding,
   type PinInput,
   type PinNodeCluster,
+  type ScreenRect,
 } from '@/components/maps/explorer-kit'
 import { GoogleStreetViewPanel } from '@/components/maps/GoogleStreetViewPanel'
 import ModalPhotoSlideshow from '@/components/ui/ModalPhotoSlideshow'
@@ -928,13 +930,61 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     [panel, openCard, openDetail],
   )
 
+  const lastTourFrameRef = useRef<string>('')
+
+  const getControlObstacles = useCallback(
+    (includeResetView: boolean, phoneCardTop?: number): ScreenRect[] => {
+      if (view.w <= 0 || view.h <= 0) return []
+      const topOffset = assistantTourMode ? 76 : 12
+      const list: ScreenRect[] = [{ left: 0, top: view.h - 28, right: view.w, bottom: view.h }]
+      if (isDesktop) {
+        list.push({ left: view.w - 60, top: Math.max(0, topOffset - 8), right: view.w, bottom: topOffset + 138 })
+        if (includeResetView) {
+          list.push({ left: 0, top: Math.max(0, topOffset - 8), right: 152, bottom: topOffset + 50 })
+        }
+        if (guidedTourIndex !== null) {
+          list.push({ left: 0, top: view.h - 30 - tourBarH - 8, right: view.w, bottom: view.h })
+        }
+      } else {
+        list.push({ left: view.w - 64, top: Math.max(0, topOffset - 8), right: view.w, bottom: topOffset + 106 })
+        if (typeof phoneCardTop === 'number') {
+          list.push({ left: 0, top: Math.max(0, phoneCardTop - 6), right: view.w, bottom: view.h })
+        } else if (guidedTourIndex !== null) {
+          list.push({ left: 0, top: view.h - 30 - tourBarH - 8, right: view.w, bottom: view.h })
+        }
+      }
+      return list
+    },
+    [view.w, view.h, assistantTourMode, isDesktop, guidedTourIndex, tourBarH],
+  )
+
   const handleCluster = useCallback(
     (node: PinNodeCluster) => {
       if (!map) return
+      if (view.w > 40 && view.h > 40) {
+        const obstacles = getControlObstacles(isDesktop)
+        const pad: FitPadding = {
+          top: (assistantTourMode ? 64 : 0) + (isDesktop ? 62 : 16),
+          right: (touch ? 44 : 40) + 24,
+          bottom: 32 + (guidedTourIndex !== null ? tourBarH + 10 : 0),
+          left: 16,
+        }
+        const clean = findCleanCamera(pinInputs, node.items, view, pad, metrics, {
+          minZoom: Math.min(16, zoom + 0.25),
+          maxZoom: 16,
+          requireSplit: true,
+          obstacles,
+        })
+        if (clean) {
+          map.setOptions({ center: clean.center, zoom: clean.zoom })
+          setZoom(clean.zoom)
+          return
+        }
+      }
       const z = zoomToSplit(node, zoom, metrics, 16)
       map.setOptions({ center: { lat: node.lat, lng: node.lng }, zoom: z })
     },
-    [map, zoom, metrics],
+    [map, view, isDesktop, assistantTourMode, touch, guidedTourIndex, tourBarH, pinInputs, metrics, zoom, getControlObstacles],
   )
 
   // Close the selection when it is filtered out.
@@ -1177,26 +1227,97 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   }, [closePanel, clearSearch])
 
   // ---------------------------------------------------------------- guided tour
-  const goTourStop = useCallback(
-    (idx: number) => {
+  const frameTourStop = useCallback(
+    (idx: number, measuredCardH?: number) => {
       const stop = guidedTourStops[idx]
       if (!stop || !map) return
-      setGuidedTourIndex(idx)
-      setSelectedId(stop.id)
-      setPanel('card')
-      setStreetViewOpen(false)
-      // Zoom in until the stop is its own pin (not part of a cluster), 8 to 12.
+      const stopPin: PinInput = { id: stop.id, lat: stop.lat, lng: stop.lng, label: stop.shortName, name: stop.name }
+      const inputs = pinInputs.some((p) => p.id === stop.id) ? pinInputs : [...pinInputs, stopPin]
+
+      if (view.w > 40 && view.h > 40) {
+        const bottomReserve = tourBarH + 30 + 10
+        if (!isDesktop) {
+          const domH = cardRef.current?.getBoundingClientRect().height
+          const cardH =
+            typeof measuredCardH === 'number' && measuredCardH > 60
+              ? measuredCardH
+              : domH && domH > 60
+                ? Math.round(domH)
+                : 184
+          const cardTop = Math.max(88, view.h - bottomReserve - cardH)
+          const pad: FitPadding = {
+            top: 8,
+            right: (touch ? 44 : 40) + 24,
+            bottom: Math.max(bottomReserve + 8, view.h - cardTop + 8),
+            left: 8,
+          }
+          const obstacles: ScreenRect[] = [
+            { left: view.w - 64, top: 0, right: view.w, bottom: 118 },
+            { left: 0, top: Math.max(0, cardTop - 6), right: view.w, bottom: view.h },
+          ]
+          const clean = findCleanCamera(inputs, [stopPin], view, pad, metrics, {
+            minZoom: 8,
+            maxZoom: 13.5,
+            preferredZoom: 8,
+            requireSingleId: stop.id,
+            obstacles,
+            edgeMargin: 4,
+          })
+          if (clean) {
+            lastTourFrameRef.current = `${idx}|${cardH}|${view.w}x${view.h}`
+            applyCamera(clean.zoom, clean.center)
+            return
+          }
+        } else {
+          const pad: FitPadding = {
+            top: 20,
+            right: (touch ? 44 : 40) + 24,
+            bottom: bottomReserve + 16,
+            left: 20,
+          }
+          const obstacles: ScreenRect[] = [
+            { left: view.w - 60, top: 0, right: view.w, bottom: 150 },
+            { left: 0, top: view.h - 30 - tourBarH - 8, right: view.w, bottom: view.h },
+          ]
+          const clean = findCleanCamera(inputs, [stopPin], view, pad, metrics, {
+            minZoom: 8,
+            maxZoom: 13.5,
+            preferredZoom: 8,
+            requireSingleId: stop.id,
+            obstacles,
+            edgeMargin: 4,
+          })
+          if (clean) {
+            lastTourFrameRef.current = `${idx}|d|${view.w}x${view.h}`
+            applyCamera(clean.zoom, clean.center)
+            return
+          }
+        }
+      }
+
+      // Fallback before map dimensions arrive
       let z = 8
-      const inputs = pinInputs.some((p) => p.id === stop.id)
-        ? pinInputs
-        : [...pinInputs, { id: stop.id, lat: stop.lat, lng: stop.lng, label: stop.shortName, name: stop.name }]
       for (let zz = 8; zz <= 12; zz += 1) {
         z = zz
         if (layoutPins(inputs, zz, metrics).some((n) => n.type === 'single' && n.id === stop.id)) break
       }
       applyCamera(z, { lat: stop.lat, lng: stop.lng })
     },
-    [guidedTourStops, map, applyCamera, pinInputs, metrics],
+    [guidedTourStops, map, pinInputs, view, isDesktop, touch, tourBarH, metrics, applyCamera],
+  )
+
+  const goTourStop = useCallback(
+    (idx: number) => {
+      const stop = guidedTourStops[idx]
+      if (!stop || !map) return
+      lastTourFrameRef.current = ''
+      setGuidedTourIndex(idx)
+      setSelectedId(stop.id)
+      setPanel('card')
+      setStreetViewOpen(false)
+      frameTourStop(idx)
+    },
+    [guidedTourStops, map, frameTourStop],
   )
 
   const startGuidedTour = useCallback(() => {
@@ -1340,8 +1461,18 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
   })
 
   // Phones: the card docks at the bottom of the map; keep its pin visible above it.
+  // During the Guided Tour, re-frame cleanly with the measured card height so every
+  // visible pin stays clear of controls, the card and map edges.
   useEffect(() => {
     if (panel !== 'card' || isDesktop || !map || !selectedLocation || view.h === 0) return
+    if (guidedTourIndex !== null) {
+      const key = `${guidedTourIndex}|${cardSize.h}|${view.w}x${view.h}`
+      if (lastTourFrameRef.current === key) return
+      const t = window.setTimeout(() => {
+        frameTourStop(guidedTourIndex, cardSize.h)
+      }, 60)
+      return () => window.clearTimeout(t)
+    }
     const t = window.setTimeout(() => {
       const c = map.getCenter()
       const z = map.getZoom()
@@ -1349,13 +1480,13 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
       const cw = projectWorld(c.lat(), c.lng(), z)
       const pw = projectWorld(selectedLocation.lat, selectedLocation.lng, z)
       const py = view.h / 2 + (pw.y - cw.y)
-      const bottomReserve = guidedTourIndex !== null ? tourBarH + 40 : 32
+      const bottomReserve = 32
       const cardTop = view.h - bottomReserve - cardSize.h
       const target = Math.max(metrics.pinH + 12, cardTop / 2)
       if (py > cardTop - metrics.pinH || py < metrics.pinH) map.panBy(0, Math.round(py - target))
     }, 80)
     return () => window.clearTimeout(t)
-  }, [panel, isDesktop, map, selectedLocation, view.h, cardSize.h, guidedTourIndex, tourBarH, metrics.pinH])
+  }, [panel, isDesktop, map, selectedLocation, view.w, view.h, cardSize.h, guidedTourIndex, frameTourStop, metrics.pinH])
 
   const cardStyle = useMemo(() => {
     if (panel !== 'card' || !selectedLocation || view.w === 0 || !map) return null

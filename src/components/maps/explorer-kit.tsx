@@ -271,6 +271,267 @@ export interface FitPadding {
   left: number
 }
 
+export interface ScreenRect {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
+export interface CleanCameraOptions {
+  minZoom?: number
+  maxZoom?: number
+  step?: number
+  preferredZoom?: number
+  /** When set (and distinct coordinates exist), keep this pin as a single node. */
+  requireSingleId?: string
+  /** When true (and focus items have >1 distinct coord), ensure they split into 2+ nodes. */
+  requireSplit?: boolean
+  /** Control/overlay rects in map-local px that no visible pin may overlap. */
+  obstacles?: readonly ScreenRect[]
+  /** Extra px inside map edges so no visible pin clips the frame. */
+  edgeMargin?: number
+}
+
+function rectsTouch(a: ScreenRect, b: ScreenRect, pad = 0): boolean {
+  return a.left < b.right + pad && b.left - pad < a.right && a.top < b.bottom + pad && b.top - pad < a.bottom
+}
+
+/**
+ * Choose a (zoom, center) camera that keeps `focusItems` cleanly inside `pad`
+ * AND keeps EVERY pin in `allItems` either completely inside the map frame
+ * (clear of `obstacles`) or completely outside the map frame — zero edge-cut
+ * pins and zero pins trapped under controls.
+ */
+export function findCleanCamera(
+  allItems: readonly PinInput[],
+  focusItems: readonly PinInput[],
+  view: { w: number; h: number },
+  pad: FitPadding,
+  m: PinMetrics,
+  opts: CleanCameraOptions = {},
+): { zoom: number; center: { lat: number; lng: number } } | null {
+  if (view.w < 40 || view.h < 40 || focusItems.length === 0) return null
+  const step = opts.step ?? 0.25
+  const minZoom = opts.minZoom ?? 3
+  const maxZoom = opts.maxZoom ?? 16
+  const edgeMargin = opts.edgeMargin ?? 4
+  const obstacles = opts.obstacles ?? []
+  const focusIds = new Set(focusItems.map((it) => it.id))
+
+  const snap = (z: number) => Math.round(z / step) * step
+
+  // Check whether focus items actually span >1 coordinate so we know if split is physically possible.
+  const focusHasSpread =
+    focusItems.length > 1 &&
+    focusItems.some((a) => focusItems.some((b) => Math.abs(a.lat - b.lat) > 1e-5 || Math.abs(a.lng - b.lng) > 1e-5))
+
+  let effectiveMinZoom = snap(minZoom)
+  if (opts.requireSplit && focusHasSpread) {
+    let splitZ = maxZoom
+    for (let z = effectiveMinZoom; z <= maxZoom + 1e-9; z = snap(z + step)) {
+      if (layoutPins(focusItems, z, m).length > 1) {
+        splitZ = z
+        break
+      }
+    }
+    effectiveMinZoom = Math.max(effectiveMinZoom, splitZ)
+  }
+
+  let canRequireSingle = false
+  if (opts.requireSingleId) {
+    const target = allItems.find((it) => it.id === opts.requireSingleId)
+    if (target) {
+      const hasCoincident = allItems.some(
+        (it) => it.id !== target.id && Math.abs(it.lat - target.lat) < 1e-5 && Math.abs(it.lng - target.lng) < 1e-5,
+      )
+      if (!hasCoincident) {
+        canRequireSingle = true
+        let singleZ = maxZoom
+        for (let z = effectiveMinZoom; z <= maxZoom + 1e-9; z = snap(z + step)) {
+          if (layoutPins(allItems, z, m).some((n) => n.type === 'single' && n.id === opts.requireSingleId)) {
+            singleZ = z
+            break
+          }
+        }
+        effectiveMinZoom = Math.max(effectiveMinZoom, singleZ)
+      }
+    }
+  }
+  effectiveMinZoom = Math.min(effectiveMinZoom, maxZoom)
+
+  let baseZ: number
+  if (typeof opts.preferredZoom === 'number' && Number.isFinite(opts.preferredZoom)) {
+    baseZ = Math.min(maxZoom, Math.max(effectiveMinZoom, snap(opts.preferredZoom)))
+  } else {
+    const fit = computeFit(focusItems, view, pad, m, { minZoom: effectiveMinZoom, maxZoom, step })
+    baseZ = fit ? Math.min(maxZoom, Math.max(effectiveMinZoom, snap(fit.zoom))) : effectiveMinZoom
+  }
+
+  // Candidate zooms ordered outward from baseZ in `step` increments.
+  const zooms: number[] = []
+  const seenZ = new Set<number>()
+  const pushZ = (z: number) => {
+    const s = snap(z)
+    if (s < effectiveMinZoom - 1e-9 || s > maxZoom + 1e-9 || seenZ.has(s)) return
+    seenZ.add(s)
+    zooms.push(s)
+  }
+  pushZ(baseZ)
+  const maxSteps = Math.ceil((maxZoom - effectiveMinZoom) / step) + 1
+  for (let k = 1; k <= maxSteps; k += 1) {
+    pushZ(baseZ + k * step)
+    pushZ(baseZ - k * step)
+  }
+
+  const score = (nodes: readonly PinNode[], cx: number, cy: number) => {
+    let focusOut = 0
+    let underCtrl = 0
+    let edgeCuts = 0
+    for (const n of nodes) {
+      const left = view.w / 2 + (n.x - cx) - n.w / 2
+      const top = view.h / 2 + (n.y - cy) - n.h / 2
+      const right = left + n.w
+      const bottom = top + n.h
+      const isFocus = n.ids.some((id) => focusIds.has(id))
+      if (isFocus) {
+        if (
+          left < pad.left - 0.5 ||
+          right > view.w - pad.right + 0.5 ||
+          top < pad.top - 0.5 ||
+          bottom > view.h - pad.bottom + 0.5
+        ) {
+          focusOut += 1
+        }
+      }
+      const inside =
+        left >= edgeMargin &&
+        right <= view.w - edgeMargin &&
+        top >= edgeMargin &&
+        bottom <= view.h - edgeMargin
+      const outside = right <= -3 || left >= view.w + 3 || bottom <= -3 || top >= view.h + 3
+      if (!inside && !outside) edgeCuts += 1
+      if (!outside) {
+        const r: ScreenRect = { left, top, right, bottom }
+        for (const obs of obstacles) {
+          if (rectsTouch(r, obs, 2)) {
+            underCtrl += 1
+            break
+          }
+        }
+      }
+    }
+    return { focusOut, underCtrl, edgeCuts, penalty: focusOut * 100 + underCtrl * 12 + edgeCuts * 10 }
+  }
+
+  type BestCamera = { zoom: number; cx: number; cy: number; penalty: number; zoomDiff: number; shiftDist: number }
+  const bestRef: { current: BestCamera | null } = { current: null }
+
+  for (const z of zooms) {
+    const nodes = layoutPins(allItems, z, m)
+    if (canRequireSingle && !nodes.some((n) => n.type === 'single' && n.id === opts.requireSingleId)) continue
+
+    const focusNodes = nodes.filter((n) => n.ids.some((id) => focusIds.has(id)))
+    if (focusNodes.length === 0) continue
+    if (opts.requireSplit && focusHasSpread && focusNodes.length < 2) continue
+
+    const fb: Rect = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity }
+    for (const n of focusNodes) {
+      const r = nodeRect(n)
+      fb.left = Math.min(fb.left, r.left)
+      fb.top = Math.min(fb.top, r.top)
+      fb.right = Math.max(fb.right, r.right)
+      fb.bottom = Math.max(fb.bottom, r.bottom)
+    }
+
+    const cxMin = fb.right - view.w / 2 + pad.right
+    const cxMax = fb.left + view.w / 2 - pad.left
+    const cyMin = fb.bottom - view.h / 2 + pad.bottom
+    const cyMax = fb.top + view.h / 2 - pad.top
+    const cx0 = (cxMin + cxMax) / 2
+    const cy0 = (cyMin + cyMax) / 2
+    const zDiff = Math.abs(z - baseZ)
+
+    const consider = (cx: number, cy: number) => {
+      const s = score(nodes, cx, cy)
+      const dist = Math.hypot(cx - cx0, cy - cy0)
+      const prev = bestRef.current
+      if (
+        prev === null ||
+        s.penalty < prev.penalty ||
+        (s.penalty === prev.penalty && (zDiff < prev.zoomDiff - 1e-6 || (Math.abs(zDiff - prev.zoomDiff) <= 1e-6 && dist < prev.shiftDist)))
+      ) {
+        bestRef.current = { zoom: z, cx, cy, penalty: s.penalty, zoomDiff: zDiff, shiftDist: dist }
+      }
+      return s.penalty === 0
+    }
+
+    if (consider(cx0, cy0)) {
+      return { zoom: z, center: unprojectWorld(cx0, cy0, z) }
+    }
+
+    const xLo = cxMin <= cxMax ? cxMin : cx0
+    const xHi = cxMin <= cxMax ? cxMax : cx0
+    const yLo = cyMin <= cyMax ? cyMin : cy0
+    const yHi = cyMin <= cyMax ? cyMax : cy0
+
+    if (xLo < xHi || yLo < yHi) {
+      const xs = new Set<number>([cx0, xLo, xHi])
+      const ys = new Set<number>([cy0, yLo, yHi])
+      const steps = 6
+      for (let i = 1; i < steps; i += 1) {
+        if (xLo < xHi) xs.add(xLo + ((xHi - xLo) * i) / steps)
+        if (yLo < yHi) ys.add(yLo + ((yHi - yLo) * i) / steps)
+      }
+      const addX = (v: number) => {
+        if (xLo < xHi && v >= xLo - 0.5 && v <= xHi + 0.5) xs.add(Math.min(xHi, Math.max(xLo, v)))
+      }
+      const addY = (v: number) => {
+        if (yLo < yHi && v >= yLo - 0.5 && v <= yHi + 0.5) ys.add(Math.min(yHi, Math.max(yLo, v)))
+      }
+      // Exact shifts that push/pull any near-viewport node cleanly clear of edges or obstacles.
+      const clearance = edgeMargin + 3
+      for (const n of nodes) {
+        const hw = n.w / 2
+        const hh = n.h / 2
+        addX(n.x - hw + view.w / 2 - clearance)
+        addX(n.x + hw - view.w / 2 + clearance)
+        addX(n.x + hw + view.w / 2 + 5)
+        addX(n.x - hw - view.w / 2 - 5)
+        addY(n.y - hh + view.h / 2 - clearance)
+        addY(n.y + hh - view.h / 2 + clearance)
+        addY(n.y + hh + view.h / 2 + 5)
+        addY(n.y - hh - view.h / 2 - 5)
+        for (const obs of obstacles) {
+          addX(n.x + hw + view.w / 2 - obs.left + 4)
+          addX(n.x - hw + view.w / 2 - obs.right - 4)
+          addY(n.y + hh + view.h / 2 - obs.top + 4)
+          addY(n.y - hh + view.h / 2 - obs.bottom - 4)
+        }
+      }
+
+      const xList = Array.from(xs)
+      const yList = Array.from(ys)
+      const candidates: Array<{ cx: number; cy: number; d: number }> = []
+      for (const cx of xList) {
+        for (const cy of yList) {
+          candidates.push({ cx, cy, d: Math.hypot(cx - cx0, cy - cy0) })
+        }
+      }
+      candidates.sort((a, b) => a.d - b.d)
+      for (const c of candidates) {
+        if (consider(c.cx, c.cy)) {
+          return { zoom: z, center: unprojectWorld(c.cx, c.cy, z) }
+        }
+      }
+    }
+  }
+
+  return bestRef.current
+    ? { zoom: bestRef.current.zoom, center: unprojectWorld(bestRef.current.cx, bestRef.current.cy, bestRef.current.zoom) }
+    : null
+}
+
 /**
  * Highest zoom (<= maxZoom) at which every pin box fits inside the map minus
  * the padding, and the centre that puts the pins in the middle of that area.

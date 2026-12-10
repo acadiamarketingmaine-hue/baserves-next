@@ -560,13 +560,25 @@ function ScrollZoomHandler({ onScrollAttempt }: { onScrollAttempt: () => void })
   return null
 }
 
-export default function PropertyMap({ compact = false }: { compact?: boolean } = {}) {
+export default function PropertyMap({
+  compact = false,
+  onEngineChange,
+}: {
+  compact?: boolean
+  onEngineChange?: (engine: 'google' | 'leaflet') => void
+} = {}) {
   const v2 = useBaV2()
   const [gmapsFallback, setGmapsFallback] = useState(false)
   const [showScrollMsg, setShowScrollMsg] = useState(false)
   const [tourMode, setTourMode] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const isMac = typeof navigator !== 'undefined' && /Mac/.test(navigator.userAgent)
+
+  const activeEngine: 'google' | 'leaflet' = v2 && !gmapsFallback ? 'google' : 'leaflet'
+
+  useEffect(() => {
+    onEngineChange?.(activeEngine)
+  }, [activeEngine, onEngineChange])
 
   const handleGmapsFallback = useCallback(() => {
     setGmapsFallback(true)

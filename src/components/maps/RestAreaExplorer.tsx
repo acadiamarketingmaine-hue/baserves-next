@@ -28,6 +28,7 @@ import {
   SearchIcon,
   clearLabelWidthCache,
   computeFit,
+  findCleanCamera,
   layoutPins,
   makePinMetrics,
   mapControlClass,
@@ -37,6 +38,7 @@ import {
   type FitPadding,
   type PinInput,
   type PinNodeCluster,
+  type ScreenRect,
 } from '@/components/maps/explorer-kit'
 import { GoogleStreetViewPanel } from '@/components/maps/GoogleStreetViewPanel'
 
@@ -496,9 +498,36 @@ export default function RestAreaExplorer({ restAreas, showRegionColors, googleMa
   const handleCluster = useCallback(
     (node: PinNodeCluster) => {
       if (!map) return
+      if (view.w > 40 && view.h > 40) {
+        const obstacles: ScreenRect[] = [{ left: 0, top: view.h - 28, right: view.w, bottom: view.h }]
+        if (isDesktop) {
+          obstacles.push({ left: 0, top: 0, right: 152, bottom: 62 })
+          obstacles.push({ left: view.w - 60, top: 0, right: view.w, bottom: 202 })
+        } else {
+          obstacles.push({ left: view.w - 64, top: 0, right: view.w, bottom: 118 })
+        }
+        const pad: FitPadding = {
+          top: isDesktop ? 64 : 16,
+          right: (touch ? 44 : 40) + 24,
+          bottom: 32,
+          left: 16,
+        }
+        const clean = findCleanCamera(pinInputs, node.items, view, pad, metrics, {
+          minZoom: Math.min(17, zoom + 0.25),
+          maxZoom: 17,
+          requireSplit: true,
+          obstacles,
+          edgeMargin: 4,
+        })
+        if (clean) {
+          map.setOptions({ center: clean.center, zoom: clean.zoom })
+          setZoom(clean.zoom)
+          return
+        }
+      }
       map.setOptions({ center: { lat: node.lat, lng: node.lng }, zoom: zoomToSplit(node, zoom, metrics, 17) })
     },
-    [map, zoom, metrics],
+    [map, view, isDesktop, touch, pinInputs, metrics, zoom],
   )
 
   useEffect(() => {

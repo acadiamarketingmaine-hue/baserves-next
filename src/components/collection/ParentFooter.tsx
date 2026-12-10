@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { useState, type ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { COLLECTION_LOGO, COLLECTION_TAGLINE, sisterGroups } from './collection-data'
 import { footerLinks } from './footer-links'
 
@@ -114,7 +114,11 @@ export default function ParentFooter({
     legal: false,
     locations: false,
   })
+  const [mapEngine, setMapEngine] = useState<'google' | 'leaflet'>('google')
   const toggleGroup = (id: FooterGroupId) => setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }))
+  const handleMapEngineChange = useCallback((engine: 'google' | 'leaflet') => {
+    setMapEngine(engine)
+  }, [])
 
   return (
     <div data-ba-parent-footer="">
@@ -176,7 +180,7 @@ export default function ParentFooter({
 
               <div className="mt-6 w-full max-w-[240px]">
                 <div className="aspect-[4/3] h-[180px] w-full overflow-hidden border border-white/25 bg-[#0f2918]">
-                  <PropertyMap compact />
+                  <PropertyMap compact onEngineChange={handleMapEngineChange} />
                 </div>
                 <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] tracking-[0.04em] text-white/85">
                   <span className="inline-flex items-center gap-1.5">
@@ -188,26 +192,28 @@ export default function ParentFooter({
                     DOT Rest Areas
                   </span>
                 </div>
-                <p className="mt-1.5 text-[10px] leading-tight text-white/70">
-                  <a
-                    href="https://leafletjs.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline-offset-2 hover:text-white hover:underline"
-                  >
-                    Leaflet
-                  </a>{' '}
-                  &middot; &copy;{' '}
-                  <a
-                    href="https://www.openstreetmap.org/copyright"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline-offset-2 hover:text-white hover:underline"
-                  >
-                    OpenStreetMap
-                  </a>{' '}
-                  contributors
-                </p>
+                {mapEngine === 'leaflet' ? (
+                  <p className="mt-1.5 text-[10px] leading-tight text-white/70">
+                    <a
+                      href="https://leafletjs.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline-offset-2 hover:text-white hover:underline"
+                    >
+                      Leaflet
+                    </a>{' '}
+                    &middot; &copy;{' '}
+                    <a
+                      href="https://www.openstreetmap.org/copyright"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline-offset-2 hover:text-white hover:underline"
+                    >
+                      OpenStreetMap
+                    </a>{' '}
+                    contributors
+                  </p>
+                ) : null}
               </div>
             </div>
 

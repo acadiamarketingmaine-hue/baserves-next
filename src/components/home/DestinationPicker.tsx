@@ -11,11 +11,30 @@
  * parity and no-script reading.
  */
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
-import { AIRBNB_PARK_MAP_STYLE, loadGoogleMapsApi, type GoogleMap, type GoogleMarker } from '@/lib/google-maps-loader'
-import { buildRecreationPinSvg, toGoogleMapsIcon } from '@/components/maps/map-pins'
+import { loadGoogleMapsApi, type GoogleMap, type GoogleMapOptions, type GoogleMapsApi } from '@/lib/google-maps-loader'
+import {
+  EXPLORER_MAP_STYLE,
+  MinusIcon,
+  PlusIcon,
+  RecentreIcon,
+  clearLabelWidthCache,
+  computeFit,
+  findCleanCamera,
+  layoutPins,
+  makePinMetrics,
+  mapControlClass,
+  measureLabel,
+  projectWorld,
+  zoomToSplit,
+  type FitPadding,
+  type PinInput,
+  type PinNode,
+  type PinNodeCluster,
+  type ScreenRect,
+} from '@/components/maps/explorer-kit'
 
 export interface DestinationSelectOption {
   value: string
@@ -345,142 +364,526 @@ interface PickerMapProps {
   onFail: () => void
 }
 
+function rectsOverlap(a: ScreenRect, b: ScreenRect, pad = 0): boolean {
+  return a.left < b.right + pad && b.left - pad < a.right && a.top < b.bottom + pad && b.top - pad < a.bottom
+}
+
 function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }: PickerMapProps) {
   const boxRef = useRef<HTMLDivElement | null>(null)
-  const mapRef = useRef<GoogleMap | null>(null)
-  const apiRef = useRef<any>(null)
-  const markersRef = useRef<Map<string, GoogleMarker>>(new Map())
-  const [ready, setReady] = useState(false)
+  const canvasRef = useRef<HTMLDivElement | null>(null)
+  const wrapRef = useRef<HTMLDivElement | null>(null)
+  const [mapsApi, setMapsApi] = useState<GoogleMapsApi | null>(null)
+  const [map, setMap] = useState<GoogleMap | null>(null)
+  const [zoom, setZoom] = useState(5)
+  const [view, setView] = useState({ w: 0, h: 0 })
+  const [moved, setMoved] = useState(false)
+  const [fontsTick, setFontsTick] = useState(0)
+  const [cameraTick, setCameraTick] = useState(0)
+  const fittedRef = useRef<{ zoom: number; x: number; y: number } | null>(null)
+  const cameraRafRef = useRef<number | null>(null)
   const handlers = useRef({ onHover, onPick, onFail })
   handlers.current = { onHover, onPick, onFail }
 
   const pinned = useMemo(() => rows.filter((r) => typeof r.lat === 'number' && typeof r.lng === 'number'), [rows])
+  const rowByValue = useMemo(() => new Map(pinned.map((r) => [r.value, r])), [pinned])
 
+  const framed = useMemo(() => {
+    const shown = pinned.filter((r) => visible.has(r.value))
+    return shown.length ? shown : pinned
+  }, [pinned, visible])
+
+  const framedKey = useMemo(() => framed.map((r) => r.value).join(','), [framed])
+
+  const metrics = useMemo(() => makePinMetrics(false), [])
+
+  const pinInputs = useMemo<PinInput[]>(
+    () =>
+      framed.map((r) => ({
+        id: r.value,
+        lat: r.lat as number,
+        lng: r.lng as number,
+        label: r.short,
+        name: r.title,
+      })),
+    [framed],
+  )
+
+  const nodes = useMemo(
+    () => layoutPins(pinInputs, zoom, metrics),
+    // fontsTick re-measures label widths once webfont loads
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pinInputs, zoom, metrics, fontsTick],
+  )
+
+  // Re-measure pin labels once Montserrat finishes loading
+  useEffect(() => {
+    if (typeof document === 'undefined' || !document.fonts?.ready) return
+    let alive = true
+    document.fonts.ready.then(() => {
+      if (!alive) return
+      clearLabelWidthCache()
+      setFontsTick((t) => t + 1)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  // Load Google Maps API and initialize clean pastel park map matching Find Us Across America
   useEffect(() => {
     let cancelled = false
-    const markers = markersRef.current
     fetchBrowserKey()
       .then((key) => {
         if (!key) throw new Error('no key')
         return loadGoogleMapsApi(key)
       })
-      .then((maps) => {
-        if (cancelled || !boxRef.current) return
-        apiRef.current = maps
-        const map = new maps.Map(boxRef.current, {
-          center: { lat: 39.5, lng: -82 },
-          zoom: 5,
-          mapTypeId: 'roadmap',
-          styles: AIRBNB_PARK_MAP_STYLE,
-          disableDefaultUI: true,
-          zoomControl: true,
-          clickableIcons: false,
-          gestureHandling: 'greedy',
-          keyboardShortcuts: false,
-          backgroundColor: '#f3f2ee',
-        })
-        mapRef.current = map
-        for (const r of pinned) {
-          const marker = new maps.Marker({
-            map,
-            position: { lat: r.lat as number, lng: r.lng as number },
-            title: r.title,
-            zIndex: 10,
-            icon: toGoogleMapsIcon(maps, buildRecreationPinSvg({})),
-          })
-          marker.addListener('click', () => handlers.current.onPick(r.value))
-          marker.addListener('mouseover', () => handlers.current.onHover(r.value))
-          marker.addListener('mouseout', () => handlers.current.onHover(null))
-          markers.set(r.value, marker)
-        }
-        setReady(true)
+      .then((api) => {
+        if (cancelled) return
+        setMapsApi(api)
       })
       .catch(() => {
         if (!cancelled) handlers.current.onFail()
       })
     return () => {
       cancelled = true
-      markers.forEach((m) => m.setMap(null))
-      markers.clear()
-      mapRef.current = null
-    }
-  }, [pinned])
-
-  // Pin looks: a quiet dot by default; the hovered or chosen place becomes a
-  // named capsule lifted above the rest.
-  useEffect(() => {
-    const maps = apiRef.current
-    if (!ready || !maps) return
-    for (const r of pinned) {
-      const m = markersRef.current.get(r.value)
-      if (!m) continue
-      const isHover = hovered === r.value
-      const isSel = selected === r.value
-      m.setIcon(
-        toGoogleMapsIcon(
-          maps,
-          buildRecreationPinSvg(isHover || isSel ? { hovered: isHover && !isSel, selected: isSel, pillText: r.short } : {})
-        )
-      )
-      m.setZIndex(isHover ? 1000 : isSel ? 900 : 10)
-    }
-  }, [ready, hovered, selected, pinned])
-
-  // Show only the places left by the search or state pill, and frame them.
-  const fitRef = useRef<() => void>(() => {})
-  useEffect(() => {
-    const maps = apiRef.current
-    const map = mapRef.current
-    if (!ready || !maps || !map) return
-    const shown = pinned.filter((r) => visible.has(r.value))
-    const framed = shown.length ? shown : pinned
-    for (const r of pinned) markersRef.current.get(r.value)?.setVisible(shown.length ? visible.has(r.value) : true)
-    const fit = () => {
-      const box = boxRef.current
-      if (!box || box.clientWidth < 40 || box.clientHeight < 40) return
-      if (framed.length === 1) {
-        map.setCenter({ lat: framed[0].lat as number, lng: framed[0].lng as number })
-        map.setZoom(9)
-        return
-      }
-      const bounds = new maps.LatLngBounds()
-      for (const r of framed) bounds.extend({ lat: r.lat as number, lng: r.lng as number })
-      map.fitBounds(bounds, { top: 56, right: 56, bottom: 56, left: 56 })
-    }
-    fitRef.current = fit
-    fit()
-    // The first fit can land before the map knows its size; fit again once it has drawn.
-    const once = maps.event.addListenerOnce(map, 'idle', fit)
-    return () => once.remove()
-  }, [ready, visible, pinned])
-
-  // Reopening the panel (or resizing the window) changes the map box: frame again.
-  useEffect(() => {
-    const box = boxRef.current
-    if (!box || typeof ResizeObserver === 'undefined') return
-    let raf = 0
-    let lastW = box.clientWidth
-    let lastH = box.clientHeight
-    const ro = new ResizeObserver(() => {
-      const w = box.clientWidth
-      const h = box.clientHeight
-      if (w === lastW && h === lastH) return
-      lastW = w
-      lastH = h
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => fitRef.current())
-    })
-    ro.observe(box)
-    return () => {
-      cancelAnimationFrame(raf)
-      ro.disconnect()
     }
   }, [])
 
+  useEffect(() => {
+    if (!mapsApi || !canvasRef.current) return
+    const mapOptions: GoogleMapOptions & { isFractionalZoomEnabled?: boolean } = {
+      center: { lat: 39.5, lng: -82.0 },
+      zoom: 5,
+      minZoom: 3,
+      maxZoom: 15,
+      mapTypeId: 'roadmap',
+      styles: EXPLORER_MAP_STYLE,
+      disableDefaultUI: true,
+      zoomControl: false,
+      mapTypeControl: false,
+      streetViewControl: false,
+      fullscreenControl: false,
+      clickableIcons: false,
+      gestureHandling: 'greedy',
+      keyboardShortcuts: false,
+      backgroundColor: '#f3f2ee',
+      isFractionalZoomEnabled: true,
+    }
+    const m = new mapsApi.Map(canvasRef.current, mapOptions)
+    const zl = m.addListener('zoom_changed', () => {
+      const z = m.getZoom()
+      if (typeof z === 'number' && Number.isFinite(z)) setZoom(Math.round(z * 4) / 4)
+    })
+    const il = m.addListener('idle', () => {
+      const f = fittedRef.current
+      const z = m.getZoom()
+      const c = m.getCenter()
+      if (!f || typeof z !== 'number' || !c) return
+      if (Math.abs(z - f.zoom) > 0.01) {
+        setMoved(true)
+        return
+      }
+      const w = projectWorld(c.lat(), c.lng(), f.zoom)
+      setMoved(Math.hypot(w.x - f.x, w.y - f.y) > 3)
+    })
+    setMap(m)
+    return () => {
+      zl.remove()
+      il.remove()
+      setMap(null)
+    }
+  }, [mapsApi])
+
+  // Track picker map size (handles panel open, close -> 0x0, reopen, window resize)
+  useEffect(() => {
+    const el = boxRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const read = () => {
+      const r = el.getBoundingClientRect()
+      const w = Math.round(r.width)
+      const h = Math.round(r.height)
+      setView((prev) => (prev.w === w && prev.h === h ? prev : { w, h }))
+    }
+    read()
+    const ro = new ResizeObserver(read)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (map && mapsApi && view.w > 0 && view.h > 0) {
+      mapsApi.event.trigger(map, 'resize')
+    }
+  }, [map, mapsApi, view.w, view.h])
+
+  const fitPadding = useMemo<FitPadding>(
+    () => ({ top: 28, right: 64, bottom: 34, left: framed.length > 2 && view.w >= 540 ? 48 : 20 }),
+    [framed.length, view.w],
+  )
+
+  const applyCamera = useCallback(
+    (z: number, center: { lat: number; lng: number }, isFitted = true) => {
+      if (!map) return
+      if (isFitted) {
+        const w = projectWorld(center.lat, center.lng, z)
+        fittedRef.current = { zoom: z, x: w.x, y: w.y }
+        setMoved(false)
+      }
+      map.setOptions({ center, zoom: z })
+      setZoom(z)
+      setCameraTick((t) => t + 1)
+    },
+    [map],
+  )
+
+  const fitFramed = useCallback(() => {
+    if (!map || view.w < 40 || view.h < 40 || pinInputs.length === 0) return
+    if (pinInputs.length === 1) {
+      applyCamera(9, { lat: pinInputs[0].lat, lng: pinInputs[0].lng }, true)
+      return
+    }
+    const fit = computeFit(pinInputs, view, fitPadding, metrics, { minZoom: 3.5, maxZoom: 11.5, step: 0.25 })
+    if (fit) applyCamera(fit.zoom, fit.center, true)
+  }, [map, view, pinInputs, fitPadding, metrics, applyCamera])
+
+  // Fit whenever the filtered places or map dimensions change (including reopen)
+  useEffect(() => {
+    if (!map || !mapsApi || view.w < 40 || view.h < 40) return
+    fitFramed()
+    const once = mapsApi.event.addListenerOnce(map, 'idle', () => {
+      setCameraTick((t) => t + 1)
+    })
+    return () => once.remove()
+  }, [map, mapsApi, view.w, view.h, framedKey, fontsTick, fitFramed])
+
+  // Keep pin overlay translated smoothly with map pan/zoom
+  const refOrigin = useMemo(() => {
+    if (nodes.length === 0) return { x: 0, y: 0 }
+    let sx = 0
+    let sy = 0
+    for (const n of nodes) {
+      sx += n.x
+      sy += n.y
+    }
+    return { x: Math.round(sx / nodes.length), y: Math.round(sy / nodes.length) }
+  }, [nodes])
+
+  const syncLayer = useRef<() => void>(() => {})
+  syncLayer.current = () => {
+    const el = wrapRef.current
+    const c = map?.getCenter()
+    if (!el || !c || view.w === 0) return
+    const cw = projectWorld(c.lat(), c.lng(), zoom)
+    const tx = view.w / 2 - (cw.x - refOrigin.x)
+    const ty = view.h / 2 - (cw.y - refOrigin.y)
+    el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`
+  }
+
+  useLayoutEffect(() => {
+    syncLayer.current()
+  })
+
+  useEffect(() => {
+    if (!map) return
+    const bump = () => {
+      syncLayer.current()
+      if (cameraRafRef.current === null) {
+        cameraRafRef.current = window.requestAnimationFrame(() => {
+          cameraRafRef.current = null
+          setCameraTick((t) => t + 1)
+        })
+      }
+    }
+    const l1 = map.addListener('bounds_changed', bump)
+    const l2 = map.addListener('center_changed', bump)
+    return () => {
+      l1.remove()
+      l2.remove()
+      if (cameraRafRef.current !== null) {
+        window.cancelAnimationFrame(cameraRafRef.current)
+        cameraRafRef.current = null
+      }
+    }
+  }, [map])
+
+  // Upgrade single-state clusters to readable named pills (e.g. "Michigan · 2" or "MO · 2")
+  // whenever they fit with zero overlap and zero edge-clipping; otherwise keep crisp count circle.
+  const clusterMeta = useMemo(() => {
+    const out = new Map<string, { label: string | null; w: number; h: number }>()
+    const c = map?.getCenter()
+    if (!c || view.w < 40 || view.h < 40) return out
+    const cw = projectWorld(c.lat(), c.lng(), zoom)
+    const obstacles: ScreenRect[] = [
+      { left: view.w - 58, top: 0, right: view.w, bottom: 108 },
+      { left: 0, top: view.h - 26, right: view.w, bottom: view.h },
+    ]
+    if (moved) obstacles.push({ left: 0, top: 0, right: 148, bottom: 58 })
+
+    const rectFor = (n: PinNode, w: number, h: number): ScreenRect => {
+      const left = view.w / 2 + (n.x - cw.x) - w / 2
+      const top = view.h / 2 + (n.y - cw.y) - h / 2
+      return { left, top, right: left + w, bottom: top + h }
+    }
+
+    const chosenRects = new Map<string, ScreenRect>()
+    for (const n of nodes) chosenRects.set(n.key, rectFor(n, n.w, n.h))
+
+    for (const n of nodes) {
+      if (n.type !== 'cluster') continue
+      const stateSet = new Set<string>()
+      for (const it of n.items) {
+        const row = rowByValue.get(it.id)
+        if (row?.states[0]) stateSet.add(row.states[0])
+      }
+      if (stateSet.size === 0 || stateSet.size > 2) continue
+      const statesList = Array.from(stateSet)
+      const countStr = String(n.items.length)
+      const tries: string[] = []
+      if (statesList.length === 1) {
+        const stateName = statesList[0]
+        const stateCode = STATE_CODES[stateName] ?? ''
+        tries.push(stateName)
+        if (stateCode) tries.push(stateCode)
+      } else {
+        const codes = statesList.map((s) => STATE_CODES[s] ?? s).filter(Boolean)
+        if (codes.length === 2) tries.push(`${codes[0]} & ${codes[1]}`)
+      }
+      for (const prefix of tries) {
+        const pillW = measureLabel(prefix, 12.5) + measureLabel(countStr, 11) + 34
+        const pillH = 30
+        const cand = rectFor(n, pillW, pillH)
+        const inFrame = cand.left >= 8 && cand.right <= view.w - 8 && cand.top >= 8 && cand.bottom <= view.h - 26
+        if (!inFrame) continue
+        if (obstacles.some((o) => rectsOverlap(cand, o, 4))) continue
+        let hitsOther = false
+        for (const [k, other] of Array.from(chosenRects.entries())) {
+          if (k === n.key) continue
+          if (rectsOverlap(cand, other, 6)) {
+            hitsOther = true
+            break
+          }
+        }
+        if (!hitsOther) {
+          out.set(n.key, { label: prefix, w: pillW, h: pillH })
+          chosenRects.set(n.key, cand)
+          break
+        }
+      }
+    }
+    return out
+    // cameraTick updates screen-space clearance after pan/zoom
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nodes, map, view.w, view.h, zoom, moved, rowByValue, cameraTick])
+
+  // When a hovered/selected park is inside a cluster, float its crisp dark-forest name badge
+  // right above its cluster so hovering any left-list item immediately shows its place name.
+  const clusterCallout = useMemo(() => {
+    const focusId = hovered || (selected !== 'all' && !selected.startsWith('state:') ? selected : null)
+    if (!focusId || !map || view.w < 40 || view.h < 40) return null
+    const parentCluster = nodes.find((n): n is PinNodeCluster => n.type === 'cluster' && n.ids.includes(focusId))
+    if (!parentCluster) return null
+    const row = rowByValue.get(focusId)
+    if (!row) return null
+    const c = map.getCenter()
+    if (!c) return null
+    const cw = projectWorld(c.lat(), c.lng(), zoom)
+    const px = view.w / 2 + (parentCluster.x - cw.x)
+    const py = view.h / 2 + (parentCluster.y - cw.y)
+    const meta = clusterMeta.get(parentCluster.key)
+    const ch = meta ? meta.h : parentCluster.h
+    const pillW = measureLabel(row.short, 12.5) + 26
+    const pillH = 28
+    const left = Math.min(Math.max(px - pillW / 2, 10), Math.max(10, view.w - pillW - 60))
+    let top = py - ch / 2 - pillH - 8
+    if (top < 10) top = py + ch / 2 + 8
+    return { row, left, top }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hovered, selected, nodes, rowByValue, map, view.w, view.h, zoom, clusterMeta, cameraTick])
+
+  const handleClusterClick = useCallback(
+    (cluster: PinNodeCluster) => {
+      if (!map) return
+      if (view.w > 40 && view.h > 40) {
+        const obstacles: ScreenRect[] = [
+          { left: 0, top: 0, right: 148, bottom: 58 },
+          { left: view.w - 58, top: 0, right: view.w, bottom: 108 },
+          { left: 0, top: view.h - 26, right: view.w, bottom: view.h },
+        ]
+        const pad: FitPadding = { top: 60, right: 62, bottom: 34, left: 20 }
+        const clean = findCleanCamera(pinInputs, cluster.items, view, pad, metrics, {
+          minZoom: Math.min(14, zoom + 0.5),
+          maxZoom: 14,
+          requireSplit: true,
+          obstacles,
+          edgeMargin: 6,
+        })
+        if (clean) {
+          applyCamera(clean.zoom, clean.center, false)
+          return
+        }
+      }
+      const nextZ = zoomToSplit(cluster, zoom, metrics, 14)
+      applyCamera(nextZ, { lat: cluster.lat, lng: cluster.lng }, false)
+    },
+    [map, view, pinInputs, metrics, zoom, applyCamera],
+  )
+
+  const nudgeZoom = (delta: number) => {
+    if (!map) return
+    const z = map.getZoom()
+    if (typeof z !== 'number') return
+    map.setZoom(Math.max(3, Math.min(15, (delta > 0 ? Math.floor(z + 0.01) : Math.ceil(z - 0.01)) + delta)))
+  }
+
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-[4px] bg-[#f3f2ee]" data-ba-dest-map="">
-      <div ref={boxRef} className="absolute inset-0" />
-      {!ready && (
+    <div ref={boxRef} className="relative h-full w-full overflow-hidden rounded-[4px] bg-[#f3f2ee]" data-ba-dest-map="">
+      <div ref={canvasRef} className="absolute inset-0" />
+
+      {/* Crisp DOM pin capsules matching Find Us Across America */}
+      {map && nodes.length > 0 && (
+        <div className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
+          <div ref={wrapRef} className="absolute left-0 top-0 will-change-transform">
+            {nodes.map((n) => {
+              if (n.type === 'cluster') {
+                const marked = (hovered && n.ids.includes(hovered)) || (selected && n.ids.includes(selected))
+                const meta = clusterMeta.get(n.key)
+                const w = meta ? meta.w : n.w
+                const h = meta ? meta.h : n.h
+                const left = n.x - refOrigin.x - w / 2
+                const top = n.y - refOrigin.y - h / 2
+                const names = n.items.map((it) => it.label).join(', ')
+                return (
+                  <button
+                    key={n.key}
+                    type="button"
+                    data-ba-dest-pin=""
+                    data-kind="cluster"
+                    aria-label={`${n.items.length} parks: ${names}. Zoom in`}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => handleClusterClick(n)}
+                    onMouseEnter={() => handlers.current.onHover(null)}
+                    className="pointer-events-auto absolute flex cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227] focus-visible:ring-offset-2"
+                    style={{ left, top, width: w, height: h, zIndex: marked ? 35 : 15 }}
+                  >
+                    {meta?.label ? (
+                      <span
+                        className={`inline-flex h-full w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-2.5 text-[12.5px] font-semibold leading-none text-white shadow-[0_1px_4px_rgba(0,0,0,0.22)] transition-colors ${
+                          marked ? 'border-[#c9a227] bg-[#0f2918]' : 'border-white bg-[#163822] hover:bg-[#0f2918]'
+                        }`}
+                      >
+                        <span>{meta.label}</span>
+                        <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-white/20 px-1 text-[11px] font-bold tabular-nums text-white">
+                          {n.items.length}
+                        </span>
+                      </span>
+                    ) : (
+                      <span
+                        className={`flex h-full w-full items-center justify-center rounded-full border-2 text-[13.5px] font-semibold tabular-nums text-white shadow-[0_1px_4px_rgba(0,0,0,0.22)] transition-colors ${
+                          marked ? 'border-[#c9a227] bg-[#0f2918]' : 'border-white bg-[#163822] hover:bg-[#0f2918]'
+                        }`}
+                      >
+                        {n.items.length}
+                      </span>
+                    )}
+                  </button>
+                )
+              }
+
+              const isHover = hovered === n.id
+              const isSel = selected === n.id
+              const active = isHover || isSel
+              const left = n.x - refOrigin.x - n.w / 2
+              const top = n.y - refOrigin.y - n.h / 2
+              const base: CSSProperties = {
+                left,
+                top,
+                width: n.w,
+                height: n.h,
+                zIndex: isHover ? 45 : isSel ? 40 : 20,
+              }
+              return (
+                <button
+                  key={n.key}
+                  type="button"
+                  data-ba-dest-pin=""
+                  data-kind="pin"
+                  data-id={n.id}
+                  aria-label={`Select ${n.item.name}`}
+                  aria-pressed={isSel}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => handlers.current.onPick(n.id)}
+                  onMouseEnter={() => handlers.current.onHover(n.id)}
+                  onMouseLeave={() => handlers.current.onHover(null)}
+                  onFocus={() => handlers.current.onHover(n.id)}
+                  onBlur={() => handlers.current.onHover(null)}
+                  className="group pointer-events-auto absolute flex cursor-pointer items-center justify-center focus-visible:outline-none"
+                  style={base}
+                >
+                  <span
+                    className={`flex items-center justify-center whitespace-nowrap rounded-full text-[13px] font-semibold leading-none shadow-[0_1px_3px_rgba(0,0,0,0.2),0_0_0_1px_rgba(0,0,0,0.06)] transition-colors group-focus-visible:ring-2 group-focus-visible:ring-[#c9a227] group-focus-visible:ring-offset-1 ${
+                      active ? 'bg-[#163822] text-white' : 'bg-white text-[#1c2520] hover:bg-[#163822] hover:text-white'
+                    }`}
+                    style={{ width: n.capsuleW, height: metrics.capsuleH }}
+                  >
+                    {n.item.label}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Floating dark-forest park pill when hovering/selecting a park inside a cluster */}
+      {clusterCallout && (
+        <div
+          aria-hidden="true"
+          data-ba-dest-callout=""
+          className="pointer-events-none absolute z-[30] inline-flex h-[28px] items-center whitespace-nowrap rounded-full border border-[#c9a227] bg-[#163822] px-3 text-[12.5px] font-semibold leading-none text-white shadow-[0_3px_10px_rgba(16,24,19,0.28)]"
+          style={{ left: clusterCallout.left, top: clusterCallout.top }}
+        >
+          {clusterCallout.row.short}
+        </div>
+      )}
+
+      {/* Map controls matching Find Us Across America */}
+      {map && (
+        <>
+          {moved && (
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={fitFramed}
+              className="absolute left-3 top-3 z-[20] inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[4px] border border-[#d9dedb] bg-white px-2.5 text-[13px] font-semibold text-[#1c2520] shadow-[0_1px_3px_rgba(0,0,0,0.12)] hover:bg-[#f4f6f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163822]"
+            >
+              <RecentreIcon className="h-3.5 w-3.5" /> Reset view
+            </button>
+          )}
+          <div className="absolute right-3 top-3 z-[20] flex flex-col overflow-hidden rounded-[4px] border border-[#d9dedb] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => nudgeZoom(1)}
+              aria-label="Zoom in"
+              className={`${mapControlClass} rounded-none border-0 shadow-none`}
+            >
+              <PlusIcon />
+            </button>
+            <span aria-hidden="true" className="h-px bg-[#e5e8e6]" />
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => nudgeZoom(-1)}
+              aria-label="Zoom out"
+              className={`${mapControlClass} rounded-none border-0 shadow-none`}
+            >
+              <MinusIcon />
+            </button>
+          </div>
+        </>
+      )}
+
+      {!map && (
         <p className="absolute inset-0 flex items-center justify-center text-[13px] font-medium text-[#5b6660]" aria-hidden="true">
           Loading map
         </p>
