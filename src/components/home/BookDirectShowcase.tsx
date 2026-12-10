@@ -670,8 +670,9 @@ export default function BookDirectShowcase() {
       <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
         {/* Centered Niagara/Grand Canyon park-poster header over continuous topo canvas */}
         <div className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
-          <p className="mb-3 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] text-[#163822]">
-            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#c9a227]" />
+          <p className="mb-3 text-[13px] font-bold uppercase tracking-[0.16em] text-[#163822]">
+            {/* Dot rides inline with the first word so a two-line wrap on phones stays centred. */}
+            <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-full bg-[#c9a227] align-[0.12em]" />
             <span>Book Direct — Official Reservations</span>
           </p>
 
