@@ -11,6 +11,7 @@ import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import LocationCard from '@/components/pages/experiences/LocationCard'
 import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import ShowAllList from '@/components/property/lakeside/ShowAllList'
 import { BOOKING_ORIGIN } from '@/lib/booking'
 
 const categoryData: Record<string, any> = {
@@ -849,8 +850,8 @@ export default async function CategoryPage({ params }: { params: { category: str
                   ))}
                 </ul>
               )
-              // Phones (v2): more than four locations become one swipe row.
-              return cards.length > 4 ? (
+              // Phones (v2): three or more locations become one swipe row.
+              return cards.length >= 3 ? (
                 <PhoneSwipe count={cards.length} label="locations">
                   {list}
                 </PhoneSwipe>
@@ -867,6 +868,7 @@ export default async function CategoryPage({ params }: { params: { category: str
               <Eyebrow label={category.faqEyebrow ?? 'Booking Answers'} rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-8`}>Frequently Asked Questions</h2>
             </div>
+            <ShowAllList total={categoryFaqs.length} visible={1} noun="questions">
             <div data-ba-exp-faq-grid="" className="grid gap-6 md:grid-cols-3">
               {categoryFaqs.map((item) => (
                 <div key={item.q} className="rounded-md border border-lake-line bg-white p-6">
@@ -876,6 +878,7 @@ export default async function CategoryPage({ params }: { params: { category: str
                 </div>
               ))}
             </div>
+            </ShowAllList>
             <div className="mt-8">
               <Link
                 href="/faq"

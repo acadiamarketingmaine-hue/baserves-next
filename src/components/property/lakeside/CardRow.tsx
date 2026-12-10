@@ -28,6 +28,8 @@ export interface CardRowProps {
   shape?: 'tall' | 'wide'
   /** Suppress the generic recreation-directory bridge on standalone pages. */
   showBridge?: boolean
+  /** Phones (v2): swipe even when there are four cards or fewer. */
+  phoneSwipe?: boolean
 }
 
 const cols = {
@@ -42,7 +44,7 @@ const sizes = {
 }
 
 /** A row of photo or text cards; photo cards wear the global v2 kinetic hover-reveal interaction UI. */
-export default function CardRow({ items, columns = 3, shape = 'tall', showBridge = true }: CardRowProps) {
+export default function CardRow({ items, columns = 3, shape = 'tall', showBridge = true, phoneSwipe = false }: CardRowProps) {
   const list = (
     <ul data-lk-card-row="" data-lk-card-cols={String(columns)} className={`grid gap-x-6 gap-y-12 ${cols[columns]}`}>
       {items.map((item) => {
@@ -167,7 +169,7 @@ export default function CardRow({ items, columns = 3, shape = 'tall', showBridge
     </ul>
   )
   // Phones (v2): more than four cards become one swipe row with the next card peeking.
-  return items.length > 4 ? (
+  return items.length > 4 || (phoneSwipe && items.length > 1) ? (
     <PhoneSwipe count={items.length} label={items.some((i) => i.photo) ? 'cards' : 'items'}>
       {list}
     </PhoneSwipe>

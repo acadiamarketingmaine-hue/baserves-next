@@ -174,6 +174,7 @@ export default function CategoryIndexPage() {
               <CardRow
                 columns={2}
                 shape="wide"
+                phoneSwipe
                 items={activityCards.map((c) => ({
                   key: c.slug,
                   title: c.name,
