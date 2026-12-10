@@ -29,7 +29,7 @@ export interface AvailabilityCheckProps {
 
 const fieldLabel = 'mb-1.5 block text-[13px] font-medium tracking-wide text-lake-mute'
 const fieldInput =
-  'h-12 w-full rounded-md border border-lake-line bg-white px-3 text-[15px] text-lake-ink outline-none transition-colors focus:border-lake-spruce focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-lake-spruce'
+  'h-12 w-full rounded-md border border-lake-line bg-white px-3 text-[16px] text-lake-ink sm:text-[15px] outline-none transition-colors focus:border-lake-spruce focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-lake-spruce'
 
 export default function AvailabilityCheck({ bookingUrl, phone, place, className = '' }: AvailabilityCheckProps) {
   const id = useId()
