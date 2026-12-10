@@ -88,7 +88,7 @@ export function HeroBridgeBelow({ frameClass }: { frameClass: string }) {
   carry.pending = false
   return (
     <div data-lk-hero-bridge-after="" data-ba-v2-only="">
-      <style>{BELOW_CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: BELOW_CSS }} />
       <div className={frameClass}>
         <SectionBridgeText heading="carried" tone="lead" slot={0} v2Only />
       </div>
