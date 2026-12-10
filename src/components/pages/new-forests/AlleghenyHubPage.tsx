@@ -30,9 +30,7 @@ const photoOf = (key: string, from: 'areas' | 'more') =>
  * keeps rendered width <= 292px so natW >= 1.64x renW on 2x/3x DPR with zero
  * cropping, zero scrim/shading, and full clearance inside kinetic tile hover.
  */
-function PassSpecimenStyles() {
-  return (
-    <style>{`
+const PASS_SPECIMEN_CSS = `
       html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card]:first-child .ba-kinetic-media {
         display: flex;
         align-items: center;
@@ -79,8 +77,13 @@ function PassSpecimenStyles() {
             0 0 0 1px rgba(22, 56, 34, 0.14);
         }
       }
-    `}</style>
-  )
+`
+
+// dangerouslySetInnerHTML keeps the `>` combinators raw: as a text child, React's
+// server render escapes them to `&gt;`, which breaks the selectors and throws
+// hydration error #425.
+function PassSpecimenStyles() {
+  return <style dangerouslySetInnerHTML={{ __html: PASS_SPECIMEN_CSS }} />
 }
 
 export default function AlleghenyHubPage() {
