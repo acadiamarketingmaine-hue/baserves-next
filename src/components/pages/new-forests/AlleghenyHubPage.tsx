@@ -25,6 +25,64 @@ const photoOf = (key: string, from: 'areas' | 'more') =>
  * comes from src/content/defaults/allegheny-national-forest.ts and
  * allegheny-day-use-pass.ts.
  */
+/**
+ * Crisp white specimen framing for the 480x274 2027 Day Use Pass artwork on v2:
+ * keeps rendered width <= 292px so natW >= 1.64x renW on 2x/3x DPR with zero
+ * cropping, zero scrim/shading, and full clearance inside kinetic tile hover.
+ */
+function PassSpecimenStyles() {
+  return (
+    <style>{`
+      html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card]:first-child .ba-kinetic-media {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 24px;
+        background-color: #ffffff;
+        border-bottom: 1px solid #e6ece8;
+      }
+      @media (max-width: 767px) {
+        html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card]:first-child .ba-kinetic-media {
+          aspect-ratio: auto;
+          min-height: 212px;
+          padding: 18px 20px;
+        }
+      }
+      html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card]:first-child .ba-kinetic-media > div {
+        position: relative;
+        width: 100%;
+        max-width: 292px;
+        height: auto;
+        aspect-ratio: 480 / 274;
+        margin-inline: auto;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: #ffffff;
+        box-shadow:
+          0 12px 28px -12px rgba(15, 36, 23, 0.22),
+          0 0 0 1px rgba(15, 36, 23, 0.08);
+        transition:
+          transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 320ms ease;
+      }
+      html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card]:first-child .ba-kinetic-media img {
+        object-fit: contain;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card]:first-child:is(:hover, :focus-within) .ba-kinetic-media img {
+          transform: none;
+        }
+        html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card]:first-child:is(:hover, :focus-within) .ba-kinetic-media > div {
+          transform: translateY(-2px);
+          box-shadow:
+            0 16px 32px -12px rgba(15, 36, 23, 0.28),
+            0 0 0 1px rgba(22, 56, 34, 0.14);
+        }
+      }
+    `}</style>
+  )
+}
+
 export default function AlleghenyHubPage() {
   const s = content.sections
   const passCta = { label: 'Buy the 2027 Day Use Pass', url: PASS_PATH, kind: 'internal' as const }
@@ -88,6 +146,7 @@ export default function AlleghenyHubPage() {
       />
 
       <WidgetTapTargets />
+      <PassSpecimenStyles />
       <LakesideShell>
         <CenterHero photo={content.hero} title={content.name} cta={passCta} />
 

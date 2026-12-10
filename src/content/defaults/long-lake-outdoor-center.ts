@@ -425,7 +425,10 @@ export const longLakeOutdoorCenter: PropertyContent = {
       items: [
         {
           key: 'photo',
-          photo: { src: '/images/long-lake/weddings/lake-dock-wide.jpg', alt: 'Long Lake and its dock under a spring sky' },
+          photo: {
+            src: 'https://imagedelivery.net/guGnKFPGmNyl83A0zoJbdQ/baserves/images/long-lake/lake-through-trees.jpg/w=2880%2Cq=75%2Cfit=scale-down%2Cformat=auto',
+            alt: 'Long Lake waterfront seen through the spring woods',
+          },
         },
       ],
     },

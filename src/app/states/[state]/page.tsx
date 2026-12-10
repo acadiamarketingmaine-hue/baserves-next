@@ -12,6 +12,7 @@ import { STATE_EXTRA_CAMPGROUNDS, STATE_HUBS, stateHubBySlug } from '@/content/s
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import Arrow from '@/components/property/lakeside/Arrow'
+import TerrainDivider from '@/components/superfusion/TerrainDivider'
 import {
   Breadcrumb,
   ClosingCta,
@@ -52,6 +53,55 @@ interface ExtraCampground {
 }
 
 const PHONE = '+1 207 307-7903'
+
+/**
+ * Curated verified high-resolution (1600px–4592px) scenic photography for each
+ * state hub's v2 "At a Glance" Yosemite editorial split. Every file is a real
+ * BA Services property photograph already published in public/images/ and
+ * Cloudflare Images; hidden in ?v=1 via data-ba-v2-only so legacy stays intact.
+ */
+const STATE_SCENIC_MEDIA: Record<string, { src: string; alt: string; caption: string }> = {
+  AL: {
+    src: '/images/bankhead-corinth-swimming.jpg',
+    alt: 'Lewis Smith Lake shoreline and swimming beach at Corinth Recreation Area in Bankhead National Forest, Alabama',
+    caption: 'Lewis Smith Lake shoreline · Corinth Recreation Area, Bankhead National Forest',
+  },
+  IN: {
+    src: '/images/tipsaw-lake/rickenbaugh-house.jpg',
+    alt: 'Historic sandstone Rickenbaugh House surrounded by hardwood forest in Hoosier National Forest, Indiana',
+    caption: 'Historic Rickenbaugh House · Hoosier National Forest, Southern Indiana',
+  },
+  ME: {
+    src: '/images/canal-bridge/beach-2.jpg',
+    alt: 'Sandy Saco River shoreline and tall pines at Canal Bridge Campground in Fryeburg, Maine',
+    caption: 'Saco River shoreline · Canal Bridge Campground, Fryeburg',
+  },
+  MI: {
+    src: '/images/yankee-springs/lake-cabins-shore.jpg',
+    alt: 'Tall pines, picnic benches, and sunlit dock overlooking Long Lake in Yankee Springs, Michigan',
+    caption: 'Lakeside pines & dock · Yankee Springs Recreation Area, Barry County',
+  },
+  MO: {
+    src: '/images/meramec-state-park/overlook-pavilion.jpg',
+    alt: 'Timber overlook pavilion framed by Ozark forest canopy at Meramec State Park, Missouri',
+    caption: 'Ozark hardwood canopy · Meramec State Park, Sullivan',
+  },
+  RI: {
+    src: '/images/Burlingame1-2048x1365.jpg',
+    alt: 'A small boat on calm, reed-edged Watchaug Pond at Burlingame State Park in Charlestown, Rhode Island',
+    caption: 'Watchaug Pond · Burlingame State Park, Charlestown',
+  },
+  UT: {
+    src: '/images/utah-welcome-sign-1600.jpg',
+    alt: 'Welcome to Utah scenic highway rest area and welcome center corridor',
+    caption: 'Statewide highway corridors · 28 UDOT rest areas & welcome centers',
+  },
+  WV: {
+    src: '/images/monongahela/scenic-drive.jpg',
+    alt: 'Layered Appalachian mountain ridges along a scenic drive in Monongahela National Forest, West Virginia',
+    caption: 'Appalachian ridgelines · Monongahela National Forest',
+  },
+}
 
 export const dynamicParams = false
 
@@ -153,6 +203,8 @@ export default async function StateHubPage({ params }: { params: { state: string
   const itemList = [...cards, ...extraCampgrounds].filter(
     (entry, index, list) => list.findIndex((other) => other.href === entry.href) === index,
   )
+  // Only states with a curated landscape photo get the split; the rest keep the single text column.
+  const scenicPhoto = STATE_SCENIC_MEDIA[group.code]
 
   return (
     <main data-ba-state-hub-page="" className="min-h-screen">
@@ -321,49 +373,83 @@ export default async function StateHubPage({ params }: { params: { state: string
         </section>
 
         {/* Deep specifics — built only from the park copy above */}
-        <section className={`py-14 md:py-24 lg:py-[104px] ${bandTint}`}>
-          <div className={frame}>
-            <div className="max-w-[820px]">
-              <Eyebrow label={`${group.name} at a glance`} rule />
-              <h2 className="mt-4 font-lake-serif text-[40px] leading-[1.05] tracking-[-0.01em] text-lake-ink md:text-[56px]">
-                What these {group.name} sites offer
-              </h2>
-              {group.intro?.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)} className="mt-5 text-[16px] leading-[1.7] text-lake-mute md:text-[17px]">
-                  {paragraph}
-                </p>
-              ))}
-              <p className="mt-6 text-[16px] leading-[1.7] text-lake-mute md:text-[17px]">
-                Rates for cabins, campsites, and rentals are published on the{' '}
-                <Link
-                  href="/pricing"
-                  className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink"
-                >
-                  rate board
-                </Link>
-                , and everything BA Services manages in {group.name} is listed on the{' '}
-                <Link
-                  href={`/states#state-${group.code.toLowerCase()}`}
-                  className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink"
-                >
-                  {group.name} section of the states directory
-                </Link>
-                .
-              </p>
-              {group.code !== 'IA' && group.code !== 'UT' && (
-                <p className="mt-4 text-[16px] leading-[1.7] text-lake-mute md:text-[17px]">
-                  Comparing tent, RV hookup, or group site setups across states? Use the{' '}
-                  <Link
-                    href="/experiences/rv-and-group-finder"
-                    className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink"
-                  >
-                    interactive RV and group site compatibility finder
-                  </Link>
-                  .
-                </p>
-              )}
+        <section data-ba-state-overview="" className={`py-14 md:py-24 lg:py-[104px] ${bandTint}`}>
+          <TerrainDivider variant="mountain-horizon" position="top" />
+          <div data-ba-state-overview-body="">
+            <div className={frame}>
+              <div
+                data-ba-state-overview-grid=""
+                data-ba-has-scenic={scenicPhoto ? '1' : undefined}
+                className="max-w-[820px]"
+              >
+                <div data-ba-state-overview-copy="">
+                  <Eyebrow label={`${group.name} at a glance`} rule />
+                  <h2 className="mt-4 font-lake-serif text-[40px] leading-[1.05] tracking-[-0.01em] text-lake-ink md:text-[56px]">
+                    What these {group.name} sites offer
+                  </h2>
+                  {group.intro?.map((paragraph) => (
+                    <p key={paragraph.slice(0, 40)} className="mt-5 text-[16px] leading-[1.7] text-lake-mute md:text-[17px]">
+                      {paragraph}
+                    </p>
+                  ))}
+                  <p className="mt-6 text-[16px] leading-[1.7] text-lake-mute md:text-[17px]">
+                    Rates for cabins, campsites, and rentals are published on the{' '}
+                    <Link
+                      href="/pricing"
+                      className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink"
+                    >
+                      rate board
+                    </Link>
+                    , and everything BA Services manages in {group.name} is listed on the{' '}
+                    <Link
+                      href={`/states#state-${group.code.toLowerCase()}`}
+                      className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink"
+                    >
+                      {group.name} section of the states directory
+                    </Link>
+                    .
+                  </p>
+                  {group.code !== 'IA' && group.code !== 'UT' && (
+                    <p className="mt-4 text-[16px] leading-[1.7] text-lake-mute md:text-[17px]">
+                      Comparing tent, RV hookup, or group site setups across states? Use the{' '}
+                      <Link
+                        href="/experiences/rv-and-group-finder"
+                        className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink"
+                      >
+                        interactive RV and group site compatibility finder
+                      </Link>
+                      .
+                    </p>
+                  )}
+                </div>
+
+                {scenicPhoto && (
+                  <figure data-ba-v2-only="" data-ba-state-scenic="">
+                    <div
+                      data-reveal="fade"
+                      data-ba-state-scenic-frame=""
+                      className="lk-zoom relative aspect-[4/3] w-full overflow-hidden"
+                    >
+                      <Image
+                        src={scenicPhoto.src}
+                        alt={scenicPhoto.alt}
+                        fill
+                        sizes="(min-width: 1440px) 600px, (min-width: 1024px) 44vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption
+                      data-ba-state-scenic-caption=""
+                      className="mt-3.5 text-[13.5px] leading-[1.5] text-lake-mute"
+                    >
+                      {scenicPhoto.caption}
+                    </figcaption>
+                  </figure>
+                )}
+              </div>
             </div>
           </div>
+          <TerrainDivider variant="river-bend" position="bottom" />
         </section>
 
         <RelatedPagesBand
