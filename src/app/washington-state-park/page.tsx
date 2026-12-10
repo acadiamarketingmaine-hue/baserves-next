@@ -32,6 +32,7 @@ import {
 } from '@/components/property/lakeside'
 import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
 import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
 import FareHarborEmbed from '@/components/FareHarborEmbed'
 import { FAREHARBOR } from '@/data/fareharbor'
@@ -158,6 +159,7 @@ export default async function WashingtonStateParkPage() {
               heading="More Than 350 Ancient Carvings"
               split={false}
               className="!mb-0"
+              showBridge={false}
             />
             {/* Same paragraph and spacing as the header's own intro; on phones it folds after three lines. */}
             <div data-ba-petro-intro="" className="mb-8 md:mb-12">
@@ -167,6 +169,7 @@ export default async function WashingtonStateParkPage() {
                 </p>
               </PhoneReadMore>
             </div>
+            <SectionBridge heading="More Than 350 Ancient Carvings" />
           </div>
         </section>
 

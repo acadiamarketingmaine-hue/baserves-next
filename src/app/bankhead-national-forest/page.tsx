@@ -227,7 +227,7 @@ export default async function BankheadNationalForestPage() {
             seam and a second ember rule. */}
         <section id="birding" className={`${block} ${bandTint} pt-14 md:pt-24 lg:pt-[120px] scroll-mt-28`}>
           <div className={frame}>
-            <PhoneLeadPhoto photo={{ src: '/images/DSC_0110-2048x1365.jpg', alt: 'Hardwood woods along a trail in the Bankhead National Forest' }} />
+            <PhoneLeadPhoto photo={{ src: '/images/clear-creek-hoot-owl-loop.jpg', alt: 'Tall pines along the Hoot Owl Loop at Clear Creek, Bankhead National Forest' }} />
             <SectionHeader eyebrow={sections.birding.intro} eyebrowRule heading={sections.birding.heading ?? 'Birding in the Bankhead'} />
             <PhoneReadMore height={80}>
             <div className="grid gap-5 md:grid-cols-2 md:gap-x-12">

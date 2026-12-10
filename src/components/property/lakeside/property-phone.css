@@ -281,3 +281,56 @@ html[data-ba-v2="1"] [data-lakeside] [data-ba-petro-intro] [data-lk-section-intr
     max-width: 720px;
   }
 }
+
+@media (max-width: 767px) {
+  /* 9. A scrolling chip row must not widen the intro column (text keeps wrapping). */
+  html[data-ba-v2="1"] main[data-ba-park-phone] [data-lk-intro-facts] .grid > * {
+    min-width: 0;
+  }
+
+  /* 10. Allegheny "Plan your visit": the four tiles become one swipe row with
+         the next tile peeking, photo over plain text (no box). */
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #plan .grid:has(> article[data-ba-tile-card]) {
+    display: flex !important;
+    gap: 16px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #plan .grid:has(> article[data-ba-tile-card])::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card] {
+    flex: 0 0 82%;
+    max-width: 340px;
+    scroll-snap-align: start;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card] .ba-kinetic-media {
+    border-radius: 4px;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card] .ba-kinetic-body {
+    padding: 16px 0 0 !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card] .ba-kinetic-reveal-inner {
+    align-items: flex-start !important;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card] h3 {
+    font-size: 22px !important;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card] .ba-kinetic-badge {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] [data-ba-allegheny-page] #plan article[data-ba-tile-card] .ba-kinetic-reveal-inner > div {
+    padding-top: 14px !important;
+  }
+}
