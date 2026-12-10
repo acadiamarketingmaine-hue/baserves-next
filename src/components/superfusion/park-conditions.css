@@ -1,7 +1,9 @@
 /* --------------------------------------------------------------------------
    BA Services v2 — Park Live Conditions & Verified Season Strip
-   Strictly gated to html[data-ba-v2="1"]:has([data-ba-property-header="1"])
-   so ?v=1 legacy pages and all corporate / DOT / directory pages stay untouched.
+   Gated to html[data-ba-v2="1"] [data-lakeside] so ?v=1 legacy pages stay
+   untouched; the component itself renders only on allowlisted property paths.
+   Not gated on :has([data-ba-property-header]) - the property header remounts
+   for ~230ms during hydration, which hid the strip and shifted the page.
 
    Clean enterprise hospitality bar inspired by visitgrandcanyon.com/discover/weather/
    and escape.baserves.com's V2ParkStampWeatherBar:
@@ -13,7 +15,7 @@
   display: none;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] {
   display: block;
   position: relative;
   z-index: 4;
@@ -27,7 +29,7 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
   color: #1c2520;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-inner {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-inner {
   max-width: 1320px;
   margin: 0 auto;
   padding: 12px 20px;
@@ -41,58 +43,58 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
   row-gap: 0;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions][data-pc-no-weather="1"] .ba-pc-inner {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions][data-pc-no-weather="1"] .ba-pc-inner {
   grid-template-areas: 'season actions';
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions][data-pc-no-season="1"] .ba-pc-inner {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions][data-pc-no-season="1"] .ba-pc-inner {
   grid-template-areas: 'weather actions';
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-metric {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-metric {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-weather {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-weather {
   grid-area: weather;
   min-height: 36px;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-season {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-season {
   grid-area: season;
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid #e2e8e4;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions][data-pc-no-weather="1"] .ba-pc-season {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions][data-pc-no-weather="1"] .ba-pc-season {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-divider {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-divider {
   display: none;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-icon {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-icon {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
   color: #163822;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-stack {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-stack {
   display: flex;
   flex-direction: column;
   min-width: 0;
   gap: 2px;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-eyebrow {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-eyebrow {
   display: block;
   font-size: 11px;
   font-weight: 700;
@@ -103,7 +105,7 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
   white-space: nowrap;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-value {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-value {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -118,26 +120,26 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
 }
 
 /* Season parts wrap as whole phrases (never "Jan / 1, 2027" orphans). */
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-part {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-part {
   display: inline-block;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-sep {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-sep {
   color: #7a8a80;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-temp {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-temp {
   font-weight: 700;
   color: #163822;
   font-variant-numeric: tabular-nums;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cond {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-cond {
   font-weight: 600;
   color: #2c3a32;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-skeleton {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-skeleton {
   display: inline-block;
   width: 96px;
   height: 12px;
@@ -158,13 +160,13 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-skeleton {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-skeleton {
     animation: none;
     background: #e5ebe7;
   }
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-actions {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-actions {
   grid-area: actions;
   display: flex;
   align-items: center;
@@ -173,7 +175,7 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
   flex-shrink: 0;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-anchor {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-anchor {
   display: none;
   min-height: 44px;
   align-items: center;
@@ -189,21 +191,21 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
   transition: color 150ms ease;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-anchor:hover {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-anchor:hover {
   color: #0f2918;
   text-decoration: underline;
   text-underline-offset: 5px;
   text-decoration-thickness: 1.5px;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-anchor:focus-visible {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-anchor:focus-visible {
   outline: 2px solid #163822;
   outline-offset: 2px;
   border-radius: 3px;
 }
 
 /* Crisp flat architectural Book Now button — zero 3D bottom-lip shadow, zero leaf corners */
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cta {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -225,28 +227,28 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cta:hover {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-cta:hover {
   background-color: #1f4d30;
   border-color: #1f4d30;
   color: #ffffff;
 }
 
-html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cta:focus-visible {
+html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-cta:focus-visible {
   outline: 2px solid #163822;
   outline-offset: 2px;
 }
 
 /* Tablet (>= 640px) */
 @media (min-width: 640px) {
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-inner {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-inner {
     padding: 12px 24px;
   }
 
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-value {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-value {
     font-size: 14.5px;
   }
 
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-cta {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-cta {
     padding: 0 18px;
     font-size: 12.5px;
   }
@@ -254,7 +256,7 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
 
 /* Desktop (>= 1024px): crisp single-row 56px+ strip with fixed-width zero-CLS weather slot */
 @media (min-width: 1024px) {
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-inner {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-inner {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -263,17 +265,17 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
     padding: 10px 48px;
   }
 
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-weather {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-weather {
     min-width: 212px;
     flex-shrink: 0;
   }
 
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-weather .ba-pc-value {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-weather .ba-pc-value {
     flex-wrap: nowrap;
     white-space: nowrap;
   }
 
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-divider {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-divider {
     display: block;
     width: 1px;
     height: 30px;
@@ -281,7 +283,7 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
     background-color: #d6dfd9;
   }
 
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-season {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-season {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
@@ -289,7 +291,7 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
     flex: 1 1 auto;
   }
 
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-actions {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-actions {
     margin-left: auto;
     gap: 18px;
   }
@@ -299,7 +301,7 @@ html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions
 /* Wide desktop (>= 1280px): room for the secondary on-page anchor without
    squeezing the season string onto two lines at 1024–1279px. */
 @media (min-width: 1280px) {
-  html[data-ba-v2="1"]:has([data-ba-property-header="1"]) [data-ba-park-conditions] .ba-pc-anchor {
+  html[data-ba-v2="1"] [data-lakeside] [data-ba-park-conditions] .ba-pc-anchor {
     display: inline-flex;
   }
 }
