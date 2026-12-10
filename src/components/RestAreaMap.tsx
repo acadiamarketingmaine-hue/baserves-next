@@ -899,10 +899,10 @@ function GoogleCorridorExplorer({
       }
       const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 1024
       map.fitBounds(bounds, {
-        top: 44,
-        right: 44,
-        bottom: isDesktop ? 156 : 44,
-        left: 44,
+        top: 28,
+        right: 32,
+        bottom: isDesktop ? 76 : 36,
+        left: 32,
       })
 
       if (gm.event?.addListenerOnce) {
@@ -1199,6 +1199,32 @@ function GoogleCorridorExplorer({
     }
   }
 
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value)
+    const q = value.trim().toLowerCase()
+    if (!q) return
+    const matchesCurrent = restAreas.some((ra) => {
+      if (showRegionColors && regionFilter !== 'all' && ra.region !== regionFilter) return false
+      if (routeFilter !== 'all' && ra.route !== routeFilter) return false
+      const dirShort = formatDirectionShort(ra.direction)
+      const haystack =
+        `${ra.name} ${ra.route} ${ra.direction} ${dirShort} ${ra.city} ${ra.location}`.toLowerCase()
+      return haystack.includes(q)
+    })
+    if (!matchesCurrent) {
+      const matchesAny = restAreas.some((ra) => {
+        const dirShort = formatDirectionShort(ra.direction)
+        const haystack =
+          `${ra.name} ${ra.route} ${ra.direction} ${dirShort} ${ra.city} ${ra.location}`.toLowerCase()
+        return haystack.includes(q)
+      })
+      if (matchesAny) {
+        if (regionFilter !== 'all') setRegionFilter('all')
+        if (routeFilter !== 'all') setRouteFilter('all')
+      }
+    }
+  }
+
   const handleResetView = () => {
     setRegionFilter('all')
     setRouteFilter('all')
@@ -1310,7 +1336,7 @@ function GoogleCorridorExplorer({
 
           {/* Search Input + Terrain/Satellite Toggle + Reset View */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 xl:shrink-0">
-            <div className="relative flex-1 sm:w-[250px] sm:flex-none min-w-0">
+            <div className="relative flex-1 sm:w-[260px] xl:w-[244px] sm:flex-none min-w-0">
               <svg
                 aria-hidden="true"
                 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70"
@@ -1328,10 +1354,12 @@ function GoogleCorridorExplorer({
               <input
                 type="search"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search name, route, or city..."
+                onChange={(e) => handleSearchChange(e.target.value)}
+                placeholder="Search site, route, city..."
                 aria-label="Search rest areas by name, highway, or city"
-                className="w-full h-[40px] pl-9 pr-8 rounded-[5px] bg-white/[0.12] border border-white/25 text-white placeholder:text-white/65 text-[16px] sm:text-[13px] focus:outline-none focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/40 transition-colors"
+                className={`w-full h-[40px] pl-9 ${
+                  searchQuery ? 'pr-8' : 'pr-3'
+                } rounded-[5px] bg-white/[0.12] border border-white/25 text-white placeholder:text-white/65 text-[16px] sm:text-[13px] focus:outline-none focus:border-[#c9a227] focus:ring-2 focus:ring-[#c9a227]/40 transition-colors`}
                 style={{ backgroundColor: 'rgba(255, 255, 255, 0.12)' }}
               />
               {searchQuery && (
@@ -1589,6 +1617,32 @@ function GoogleCorridorExplorer({
               })}
             </div>
           )}
+
+          {/* Compact corridor summary footer on desktop for small single-corridor contracts (e.g., Iowa DOT) */}
+          {restAreas.length <= 4 && filteredRestAreas.length > 0 && (
+            <div className="hidden lg:block mt-auto border-t border-[#d7ddd9] bg-[#f7faf8] px-4 py-4 space-y-2.5 shrink-0">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#163822]">
+                Corridor Coverage
+              </div>
+              <dl className="grid grid-cols-2 gap-2 text-[12px]">
+                <div className="bg-white border border-[#dce3de] rounded-[5px] px-2.5 py-2">
+                  <dt className="text-[10.5px] uppercase tracking-[0.08em] text-[#5a665f]">Highway</dt>
+                  <dd className="mt-0.5 font-semibold text-[#163822]">
+                    {routes.map((r) => r.route).join(', ')}
+                  </dd>
+                </div>
+                <div className="bg-white border border-[#dce3de] rounded-[5px] px-2.5 py-2">
+                  <dt className="text-[10.5px] uppercase tracking-[0.08em] text-[#5a665f]">Locations</dt>
+                  <dd className="mt-0.5 font-semibold text-[#163822] tabular-nums">
+                    {restAreas.length} Facilities
+                  </dd>
+                </div>
+              </dl>
+              <p className="text-[12px] text-[#4a544e] leading-relaxed m-0">
+                Select any facility above or click a map pin to switch between Terrain, Satellite imagery, and 360° Google Street View.
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Right Live Google Map Canvas + Floating Inspector Card + 360° Street View */}
@@ -1658,7 +1712,7 @@ function GoogleCorridorExplorer({
           {selectedRestArea && inspectorOpen && !streetViewOpen && (
             <div
               data-ba-corridor-inspector="1"
-              className="relative w-full bg-white border-t border-[#d7ddd9] lg:border lg:border-[#cfd8d2] lg:absolute lg:bottom-4 lg:left-4 lg:w-[376px] lg:max-w-[calc(100%-96px)] lg:z-20 lg:rounded-[8px] lg:overflow-hidden lg:shadow-[0_18px_42px_-12px_rgba(14,34,21,0.42)]"
+              className="relative w-full bg-white border-t border-[#d7ddd9] lg:border lg:border-[#cfd8d2] lg:absolute lg:bottom-4 lg:left-4 lg:w-[404px] lg:max-w-[calc(100%-96px)] lg:z-20 lg:rounded-[8px] lg:overflow-hidden lg:shadow-[0_18px_42px_-12px_rgba(14,34,21,0.42)]"
             >
               <div
                 aria-hidden="true"
@@ -1731,14 +1785,14 @@ function GoogleCorridorExplorer({
                   </p>
                 </div>
 
-                <div className="mt-3.5 flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <div className="mt-3.5 flex flex-nowrap items-center gap-2">
                   {svState.status === 'available' && (
                     <button
                       type="button"
                       onClick={() => setStreetViewOpen(true)}
-                      className="flex-1 min-h-[42px] px-3 rounded-[5px] border border-[#163822] bg-[#f3f7f4] hover:bg-[#163822] text-[#163822] hover:text-white text-[12px] font-semibold tracking-[0.06em] uppercase inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="flex-[1.25_1_auto] sm:flex-1 min-h-[42px] px-2.5 rounded-[5px] border border-[#163822] bg-[#f3f7f4] hover:bg-[#163822] text-[#163822] hover:text-white text-[11px] sm:text-[11.5px] font-semibold tracking-[0.03em] sm:tracking-[0.05em] uppercase whitespace-nowrap inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="9" strokeWidth={1.8} />
                         <ellipse cx="12" cy="12" rx="9" ry="3.6" strokeWidth={1.5} />
                         <ellipse cx="12" cy="12" rx="4" ry="9" strokeWidth={1.5} />
@@ -1751,7 +1805,7 @@ function GoogleCorridorExplorer({
                     <button
                       type="button"
                       disabled
-                      className="flex-1 min-h-[42px] px-3 rounded-[5px] border border-[#cfd8d2] bg-[#f7f9f7] text-[#637068] text-[11.5px] font-semibold tracking-[0.05em] uppercase inline-flex items-center justify-center gap-1.5 cursor-wait"
+                      className="flex-[1.25_1_auto] sm:flex-1 min-h-[42px] px-2.5 rounded-[5px] border border-[#cfd8d2] bg-[#f7f9f7] text-[#637068] text-[11px] sm:text-[11.5px] font-semibold tracking-[0.04em] uppercase whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-wait"
                     >
                       <span>Checking 360°…</span>
                     </button>
@@ -1761,7 +1815,7 @@ function GoogleCorridorExplorer({
                     href={selectedRestArea.googleMapsLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 min-h-[42px] px-3.5 rounded-[5px] bg-[#163822] hover:bg-[#0f2918] text-white text-[12px] font-semibold tracking-[0.07em] uppercase inline-flex items-center justify-center gap-1.5 transition-colors no-underline"
+                    className="flex-[1_1_auto] sm:flex-1 min-h-[42px] px-3 rounded-[5px] bg-[#163822] hover:bg-[#0f2918] text-white text-[11px] sm:text-[11.5px] font-semibold tracking-[0.05em] sm:tracking-[0.06em] uppercase whitespace-nowrap inline-flex items-center justify-center gap-1.5 transition-colors no-underline"
                   >
                     <span>Directions</span>
                     <ExternalLinkIcon className="w-3.5 h-3.5 shrink-0" />
