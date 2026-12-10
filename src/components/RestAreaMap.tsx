@@ -1,5 +1,7 @@
 'use client'
 
+import RestAreaExplorer from '@/components/maps/RestAreaExplorer'
+import type { GoogleMapsApi } from '@/lib/google-maps-loader'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import { useRef, useEffect, useState, useMemo, useCallback } from 'react'
@@ -1868,13 +1870,13 @@ export default function RestAreaMap({
     )
   }
 
+  // v3 (Dec 10): same bar / pin / card / phone rules as the home map.
+  // GoogleCorridorExplorer stays in this file as the previous v2 layout.
   return (
-    <GoogleCorridorExplorer
+    <RestAreaExplorer
       restAreas={restAreas}
-      center={center}
-      zoom={zoom}
       showRegionColors={showRegionColors}
-      gm={gmNamespace}
+      googleMaps={gmNamespace as unknown as GoogleMapsApi}
     />
   )
 }

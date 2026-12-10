@@ -65,6 +65,8 @@ export interface PinInput {
   label: string
   /** Full name for the accessible label. */
   name: string
+  /** Optional legend colour shown as a dot before the label (e.g. Utah DOT regions). */
+  color?: string
 }
 
 export interface PinMetrics {
@@ -128,8 +130,8 @@ export function clearLabelWidthCache() {
   widthCache.clear()
 }
 
-export function singlePinSize(label: string, m: PinMetrics): { w: number; h: number; capsuleW: number } {
-  const capsuleW = measureLabel(label, m.fontPx) + m.padX * 2
+export function singlePinSize(label: string, m: PinMetrics, withDot = false): { w: number; h: number; capsuleW: number } {
+  const capsuleW = measureLabel(label, m.fontPx) + m.padX * 2 + (withDot ? 14 : 0)
   const w = Math.max(m.touch ? 44 : 0, capsuleW + (m.touch ? 4 : 0))
   return { w, h: m.pinH, capsuleW }
 }
@@ -191,7 +193,7 @@ export function layoutPins(items: readonly PinInput[], zoom: number, m: PinMetri
   type Work = { items: PinInput[]; x: number; y: number; w: number; h: number; capsuleW: number }
   const work: Work[] = items.map((it) => {
     const p = projectWorld(it.lat, it.lng, zoom)
-    const size = singlePinSize(it.label, m)
+    const size = singlePinSize(it.label, m, Boolean(it.color))
     return { items: [it], x: p.x, y: p.y, w: size.w, h: size.h, capsuleW: size.capsuleW }
   })
 
@@ -492,6 +494,9 @@ export function PinLayer({
                 }`}
                 style={{ width: n.capsuleW, height: metrics.capsuleH }}
               >
+                {n.item.color ? (
+                  <span aria-hidden="true" className="mr-1.5 inline-block h-2 w-2 shrink-0 rounded-full ring-1 ring-white" style={{ backgroundColor: n.item.color }} />
+                ) : null}
                 {n.item.label}
               </span>
             </button>
