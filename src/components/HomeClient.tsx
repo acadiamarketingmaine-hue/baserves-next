@@ -18,6 +18,8 @@ const PropertyMap = dynamic(() => import('@/components/PropertyMap'), { ssr: fal
 import ScopeAccordion from '@/components/ScopeAccordion'
 import SocialFeedSection from '@/components/SocialFeedSection'
 import CampsiteFinder, { type CampsiteExternalFilter } from '@/components/home/CampsiteFinder'
+import PhoneFold from './home/PhoneFold'
+import './home/home-phone.css'
 import type { FacetId } from '@/lib/campsite-finder'
 import ContractPortfolio from '@/components/home/ContractPortfolio'
 import BookDirectShowcase from '@/components/home/BookDirectShowcase'
@@ -556,6 +558,17 @@ function PartnershipJourney() {
     return (
       <section ref={sectionRef} data-ba-v2-section="partnership" className="py-20 md:py-24 lg:py-28">
         <div className="mx-auto max-w-[1320px] px-6 sm:px-8 lg:px-12">
+          {/* Phones only: the section opens with a real photo of a BA-run facility */}
+          <div data-ba-ph-photo="" className="relative aspect-[16/10] w-full overflow-hidden bg-[#132218] md:hidden">
+            <Image
+              src="/images/long-lake/lodge-porch.jpg"
+              alt="Lodge and picnic grounds under tall pines at Long Lake Outdoor Center, a recreation area managed by BA Services"
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+
           {/* Header */}
           <div className="mx-auto mb-12 max-w-3xl text-center">
             <p className="mb-3 text-[13px] font-bold uppercase leading-[18px] tracking-[0.16em] text-[#163822]">
@@ -564,6 +577,7 @@ function PartnershipJourney() {
             <h2 className="ba-poster-display mb-4 text-[32px] leading-[1.1] text-[#162b1d] sm:text-[38px] md:text-[44px]">
               Your Success Is Our Mission
             </h2>
+            <PhoneFold>
             <p className="text-[17px] leading-[28px] text-[#343a36] md:text-[18px]">
               We handle the complexities of recreation area management so you can focus on growth.
               Here&apos;s how partnering with{' '}
@@ -572,10 +586,11 @@ function PartnershipJourney() {
               </Link>{' '}
               transforms your operations.
             </p>
+            </PhoneFold>
           </div>
 
           {/* 4-column horizontal numbered timeline cards over topo canvas */}
-          <div className="mb-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-ba-ph-steps="" className="mb-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {partnershipSteps.map((step) => (
               <div
                 key={step.number}
@@ -599,7 +614,7 @@ function PartnershipJourney() {
           {/* 2-column bottom split */}
           <div className="grid items-stretch gap-6 lg:grid-cols-12">
             {/* Left: deep forest-topo "The Numbers Speak" 2x2 stat grid */}
-            <div className="ba-dark-topo ba-topo-surface flex flex-col justify-between rounded-[5px] p-8 text-white shadow-[0_18px_42px_rgba(10,24,15,0.18)] lg:col-span-5">
+            <div data-ba-ph-numbers="" className="ba-dark-topo ba-topo-surface flex flex-col justify-between rounded-[5px] p-8 text-white shadow-[0_18px_42px_rgba(10,24,15,0.18)] lg:col-span-5">
               <div>
                 <h3 className="ba-poster-display mb-1 text-[24px] leading-tight text-white md:text-[28px]">
                   The Numbers Speak
@@ -630,7 +645,7 @@ function PartnershipJourney() {
             </div>
 
             {/* Right: 3 crisp 2px-left-bordered benefit rows + CTA */}
-            <div className="flex flex-col justify-between rounded-none border border-lake-line bg-white p-7 lg:col-span-7 lg:p-8">
+            <div data-ba-ph-plain="" className="flex flex-col justify-between rounded-none border border-lake-line bg-white p-7 lg:col-span-7 lg:p-8">
               <div className="space-y-5">
                 <div className="border-l-2 border-[#163822] pl-5">
                   <h4 className="mb-1 font-lake-serif text-[19px] font-medium leading-snug tracking-[-0.01em] text-lake-ink">
@@ -1026,7 +1041,7 @@ function StatesGrid() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7 lg:gap-5">
+            <div data-ba-ph-swipe="" className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7 lg:gap-5">
               {statesData.map((state, idx) => (
                 <button
                   key={state.name}
@@ -1813,9 +1828,11 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   BA Services manages campgrounds, national forests, state parks, and DOT rest areas across 9 states, with well-kept facilities for visitors.
                 </p>
 
+                <PhoneFold tone="dark">
                 <p className="mt-4 text-[16.5px] leading-[27px] text-white/85">
                   From the rockbound coast of Maine to the salt flats of Utah, from the storied mountains of West Virginia to the sandy shores of Rhode Island, across the endless plains of Iowa and the richly contoured landscapes of Indiana and Michigan, to the rugged heart of Missouri—our managed sites offer well-kept facilities, unspoiled scenery, and seamless experiences for every visitor.
                 </p>
+                </PhoneFold>
 
                 <div className="mt-7">
                   <Link
@@ -1830,7 +1847,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             </div>
 
             {/* Integrated Four Stats Strip floating cleanly on the topo canvas */}
-            <div ref={statsRef} className="mt-14 rounded-[5px] border border-[#d6dfd9] bg-white/95 px-6 shadow-[0_10px_28px_rgba(12,26,18,0.05)] sm:px-8 lg:mt-16">
+            <div ref={statsRef} data-ba-ph-stats="" className="mt-14 rounded-[5px] border border-[#d6dfd9] bg-white/95 px-6 shadow-[0_10px_28px_rgba(12,26,18,0.05)] sm:px-8 lg:mt-16">
               <dl className="grid grid-cols-2 lg:grid-cols-4">
                 {stats.map((stat, idx) => (
                   <div
@@ -1938,6 +1955,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <h2 className="ba-poster-display text-[32px] leading-[1.1] text-[#162b1d] sm:text-[38px] md:text-[44px]">
                   Discover Our Recreation Areas
                 </h2>
+                <PhoneFold>
                 <p className="mt-4 border-l-2 border-[#163822] pl-5 text-[17px] leading-[27px] text-[#323234] md:text-[18px] md:leading-[28px]">
                   Each location offers unique experiences, from lakeside camping to mountain adventures. Plan a stay at{' '}
                   <Link href="/long-lake-outdoor-center" className="font-medium text-[#163822] underline decoration-[#163822]/45 decoration-1 underline-offset-4 transition-colors [@media(hover:hover)]:hover:decoration-[#163822]">
@@ -1957,6 +1975,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   </Link>{' '}
                   after your visit.
                 </p>
+                </PhoneFold>
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
@@ -2386,7 +2405,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
+            <div data-ba-ph-swipe="" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
               {experienceCategories.map((category) => (
                 <Link
                   key={category.name}
@@ -2471,7 +2490,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               </p>
             </div>
 
-            <div className="grid gap-10 md:grid-cols-2 lg:gap-14">
+            <div data-ba-ph-swipe="" className="grid gap-10 md:grid-cols-2 lg:gap-14">
               <Link
                 href="/services/iowa-dot"
                 className="ba-dark-topo group flex flex-col justify-between overflow-hidden rounded-[5px] text-white shadow-[0_18px_44px_rgba(10,24,15,0.18)] transition-transform duration-300 [@media(hover:hover)]:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
@@ -2648,6 +2667,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 <h2 className="ba-poster-display mb-6 text-[32px] leading-[1.1] text-white sm:text-[38px] md:text-[42px]">
                   Professional Recreation Area Management
                 </h2>
+                <PhoneFold tone="dark">
                 <p className="mb-8 border-l-2 border-[#c9a227] pl-5 text-[18px] font-medium leading-[29px] text-white/90">
                   Beyond providing unforgettable outdoor experiences, we offer comprehensive management
                   services to keep recreation areas pristine and welcoming for all visitors. Our{' '}
@@ -2656,6 +2676,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                   </Link>{' '}
                   makes it all possible.
                 </p>
+                </PhoneFold>
                 <Link
                   href="/services"
                   className="ba-cta-gravy inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#c9a227] px-7 text-[13.5px] font-bold uppercase tracking-[0.11em] text-[#132218] transition-colors hover:bg-[#dcb83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -2665,7 +2686,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
+              <div data-ba-ph-rows="" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
                 {services.map((service, index) => (
                   <div
                     key={service.title}
