@@ -427,6 +427,7 @@ function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }
   }, [ready, hovered, selected, pinned])
 
   // Show only the places left by the search or state pill, and frame them.
+  const fitRef = useRef<() => void>(() => {})
   useEffect(() => {
     const maps = apiRef.current
     const map = mapRef.current
@@ -434,15 +435,47 @@ function PickerMap({ rows, visible, hovered, selected, onHover, onPick, onFail }
     const shown = pinned.filter((r) => visible.has(r.value))
     const framed = shown.length ? shown : pinned
     for (const r of pinned) markersRef.current.get(r.value)?.setVisible(shown.length ? visible.has(r.value) : true)
-    if (framed.length === 1) {
-      map.setCenter({ lat: framed[0].lat as number, lng: framed[0].lng as number })
-      map.setZoom(9)
-      return
+    const fit = () => {
+      const box = boxRef.current
+      if (!box || box.clientWidth < 40 || box.clientHeight < 40) return
+      if (framed.length === 1) {
+        map.setCenter({ lat: framed[0].lat as number, lng: framed[0].lng as number })
+        map.setZoom(9)
+        return
+      }
+      const bounds = new maps.LatLngBounds()
+      for (const r of framed) bounds.extend({ lat: r.lat as number, lng: r.lng as number })
+      map.fitBounds(bounds, { top: 56, right: 56, bottom: 56, left: 56 })
     }
-    const bounds = new maps.LatLngBounds()
-    for (const r of framed) bounds.extend({ lat: r.lat as number, lng: r.lng as number })
-    map.fitBounds(bounds, { top: 56, right: 56, bottom: 56, left: 56 })
+    fitRef.current = fit
+    fit()
+    // The first fit can land before the map knows its size; fit again once it has drawn.
+    const once = maps.event.addListenerOnce(map, 'idle', fit)
+    return () => once.remove()
   }, [ready, visible, pinned])
+
+  // Reopening the panel (or resizing the window) changes the map box: frame again.
+  useEffect(() => {
+    const box = boxRef.current
+    if (!box || typeof ResizeObserver === 'undefined') return
+    let raf = 0
+    let lastW = box.clientWidth
+    let lastH = box.clientHeight
+    const ro = new ResizeObserver(() => {
+      const w = box.clientWidth
+      const h = box.clientHeight
+      if (w === lastW && h === lastH) return
+      lastW = w
+      lastH = h
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => fitRef.current())
+    })
+    ro.observe(box)
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+    }
+  }, [])
 
   return (
     <div className="relative h-full w-full overflow-hidden rounded-[4px] bg-[#f3f2ee]" data-ba-dest-map="">
