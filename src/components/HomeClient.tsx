@@ -1313,6 +1313,31 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
   const [heroJumpFilter, setHeroJumpFilter] = useState<CampsiteExternalFilter | null>(null)
   const dockMinDate = useMemo(() => todayLocalIsoHome(), [])
 
+  useEffect(() => {
+    const root = document.documentElement
+    const sync = () => {
+      const dock = document.querySelector('form[data-ba-hero-dock="1"]')
+      if (!dock) {
+        root.style.removeProperty('--ba-hero-dock-lift')
+        return
+      }
+      const rect = dock.getBoundingClientRect()
+      const coveringBottom = rect.top < window.innerHeight && rect.bottom > window.innerHeight - 8
+      const lift = coveringBottom ? Math.min(window.innerHeight - rect.top, rect.height) + 12 : 0
+      if (lift > 8) root.style.setProperty('--ba-hero-dock-lift', `${Math.ceil(lift)}px`)
+      else root.style.removeProperty('--ba-hero-dock-lift')
+    }
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    return () => {
+      window.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+      root.style.removeProperty('--ba-hero-dock-lift')
+    }
+  }, [])
+
+
   const handleDockCheckIn = useCallback(
     (iso: string) => {
       if (!iso) return

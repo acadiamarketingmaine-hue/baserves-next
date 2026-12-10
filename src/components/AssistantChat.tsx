@@ -41,7 +41,7 @@ export default function AssistantChat() {
   return (
     <div
       data-assistant-dock
-      className="fixed z-[9999] flex flex-col items-end gap-2 bottom-[max(calc(0.75rem+env(safe-area-inset-bottom,0px)),var(--ba-cookie-lift,0px),var(--ba-bookbar-lift,0px),var(--ba-banner-lift,0px))] right-3 sm:bottom-[max(calc(1rem+env(safe-area-inset-bottom,0px)),var(--ba-cookie-lift,0px),var(--ba-bookbar-lift,0px),var(--ba-banner-lift,0px))] sm:right-4"
+      className="fixed z-[9999] flex flex-col items-end gap-2 bottom-[max(calc(0.75rem+env(safe-area-inset-bottom,0px)),var(--ba-cookie-lift,0px),var(--ba-bookbar-lift,0px),var(--ba-banner-lift,0px),var(--ba-hero-dock-lift,0px))] right-3 sm:bottom-[max(calc(1rem+env(safe-area-inset-bottom,0px)),var(--ba-cookie-lift,0px),var(--ba-bookbar-lift,0px),var(--ba-banner-lift,0px),var(--ba-hero-dock-lift,0px))] sm:right-4"
     >
       {open && (
         <Suspense fallback={null}>
