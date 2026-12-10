@@ -662,7 +662,7 @@ export default function RestAreaExplorer({ restAreas, showRegionColors, googleMa
       const z = map.getZoom()
       if (!c || typeof z !== 'number') return
       const py = view.h / 2 + (projectWorld(selected.ra.lat, selected.ra.lng, z).y - projectWorld(c.lat(), c.lng(), z).y)
-      const cardTop = view.h - 12 - cardSize.h
+      const cardTop = view.h - 32 - cardSize.h
       if (py > cardTop - metrics.pinH || py < metrics.pinH) map.panBy(0, Math.round(py - Math.max(metrics.pinH + 12, cardTop / 2)))
     }, 80)
     return () => window.clearTimeout(t)
@@ -670,7 +670,7 @@ export default function RestAreaExplorer({ restAreas, showRegionColors, googleMa
 
   const cardStyle = useMemo(() => {
     if (panel !== 'card' || !selected || !map || view.w === 0) return null
-    if (!isDesktop) return { left: 12, right: 12, bottom: 12 } as const
+    if (!isDesktop) return { left: 12, right: 12, bottom: 32 } as const
     const c = map.getCenter()
     if (!c) return null
     const cw = projectWorld(c.lat(), c.lng(), zoom)

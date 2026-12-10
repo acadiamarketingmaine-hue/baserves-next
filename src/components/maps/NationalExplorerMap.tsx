@@ -1349,7 +1349,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
       const cw = projectWorld(c.lat(), c.lng(), z)
       const pw = projectWorld(selectedLocation.lat, selectedLocation.lng, z)
       const py = view.h / 2 + (pw.y - cw.y)
-      const bottomReserve = guidedTourIndex !== null ? tourBarH + 40 : 12
+      const bottomReserve = guidedTourIndex !== null ? tourBarH + 40 : 32
       const cardTop = view.h - bottomReserve - cardSize.h
       const target = Math.max(metrics.pinH + 12, cardTop / 2)
       if (py > cardTop - metrics.pinH || py < metrics.pinH) map.panBy(0, Math.round(py - target))
@@ -1359,7 +1359,7 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
 
   const cardStyle = useMemo(() => {
     if (panel !== 'card' || !selectedLocation || view.w === 0 || !map) return null
-    const bottomReserve = guidedTourIndex !== null ? tourBarH + 30 + 10 : 12
+    const bottomReserve = guidedTourIndex !== null ? tourBarH + 30 + 10 : 32
     if (!isDesktop) {
       return { left: 12, right: 12, bottom: bottomReserve } as const
     }
