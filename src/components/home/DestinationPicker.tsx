@@ -645,8 +645,12 @@ export default function DestinationPicker({
         if (toDates && openAfterPickId) {
           const el = document.getElementById(openAfterPickId) as HTMLButtonElement | null
           if (el) {
+            // Leave room for the calendar to open below the field, under the header.
             const r = el.getBoundingClientRect()
-            if (r.bottom > window.innerHeight - 8 || r.top < headerBottom()) el.scrollIntoView({ block: 'center' })
+            const top = headerBottom()
+            if (r.top < top || r.bottom + 384 > window.innerHeight) {
+              window.scrollTo({ top: Math.max(0, window.scrollY + r.top - top - 12), behavior: 'auto' })
+            }
             el.focus({ preventScroll: true })
             if (el.getAttribute('aria-expanded') !== 'true') el.click()
             return
