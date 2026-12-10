@@ -8,6 +8,10 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { faq } from '@/lib/schema'
 import { ListenButton } from '@/components/reader'
+import { PhoneFaqItem } from '@/components/PhoneFold'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
+import '@/components/property/lakeside/core-phone.css'
 import {
   LakesideShell,
   Eyebrow,
@@ -132,7 +136,7 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-core-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/services"
@@ -197,15 +201,18 @@ export default function ServicesPage() {
         {/* Band 2: Visual Awe & Management Portfolio */}
         <section className="py-16 md:py-20 bg-white">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/utah-welcome-sign-1600.jpg', alt: 'The Welcome to Utah highway sign, on the state where BA Services runs the statewide rest area contract' }} />
             <div className="max-w-3xl mb-10">
               <Eyebrow label="Management Portfolio" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>Active Contracts &amp; Scope of Services</h2>
+              <PhoneReadMore height={78}>
               <p className="text-lg md:text-xl text-lake-mute leading-relaxed">
                 From U.S. Forest Service concessions to state DOT rest area contracts, we manage a diverse portfolio of public properties across America. Explore our active contracts below. Procurement teams comparing a handover can read the{' '}
                 <Link href="/government-concession-rfp-partner-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">government concession RFP partner guide</Link>.
                 {' '}For a season-one handoff, see the <Link href="/guides/federal-recreation-concession-mobilization-transition-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">concession mobilization and transition guide</Link>.
                 {' '}To define measurable daily standards, use the <Link href="/guides/park-and-rest-area-operations-maintenance-sla-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">park and rest area operations SLA guide</Link>.
               </p>
+              </PhoneReadMore>
             </div>
             <ServiceAccordion />
           </div>
@@ -214,6 +221,7 @@ export default function ServicesPage() {
         {/* Band 3: Peak Interest & Concrete Operating Mechanism */}
         <section className={`py-16 md:py-24 ${bandTint}`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/long-lake/grounds.jpg', alt: 'Mowed grounds and cabins under the trees at Long Lake Outdoor Center' }} />
             <div className="max-w-3xl mb-12">
               <Eyebrow label="How We Operate" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>
@@ -224,14 +232,14 @@ export default function ServicesPage() {
                 <Link href="/guides/municipal-state-park-campground-management-partner-guide" className="font-medium text-lake-ink underline decoration-lake-line decoration-1 underline-offset-[6px] hover:decoration-lake-ink">municipal and state park campground management guide</Link>.
               </p>
             </div>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div data-ba-core-steps="" className="grid md:grid-cols-3 gap-6">
               {operatingSteps.map((item) => (
                 <div
                   key={item.step}
                   className="bg-white border border-lake-line rounded-md p-6 md:p-8 flex flex-col"
                 >
                   <span className="text-xs font-semibold tracking-widest text-lake-spruce uppercase mb-3">
-                    Step {item.step}
+                    <span data-ba-step-word="">Step </span>{item.step}
                   </span>
                   <h3 className="font-lake-serif text-2xl text-lake-ink mb-3">
                     {item.title}
@@ -299,19 +307,19 @@ export default function ServicesPage() {
                 Straight answers on how BA Services mobilizes, staffs, and reports across federal, state, and DOT facility contracts.
               </p>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div data-ba-core-faq="" className="grid md:grid-cols-2 gap-6">
               {rfpFaqs.map((item) => (
-                <div
+                <PhoneFaqItem
                   key={item.question}
                   className="bg-white border border-lake-line rounded-md p-6 md:p-8"
-                >
-                  <h3 className="font-lake-serif text-xl text-lake-ink mb-3">
-                    {item.question}
-                  </h3>
-                  <p className="text-lake-mute leading-relaxed text-[15px]">
-                    {item.answer}
-                  </p>
-                </div>
+                  headingClassName="font-lake-serif text-xl text-lake-ink mb-3"
+                  q={item.question}
+                  a={
+                    <p className="text-lake-mute leading-relaxed text-[15px]">
+                      {item.answer}
+                    </p>
+                  }
+                />
               ))}
             </div>
           </div>
@@ -331,6 +339,7 @@ export default function ServicesPage() {
               title: 'Pricing & rates',
               description: 'Cabin, motel, watercraft, range, shelter, and wedding rates exactly as each park page prints them.',
               cta: 'See the rate board',
+              image: { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'A stone-and-timber cabin at Meramec State Park' },
             },
             {
               href: '/states',
@@ -338,6 +347,7 @@ export default function ServicesPage() {
               title: 'Parks by state',
               description: 'Filter all nine states to compare campgrounds, state parks, national forests, and DOT rest areas.',
               cta: 'Browse the directory',
+              image: { src: '/images/meramec-state-park/float-takeout.jpg', alt: 'River float take-out below a wooded bank at Meramec State Park, Missouri' },
             },
             {
               href: '/careers',
@@ -345,6 +355,7 @@ export default function ServicesPage() {
               title: 'Careers with BA Services',
               description: 'Seasonal and full-time campground hosts, maintenance technicians, and program coordinators, hired locally.',
               cta: 'See open roles',
+              image: { src: '/images/long-lake/fall-aerial.jpg', alt: 'Aerial view of autumn foliage at Long Lake Outdoor Center' },
             },
           ]}
         />

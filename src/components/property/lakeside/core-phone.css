@@ -1,0 +1,588 @@
+/*
+ * Core pages (services, careers, pricing), phone space pass (v2 only, 767px and under).
+ * Desktop and ?v=1 are untouched: every visible rule sits inside the phone media
+ * query AND under html[data-ba-v2="1"] main[data-ba-core-phone]. Nothing leaves the
+ * DOM: copy folds behind "Read more", FAQ answers open in place, boxes become plain
+ * text with hairlines, and real photos lead their sections.
+ */
+
+[data-ba-core-phone-only] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-phone-only] {
+    display: block;
+  }
+
+  /* ---- Rhythm: 48px bands, headings 32px max ---------------------------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] section:not([data-ba-inner-hero]):not([data-lk-hero-section]):not([data-lk-closing]) {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] section[data-lk-closing] {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] section:not([data-ba-inner-hero]):not([data-lk-hero-section]) h2:not([data-ba-hero-subhead]) {
+    font-size: 32px !important;
+    line-height: 36px !important;
+    letter-spacing: -0.015em !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] section:not([data-ba-inner-hero]):not([data-lk-hero-section]) :is(.mb-10, .mb-12, .mb-14):is(.max-w-3xl, .max-w-2xl, .text-center) {
+    margin-bottom: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] [data-lk-section-header] {
+    margin-bottom: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] section:not([data-ba-inner-hero]) p.text-lg,
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] section:not([data-ba-inner-hero]) [data-lk-section-intro] {
+    font-size: 16px !important;
+    line-height: 26px !important;
+  }
+
+  /* ---- A real photo opens the section, full width ----------------------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-phone-lead] {
+    display: block !important;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    margin: 0 -20px 24px !important;
+    overflow: hidden;
+    border-radius: 0 !important;
+    background: #e6ece8;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-v2-section="verified-credentials"] [data-ba-phone-lead] {
+    margin-inline: -24px !important;
+  }
+
+  /* ---- Fold: "Read more" -------------------------------------------------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-phone-fold-more][data-closed],
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-phone-faq-answer][data-closed] {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-phone-fold-toggle] {
+    display: inline-flex !important;
+  }
+
+  /* ---- FAQ / question rows: hairlines, answers open in place ------------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-faq] {
+    display: block !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-bottom: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-faq] > [data-ba-phone-faq] {
+    margin: 0 !important;
+    padding: 6px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-faq] > [data-ba-phone-faq] > h3 {
+    margin: 0 !important;
+    font-size: 18px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-faq] [data-ba-phone-faq-answer] {
+    padding: 2px 0 14px;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-faq] [data-ba-phone-faq-answer] p {
+    margin: 0 !important;
+    font-size: 16px !important;
+    line-height: 26px !important;
+  }
+
+  /* ---- Numbered steps: plain list with hairlines, no boxes --------------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-steps] {
+    display: block !important;
+    border-top: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-steps] > * {
+    display: grid !important;
+    grid-template-columns: 34px 1fr;
+    column-gap: 10px;
+    margin: 0 !important;
+    padding: 16px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-steps] > * > span:first-child {
+    grid-row: 1 / span 2;
+    margin: 0 !important;
+    padding-top: 3px;
+    font-size: 15px !important;
+    letter-spacing: 0.04em !important;
+    color: #163822 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-steps] [data-ba-step-word] {
+    display: none;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-steps] > * > h3 {
+    margin: 0 0 4px !important;
+    font-size: 20px !important;
+    line-height: 26px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-core-steps] > * > p {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 24px !important;
+  }
+
+  /* ---- Services: contract accordion as hairline rows -------------------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-acc] {
+    border-top: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-acc] > * + * {
+    margin-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-group] {
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-group-btn] {
+    min-height: 60px;
+    padding: 12px 0 !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-group-meta] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-badge] {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #163822 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-label] {
+    font-size: 19px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-group-body] {
+    padding: 0 0 12px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-group-body] > * + * {
+    margin-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-contract] {
+    border: 0 !important;
+    border-top: 1px solid #e3e7e4 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-contract-btn] {
+    padding: 12px 0 12px 14px !important;
+    background: transparent !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-contract-name] {
+    font-size: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-contract-meta] {
+    font-size: 13px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-scope] {
+    padding: 4px 0 16px 14px !important;
+    border: 0 !important;
+    gap: 14px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-svc-scope-item] {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* ---- Split features: photo first, then words ---------------------------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lk-split] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lk-split] > [data-lk-split-photo] {
+    order: -1 !important;
+    width: calc(100% + 40px) !important;
+    max-width: none !important;
+    margin: 0 -20px !important;
+    aspect-ratio: 16 / 10 !important;
+    border-radius: 0 !important;
+    transform: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lk-split] > [data-lk-split-photo]::before,
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lk-split] > [data-lk-split-photo]::after {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lk-split-lead] {
+    margin-top: 10px !important;
+    font-size: 16px !important;
+    line-height: 26px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lk-split-copy] > .mt-8 {
+    margin-top: 6px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] .space-y-16 > * + * {
+    margin-top: 44px !important;
+  }
+
+  /* ---- Chip list: one plain sentence (every item stays in the list) ------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] ul[data-lk-chip-list] {
+    display: block !important;
+    margin-top: 12px !important;
+    padding: 0 !important;
+    font-size: 15px;
+    line-height: 24px;
+    color: #4a544e;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] ul[data-lk-chip-list] > li {
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 24px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #4a544e !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] ul[data-lk-chip-list] > li > span:first-child {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-lakeside] ul[data-lk-chip-list] > li:not(:last-child)::after {
+    content: ' \00B7  ';
+    white-space: pre;
+    color: #163822;
+  }
+
+  /* ---- Credentials band: plain ruled rows, no box inside a box ----------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-v2-section="verified-credentials"] [data-ba-vcb-panel] {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-v2-section="verified-credentials"] [data-ba-vcb-head] {
+    margin-bottom: 8px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-v2-section="verified-credentials"] [data-ba-vcb-head] > p:last-child {
+    font-size: 16px !important;
+    line-height: 25px !important;
+    padding-left: 14px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-pillar] {
+    padding: 18px 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-pillar] > div > p:first-of-type {
+    margin-top: 6px !important;
+    font-size: 18px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-pillar] > div > p:last-of-type {
+    margin-top: 6px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-pillar] > p:last-child {
+    margin-top: 10px !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] {
+    margin: 8px -24px 0 !important;
+    padding: 20px 24px 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dl {
+    display: block !important;
+    font-size: 14px;
+    line-height: 24px;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dl > div {
+    display: inline !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dl > div:not(:last-child)::after {
+    content: ' \00B7  ';
+    white-space: pre;
+    color: #e0be4c;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dt {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dd,
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dd > span {
+    display: inline !important;
+    margin: 0 !important;
+    white-space: normal !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dd > span + span::before {
+    content: ', ';
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] dd > span:first-child {
+    white-space: nowrap !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-vcb-quickref] a {
+    width: 100%;
+  }
+
+  /* ---- Related pages: plain ruled rows, a small photo leads each -------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-related-grid] {
+    display: block !important;
+    margin-top: 0 !important;
+    border-top: 1px solid #d7ddd9;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-related-grid] > a {
+    display: grid !important;
+    grid-template-columns: 96px 1fr;
+    column-gap: 16px;
+    align-items: start;
+    padding: 16px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-related-grid] > a:not(:has([data-ba-related-photo])) {
+    grid-template-columns: 1fr;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-related-grid] > a > :not([data-ba-related-photo]) {
+    grid-column: -2;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-related-photo] {
+    display: block !important;
+    position: relative;
+    grid-row: 1 / span 4;
+    width: 96px;
+    height: 96px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #e6ece8;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-related-grid] > a h3 {
+    margin-top: 2px !important;
+    font-size: 20px !important;
+    line-height: 25px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-related-grid] > a p {
+    margin-top: 4px !important;
+    font-size: 14.5px !important;
+    line-height: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-related-grid] > a > span:last-child {
+    min-height: 40px !important;
+    padding-top: 2px !important;
+    font-size: 14px !important;
+  }
+
+  /* ---- Careers ----------------------------------------------------------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-benefits] h2 {
+    margin-bottom: 20px !important;
+    text-align: left !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-benefits] .grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-benefit-item] {
+    padding: 12px 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: left !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-benefit-icon] {
+    display: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-benefit-item] h3 {
+    margin-bottom: 2px !important;
+    font-size: 16px !important;
+    line-height: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-benefit-item] p {
+    font-size: 14px !important;
+    line-height: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-positions] [data-lk-ruled-item] > div {
+    padding-block: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-positions] [data-lk-ruled-title] {
+    font-size: 21px !important;
+    line-height: 27px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-positions] :is(.mt-10, .mt-6) {
+    margin-top: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-positions] p.text-center {
+    font-size: 15px !important;
+    line-height: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-steps] .mb-8 {
+    margin-bottom: 16px !important;
+  }
+
+  /* Application: every field stays visible; tighter rhythm, plain sheet. */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply] .text-center.mb-8 {
+    margin-bottom: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-eeo] {
+    font-size: 13px !important;
+    line-height: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] {
+    margin-inline: -20px !important;
+    padding: 20px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form > * + * {
+    margin-top: 28px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form > div[class*='pt-8'] {
+    padding-top: 20px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form h3 {
+    margin-bottom: 12px !important;
+    font-size: 22px !important;
+    line-height: 28px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form h3 + p {
+    margin-top: -4px !important;
+    margin-bottom: 14px !important;
+    font-size: 14px !important;
+    line-height: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: end;
+    gap: 16px 12px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form .grid > [class*='md:col-span-2'],
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form .grid > div:has(> label[for='app-f6']),
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form .grid > div:has(> label[for='app-f7']) {
+    grid-column: 1 / -1 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form label.block {
+    margin-bottom: 6px !important;
+    font-size: 11.5px !important;
+    line-height: 15px !important;
+    letter-spacing: 0.04em !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select) {
+    min-height: 46px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    font-size: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form textarea {
+    font-size: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form h4 {
+    margin-bottom: 12px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-apply-card] form div[class*='mt-8'][class*='pt-7'] {
+    margin-top: 20px !important;
+    padding-top: 18px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-careers-paper-box] {
+    margin-top: 0 !important;
+    padding: 20px 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid #d7ddd9 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: left !important;
+  }
+
+  /* ---- Pricing ----------------------------------------------------------- */
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-showcase] {
+    margin-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-showcase] [data-lk-ruled-item] > div {
+    padding-block: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-showcase] [data-lk-ruled-media] {
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: 4px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-showcase] [data-lk-ruled-head] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-showcase] [data-lk-ruled-title] {
+    font-size: 19px !important;
+    line-height: 24px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-showcase] [data-lk-ruled-body] {
+    margin-top: 4px !important;
+    font-size: 14.5px !important;
+    line-height: 22px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-showcase] [data-lk-ruled-link] {
+    margin-top: 4px !important;
+    font-size: 14px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-how-grid] {
+    margin-top: 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-boards] {
+    margin-top: 0 !important;
+    gap: 40px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-board] {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-board] [data-ba-phone-lead] {
+    margin-bottom: 16px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-board] h3 {
+    font-size: 22px !important;
+    line-height: 27px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-board] dl {
+    margin-top: 12px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-row] {
+    gap: 14px !important;
+    padding: 11px 0 !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-row] dt {
+    font-size: 15px !important;
+    line-height: 21px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-row] dd:not([data-ba-rate-amount]) {
+    font-size: 13px !important;
+    line-height: 19px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-amount] {
+    font-size: 21px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-rate-footnote] {
+    margin-top: 10px !important;
+    font-size: 13.5px !important;
+    line-height: 21px !important;
+  }
+  html[data-ba-v2="1"] main[data-ba-core-phone] [data-ba-pricing-other] {
+    margin-top: 36px !important;
+    padding-top: 20px !important;
+  }
+}

@@ -5,6 +5,9 @@ import Footer from '@/components/Footer'
 import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ListenButton } from '@/components/reader'
+import { PhoneFaqItem } from '@/components/PhoneFold'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import '@/components/property/lakeside/core-phone.css'
 import { ORIGIN, ID, abs, ref, stateId, offer, faq } from '@/lib/schema'
 import {
   LakesideShell,
@@ -56,6 +59,8 @@ type RateGroup = {
   rows: RateRow[]
   footnote?: string
   link: { label: string; href: string }
+  /** Phones (v2) only: the park's real photo leads the group. */
+  photo?: { src: string; alt: string }
 }
 
 const RATE_GROUPS: RateGroup[] = [
@@ -72,6 +77,7 @@ const RATE_GROUPS: RateGroup[] = [
     ],
     footnote: '$20 pet fee and $20 extra-person fee apply. Two-night minimum stay.',
     link: { label: 'See the cabins at Meramec', href: '/experiences/meramec-state-park' },
+    photo: { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'A stone-and-timber cabin at Meramec State Park' },
   },
   {
     id: 'meramec-watercraft',
@@ -85,6 +91,7 @@ const RATE_GROUPS: RateGroup[] = [
     ],
     footnote: 'Also available in various sizes — visit the Riverstop Store for full pricing.',
     link: { label: 'Plan a float on the Meramec', href: '/experiences/meramec-state-park' },
+    photo: { src: '/images/meramec-state-park/float-takeout.jpg', alt: 'River float take-out below a wooded bank at Meramec State Park, Missouri' },
   },
   {
     id: 'day-use',
@@ -97,6 +104,7 @@ const RATE_GROUPS: RateGroup[] = [
     ],
     footnote: 'The range is ADA accessible. Shelters are reservable for picnics and gatherings.',
     link: { label: 'Browse all experiences', href: '/experiences' },
+    photo: { src: '/images/hardin-ridge/shelter.jpg', alt: 'A picnic shelter at Hardin Ridge Recreation Area' },
   },
   {
     id: 'long-lake-weddings',
@@ -110,6 +118,7 @@ const RATE_GROUPS: RateGroup[] = [
     ],
     footnote: 'Entire camp, exclusive use: 16 cabins and 4 bunkhouses sleeping up to 120.',
     link: { label: 'See the Long Lake wedding page', href: '/long-lake-outdoor-center/weddings' },
+    photo: { src: '/images/long-lake/weddings/dining-hall.jpg', alt: 'The dining hall, with timber trusses and a stone fireplace' },
   },
 ]
 
@@ -164,6 +173,7 @@ const rateOffers = RATE_GROUPS.flatMap((g) =>
 function RateBoard({ group }: { group: RateGroup }) {
   return (
     <div id={group.id} data-ba-rate-board="" className="scroll-mt-28">
+      {group.photo && <PhoneLeadPhoto photo={group.photo} />}
       <p data-ba-rate-place="" className={`${eyebrowClass} text-lake-moss`}>{group.place}</p>
       <h3 className="mt-2 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{group.title}</h3>
       <dl className="mt-5 border-t border-lake-line">
@@ -187,7 +197,7 @@ function RateBoard({ group }: { group: RateGroup }) {
 
 export default function PricingPage() {
   return (
-    <main data-ba-pricing-page="" className="min-h-screen">
+    <main data-ba-pricing-page="" data-ba-core-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/pricing"
@@ -338,31 +348,43 @@ export default function PricingPage() {
               heading="How the rate works"
               intro="Four things to know before you book anything on this site."
             />
-            <div data-ba-pricing-how-grid="" className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 md:gap-12">
-              <div>
-                <h3 className="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]">The printed rate is the rate</h3>
-                <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute md:text-base">
-                  Every figure here is the same one printed on that park&rsquo;s page. Rates are never quoted — they are published, and you read them before dates.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]">Extras are stated up front</h3>
-                <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute md:text-base">
-                  Cabin and motel stays carry a two-night minimum, a $20 pet fee, and a $20 extra-person fee. Watercraft have weekday and weekend rates. Nothing is hidden.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]">Book where the rate lives</h3>
-                <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute md:text-base">
-                  Each park page carries its own reservations and full inventory. Or call +1 207 307-7903 and our team will set the dates up with you.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]">Plans change on published terms</h3>
-                <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute md:text-base">
-                  Cancellations follow a clear ladder — full refund minus $10 at 14+ days, 50% at 7 to 13 days — and weather closures earn a refund, credit, or free reschedule.
-                </p>
-              </div>
+            <div data-ba-pricing-how-grid="" data-ba-core-faq="" className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 md:gap-12">
+              <PhoneFaqItem
+                headingClassName="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]"
+                q={'The printed rate is the rate'}
+                a={
+                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute md:text-base">
+                    Every figure here is the same one printed on that park&rsquo;s page. Rates are never quoted — they are published, and you read them before dates.
+                  </p>
+                }
+              />
+              <PhoneFaqItem
+                headingClassName="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]"
+                q={'Extras are stated up front'}
+                a={
+                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute md:text-base">
+                    Cabin and motel stays carry a two-night minimum, a $20 pet fee, and a $20 extra-person fee. Watercraft have weekday and weekend rates. Nothing is hidden.
+                  </p>
+                }
+              />
+              <PhoneFaqItem
+                headingClassName="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]"
+                q={'Book where the rate lives'}
+                a={
+                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute md:text-base">
+                    Each park page carries its own reservations and full inventory. Or call +1 207 307-7903 and our team will set the dates up with you.
+                  </p>
+                }
+              />
+              <PhoneFaqItem
+                headingClassName="font-lake-serif text-[22px] leading-snug text-lake-ink md:text-[24px]"
+                q={'Plans change on published terms'}
+                a={
+                  <p className="mt-3 text-[15px] leading-[1.65] text-lake-mute md:text-base">
+                    Cancellations follow a clear ladder — full refund minus $10 at 14+ days, 50% at 7 to 13 days — and weather closures earn a refund, credit, or free reschedule.
+                  </p>
+                }
+              />
             </div>
           </div>
         </section>
@@ -402,12 +424,15 @@ export default function PricingPage() {
                 intro="The questions our reservation team fields most, answered with the published figures."
                 split={false}
               />
-              <div className="mt-10 divide-y divide-lake-line border-t border-b border-lake-line">
+              <div data-ba-core-faq="" className="mt-10 divide-y divide-lake-line border-t border-b border-lake-line">
                 {pricingFaqs.map((f) => (
-                  <div key={f.question} className="py-6">
-                    <h3 className="font-lake-serif text-[19px] text-lake-ink mb-2">{f.question}</h3>
-                    <p className="text-lake-mute text-[15px] leading-relaxed">{f.answer}</p>
-                  </div>
+                  <PhoneFaqItem
+                    key={f.question}
+                    className="py-6"
+                    headingClassName="font-lake-serif text-[19px] text-lake-ink mb-2"
+                    q={f.question}
+                    a={<p className="text-lake-mute text-[15px] leading-relaxed">{f.answer}</p>}
+                  />
                 ))}
               </div>
             </div>
@@ -435,6 +460,7 @@ export default function PricingPage() {
               title: 'Parks by state',
               description: 'Every cabin, campground, national forest, and DOT rest area, filtered by the state you are traveling to.',
               cta: 'Browse the directory',
+              image: { src: '/images/meramec-state-park/float-takeout.jpg', alt: 'River float take-out below a wooded bank at Meramec State Park, Missouri' },
             },
             {
               href: '/services',
@@ -442,6 +468,7 @@ export default function PricingPage() {
               title: 'Facility & grounds management',
               description: 'Campground maintenance, landscaping, rest area cleaning, and preventive repairs for public agencies.',
               cta: 'See the services',
+              image: { src: '/images/utah-welcome-sign-1600.jpg', alt: 'The Welcome to Utah highway sign' },
             },
             {
               href: '/careers',
@@ -449,6 +476,7 @@ export default function PricingPage() {
               title: 'Careers with BA Services',
               description: 'Campground hosts, maintenance technicians, and coordinators working the same parks these rates belong to.',
               cta: 'See open roles',
+              image: { src: '/images/long-lake/fall-aerial.jpg', alt: 'Aerial view of autumn foliage at Long Lake Outdoor Center' },
             },
           ]}
         />

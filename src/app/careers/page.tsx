@@ -7,6 +7,9 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { faq, jobPosting } from '@/lib/schema'
 import { ListenButton } from '@/components/reader'
+import { PhoneFaqItem } from '@/components/PhoneFold'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import '@/components/property/lakeside/core-phone.css'
 import {
   LakesideShell,
   ClosingCta,
@@ -117,7 +120,7 @@ export const metadata = {
 
 export default function CareersPage() {
   return (
-    <main className="min-h-screen">
+    <main data-ba-core-phone="" className="min-h-screen">
       <Navigation />
       <PageSchema
         url="/careers"
@@ -234,6 +237,7 @@ export default function CareersPage() {
         {/* Band 3 — Open Positions & Hiring Process */}
         <section data-ba-careers-positions="" className="py-14 md:py-24">
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/long-lake/grounds.jpg', alt: 'Mowed grounds and cabins under the trees at Long Lake Outdoor Center' }} />
             <div className="text-center mb-12">
               <Eyebrow label="Open Positions" rule className="mb-4 flex flex-col items-center" />
               <h2 className={`${h2Class} text-lake-ink mb-4`}>Current Opportunities</h2>
@@ -276,12 +280,13 @@ export default function CareersPage() {
         {/* Hiring Process */}
         <section data-ba-careers-steps="" className={`py-14 md:py-20 ${bandWhite} border-t border-b border-lake-line`}>
           <div className={frame}>
+            <PhoneLeadPhoto photo={{ src: '/images/hardin-ridge/shelter.jpg', alt: 'A picnic shelter at Hardin Ridge Recreation Area' }} />
             <div className="max-w-2xl mb-10">
               <Eyebrow label="Hiring Process" rule className="mb-4" />
               <h2 className={`${h2Class} text-lake-ink`}>How Applying Works</h2>
             </div>
             <p className="mb-8 max-w-2xl text-lake-mute">Explore the <Link href="/states" className="underline underline-offset-4">nine states where we work</Link>, then name the property and season that fit your plans.</p>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div data-ba-core-steps="" className="grid md:grid-cols-3 gap-6">
               {hiringSteps.map((item) => (
                 <div key={item.step} data-ba-careers-step-card="" className="rounded-md border border-lake-line bg-lake-paper/40 p-6">
                   <span className="text-xs font-semibold tracking-widest uppercase text-lake-spruce">{item.step}</span>
@@ -301,12 +306,15 @@ export default function CareersPage() {
               <h2 className={`${h2Class} text-lake-ink`}>Careers FAQ</h2>
             </div>
             <p className="mb-6 text-lake-mute">Learn more <Link href="/about" className="underline underline-offset-4">about BA Services</Link> and the teams behind these properties.</p>
-            <div className="divide-y divide-lake-line border-t border-b border-lake-line">
+            <div data-ba-core-faq="" className="divide-y divide-lake-line border-t border-b border-lake-line">
               {careersFaqs.map((item) => (
-                <div key={item.question} className="py-6">
-                  <h3 className="font-lake-serif text-[19px] text-lake-ink mb-2">{item.question}</h3>
-                  <p className="text-lake-mute text-[15px] leading-relaxed">{item.answer}</p>
-                </div>
+                <PhoneFaqItem
+                  key={item.question}
+                  className="py-6"
+                  headingClassName="font-lake-serif text-[19px] text-lake-ink mb-2"
+                  q={item.question}
+                  a={<p className="text-lake-mute text-[15px] leading-relaxed">{item.answer}</p>}
+                />
               ))}
             </div>
           </div>
@@ -316,6 +324,7 @@ export default function CareersPage() {
         <section id="apply" data-ba-careers-apply="" className={`py-16 ${bandTint} scroll-mt-28`}>
           <div className={frame}>
             <div data-ba-careers-apply-inner="" className="max-w-3xl mx-auto">
+              <PhoneLeadPhoto photo={{ src: '/images/long-lake/lake-through-trees.jpg', alt: 'Long Lake seen through the spring woods' }} />
               <div className="text-center mb-8">
                 <Eyebrow label="Apply Online" rule className="mb-4 flex flex-col items-center" />
                 <h2 className={`${h2Class} text-lake-ink mb-4`}>Employment Application</h2>
@@ -365,6 +374,7 @@ export default function CareersPage() {
               title: 'Where you would work',
               description: 'Lakeside campgrounds, national forest loops, state parks, and DOT rest areas staffed by BA Services crews.',
               cta: 'Browse by state',
+              image: { src: '/images/meramec-state-park/float-takeout.jpg', alt: 'River float take-out below a wooded bank at Meramec State Park, Missouri' },
             },
             {
               href: '/services',
@@ -372,6 +382,7 @@ export default function CareersPage() {
               title: 'Facility & grounds management',
               description: 'Campground operations, groundskeeping, rest area cleaning, and preventive maintenance, day to day.',
               cta: 'See the services',
+              image: { src: '/images/utah-welcome-sign-1600.jpg', alt: 'The Welcome to Utah highway sign' },
             },
             {
               href: '/pricing',
@@ -379,6 +390,7 @@ export default function CareersPage() {
               title: 'Cabin & campground rates',
               description: 'What guests pay at the parks our crews run, printed on the same park pages the crews work from.',
               cta: 'See the rate board',
+              image: { src: '/images/meramec-state-park/cabin-2.jpg', alt: 'A stone-and-timber cabin at Meramec State Park' },
             },
           ]}
         />

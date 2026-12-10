@@ -1,8 +1,11 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import Arrow from './Arrow'
 import SectionHeader from './SectionHeader'
+import type { Photo } from '@/content'
 import { bandWhite, body, eyebrow as eyebrowClass, frame, h3 } from './styles'
+import './core-phone.css'
 
 export interface RelatedPageLink {
   href: string
@@ -12,6 +15,8 @@ export interface RelatedPageLink {
   description: string
   /** Link label under the card. Defaults to "Explore". */
   cta?: string
+  /** Phones (v2 core pages) only: a small real photo of the target page leads the row. Hidden elsewhere. */
+  image?: Photo
 }
 
 export interface RelatedPagesBandProps {
@@ -53,13 +58,18 @@ export default function RelatedPagesBand({
     >
       <div className={frame}>
         <SectionHeader eyebrow={eyebrow} eyebrowRule heading={heading} intro={intro} />
-        <div className="mt-10 grid gap-5 md:grid-cols-3 md:gap-6">
+        <div data-ba-related-grid="" className="mt-10 grid gap-5 md:grid-cols-3 md:gap-6">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className="group flex flex-col rounded-md border border-lake-line bg-white p-6 transition-[box-shadow,border-color] duration-200 ease-out hover:border-lake-spruce/40 hover:shadow-[0_16px_36px_-18px_rgba(20,30,24,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce md:p-7"
             >
+              {link.image && (
+                <span data-ba-related-photo="" data-ba-core-phone-only="" aria-hidden="true">
+                  <Image src={link.image.src} alt="" fill sizes="(max-width: 767px) 96px, 1px" className="object-cover" />
+                </span>
+              )}
               <span className={`${eyebrowClass} text-lake-moss`}>{link.meta}</span>
               <h3 className={`${h3} mt-2 text-[22px] text-lake-ink md:text-[25px]`}>{link.title}</h3>
               <p className={`${body} mt-2 text-[15px]`}>{link.description}</p>

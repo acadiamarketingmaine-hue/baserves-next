@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import ActionSymbol from '@/components/ActionSymbol'
 import Arrow from '@/components/property/lakeside/Arrow'
+import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
+import '@/components/property/lakeside/core-phone.css'
 import { useBaV2 } from '@/lib/ba-preview'
 
 type PartnershipPillar = {
@@ -208,7 +210,10 @@ export default function VerifiedCredentialsBand({
       aria-labelledby={`${id}-title`}
     >
       <div className="mx-auto max-w-[1290px] px-6">
-        <div className="mb-10 max-w-3xl md:mb-12">
+        {!isAbout && (
+          <PhoneLeadPhoto photo={{ src: '/images/clear-creek-overview.jpg', alt: 'Clear Creek Recreation Area entrance sign in Bankhead National Forest, Alabama' }} />
+        )}
+        <div data-ba-vcb-head="" className="mb-10 max-w-3xl md:mb-12">
           <p className="mb-3 text-[14px] font-medium uppercase leading-[18px] tracking-[0.14em] text-[#163822]">
             {isAbout ? 'Public-Land Partnerships' : 'Agency Partnerships & Contracting'}
           </p>
@@ -227,12 +232,13 @@ export default function VerifiedCredentialsBand({
           </p>
         </div>
 
-        <div className="rounded-none border border-[#d7ddd9] border-t-2 border-t-[#163822] bg-white">
+        <div data-ba-vcb-panel="" className="rounded-none border border-[#d7ddd9] border-t-2 border-t-[#163822] bg-white">
           {/* 3-pillar first-person operational portfolio */}
           <div className="grid grid-cols-1 divide-y divide-[#d7ddd9] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {PARTNERSHIP_PILLARS.map((item) => (
               <article
                 key={item.id}
+                data-ba-vcb-pillar=""
                 className="flex flex-col justify-between p-6 md:p-8"
               >
                 <div>
@@ -269,7 +275,7 @@ export default function VerifiedCredentialsBand({
             </div>
           ) : (
             /* Executive Procurement & RFP Quick Reference bar on /services */
-            <div className="border-t border-[#163822] bg-[#163822] px-6 py-6 text-white md:px-8 lg:px-9">
+            <div data-ba-vcb-quickref="" className="border-t border-[#163822] bg-[#163822] px-6 py-6 text-white md:px-8 lg:px-9">
               <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
                 <div className="min-w-0 flex-1">
                   <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e0be4c]">
