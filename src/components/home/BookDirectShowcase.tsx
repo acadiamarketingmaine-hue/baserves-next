@@ -735,6 +735,7 @@ export default function BookDirectShowcase() {
             id={`${baseId}-panel-michigan`}
             role="tabpanel"
             aria-labelledby={`${baseId}-tab-michigan`}
+            data-ba-ph-swipe=""
             className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:gap-8"
           >
             <MichiganPropertyCard

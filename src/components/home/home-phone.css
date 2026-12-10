@@ -27,7 +27,8 @@
       [data-ba-v2-section='rest-areas'],
       [data-ba-v2-section='services'],
       [data-ba-v2-section='partnership'],
-      [data-ba-v2-section='updates']
+      [data-ba-v2-section='updates'],
+      [data-ba-v2-section='book-direct']
     ) {
     padding-top: 48px;
     padding-bottom: 48px;
@@ -65,7 +66,8 @@
       [data-ba-v2-section='rest-areas'],
       [data-ba-v2-section='services'],
       [data-ba-v2-section='partnership'],
-      [data-ba-v2-section='updates']
+      [data-ba-v2-section='updates'],
+      [data-ba-v2-section='book-direct']
     ) h2.ba-poster-display {
     font-size: 27px;
     line-height: 1.12;
@@ -707,6 +709,72 @@
     border-left-width: 0;
     border-right-width: 0;
     border-bottom-width: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Book Direct: header block tightens, the four destination tabs read as one underlined
+     scrolling row instead of a bordered 2x2 grid, and the two Michigan stay cards swipe
+     with the next one peeking. Every tab, card, stay and link stays in place. */
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] > div > div.mb-10:first-child {
+    margin-bottom: 20px;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] h2.ba-poster-display + p {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 25px;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [role='tablist'] {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    contain: layout paint;
+    margin: 0 calc(var(--ba-ph-gutter) * -1) 20px;
+    padding: 0 var(--ba-ph-gutter);
+    border: 0;
+    border-bottom: 1px solid var(--ba-ph-rule);
+    background: transparent;
+    scrollbar-width: none;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [role='tablist']::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [role='tablist'] > .ba-bd-tab {
+    flex: 0 0 auto;
+    min-height: 52px;
+    padding: 8px 18px 10px 0;
+    margin-right: 18px;
+    background: transparent;
+    color: #4a544e;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [role='tablist'] > .ba-bd-tab:last-child {
+    margin-right: 0;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [role='tablist'] > .ba-bd-tab::after {
+    right: 18px;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [role='tablist'] > .ba-bd-tab span:first-child {
+    white-space: nowrap;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [role='tablist'] > .ba-bd-tab span + span {
+    white-space: nowrap;
+    color: #5b655f;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [role='tablist'] > .ba-bd-tab[aria-selected='true'] {
+    background: transparent;
+    color: #163822;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [role='tablist'] > .ba-bd-tab[aria-selected='true'] span + span {
+    color: #7a5f0c;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [data-ba-ph-swipe] {
+    --ba-ph-card: 86%;
+    gap: 14px;
+  }
+  html[data-ba-v2='1'] section[data-ba-v2-section='book-direct'] [data-ba-ph-swipe] > .ba-bd-card {
     box-shadow: none;
   }
 }
