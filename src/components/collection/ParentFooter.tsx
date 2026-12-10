@@ -57,7 +57,7 @@ function FooterGroup({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => onToggle(id)}
-          className="flex min-h-[56px] w-full items-center justify-between gap-4 py-2 text-left text-[15px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c9a227] md:hidden"
+          className="flex min-h-[56px] w-full items-center justify-between gap-4 py-2 text-left text-[15px] font-medium uppercase tracking-[0.08em] text-white transition-colors [@media(hover:hover)]:hover:text-[#e0be4c] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c9a227] md:hidden"
         >
           <span>{title}</span>
           <svg
@@ -216,7 +216,7 @@ export default function ParentFooter({
               {/* Top Tier: COMPANY & SERVICES | EXPERIENCES & LEGAL */}
               <div className="grid md:gap-10 lg:grid-cols-2 lg:gap-12">
                 <FooterGroup id="company" title="Company" open={openGroups.company} onToggle={toggleGroup}>
-                  <ul className="mt-4 grid grid-cols-1 gap-x-6 lg:gap-y-1.5 sm:grid-cols-2">
+                  <ul className="grid grid-cols-1 gap-x-6 md:mt-4 lg:gap-y-1.5 sm:grid-cols-2">
                     {COMPANY_AND_SERVICE_LINKS.map((l) => (
                       <li key={l.href}>
                         <Link href={l.href} className={upperLinkClass}>
@@ -229,7 +229,7 @@ export default function ParentFooter({
 
                 <div className="md:space-y-10">
                   <FooterGroup id="experiences" title="Experiences" open={openGroups.experiences} onToggle={toggleGroup}>
-                    <ul className="mt-4 grid grid-cols-1 gap-x-6 lg:gap-y-1.5 sm:grid-cols-2">
+                    <ul className="grid grid-cols-1 gap-x-6 md:mt-4 lg:gap-y-1.5 sm:grid-cols-2">
                       {footerLinks.experiences.map((l) => (
                         <li key={l.href}>
                           <Link href={l.href} className={upperLinkClass}>
@@ -241,7 +241,7 @@ export default function ParentFooter({
                   </FooterGroup>
 
                   <FooterGroup id="legal" title="Legal" open={openGroups.legal} onToggle={toggleGroup}>
-                    <ul className="mt-4 grid grid-cols-1 gap-x-6 lg:gap-y-1.5 sm:grid-cols-2">
+                    <ul className="grid grid-cols-1 gap-x-6 md:mt-4 lg:gap-y-1.5 sm:grid-cols-2">
                       {footerLinks.legal.map((l) => (
                         <li key={l.href}>
                           <Link href={l.href} className={upperLinkClass}>
@@ -256,7 +256,7 @@ export default function ParentFooter({
 
               {/* Second Tier: OUR LOCATIONS */}
               <FooterGroup id="locations" title="Our Locations" open={openGroups.locations} onToggle={toggleGroup}>
-                <div className="mt-2 md:mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-8 md:mt-5 sm:grid-cols-2 lg:grid-cols-3">
                   {groups.map((g) => (
                     <div key={g.title}>
                       <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#e0be4c]">
@@ -298,7 +298,7 @@ export default function ParentFooter({
           </div>
 
           {/* Bottom Bar */}
-          <div className="mt-10 border-t border-white/20 pt-8 md:mt-14">
+          <div className="pt-10 md:mt-14 md:border-t md:border-white/20 md:pt-8">
             <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
               <p className="text-[14px] text-white/80">
                 &copy; {year} BA Services. All rights reserved.
