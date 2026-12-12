@@ -1,0 +1,62 @@
+/* BA v2 body-copy type scale (r9, Dec 12 2026).
+   Models: delawarenorth.com and yellowstonevacations.com set running copy at
+   18px/28px and never put a sentence of copy under 15px. Earlier v2 rounds left
+   4-6 body sizes per page from 13px to 19px, and the phone-space passes shrank
+   card and hero copy to 13-14.5px. This file is the one floor for all of it.
+   v2 only (?v=1 never carries data-ba-v2="1"). Type size only: no markup,
+   words, links or controls change.
+   Not body copy, left alone: eyebrows, chips, labels, captions and meta lines
+   (uppercase, letter-spaced, semibold/medium, pills, one/two-line clamps,
+   fixed-height rows, 13px and text-xs notes), header, footer, nav and dialogs
+   (they sit outside <main>). !important because a dozen page and phone sheets
+   set these sizes with long !important selectors (some with an #id);
+   :not(#ba-bt-a):not(#ba-bt-b) matches every page and lifts these rules
+   above them, so this file is the single source for body sizes now. */
+
+/* ---- Phones: running and card copy 16px/26px ---- */
+@media (max-width: 767.98px) {
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main :is(p, li):is(
+      .text-sm,
+      [class~="text-[14px]"], [class~="text-[14.5px]"],
+      [class~="text-[15px]"], [class~="text-[15.5px]"]
+    ):not(.uppercase, [class*="tracking-"], .truncate, .line-clamp-1, .line-clamp-2,
+          .font-medium, .font-semibold, .font-bold, .rounded-full, .overflow-hidden, .whitespace-nowrap),
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main :is(
+      [data-lk-card-body], [data-ba-location-body],
+      [data-ba-state-card-body], [data-ba-related-body]
+    ):is(p, li) {
+    font-size: 16px !important;
+    line-height: 26px !important;
+  }
+
+  /* Inner-page hero sentence (about, services, careers, contact, DOT pages):
+     the phone hero pass set it to 13px to fit the photo; 15px keeps it a sentence. */
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) [data-a11y-scale-root] [data-ba-inner-hero] p[data-ba-hero-subline] {
+    font-size: 15px !important;
+    line-height: 22px !important;
+  }
+}
+
+/* ---- Desktop and tablet: card copy 16px/26px, running copy 17px/28px ---- */
+@media (min-width: 768px) {
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main :is(p, li):is(
+      .text-sm,
+      [class~="text-[14px]"], [class~="text-[14.5px]"],
+      [class~="text-[15px]"], [class~="text-[15.5px]"]
+    ):not(.uppercase, [class*="tracking-"], .truncate, .line-clamp-1, .line-clamp-2,
+          .font-medium, .font-semibold, .font-bold, .rounded-full, .overflow-hidden, .whitespace-nowrap,
+          [class*="md:text-"], [class*="lg:text-"], [class*="sm:text-"]),
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main :is(
+      [data-ba-location-body], [data-ba-state-card-body], [data-ba-related-body],
+      li.lk-card[data-lk-card-item="photo"] [data-lk-card-body]
+    ):is(p, li) {
+    font-size: 16px !important;
+    line-height: 26px !important;
+  }
+
+  /* Section intro sentences under an H2 (SectionBridgeText, 540-680px measure). */
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main p[class~="text-[15px]"]:is([class~="max-w-[680px]"], [class~="max-w-[540px]"]):not([class*="md:text-"], [class*="lg:text-"]) {
+    font-size: 17px !important;
+    line-height: 28px !important;
+  }
+}

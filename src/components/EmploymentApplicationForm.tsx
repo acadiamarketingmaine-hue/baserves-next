@@ -475,7 +475,7 @@ export default function EmploymentApplicationForm() {
               <option value="Yes">Yes</option>
               <option value="No">No</option>
             </select>
-            <p className={v2 ? 'text-[13px] leading-[1.5] text-[#4a544e] mt-2' : 'text-xs text-gray-500 mt-1'}>
+            <p className={v2 ? 'text-[15px] leading-[24px] text-[#4a544e] mt-2' : 'text-xs text-gray-500 mt-1'}>
               * The existence of a criminal record does not constitute an automatic bar to employment unless relevant to the type of employment.
             </p>
           </div>
@@ -606,7 +606,7 @@ export default function EmploymentApplicationForm() {
         <div
           className={
             v2
-              ? 'bg-[#f5f6f5] border border-[#d7ddd9] border-l-2 border-l-[#163822] rounded-none p-5 md:p-6 mb-6 text-[14px] leading-[1.65] text-[#1c2520] space-y-3'
+              ? 'bg-[#f5f6f5] border border-[#d7ddd9] border-l-2 border-l-[#163822] rounded-none p-5 md:p-6 mb-6 text-[15px] leading-[24px] md:text-[16px] md:leading-[26px] text-[#1c2520] space-y-3'
               : 'bg-gray-50 rounded-lg p-4 mb-4 text-sm text-gray-700 space-y-3'
           }
         >
