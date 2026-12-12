@@ -9,6 +9,11 @@ export interface SocialFeedPost {
   timestamp: string;
   permalink: string;
   image: string;
+  /** Local bundled photo shown if a live CDN image fails or has expired. */
+  fallbackImage?: string;
+  /** Cross-posts: 'first' card of a caption shared by several cards shows it
+   *  in full; 'repeat' cards clamp it. Unset when the caption is unique. */
+  captionRole?: 'first' | 'repeat';
   width: number;
   height: number;
 }
@@ -93,33 +98,90 @@ function stripEmojis(text: string): string {
     .trim();
 }
 
-export async function getSocialFeed(): Promise<SocialFeedPost[]> {
+function str(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function profileUrlFor(platform: 'facebook' | 'instagram', accountId: string, handle: string): string {
+  const bundled = BUNDLED_SOCIAL_POSTS.find(
+    (p) => (accountId && p.accountId === accountId) || (handle && p.handle.replace(/^@/, '').toLowerCase() === handle.toLowerCase()),
+  );
+  if (bundled) return bundled.profileUrl;
+  if (handle) {
+    return platform === 'instagram'
+      ? `https://www.instagram.com/${encodeURIComponent(handle)}/`
+      : `https://www.facebook.com/${encodeURIComponent(handle)}`;
+  }
+  return 'https://www.facebook.com/canalbridgecampground';
+}
+
+function fallbackImageFor(accountId: string, handle: string, index: number): string {
+  const bundled = BUNDLED_SOCIAL_POSTS.find(
+    (p) => (accountId && p.accountId === accountId) || (handle && p.handle.replace(/^@/, '').toLowerCase() === handle.toLowerCase()),
+  );
+  return (bundled ?? BUNDLED_SOCIAL_POSTS[index % BUNDLED_SOCIAL_POSTS.length]).image;
+}
+
+/** Marks captions shared by several cards (cross-posts): the first shows in full, the rest clamp. */
+function markRepeatCaptions(posts: SocialFeedPost[]): SocialFeedPost[] {
+  const counts = new Map<string, number>();
+  for (const post of posts) {
+    const key = post.caption.toLowerCase();
+    if (key) counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const seen = new Set<string>();
+  return posts.map((post) => {
+    const key = post.caption.toLowerCase();
+    if (!key || (counts.get(key) ?? 0) < 2) return post;
+    const captionRole: 'first' | 'repeat' = seen.has(key) ? 'repeat' : 'first';
+    seen.add(key);
+    return { ...post, captionRole };
+  });
+}
+
+export const SOCIAL_FEED_URL = `https://launchwithlimn.com/api/public/social-feed?accounts=${ACCOUNT_IDS.join(',')}&limit=4`;
+
+/** Live feed items arrive as `{ image, caption, timestamp }` (older) or
+ *  `{ imageUrl, text, publishedAt }` (current Limn endpoint); both are read. */
+export function normalizeSocialFeed(data: unknown): SocialFeedPost[] {
+  const list: unknown = Array.isArray(data) ? data : (data as { posts?: unknown } | null)?.posts;
+  const items: Record<string, unknown>[] = Array.isArray(list)
+    ? list.filter((item): item is Record<string, unknown> => typeof item === 'object' && item !== null)
+    : [];
+  const normalized: SocialFeedPost[] = items
+    .filter((item) => str(item.permalink) !== '' && str(item.image ?? item.imageUrl) !== '')
+    .slice(0, 4)
+    .map((item, i) => {
+      const platform: 'facebook' | 'instagram' = item.platform === 'instagram' ? 'instagram' : 'facebook';
+      const accountId = str(item.accountId);
+      const rawHandle = str(item.handle).replace(/^@/, '');
+      return {
+        id: String(item.id ?? `live-${i}`),
+        platform,
+        accountId,
+        accountName: str(item.accountName) || 'BA Services',
+        handle: rawHandle ? `@${rawHandle}` : '@baserves',
+        profileUrl: str(item.profileUrl) || profileUrlFor(platform, accountId, rawHandle),
+        caption: stripEmojis(str(item.caption ?? item.text)),
+        timestamp: str(item.timestamp ?? item.publishedAt),
+        permalink: str(item.permalink),
+        image: str(item.image ?? item.imageUrl),
+        fallbackImage: fallbackImageFor(accountId, rawHandle, i),
+        width: 960,
+        height: 720,
+      };
+    });
+  return markRepeatCaptions(normalized);
+}
+
+export async function getSocialFeed(url: string = SOCIAL_FEED_URL): Promise<SocialFeedPost[]> {
   try {
-    const url = `https://launchwithlimn.com/api/public/social-feed?accounts=${ACCOUNT_IDS.join(',')}&limit=4`;
     const res = await fetch(url, {
       next: { revalidate: 1800 },
       signal: AbortSignal.timeout(3000),
     });
     if (!res.ok) return BUNDLED_SOCIAL_POSTS;
-    const data = await res.json();
-    const items = Array.isArray(data) ? data : Array.isArray(data?.posts) ? data.posts : [];
-    const normalized: SocialFeedPost[] = items
-      .filter((item: Record<string, unknown>) => item && typeof item.permalink === 'string' && typeof item.image === 'string')
-      .slice(0, 4)
-      .map((item: Record<string, unknown>, i: number) => ({
-        id: String(item.id ?? `live-${i}`),
-        platform: item.platform === 'instagram' ? 'instagram' : 'facebook',
-        accountId: String(item.accountId ?? ''),
-        accountName: String(item.accountName ?? 'BA Services'),
-        handle: String(item.handle ?? '@baserves'),
-        profileUrl: String(item.profileUrl ?? 'https://www.facebook.com/canalbridgecampground'),
-        caption: stripEmojis(String(item.caption ?? '')),
-        timestamp: String(item.timestamp ?? ''),
-        permalink: String(item.permalink),
-        image: String(item.image),
-        width: 960,
-        height: 720,
-      }));
+    const normalized = normalizeSocialFeed(await res.json());
     return normalized.length > 0 ? normalized : BUNDLED_SOCIAL_POSTS;
   } catch {
     return BUNDLED_SOCIAL_POSTS;

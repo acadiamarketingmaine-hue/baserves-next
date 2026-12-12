@@ -1,4 +1,5 @@
 import type { SocialFeedPost } from '@/lib/social-feed';
+import { SocialFeedImage } from '@/components/collection/ParentHomeSections';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
 
@@ -77,13 +78,12 @@ export default function SocialFeedSection({ posts }: { posts: SocialFeedPost[] }
                 rel="noopener noreferrer"
                 className="block relative aspect-[4/3] w-full overflow-hidden bg-lake-tint"
               >
-                <img
+                <SocialFeedImage
                   src={imageSrc}
+                  fallbackSrc={post.fallbackImage}
                   alt={post.accountName}
                   width={imageWidth}
                   height={imageHeight}
-                  loading="eager"
-                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
                 <span data-ba-social-badge="" className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-lake-ink text-xs font-semibold shadow-sm">

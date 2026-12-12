@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
@@ -509,11 +509,64 @@ function SocialPlatformIcon({ platform }: { platform: 'facebook' | 'instagram' }
 }
 
 /**
+ * Social post photo. Live posts point at signed Instagram/Facebook CDN URLs
+ * that expire; a failed or expired image swaps to the bundled local photo
+ * instead of showing a broken icon. Also catches errors that fired before
+ * hydration (complete with naturalWidth 0).
+ */
+export function SocialFeedImage({
+  src,
+  fallbackSrc,
+  alt,
+  width,
+  height,
+  className,
+}: {
+  src: string
+  fallbackSrc?: string
+  alt: string
+  width: number
+  height: number
+  className?: string
+}) {
+  const [current, setCurrent] = useState(src)
+  const ref = useRef<HTMLImageElement>(null)
+  const isRemote = /^https?:\/\//.test(current)
+  const swapToFallback = useCallback(() => {
+    if (fallbackSrc && current !== fallbackSrc) setCurrent(fallbackSrc)
+  }, [current, fallbackSrc])
+  useEffect(() => {
+    setCurrent(src)
+  }, [src])
+  useEffect(() => {
+    const img = ref.current
+    if (img && img.complete && img.naturalWidth === 0 && img.currentSrc) swapToFallback()
+  }, [swapToFallback])
+  return (
+    <img
+      ref={ref}
+      src={current}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy={isRemote ? 'no-referrer' : undefined}
+      onError={swapToFallback}
+      className={className}
+    />
+  )
+}
+
+/**
  * Niagara Falls "Find Your Inspiration" social strip over continuous topo canvas,
  * with explicit external-link symbols (↗) on every outbound social link.
  */
 export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
   if (!posts || posts.length === 0) return null
+  // Cross-posted caption: the first card leads as a wide featured card with
+  // the full text; the repeats sit in a row below with a two-line clamp.
+  const featured = posts.length > 1 && posts[0].captionRole === 'first'
 
   return (
     <section
@@ -548,8 +601,12 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
           </div>
         </div>
 
-        <div data-ba-ph-swipe="" className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-7">
-          {posts.map((post) => {
+        <div
+          data-ba-ph-swipe=""
+          className={`grid grid-cols-1 gap-6 lg:gap-7 ${featured ? 'items-start md:grid-cols-3 md:items-stretch' : 'md:grid-cols-2 lg:grid-cols-4'}`}
+        >
+          {posts.map((post, index) => {
+            const isFeatured = featured && index === 0
             const isLetterboxedLogoPost = post.image.includes('post-4')
             const heroSrc = isLetterboxedLogoPost ? '/images/canal-bridge/beach-1.jpg' : post.image
             const heroWidth = isLetterboxedLogoPost ? 2048 : post.width
@@ -557,27 +614,27 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
             return (
               <article
                 key={post.id}
-                className="group flex flex-col overflow-hidden rounded-[5px] border border-[#d6dfd9] bg-white shadow-[0_10px_26px_rgba(12,26,18,0.06)] transition-all duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_16px_36px_rgba(12,26,18,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                data-ba-social-featured={isFeatured ? '' : undefined}
+                className={`${isFeatured ? 'md:col-span-3 md:flex-row ' : ''}group flex flex-col overflow-hidden rounded-[5px] border border-[#d6dfd9] bg-white shadow-[0_10px_26px_rgba(12,26,18,0.06)] transition-all duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_16px_36px_rgba(12,26,18,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
               >
                 <a
                   href={post.permalink}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View post from ${post.accountName}`}
-                  className="block aspect-[4/3] w-full overflow-hidden border-b border-[#e6ebe8] bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
+                  className={`${isFeatured ? 'md:w-[46%] md:shrink-0 md:border-b-0 md:border-r ' : ''}block aspect-[4/3] w-full overflow-hidden border-b border-[#e6ebe8] bg-[#f5f6f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]`}
                 >
-                  <img
+                  <SocialFeedImage
                     src={heroSrc}
+                    fallbackSrc={post.fallbackImage}
                     alt={post.accountName}
                     width={heroWidth}
                     height={heroHeight}
-                    loading="eager"
-                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </a>
 
-                <div className="flex flex-1 flex-col p-5">
+                <div className={`flex flex-1 flex-col p-5${isFeatured ? ' md:justify-center md:p-8 lg:px-12 lg:py-10' : ''}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] leading-[18px] text-[#4a544e]">
                     {post.timestamp && (
                       <time dateTime={post.timestamp} className="font-medium tabular-nums tracking-[0.02em] text-[#4a544e]">
@@ -616,9 +673,14 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
                     </a>
                   </h3>
 
-                  <p className="mt-2.5 flex-1 text-[15px] leading-[24px] text-[#323234] line-clamp-3">
-                    {post.caption}
-                  </p>
+                  {/* flex-1 sits on the wrapper: a stretched <p> would paint past its line clamp. */}
+                  <div className={`mt-2.5 ${isFeatured ? 'md:flex-none' : 'flex-1'}`}>
+                    <p
+                      className={`text-[15px] leading-[24px] text-[#323234] ${isFeatured ? 'md:text-[16px] md:leading-[27px]' : post.captionRole === 'repeat' ? 'line-clamp-2' : 'line-clamp-3'}`}
+                    >
+                      {post.caption}
+                    </p>
+                  </div>
 
                   <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#e5eae7] pt-2.5">
                     <a
