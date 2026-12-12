@@ -64,6 +64,8 @@ interface RawRecreationEntry {
   highlights: string[]
   facets: NationalMapFacet[]
   clusterGroup?: string
+  /** When set, used instead of resolvePropertyBookingUrl(href). */
+  bookingUrl?: string | null
 }
 
 /**
@@ -309,6 +311,31 @@ const RAW_RECREATION_LOCATIONS: readonly RawRecreationEntry[] = [
     facets: ['camping', 'rv', 'water', 'hiking'],
     clusterGroup: 'monongahela-nf',
   },
+
+  // Pennsylvania — Allegheny National Forest
+  // Pin: Google Geocoding API through the live /api/google-maps/drive-times
+  // route (server key), queried 2026-12-13 for the headquarters address in
+  // src/content/defaults/allegheny-national-forest.ts
+  // ("4 Farm Colony Drive, Warren, PA 16365").
+  // Result: 41.9069611, -79.1516454
+  // ("4 Farm Colony Drive., Warren, PA 16365, USA").
+  {
+    id: 'allegheny-national-forest',
+    name: 'Allegheny National Forest',
+    stateCode: 'PA',
+    stateName: 'Pennsylvania',
+    regionLabel: 'Northwestern Pennsylvania',
+    lat: 41.9069611,
+    lng: -79.1516454,
+    href: '/allegheny-national-forest',
+    bookingUrl: '/allegheny-national-forest/day-use-pass',
+    image: '/images/allegheny/kiasutha-beach.jpg',
+    excerpt:
+      'Established in 1923, more than half a million acres with campgrounds, cabins, and boat launches. BA Services begins the concession January 1, 2027.',
+    highlights: ['Established 1923', '500,000+ Acres', 'Campgrounds & Cabins', 'Boat Launches'],
+    facets: ['camping', 'cabins', 'water'],
+    clusterGroup: 'allegheny-nf',
+  },
 ]
 
 function slugifyId(raw: string): string {
@@ -335,6 +362,7 @@ const RECREATION_DISPLAY: Record<string, { shortName: string; where: string }> =
   'washington-state-park': { shortName: 'Washington SP', where: 'De Soto, MO · Big River' },
   'burlingame-state-park': { shortName: 'Burlingame SP', where: 'Charlestown, RI · Watchaug Pond' },
   'monongahela-national-forest': { shortName: 'Monongahela NF', where: 'Allegheny Highlands, WV' },
+  'allegheny-national-forest': { shortName: 'Allegheny NF', where: 'Warren, PA · National Forest' },
 }
 
 const DOT_SHORT_OVERRIDES: Record<string, string> = {
@@ -375,7 +403,7 @@ function buildRecreationLocation(entry: RawRecreationEntry): NationalMapLocation
     lat: entry.lat,
     lng: entry.lng,
     href: entry.href,
-    bookingUrl: resolvePropertyBookingUrl(entry.href),
+    bookingUrl: entry.bookingUrl !== undefined ? entry.bookingUrl : resolvePropertyBookingUrl(entry.href),
     image: entry.image,
     gallery: getParkGalleryByPath(entry.href, entry.image),
     excerpt: entry.excerpt,
