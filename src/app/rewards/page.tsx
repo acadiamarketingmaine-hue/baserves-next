@@ -109,6 +109,14 @@ const rewardsFaqs = [
   },
 ]
 
+/* Phones (v2 only): the perk numeral sits above the title so the copy keeps the full card width. */
+const perkPhoneCss = `
+@media (max-width: 767px) {
+  html[data-ba-v2="1"] [data-ba-rewards-perks] > div { flex-direction: column; gap: 10px; }
+  html[data-ba-v2="1"] [data-ba-rewards-perk-num] { padding-top: 0; }
+}
+`
+
 export default function RewardsPage() {
   return (
     <>
@@ -120,6 +128,7 @@ export default function RewardsPage() {
         description={metadata.description}
         nodes={[faq('/rewards', rewardsFaqs)]}
       />
+      <style dangerouslySetInnerHTML={{ __html: perkPhoneCss }} />
       <main data-ba-rewards-page="" className="pt-28">
         <LakesideShell>
           {/* Band 1 — Hook */}
