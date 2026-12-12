@@ -3,6 +3,26 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+
+const CF_MAP_DELIVERY = 'https://imagedelivery.net/guGnKFPGmNyl83A0zoJbdQ/baserves'
+const CF_MAP_TRIM: Record<string, string> = {
+  'images/corinth-boat-ramp.jpg': '0%3B0%3B72%3B0',
+}
+
+function mapPhotoUrl(src: string, width: number): string {
+  if (!src || !src.startsWith('/images/') || /\.(svg|avif)($|\?)/i.test(src)) return src
+  const path = src.split('?')[0].replace(/^\//, '')
+  const trim = CF_MAP_TRIM[path]
+  return `${CF_MAP_DELIVERY}/${path}/w=${width}%2Cq=75%2Cfit=scale-down%2Cformat=auto${trim ? `%2Ctrim=${trim}` : ''}`
+}
+
+function fallbackRawPhoto(e: React.SyntheticEvent<HTMLImageElement>, rawSrc: string) {
+  const img = e.currentTarget
+  if (!img.dataset.cfFallback) {
+    img.dataset.cfFallback = '1'
+    img.src = rawSrc
+  }
+}
 import {
   NATIONAL_MAP_LOCATIONS,
   findNationalMapLocation,
@@ -1877,9 +1897,15 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
           touch ? 'grid-cols-[96px_minmax(0,1fr)]' : sideBook ? 'grid-cols-[128px_minmax(0,1fr)_auto]' : 'grid-cols-[120px_minmax(0,1fr)]'
         } ${hovered ? 'bg-[#f6f8f7]' : ''}`}
       >
-        <div className={`self-start overflow-hidden rounded-[4px] bg-[#eef0ee] ${touch ? 'h-[76px]' : 'h-[96px]'}`}>
+        <div className={`self-start overflow-hidden rounded-[4px] bg-[#f4f1ea] ${touch ? 'h-[76px]' : 'h-[96px]'}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={loc.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <img
+            src={mapPhotoUrl(loc.image, 384)}
+            alt=""
+            loading="lazy"
+            onError={(e) => fallbackRawPhoto(e, loc.image)}
+            className="h-full w-full object-cover"
+          />
         </div>
         <div className="flex min-w-0 flex-col">
           <h3 className="text-[15.5px] font-semibold leading-[21px] text-[#1c2520]">
@@ -2039,9 +2065,14 @@ export default function NationalExplorerMap({ onFallback }: NationalExplorerMapP
     const arrow = 'absolute top-1/2 z-[2] inline-flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center focus-visible:outline-none'
     const dot = 'flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#1c2520] shadow-[0_1px_3px_rgba(0,0,0,0.25)]'
     return (
-      <div className={`relative overflow-hidden bg-[#eef0ee] ${className}`}>
+      <div className={`relative overflow-hidden bg-[#f4f1ea] ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={slide.src} alt={slide.caption || ''} className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src={mapPhotoUrl(slide.src, 1080)}
+          alt={slide.caption || ''}
+          onError={(e) => fallbackRawPhoto(e, slide.src)}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         {slides.length > 1 ? (
           <>
             <button type="button" aria-label="Previous photo" onClick={() => setCardPhoto((idx - 1 + slides.length) % slides.length)} className={`${arrow} left-0.5`}>

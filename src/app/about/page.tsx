@@ -225,7 +225,6 @@ export default function AboutPage() {
               fill
               sizes="100vw"
               priority
-              unoptimized
               className="object-cover"
             />
             <div data-ba-hero-scrim="" className="absolute inset-0 bg-black/60" />

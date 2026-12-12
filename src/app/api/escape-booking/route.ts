@@ -92,7 +92,7 @@ function mapEscapeUnit(
 
   const suffix = priceUnit === 'package' ? ' / package' : ' / night'
   const fallbackPhoto = isLongLake
-    ? '/images/long-lake/cabin-lake.jpg'
+    ? '/images/long-lake/cabins.jpg'
     : '/images/yankee-springs/hill-cabins.jpg'
 
   return {

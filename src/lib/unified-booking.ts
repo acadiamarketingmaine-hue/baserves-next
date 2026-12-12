@@ -179,7 +179,7 @@ export const UNIFIED_PARKS: Record<UnifiedParkId, UnifiedParkMeta> = {
     hours: 'Seasonal May – October · Check-in 3:00 PM / Checkout 11:00 AM',
     parkPath: '/long-lake-outdoor-center',
     directUrl: 'https://escape.baserves.com/long-lake-outdoor-center',
-    defaultPhoto: '/images/long-lake/cabin-lake.jpg',
+    defaultPhoto: '/images/long-lake/cabins.jpg',
     summary:
       'Private lakeside retreat in Yankee Springs featuring 16 rustic cabins, 4 group lodges, bunkhouses, and full-camp event and wedding packages for up to 120 guests.',
     categories: [

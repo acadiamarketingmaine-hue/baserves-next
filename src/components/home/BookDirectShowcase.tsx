@@ -91,7 +91,7 @@ const MICHIGAN_PROPERTIES: readonly PropertyCardConfig[] = [
     heading: 'Long Lake',
     locationLabel: 'Middleville, MI',
     propertyHref: '/long-lake-outdoor-center',
-    fallbackImage: '/images/long-lake/cabin-lake.jpg',
+    fallbackImage: '/images/long-lake/cabins.jpg',
     fallbackSummary: 'Historic CCC lakeside cabins, group lodges, and private-lake retreats.',
     fallbackPriceLabel: 'FROM $65 / NIGHT',
     fallbackStayCountLabel: '32 Cabins, Lodges & Packages',
