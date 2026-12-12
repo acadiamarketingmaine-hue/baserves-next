@@ -18,18 +18,88 @@ export interface SocialFeedPost {
   height: number;
 }
 
-const ACCOUNT_IDS = [
-  '236832203168671',
-  '614241355098396',
-  '17841473265673317',
-  '286561725389998',
-  '384944394893894',
-  '2328351563864708',
-  '620287621157167',
-  '17841473180237435',
-  '518902701316351',
-  '17841473178047392',
-];
+interface AccountProfile {
+  platform: 'facebook' | 'instagram';
+  accountName: string;
+  handle: string;
+  profileUrl: string;
+  fallbackImage: string;
+}
+
+const ACCOUNT_PROFILES: Record<string, AccountProfile> = {
+  '236832203168671': {
+    platform: 'facebook',
+    accountName: 'Canal Bridge Campground',
+    handle: 'canalbridgecampground',
+    profileUrl: 'https://www.facebook.com/canalbridgecampground',
+    fallbackImage: '/images/canal-bridge/beach-1.jpg',
+  },
+  '614241355098396': {
+    platform: 'facebook',
+    accountName: 'Corinth Recreation Area - Bankhead National Forest',
+    handle: '',
+    profileUrl: 'https://www.facebook.com/people/Corinth-Recreation-Area-Bankhead-National-Forest/61574073770901/',
+    fallbackImage: '/images/social-feed/post-3.webp',
+  },
+  '17841473265673317': {
+    platform: 'instagram',
+    accountName: 'Corinth Recreation Area - Bankhead National Forest',
+    handle: 'bankheadcorinth',
+    profileUrl: 'https://www.instagram.com/bankheadcorinth/',
+    fallbackImage: '/images/social-feed/post-3.webp',
+  },
+  '286561725389998': {
+    platform: 'facebook',
+    accountName: 'Indian-Celina Lakes Recreation Area',
+    handle: 'IndianCelinaRecreationArea',
+    profileUrl: 'https://www.facebook.com/IndianCelinaRecreationArea',
+    fallbackImage: '/images/social-feed/post-3.webp',
+  },
+  '384944394893894': {
+    platform: 'facebook',
+    accountName: 'Meramec State Park Concessions',
+    handle: 'MeramecStateParkConsessions',
+    profileUrl: 'https://www.facebook.com/MeramecStateParkConsessions',
+    fallbackImage: '/images/social-feed/post-1.webp',
+  },
+  '2328351563864708': {
+    platform: 'facebook',
+    accountName: 'Tipsaw Lake Recreation Area',
+    handle: 'TipsawRecreationArea',
+    profileUrl: 'https://www.facebook.com/TipsawRecreationArea',
+    fallbackImage: '/images/social-feed/post-2.webp',
+  },
+  '620287621157167': {
+    platform: 'facebook',
+    accountName: 'Washington State Park Recreation Areas',
+    handle: '',
+    profileUrl: 'https://www.facebook.com/people/Washington-State-Park-Recreation-Areas/61573563526773/',
+    fallbackImage: '/images/social-feed/post-1.webp',
+  },
+  '17841473180237435': {
+    platform: 'instagram',
+    accountName: 'Washington State Park Recreation Areas',
+    handle: 'wastatepark',
+    profileUrl: 'https://www.instagram.com/wastatepark/',
+    fallbackImage: '/images/social-feed/post-1.webp',
+  },
+  '518902701316351': {
+    platform: 'facebook',
+    accountName: 'Yankee Springs Recreation Areas',
+    handle: '',
+    profileUrl: 'https://www.facebook.com/people/Yankee-Springs-Recreation-Areas/61573616533859/',
+    fallbackImage: '/images/social-feed/post-2.webp',
+  },
+  '17841473178047392': {
+    platform: 'instagram',
+    accountName: 'Yankee Springs Recreation Areas',
+    handle: 'yankeespringsrec',
+    profileUrl: 'https://www.instagram.com/yankeespringsrec/',
+    fallbackImage: '/images/social-feed/post-2.webp',
+  },
+};
+
+const ACCOUNT_IDS = Object.keys(ACCOUNT_PROFILES);
 
 export const BUNDLED_SOCIAL_POSTS: SocialFeedPost[] = [
   {
@@ -102,7 +172,49 @@ function str(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function profileUrlFor(platform: 'facebook' | 'instagram', accountId: string, handle: string): string {
+function findAccountProfile(
+  platform: 'facebook' | 'instagram',
+  accountId: string,
+  handle: string,
+  accountName: string,
+): { id: string; profile: AccountProfile } | undefined {
+  if (accountId && ACCOUNT_PROFILES[accountId]) {
+    return { id: accountId, profile: ACCOUNT_PROFILES[accountId] };
+  }
+  const h = handle.toLowerCase();
+  const n = accountName.toLowerCase();
+  for (const [id, profile] of Object.entries(ACCOUNT_PROFILES)) {
+    if (profile.platform !== platform) continue;
+    if (h && profile.handle.toLowerCase() === h) return { id, profile };
+    if (n && profile.accountName.toLowerCase() === n) return { id, profile };
+  }
+  return undefined;
+}
+
+function accountIdFrom(
+  item: Record<string, unknown>,
+  platform: 'facebook' | 'instagram',
+  handle: string,
+  accountName: string,
+): string {
+  const explicit = str(item.accountId);
+  if (explicit) return explicit;
+  if (platform === 'facebook') {
+    const match = str(item.id).match(/^(\d+)_\d+$/);
+    if (match) return match[1];
+  }
+  return findAccountProfile(platform, '', handle, accountName)?.id ?? '';
+}
+
+function profileUrlFor(
+  platform: 'facebook' | 'instagram',
+  accountId: string,
+  handle: string,
+  accountName: string,
+  permalink: string,
+): string {
+  const matched = findAccountProfile(platform, accountId, handle, accountName);
+  if (matched) return matched.profile.profileUrl;
   const bundled = BUNDLED_SOCIAL_POSTS.find(
     (p) => (accountId && p.accountId === accountId) || (handle && p.handle.replace(/^@/, '').toLowerCase() === handle.toLowerCase()),
   );
@@ -112,10 +224,22 @@ function profileUrlFor(platform: 'facebook' | 'instagram', accountId: string, ha
       ? `https://www.instagram.com/${encodeURIComponent(handle)}/`
       : `https://www.facebook.com/${encodeURIComponent(handle)}`;
   }
+  if (platform === 'facebook') {
+    const fbPage = permalink.match(/^https:\/\/www\.facebook\.com\/(\d+)\/posts\//);
+    if (fbPage) return `https://www.facebook.com/${fbPage[1]}`;
+  }
   return 'https://www.facebook.com/canalbridgecampground';
 }
 
-function fallbackImageFor(accountId: string, handle: string, index: number): string {
+function fallbackImageFor(
+  platform: 'facebook' | 'instagram',
+  accountId: string,
+  handle: string,
+  accountName: string,
+  index: number,
+): string {
+  const matched = findAccountProfile(platform, accountId, handle, accountName);
+  if (matched) return matched.profile.fallbackImage;
   const bundled = BUNDLED_SOCIAL_POSTS.find(
     (p) => (accountId && p.accountId === accountId) || (handle && p.handle.replace(/^@/, '').toLowerCase() === handle.toLowerCase()),
   );
@@ -156,8 +280,10 @@ function timeOf(item: Record<string, unknown>): number {
 
 /** The parks cross-post one caption to every account, so the newest four
  *  items are usually one post four times. Picks the newest post of each
- *  distinct caption, each from a park not already shown; repeats fill in
- *  only when there are fewer than four distinct captions. */
+ *  distinct caption, each from a park not already shown (preferring parks
+ *  with fewer distinct captions first so parks with older unique posts stay
+ *  free for those slots); repeats fill in only when fewer than four distinct
+ *  captions exist. */
 export function pickDistinctPosts(items: Record<string, unknown>[], max = 4): Record<string, unknown>[] {
   const usable = items
     .filter((item) => str(item.permalink) !== '' && str(item.image ?? item.imageUrl) !== '')
@@ -171,6 +297,18 @@ export function pickDistinctPosts(items: Record<string, unknown>[], max = 4): Re
   });
   const captionKey = (item: Record<string, unknown>) => stripEmojis(str(item.caption ?? item.text)).toLowerCase();
   const parkKey = (item: Record<string, unknown>) => str(item.accountName).toLowerCase();
+  const parkCaptions = new Map<string, Set<string>>();
+  for (const item of unique) {
+    const caption = captionKey(item);
+    const park = parkKey(item);
+    if (!caption || !park) continue;
+    let set = parkCaptions.get(park);
+    if (!set) {
+      set = new Set<string>();
+      parkCaptions.set(park, set);
+    }
+    set.add(caption);
+  }
   const picked: Record<string, unknown>[] = [];
   const usedCaptions = new Set<string>();
   const usedParks = new Set<string>();
@@ -179,7 +317,15 @@ export function pickDistinctPosts(items: Record<string, unknown>[], max = 4): Re
     const caption = captionKey(item);
     if (!caption || usedCaptions.has(caption)) continue;
     const sameCaption = unique.filter((other) => captionKey(other) === caption);
-    const choice = sameCaption.find((other) => !usedParks.has(parkKey(other))) ?? item;
+    const unused = sameCaption.filter((other) => !usedParks.has(parkKey(other)));
+    let choice = item;
+    if (unused.length > 0) {
+      choice = unused.reduce((best, candidate) => {
+        const bestCount = parkCaptions.get(parkKey(best))?.size ?? Number.MAX_SAFE_INTEGER;
+        const candCount = parkCaptions.get(parkKey(candidate))?.size ?? Number.MAX_SAFE_INTEGER;
+        return candCount < bestCount ? candidate : best;
+      });
+    }
     picked.push(choice);
     usedCaptions.add(caption);
     usedParks.add(parkKey(choice));
@@ -189,28 +335,32 @@ export function pickDistinctPosts(items: Record<string, unknown>[], max = 4): Re
 
 function toPost(item: Record<string, unknown>, i: number): SocialFeedPost {
   const platform: 'facebook' | 'instagram' = item.platform === 'instagram' ? 'instagram' : 'facebook';
-  const accountId = str(item.accountId);
+  const accountName = str(item.accountName) || 'BA Services';
   const rawHandle = str(item.handle).replace(/^@/, '');
+  const accountId = accountIdFrom(item, platform, rawHandle, accountName);
+  const permalink = str(item.permalink);
   // A post that is also bundled keeps its hand-picked photo (the Canal Bridge
   // reel's cover is a letterboxed logo frame).
-  const curated = BUNDLED_SOCIAL_POSTS.find((p) => p.permalink === str(item.permalink));
+  const curated = BUNDLED_SOCIAL_POSTS.find((p) => p.permalink === permalink);
   if (curated) {
     return { ...curated, caption: stripEmojis(str(item.caption ?? item.text)) || curated.caption };
   }
+  const matched = findAccountProfile(platform, accountId, rawHandle, accountName);
+  const effectiveHandle = rawHandle || matched?.profile.handle || '';
   return {
     id: String(item.id ?? `live-${i}`),
     platform,
     accountId,
-    accountName: str(item.accountName) || 'BA Services',
-    handle: rawHandle ? `@${rawHandle}` : '@baserves',
-    profileUrl: str(item.profileUrl) || profileUrlFor(platform, accountId, rawHandle),
+    accountName,
+    handle: effectiveHandle ? `@${effectiveHandle}` : '@baserves',
+    profileUrl: str(item.profileUrl) || profileUrlFor(platform, accountId, effectiveHandle, accountName, permalink),
     caption: stripEmojis(str(item.caption ?? item.text)),
     timestamp: str(item.timestamp ?? item.publishedAt),
-    permalink: str(item.permalink),
+    permalink,
     image: str(item.image ?? item.imageUrl),
-    fallbackImage: fallbackImageFor(accountId, rawHandle, i),
-    width: 960,
-    height: 720,
+    fallbackImage: fallbackImageFor(platform, accountId, effectiveHandle, accountName, i),
+    width: platform === 'instagram' ? 1080 : 960,
+    height: platform === 'instagram' ? 810 : 720,
   };
 }
 
@@ -251,10 +401,11 @@ async function fetchFeed(url: string, signal: AbortSignal): Promise<Record<strin
 }
 
 /** The endpoint returns at most six posts per call, newest first, and every
- *  park cross-posts, so the combined call is one caption six times. Two
- *  single-account calls (Canal Bridge, Yankee Springs) add each account's
- *  earlier posts. Three parallel calls, one 3s budget; bundled if none answer. */
-const TIMELINE_ACCOUNTS = ['236832203168671', '518902701316351'];
+ *  park cross-posts, so the combined call is one caption six times. Three
+ *  single-account calls (Canal Bridge, Yankee Springs, Tipsaw) add earlier
+ *  distinct posts across different parks. Four parallel calls, one 3s budget;
+ *  bundled if none answer. */
+const TIMELINE_ACCOUNTS = ['236832203168671', '17841473178047392', '2328351563864708'];
 
 export async function getSocialFeed(endpoint: string = SOCIAL_FEED_ENDPOINT): Promise<SocialFeedPost[]> {
   try {
