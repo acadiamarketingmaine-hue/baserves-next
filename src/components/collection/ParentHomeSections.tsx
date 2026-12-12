@@ -540,8 +540,42 @@ export function SocialFeedImage({
   }, [src])
   useEffect(() => {
     const img = ref.current
-    if (img && img.complete && img.naturalWidth === 0 && img.currentSrc) swapToFallback()
-  }, [swapToFallback])
+    if (!img || !fallbackSrc || current === fallbackSrc) return
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) {
+      swapToFallback()
+      return
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const scheduleCheck = () => {
+      if (timer) clearTimeout(timer)
+      // Once the image is in view, a live download sets complete=false and
+      // relies on onError; an image that already failed before hydration
+      // stays complete=true with naturalWidth=0 (even when currentSrc is "").
+      timer = setTimeout(() => {
+        if (img.complete && img.naturalWidth === 0) swapToFallback()
+      }, 250)
+    }
+    if (typeof IntersectionObserver === 'undefined') {
+      scheduleCheck()
+      return () => {
+        if (timer) clearTimeout(timer)
+      }
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect()
+          scheduleCheck()
+        }
+      },
+      { rootMargin: '0px' },
+    )
+    io.observe(img)
+    return () => {
+      io.disconnect()
+      if (timer) clearTimeout(timer)
+    }
+  }, [current, fallbackSrc, swapToFallback])
   return (
     <img
       ref={ref}

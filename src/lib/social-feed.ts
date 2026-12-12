@@ -101,6 +101,11 @@ const ACCOUNT_PROFILES: Record<string, AccountProfile> = {
 
 const ACCOUNT_IDS = Object.keys(ACCOUNT_PROFILES);
 
+/** Cloudflare Images edge rendition of /images/canal-bridge/beach-1.jpg (~108 KB
+ *  vs 906 KB raw JPEG from public/), with local fallback in fallbackImage. */
+const CANAL_BRIDGE_BEACH_IMAGE =
+  'https://imagedelivery.net/guGnKFPGmNyl83A0zoJbdQ/baserves/images/canal-bridge/beach-1.jpg/w=1080%2Cq=75%2Cfit=scale-down%2Cformat=auto';
+
 export const BUNDLED_SOCIAL_POSTS: SocialFeedPost[] = [
   {
     id: '384944394893894_941500531861324',
@@ -154,9 +159,10 @@ export const BUNDLED_SOCIAL_POSTS: SocialFeedPost[] = [
     caption: '“This is your sign to book the camping trip.” www.canalbridgeme.com 2026 camping reservations open now',
     timestamp: '2026-03-15T09:25:23+0000',
     permalink: 'https://www.facebook.com/reel/1488177046236062/',
-    image: '/images/canal-bridge/beach-1.jpg',
-    width: 2048,
-    height: 1365,
+    image: CANAL_BRIDGE_BEACH_IMAGE,
+    fallbackImage: '/images/canal-bridge/beach-1.jpg',
+    width: 1080,
+    height: 720,
   },
 ];
 
