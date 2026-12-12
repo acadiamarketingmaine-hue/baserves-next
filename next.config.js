@@ -93,6 +93,11 @@ const nextConfig = {
         ],
       },
       {
+        // Self-hosted webfonts: immutable year-long cache.
+        source: '/fonts/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         // Home hero video and poster: without this they revalidate on every visit.
         // Names are not hashed, so keep the fresh window to a day.
         source: '/videos/:path*',

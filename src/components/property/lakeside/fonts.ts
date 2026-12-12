@@ -9,6 +9,7 @@ export const lakeSerif = Source_Serif_4({
   subsets: ['latin'],
   style: ['normal', 'italic'],
   display: 'swap',
+  preload: false,
   variable: '--font-lake-serif',
 })
 
@@ -16,5 +17,6 @@ export const lakeSans = Instrument_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   display: 'swap',
+  preload: false,
   variable: '--font-lake-sans',
 })

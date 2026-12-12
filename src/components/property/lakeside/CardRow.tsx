@@ -93,11 +93,11 @@ export default function CardRow({ items, columns = 3, shape = 'tall', showBridge
                 aria-hidden="true"
                 className={mediaCls}
               >
-                <Image src={item.photo.src} alt={item.photo.alt} fill loading="eager" sizes={sizes[columns]} className="object-cover" />
+                <Image src={item.photo.src} alt={item.photo.alt} fill loading="lazy" sizes={sizes[columns]} className="object-cover" />
               </a>
             ) : (
               <div data-reveal="wipe" data-lk-card-media="" className={mediaCls}>
-                <Image src={item.photo.src} alt={item.photo.alt} fill loading="eager" sizes={sizes[columns]} className="object-cover" />
+                <Image src={item.photo.src} alt={item.photo.alt} fill loading="lazy" sizes={sizes[columns]} className="object-cover" />
               </div>
             )}
 

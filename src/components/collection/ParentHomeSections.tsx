@@ -445,7 +445,7 @@ export function PlanAndGuides() {
                     src={guide.image}
                     alt={guide.alt}
                     fill
-                    loading="eager"
+                    loading="lazy"
                     sizes="(min-width: 1280px) 660px, (min-width: 768px) 52vw, 100vw"
                     className="object-cover"
                   />
@@ -684,7 +684,7 @@ export function ParkUpdatesGrid({ posts }: { posts: SocialFeedPost[] }) {
                             aria-hidden="true"
                             width={18}
                             height={18}
-                            loading="eager"
+                            loading="lazy"
                             decoding="async"
                             className="h-4 w-4 shrink-0 scale-[1.55] translate-y-[2.5px] object-cover object-bottom"
                           />
@@ -766,7 +766,7 @@ export function UnifiedClosingBanner() {
           alt="Autumn canopy above Long Lake"
           fill
           sizes="100vw"
-          loading="eager"
+          loading="lazy"
           className="object-cover object-center"
         />
         <div

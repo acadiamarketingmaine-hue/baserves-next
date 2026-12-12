@@ -225,7 +225,7 @@ export default async function StateHubPage({ params }: { params: { state: string
               src={card.image}
               alt={card.imageAlt}
               fill
-              loading="eager"
+              loading="lazy"
               sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
               className="object-cover"
             />

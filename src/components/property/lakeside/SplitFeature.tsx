@@ -40,7 +40,7 @@ export default function SplitFeature({
             src={photo.src}
             alt={photo.alt}
             fill
-            loading="eager"
+            loading="lazy"
             sizes="(min-width: 1440px) 612px, (min-width: 1024px) 45vw, 100vw"
             className="object-cover"
           />

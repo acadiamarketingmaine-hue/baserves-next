@@ -371,7 +371,6 @@ function CorporateParentHeader({
             width={186}
             height={62}
             className="h-[44px] w-auto lg:h-[54px] xl:h-[60px]"
-            priority
           />
         </Link>
 

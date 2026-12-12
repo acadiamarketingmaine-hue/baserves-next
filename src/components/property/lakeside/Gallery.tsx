@@ -51,7 +51,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                loading="eager"
+                loading="lazy"
                 sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 60vw"
                 className="object-cover"
               />

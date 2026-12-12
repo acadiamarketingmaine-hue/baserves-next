@@ -33,7 +33,7 @@ export default function LocationCard({ photo, title, meta, body, exploreHref, bo
         data-ba-location-media=""
         className="lk-zoom relative block aspect-[3/2] overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lake-spruce"
       >
-        <Image src={photo.src} alt={photo.alt} fill loading="eager" sizes={sizes} className="object-cover" />
+        <Image src={photo.src} alt={photo.alt} fill loading="lazy" sizes={sizes} className="object-cover" />
       </Link>
       <div data-ba-location-content="" className="flex flex-1 flex-col">
         <span data-ba-v2-only="" data-ba-location-badge="" aria-hidden="true">

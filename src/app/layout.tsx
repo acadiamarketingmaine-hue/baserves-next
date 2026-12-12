@@ -51,21 +51,13 @@ export default function RootLayout({
   return (
     <html lang="en" data-ba-v2="1" suppressHydrationWarning>
       <head>
-        {/* Webfonts. These were an `@import` at the top of globals.css, which
-            made every page wait for our CSS, then discover the Google CSS, then
-            fetch the font files — three serial round trips before the first
-            text could paint (home's LCP element is hero copy). A plain
-            stylesheet link starts in the first HTML response, and the two
-            preconnects open the TLS connections while the HTML is still
-            parsing. Keep them here rather than back in globals.css. */}
+        {/* Self-hosted webfonts (Montserrat, Lexend, Bree Serif) are declared in
+            globals.css (inlined by Next experimental.inlineCss). Preload the two
+            above-the-fold latin variable faces; zero external Google Fonts round trips. */}
         <link rel="preconnect" href="https://imagedelivery.net" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://imagedelivery.net" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Inter:wght@400;500;600;700;800;900&family=Lexend:wght@700;800;900&family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
-        />
+        <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* Design switch: the collection design is the default, ?v=1 shows the previous one. See src/lib/ba-preview-script.ts. */}
         <script dangerouslySetInnerHTML={{ __html: BA_V2_PREPAINT }} />
         <script dangerouslySetInnerHTML={{ __html: "if(!location.hash){try{history.scrollRestoration='manual';window.scrollTo(0,0)}catch(e){}}" }} />

@@ -303,7 +303,7 @@ function MichiganPropertyCard({
           <img
             src={config.fallbackImage}
             alt={config.heading}
-            loading="eager"
+            loading="lazy"
             className="ba-bd-photo h-full w-full object-cover"
           />
           <div
@@ -389,7 +389,7 @@ function MichiganPropertyCard({
         <img
           src={photoSrc}
           alt={`${current.name} at ${config.heading}`}
-          loading="eager"
+          loading="lazy"
           onError={() => {
             if (primaryPhoto) {
               setFailedImages((prev) => ({ ...prev, [primaryPhoto]: true }))

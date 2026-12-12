@@ -119,7 +119,7 @@ export default function StatesDirectoryClient({ groups }: { groups: StateGroup[]
                       src={dest.image}
                       alt={dest.name}
                       fill
-                      loading="eager"
+                      loading="lazy"
                       sizes="(min-width: 1024px) 32vw, (min-width: 768px) 48vw, 100vw"
                       className="object-cover"
                     />

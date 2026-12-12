@@ -47,7 +47,7 @@ export default function HeritageBand({ id, photo, eyebrow, eyebrowRule = false, 
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  loading="eager"
+                  loading="lazy"
                   sizes="(min-width: 1440px) 600px, (min-width: 1024px) 45vw, 100vw"
                   className="object-cover"
                 />

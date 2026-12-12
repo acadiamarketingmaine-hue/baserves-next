@@ -26,6 +26,12 @@ export default async function HomePage() {
   const socialPosts = await getSocialFeed()
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/videos/hero-poster.jpg"
+        {...({ fetchPriority: 'high' } as Record<string, string>)}
+      />
       <PageSchema
         url="/"
         name="BA Services | Campgrounds, Parks & DOT Rest Areas"
