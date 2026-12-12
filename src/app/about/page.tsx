@@ -125,6 +125,10 @@ function PhoneLeadPhoto({ src, alt, className = '' }: { src: string; alt: string
 
 /* Phone space (767px and under, v2 only): bands shown as plain ruled text instead of boxes. */
 const phoneCss = `
+/* Small laptops (v2 only): four value cards are too narrow for "Environmental" at 22px, so they sit 2 x 2. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-ba-about-values] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 767px) {
   html[data-ba-v2="1"] main[data-ba-page="about"] [data-ba-phone-lead-photo] { display: block; }
   html[data-ba-v2="1"] main[data-ba-page="about"] [data-ba-phone-fold-more][data-closed],
