@@ -1325,6 +1325,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
   const statsRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const heroVideoRef = useRef<HTMLVideoElement>(null)
+  const [heroReady, setHeroReady] = useState(false)
   const [dockTarget, setDockTarget] = useState('all')
   // Dates are filled in the browser. The server HTML stays free of a check-in
   // so a cached page does not keep yesterday's season dates.
@@ -1553,10 +1554,36 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
       // Pausing alone leaves whatever frame it stopped on; load() resets the
       // element so its `poster` image shows instead, per spec.
       video.load()
-    } else {
-      video.play().catch(() => {})
+      return
+    }
+    // Desktop hero file is 34MB. Starting it during hydration keeps a
+    // connection open, so the page never goes quiet and a cold load misses
+    // document idle. Sources stay out of the tree until the window has loaded
+    // and gone quiet. play() is still the only thing that starts it, so
+    // 'Stop animations' keeps winning. Muted, looping, inline, no controls.
+    let cancelled = false
+    let timer = 0
+    const arm = () => {
+      timer = window.setTimeout(() => {
+        if (!cancelled) setHeroReady(true)
+      }, 800)
+    }
+    if (document.readyState === 'complete') arm()
+    else window.addEventListener('load', arm, { once: true })
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+      window.removeEventListener('load', arm)
     }
   }, [reducedMotion, v2])
+
+  useEffect(() => {
+    if (!heroReady || reducedMotion) return
+    const video = heroVideoRef.current
+    if (!video) return
+    video.load()
+    video.play().catch(() => {})
+  }, [heroReady, reducedMotion, v2])
 
   return (
     <>
@@ -1579,12 +1606,16 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               loop
               playsInline
               {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
-              preload="metadata"
+              preload="none"
               poster="/videos/hero-poster.jpg"
               className="absolute inset-0 h-full w-full object-cover"
             >
-              <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
-              <source src="/videos/hero-720.mp4" type="video/mp4" />
+              {heroReady ? (
+                <>
+                  <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
+                  <source src="/videos/hero-720.mp4" type="video/mp4" />
+                </>
+              ) : null}
             </video>
             <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(12,20,15,0.74)_0%,rgba(12,20,15,0.48)_50%,rgba(12,20,15,0.16)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.34)_0%,transparent_24%,transparent_72%,rgba(0,0,0,0.42)_100%)]" />
@@ -1721,22 +1752,24 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               loop
               playsInline
               {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
-              // `metadata`, not `auto`: the phone file is 1.1 MB and on a phone
-              // connection it was competing with the CSS, fonts and hero copy
-              // that paint the LCP (PageSpeed mobile: 3.9s LCP, 1.76s of it
-              // element render delay). The poster below is local and paints
-              // immediately; the effect above calls play() as soon as the page
-              // hydrates, so the video still autoplays — just not ahead of the
-              // text the visitor is reading.
+              // preload none, and no source until the effect calls play() after
+              // window load. The desktop file is 34MB; fetching it during
+              // hydration held the page open past document idle. The poster
+              // paints immediately. Playback is still muted, looping, and
+              // inline, with no controls.
               // Desktop source is 2880 wide on purpose. A 1280 frame stretched
               // across 1440 CSS px at 2x (2880 device px) reads soft. Phone
               // stays on the 720 file.
-              preload="metadata"
+              preload="none"
               poster="/videos/hero-poster.jpg"
               className="absolute inset-0 w-full h-full object-cover"
             >
-              <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
-              <source src="/videos/hero-720.mp4" type="video/mp4" />
+              {heroReady ? (
+                <>
+                  <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
+                  <source src="/videos/hero-720.mp4" type="video/mp4" />
+                </>
+              ) : null}
             </video>
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
           </div>
