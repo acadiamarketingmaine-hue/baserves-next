@@ -288,10 +288,15 @@ export default function UnifiedBookingModal() {
   const [helpOpen, setHelpOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
 
-  // Step 2 — Escape dates, guests, blocked dates & quote
-  const defaultDates = useMemo(() => getDefaultSeasonDates(), [])
-  const [checkIn, setCheckIn] = useState<string>(defaultDates.checkIn)
-  const [checkOut, setCheckOut] = useState<string>(defaultDates.checkOut)
+  // Step 2 — Escape dates, guests, blocked dates & quote.
+  // Empty until the browser runs, so the server HTML has no season date.
+  const [checkIn, setCheckIn] = useState('')
+  const [checkOut, setCheckOut] = useState('')
+  useEffect(() => {
+    const dates = getDefaultSeasonDates()
+    setCheckIn((cur) => cur || dates.checkIn)
+    setCheckOut((cur) => cur || dates.checkOut)
+  }, [])
   const [guests, setGuests] = useState<number>(2)
   const [passDate, setPassDate] = useState<string>('2027-05-01')
   const [escapeViewYear, setEscapeViewYear] = useState<number>(2027)

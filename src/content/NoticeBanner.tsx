@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect, useState } from 'react'
 import type { Notice } from './types'
 import { CONTENT_POLICY, todayInTimeZone, visibleNotices } from './overrides'
 
@@ -23,8 +26,9 @@ import { CONTENT_POLICY, todayInTimeZone, visibleNotices } from './overrides'
  *     at 8pm local because the server thinks in UTC.
  *
  * `today` is a prop rather than a call to the clock so a test can pin it. When
- * it is not given the page becomes time-dependent, which is why the pages that
- * render notices revalidate on an interval instead of being frozen at build.
+ * it is not given, the clock runs in the browser after the page loads. The
+ * server HTML stays empty of a date, so a cached copy cannot keep a notice up
+ * after the day it ends.
  */
 
 /** Re-exported: this was the module that owned it before the split. */
@@ -50,7 +54,12 @@ export default function NoticeBanner({
   notices: Notice[]
   today?: string
 }) {
-  const on = visibleNotices(notices, today ?? todayInTimeZone(CONTENT_POLICY.timezone))
+  const [resolved, setResolved] = useState<string | null>(today ?? null)
+  useEffect(() => {
+    if (!today) setResolved(todayInTimeZone(CONTENT_POLICY.timezone))
+  }, [today])
+  if (!resolved) return null
+  const on = visibleNotices(notices, resolved)
   if (on.length === 0) return null
 
   return (

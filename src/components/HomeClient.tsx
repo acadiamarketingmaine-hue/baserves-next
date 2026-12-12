@@ -1326,10 +1326,19 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
   const reducedMotion = useReducedMotion()
   const heroVideoRef = useRef<HTMLVideoElement>(null)
   const [dockTarget, setDockTarget] = useState('all')
-  const [dockCheckIn, setDockCheckIn] = useState(() => getDefaultSeasonDates().checkIn)
-  const [dockCheckOut, setDockCheckOut] = useState(() => getDefaultSeasonDates().checkOut)
+  // Dates are filled in the browser. The server HTML stays free of a check-in
+  // so a cached page does not keep yesterday's season dates.
+  const [dockCheckIn, setDockCheckIn] = useState('')
+  const [dockCheckOut, setDockCheckOut] = useState('')
   const [heroJumpFilter, setHeroJumpFilter] = useState<CampsiteExternalFilter | null>(null)
-  const dockMinDate = useMemo(() => todayLocalIsoHome(), [])
+  const [dockMinDate, setDockMinDate] = useState('')
+
+  useEffect(() => {
+    const dates = getDefaultSeasonDates()
+    setDockCheckIn((cur) => cur || dates.checkIn)
+    setDockCheckOut((cur) => cur || dates.checkOut)
+    setDockMinDate((cur) => cur || todayLocalIsoHome())
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement
