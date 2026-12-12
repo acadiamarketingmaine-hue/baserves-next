@@ -613,8 +613,8 @@ function PartnershipJourney() {
 
           {/* 2-column bottom split */}
           <div className="grid items-stretch gap-6 lg:grid-cols-12">
-            {/* Left: deep forest-topo "The Numbers Speak" 2x2 stat grid */}
-            <div data-ba-ph-numbers="" className="ba-dark-topo ba-topo-surface flex flex-col justify-between rounded-[5px] p-8 text-white shadow-[0_18px_42px_rgba(10,24,15,0.18)] lg:col-span-5">
+            {/* Left: deep forest-topo "The Numbers Speak" 2x2 stat grid; its height follows its content (top edge lines up with the list) */}
+            <div data-ba-ph-numbers="" className="ba-dark-topo ba-topo-surface flex flex-col rounded-[5px] p-8 text-white shadow-[0_18px_42px_rgba(10,24,15,0.18)] lg:col-span-5 lg:self-start">
               <div>
                 <h3 className="ba-poster-display mb-1 text-[24px] leading-tight text-white md:text-[28px]">
                   The Numbers Speak

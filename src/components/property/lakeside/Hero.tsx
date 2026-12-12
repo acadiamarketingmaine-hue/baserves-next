@@ -37,8 +37,8 @@ export interface HeroProps {
   carryBridgeToIntro?: boolean
   /**
    * Overrides the photo's sizes. The default 130vw is kept for every other
-   * hero. 100vw is required when the photo must keep a srcset: 130vw asks
-   * Next for candidates at least 832px wide, and deviceSizes stops at 750.
+   * hero. 130vw asks Next for candidates at least 832px wide, so its srcset
+   * holds only the 1080 / 1200 / 2048 slots (next.config deviceSizes).
    */
   sizes?: string
   /**

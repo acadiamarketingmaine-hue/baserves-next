@@ -76,6 +76,11 @@ function buildUrl({ src, width, quality }) {
     // 2048px original. An 828px file in a matching slot made the measured
     // naturalWidth collapse to the sizes length. Icons stay on the width Next
     // asked for. fit=scale-down still will not enlarge a master under 800px.
+    // 1080 and 1200 are real renditions: a 3x phone (390 CSS px) asking for
+    // ~1,100px gets that, not the 2048 original (2-2.6s per photo on a phone).
+    if (pixelWidth === 1080 || pixelWidth === 1200) {
+        return `${DELIVERY}/${path}/w=${pixelWidth}%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
+    }
     if (pixelWidth >= 640) {
         return `${DELIVERY}/${path}/w=2048%2Cq=${quality || 75}%2Cfit=scale-down%2Cformat=auto`
     }

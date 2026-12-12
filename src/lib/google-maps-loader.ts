@@ -493,11 +493,14 @@ export function loadGoogleMapsApi(browserKey: string): Promise<GoogleMapsApi> {
   cachedLoadPromise = new Promise<GoogleMapsApi>((resolve, reject) => {
     let settled = false
 
+    // Never delete the callback. On a slow connection the 15s timer can fire
+    // before Google's script arrives; Google then calls `__baInitGmaps` by
+    // name and throws "InvalidValueError: __baInitGmaps is not a function"
+    // when it is gone. A later call to this loader finds the script tag and
+    // picks the map up through waitForExistingMapsApi, so a no-op is enough.
     const cleanup = () => {
       window.clearTimeout(timer)
-      if (win[CALLBACK_NAME]) {
-        delete win[CALLBACK_NAME]
-      }
+      win[CALLBACK_NAME] = () => {}
     }
 
     const fail = (err: Error) => {
