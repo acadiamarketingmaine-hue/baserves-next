@@ -1064,7 +1064,7 @@ function StatesGrid() {
                       src={state.icon}
                       alt={state.name}
                       fill
-                      loading="eager"
+                      loading="lazy"
                       sizes="(min-width: 1024px) 64px, 56px"
                       className="object-contain opacity-85 transition-all duration-200 [@media(hover:hover)]:group-hover:brightness-0 [@media(hover:hover)]:group-hover:invert [@media(hover:hover)]:group-hover:opacity-100"
                     />
@@ -1102,7 +1102,7 @@ function StatesGrid() {
                       src={state.icon}
                       alt={state.name}
                       fill
-                      loading="eager"
+                      loading="lazy"
                       sizes="(min-width: 768px) 112px, 96px"
                       className="object-contain opacity-70 group-hover:opacity-100 transition-opacity"
                     />
@@ -2084,7 +2084,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                         src={location.image}
                         alt={location.name}
                         fill
-                        loading="eager"
+                        loading="lazy"
                         sizes="(min-width: 1024px) 560px, (min-width: 768px) 52vw, 96vw"
                         className="object-cover"
                       />
@@ -2290,7 +2290,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
                           src={location.image}
                           alt={location.name}
                           fill
-                          loading="eager"
+                          loading="lazy"
                           sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                           className="object-cover transition-transform duration-500 group-hover:scale-110"
                         />
@@ -2808,7 +2808,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
               alt="Autumn canopy above Long Lake"
               fill
               sizes="100vw"
-              loading="eager"
+              loading="lazy"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-black/60" />
