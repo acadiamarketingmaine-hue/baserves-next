@@ -191,6 +191,12 @@ function toPost(item: Record<string, unknown>, i: number): SocialFeedPost {
   const platform: 'facebook' | 'instagram' = item.platform === 'instagram' ? 'instagram' : 'facebook';
   const accountId = str(item.accountId);
   const rawHandle = str(item.handle).replace(/^@/, '');
+  // A post that is also bundled keeps its hand-picked photo (the Canal Bridge
+  // reel's cover is a letterboxed logo frame).
+  const curated = BUNDLED_SOCIAL_POSTS.find((p) => p.permalink === str(item.permalink));
+  if (curated) {
+    return { ...curated, caption: stripEmojis(str(item.caption ?? item.text)) || curated.caption };
+  }
   return {
     id: String(item.id ?? `live-${i}`),
     platform,
