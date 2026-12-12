@@ -139,49 +139,127 @@ function markRepeatCaptions(posts: SocialFeedPost[]): SocialFeedPost[] {
   });
 }
 
-export const SOCIAL_FEED_URL = `https://launchwithlimn.com/api/public/social-feed?accounts=${ACCOUNT_IDS.join(',')}&limit=4`;
+const SOCIAL_FEED_ENDPOINT = 'https://launchwithlimn.com/api/public/social-feed';
+export const SOCIAL_FEED_URL = `${SOCIAL_FEED_ENDPOINT}?accounts=${ACCOUNT_IDS.join(',')}&limit=4`;
+
+function itemsOf(data: unknown): Record<string, unknown>[] {
+  const list: unknown = Array.isArray(data) ? data : (data as { posts?: unknown } | null)?.posts;
+  return Array.isArray(list)
+    ? list.filter((item): item is Record<string, unknown> => typeof item === 'object' && item !== null)
+    : [];
+}
+
+function timeOf(item: Record<string, unknown>): number {
+  const t = Date.parse(str(item.timestamp ?? item.publishedAt));
+  return Number.isNaN(t) ? 0 : t;
+}
+
+/** The parks cross-post one caption to every account, so the newest four
+ *  items are usually one post four times. Picks the newest post of each
+ *  distinct caption, each from a park not already shown; repeats fill in
+ *  only when there are fewer than four distinct captions. */
+export function pickDistinctPosts(items: Record<string, unknown>[], max = 4): Record<string, unknown>[] {
+  const usable = items
+    .filter((item) => str(item.permalink) !== '' && str(item.image ?? item.imageUrl) !== '')
+    .sort((a, b) => timeOf(b) - timeOf(a));
+  const seenIds = new Set<string>();
+  const unique = usable.filter((item) => {
+    const id = str(item.permalink);
+    if (seenIds.has(id)) return false;
+    seenIds.add(id);
+    return true;
+  });
+  const captionKey = (item: Record<string, unknown>) => stripEmojis(str(item.caption ?? item.text)).toLowerCase();
+  const parkKey = (item: Record<string, unknown>) => str(item.accountName).toLowerCase();
+  const picked: Record<string, unknown>[] = [];
+  const usedCaptions = new Set<string>();
+  const usedParks = new Set<string>();
+  for (const item of unique) {
+    if (picked.length >= max) break;
+    const caption = captionKey(item);
+    if (!caption || usedCaptions.has(caption)) continue;
+    const sameCaption = unique.filter((other) => captionKey(other) === caption);
+    const choice = sameCaption.find((other) => !usedParks.has(parkKey(other))) ?? item;
+    picked.push(choice);
+    usedCaptions.add(caption);
+    usedParks.add(parkKey(choice));
+  }
+  return picked;
+}
+
+function toPost(item: Record<string, unknown>, i: number): SocialFeedPost {
+  const platform: 'facebook' | 'instagram' = item.platform === 'instagram' ? 'instagram' : 'facebook';
+  const accountId = str(item.accountId);
+  const rawHandle = str(item.handle).replace(/^@/, '');
+  return {
+    id: String(item.id ?? `live-${i}`),
+    platform,
+    accountId,
+    accountName: str(item.accountName) || 'BA Services',
+    handle: rawHandle ? `@${rawHandle}` : '@baserves',
+    profileUrl: str(item.profileUrl) || profileUrlFor(platform, accountId, rawHandle),
+    caption: stripEmojis(str(item.caption ?? item.text)),
+    timestamp: str(item.timestamp ?? item.publishedAt),
+    permalink: str(item.permalink),
+    image: str(item.image ?? item.imageUrl),
+    fallbackImage: fallbackImageFor(accountId, rawHandle, i),
+    width: 960,
+    height: 720,
+  };
+}
 
 /** Live feed items arrive as `{ image, caption, timestamp }` (older) or
  *  `{ imageUrl, text, publishedAt }` (current Limn endpoint); both are read. */
 export function normalizeSocialFeed(data: unknown): SocialFeedPost[] {
-  const list: unknown = Array.isArray(data) ? data : (data as { posts?: unknown } | null)?.posts;
-  const items: Record<string, unknown>[] = Array.isArray(list)
-    ? list.filter((item): item is Record<string, unknown> => typeof item === 'object' && item !== null)
-    : [];
-  const normalized: SocialFeedPost[] = items
-    .filter((item) => str(item.permalink) !== '' && str(item.image ?? item.imageUrl) !== '')
-    .slice(0, 4)
-    .map((item, i) => {
-      const platform: 'facebook' | 'instagram' = item.platform === 'instagram' ? 'instagram' : 'facebook';
-      const accountId = str(item.accountId);
-      const rawHandle = str(item.handle).replace(/^@/, '');
-      return {
-        id: String(item.id ?? `live-${i}`),
-        platform,
-        accountId,
-        accountName: str(item.accountName) || 'BA Services',
-        handle: rawHandle ? `@${rawHandle}` : '@baserves',
-        profileUrl: str(item.profileUrl) || profileUrlFor(platform, accountId, rawHandle),
-        caption: stripEmojis(str(item.caption ?? item.text)),
-        timestamp: str(item.timestamp ?? item.publishedAt),
-        permalink: str(item.permalink),
-        image: str(item.image ?? item.imageUrl),
-        fallbackImage: fallbackImageFor(accountId, rawHandle, i),
-        width: 960,
-        height: 720,
-      };
-    });
-  return markRepeatCaptions(normalized);
+  const items = itemsOf(data);
+  const live: SocialFeedPost[] = pickDistinctPosts(items).map(toPost);
+  if (live.length === 0) return live;
+  // Fewer than four distinct live posts: fill from bundled posts that carry
+  // real post text (never the "Recent update from" filler), then repeats.
+  const captions = new Set(live.map((p) => p.caption.toLowerCase()));
+  const filled = [...live];
+  for (const post of BUNDLED_SOCIAL_POSTS) {
+    if (filled.length >= 4) break;
+    if (post.caption.startsWith('Recent update from') || captions.has(post.caption.toLowerCase())) continue;
+    filled.push(post);
+    captions.add(post.caption.toLowerCase());
+  }
+  // Still short: cross-posts of a shown caption from other parks (clamped by markRepeatCaptions).
+  const shown = new Set(filled.map((p) => p.permalink));
+  const parks = new Set(filled.map((p) => p.accountName.toLowerCase()));
+  for (const item of items.slice().sort((a, b) => timeOf(b) - timeOf(a))) {
+    if (filled.length >= 4) break;
+    const post = toPost(item, filled.length);
+    if (!post.caption || !post.image || !post.permalink || shown.has(post.permalink) || parks.has(post.accountName.toLowerCase())) continue;
+    filled.push(post);
+    shown.add(post.permalink);
+    parks.add(post.accountName.toLowerCase());
+  }
+  return markRepeatCaptions(filled);
 }
 
-export async function getSocialFeed(url: string = SOCIAL_FEED_URL): Promise<SocialFeedPost[]> {
+async function fetchFeed(url: string, signal: AbortSignal): Promise<Record<string, unknown>[]> {
+  const res = await fetch(url, { next: { revalidate: 1800 }, signal });
+  if (!res.ok) throw new Error(`social feed ${res.status}`);
+  return itemsOf(await res.json());
+}
+
+/** The endpoint returns at most six posts per call, newest first, and every
+ *  park cross-posts, so the combined call is one caption six times. Two
+ *  single-account calls (Canal Bridge, Yankee Springs) add each account's
+ *  earlier posts. Three parallel calls, one 3s budget; bundled if none answer. */
+const TIMELINE_ACCOUNTS = ['236832203168671', '518902701316351'];
+
+export async function getSocialFeed(endpoint: string = SOCIAL_FEED_ENDPOINT): Promise<SocialFeedPost[]> {
   try {
-    const res = await fetch(url, {
-      next: { revalidate: 1800 },
-      signal: AbortSignal.timeout(3000),
-    });
-    if (!res.ok) return BUNDLED_SOCIAL_POSTS;
-    const normalized = normalizeSocialFeed(await res.json());
+    const signal = AbortSignal.timeout(3000);
+    const urls = [
+      `${endpoint}?accounts=${ACCOUNT_IDS.join(',')}&limit=4`,
+      ...TIMELINE_ACCOUNTS.map((id) => `${endpoint}?accounts=${id}&limit=4`),
+    ];
+    const results = await Promise.allSettled(urls.map((url) => fetchFeed(url, signal)));
+    const items = results.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
+    const normalized = normalizeSocialFeed(items);
     return normalized.length > 0 ? normalized : BUNDLED_SOCIAL_POSTS;
   } catch {
     return BUNDLED_SOCIAL_POSTS;
