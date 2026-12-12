@@ -13,20 +13,40 @@
    :not(#ba-bt-a):not(#ba-bt-b) matches every page and lifts these rules
    above them, so this file is the single source for body sizes now. */
 
-/* ---- Phones: running and card copy 16px/26px ---- */
+/* ---- Phones: running copy 16px/26px, card copy 16px/25px ---- */
 @media (max-width: 767.98px) {
   html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main :is(p, li):is(
       .text-sm,
       [class~="text-[14px]"], [class~="text-[14.5px]"],
       [class~="text-[15px]"], [class~="text-[15.5px]"]
     ):not(.uppercase, [class*="tracking-"], .truncate, .line-clamp-1, .line-clamp-2,
-          .font-medium, .font-semibold, .font-bold, .rounded-full, .overflow-hidden, .whitespace-nowrap),
+          .font-medium, .font-semibold, .font-bold, .rounded-full, .overflow-hidden, .whitespace-nowrap) {
+    font-size: 16px !important;
+    line-height: 26px !important;
+  }
+
+  /* Card bodies on phones: 16px/25px keeps cards scannable without bloating
+     multi-card phone pages past the r6/r7 screen-count budget. */
   html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main :is(
       [data-lk-card-body], [data-ba-location-body],
       [data-ba-state-card-body], [data-ba-related-body]
     ):is(p, li) {
     font-size: 16px !important;
-    line-height: 26px !important;
+    line-height: 25px !important;
+  }
+
+  /* Compact two-column benefit tiles, position/FAQ rows and long application
+     form copy on /careers phones: 16px/24px keeps the top body size at 16px
+     while tightening vertical height close to the r6 phone-space pass. */
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main[data-ba-core-phone] :is(
+      [data-ba-careers-benefit-item] p,
+      [data-ba-careers-step-card] p,
+      [data-ba-careers-positions] [data-lk-ruled-item] p,
+      [data-ba-careers-faq] p,
+      [data-ba-careers-apply-card] form p
+    ) {
+    font-size: 16px !important;
+    line-height: 24px !important;
   }
 
   /* Inner-page hero sentence (about, services, careers, contact, DOT pages):
@@ -58,5 +78,48 @@
   html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main p[class~="text-[15px]"]:is([class~="max-w-[680px]"], [class~="max-w-[540px]"]):not([class*="md:text-"], [class*="lg:text-"]) {
     font-size: 17px !important;
     line-height: 28px !important;
+  }
+
+  /* Keep desktop editorial line lengths around 65-75 characters (matching
+     Delaware North's 556-800px columns). `frame` carries `max-w-[1440px]`,
+     which sorts after Tailwind's `max-w-2xl` / `max-w-3xl` and silently
+     widened FAQ containers on /careers and /rewards to 1248px (~135 chars). */
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main [class~="max-w-[1440px]"].max-w-3xl {
+    max-width: 58rem !important;
+  }
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main [class~="max-w-[1440px]"].max-w-2xl {
+    max-width: 52rem !important;
+  }
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main [data-lakeside] section p:not([class*="max-w-"]):not(.text-right) {
+    max-width: 760px;
+  }
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) main [data-lakeside] section :is(.text-center p, p.text-center):not([class*="max-w-"]) {
+    margin-inline: auto;
+  }
+
+  /* FareHarbor catalog cards: at 16px/26px, 3-line clamping sliced short two-
+     sentence summaries mid-word ("9:00 AM t...", "full size beds i..."). Four
+     lines at >=1280px (and 6 lines on narrower 768-1279px 3-up columns) lets
+     full float descriptions read unbroken and keeps row heights aligned. */
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) [data-fh-embed-frame] article p.line-clamp-3 {
+    -webkit-line-clamp: 4 !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) [data-fh-embed-frame] article p.line-clamp-3 {
+    -webkit-line-clamp: 6 !important;
+  }
+}
+
+/* Desktop hover-reveal photo cards: at 16px/26px, 4-line clamping clipped
+   Clear Creek's final line mid-word ("swimmin...") at 1024px even though a
+   5th line (130px) fits comfortably inside the 468px card with >=174px media. */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  html[data-ba-v2="1"]:not(#ba-bt-a):not(#ba-bt-b) [data-a11y-scale-root] [data-lakeside] :is(
+    li.lk-card[data-ba-state-card] [data-ba-state-card-body],
+    li.lk-card[data-lk-card-item="photo"] [data-lk-card-body]
+  ) {
+    -webkit-line-clamp: 5 !important;
   }
 }
