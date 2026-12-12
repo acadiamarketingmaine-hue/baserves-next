@@ -138,7 +138,9 @@ const phoneCss = `
   html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-values-band] { padding-top: 0; padding-bottom: 40px; }
   html[data-ba-v2="1"] main[data-ba-page="about"] section[data-ba-about-values-band] .text-center.mb-16 { margin-bottom: 32px; }
   html[data-ba-v2="1"] main[data-ba-page="about"] [data-ba-about-values] { gap: 0; border-bottom: 1px solid #d7ddd9; }
-  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] [data-ba-about-values] > [data-ba-about-value] { display: flex; align-items: flex-start; gap: 16px; border-radius: 0; border: 0; border-top: 1px solid #d7ddd9; background: transparent; padding: 20px 0; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] [data-ba-about-values] > [data-ba-about-value] { display: block; border-radius: 0; border: 0; border-top: 1px solid #d7ddd9; background: transparent; padding: 20px 0; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-ba-about-value-num] { margin-bottom: 10px; }
+  html[data-ba-v2="1"] main[data-ba-page="about"] [data-ba-about-value-num] > span:last-child { display: none; }
   html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] [data-ba-about-value] > [data-ba-about-value-icon].w-16.h-16 { width: 40px; height: 40px; margin-bottom: 0; flex-shrink: 0; }
   html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] [data-ba-about-value] h3.font-lake-serif { margin-bottom: 6px; }
   html[data-ba-v2="1"] main[data-ba-page="about"] [data-lakeside] section[data-ba-about-faqs] { padding-top: 0; padding-bottom: 40px; }
@@ -376,10 +378,16 @@ export default function AboutPage() {
             </div>
 
             <div data-ba-about-values="" className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {values.map((value) => (
+              {values.map((value, index) => (
                 <div key={value.title} data-ba-about-value="" className="lk-card rounded-md border border-lake-line bg-white p-8">
-                  <div data-ba-about-value-icon="" className="w-16 h-16 rounded-full bg-lake-spruce/10 text-lake-spruce flex items-center justify-center mb-6">
+                  <div data-ba-about-value-icon="" data-ba-legacy="" className="w-16 h-16 rounded-full bg-lake-spruce/10 text-lake-spruce flex items-center justify-center mb-6">
                     {value.icon}
+                  </div>
+                  <div data-ba-v2-only="" data-ba-about-value-num="" aria-hidden="true" className="mb-6 flex items-center gap-3">
+                    <span className="font-[Montserrat,Inter,system-ui,sans-serif] text-[13px] font-semibold leading-none tracking-[0.18em] text-lake-spruce">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="h-px flex-1 bg-lake-line" />
                   </div>
                   <div>
                     <h3 className="font-lake-serif text-[22px] leading-tight text-lake-ink mb-3">{value.title}</h3>

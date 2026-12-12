@@ -199,12 +199,15 @@ export default function RewardsPage() {
               </div>
 
               <div data-ba-rewards-perks="" className="grid md:grid-cols-2 gap-6">
-                {upcomingPerks.map((perk) => (
+                {upcomingPerks.map((perk, index) => (
                   <div
                     key={perk.title}
                     className="flex gap-5 rounded-md border border-lake-line bg-white p-6"
                   >
-                    <div className="flex-shrink-0 w-14 h-14 rounded-full bg-lake-spruce/10 text-lake-spruce flex items-center justify-center">
+                    <span data-ba-v2-only="" data-ba-rewards-perk-num="" aria-hidden="true" className="w-10 flex-shrink-0 self-start pt-[7px] font-[Montserrat,Inter,system-ui,sans-serif] text-[13px] font-semibold leading-none tracking-[0.18em] text-lake-spruce">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div data-ba-legacy="" className="flex-shrink-0 w-14 h-14 rounded-full bg-lake-spruce/10 text-lake-spruce flex items-center justify-center">
                       {perk.icon}
                     </div>
                     <div>

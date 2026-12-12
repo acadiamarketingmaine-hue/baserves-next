@@ -219,9 +219,12 @@ export default function CareersPage() {
           <div className={frame}>
             <h2 className="font-lake-serif text-[32px] md:text-[40px] text-white text-center mb-12">Why Work With Us</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-              {benefits.map((benefit) => (
+              {benefits.map((benefit, index) => (
                 <div key={benefit.title} data-ba-careers-benefit-item="" className="text-center">
-                  <div data-ba-careers-benefit-icon="" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
+                  <span data-ba-v2-only="" data-ba-careers-benefit-num="" aria-hidden="true" className="mx-auto mb-4 block w-10 border-t border-[#e2c25a]/70 pt-3 font-[Montserrat,Inter,system-ui,sans-serif] text-[12px] font-semibold leading-none tracking-[0.18em] text-[#e2c25a]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div data-ba-careers-benefit-icon="" data-ba-legacy="" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
                     <svg className="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
