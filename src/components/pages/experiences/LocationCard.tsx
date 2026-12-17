@@ -15,6 +15,8 @@ export interface LocationCardProps {
   /** The property's real booking destination — the "Book" action. */
   book: Cta
   sizes: string
+  /** Optional drive-time readout shown only when the visitor sets a starting location. */
+  driveTime?: string | null
 }
 
 /**
@@ -24,7 +26,7 @@ export interface LocationCardProps {
  * link per card; everything else here reuses the Lakeside kit's own classes
  * so it reads as the same system.
  */
-export default function LocationCard({ photo, title, meta, body, exploreHref, book, sizes }: LocationCardProps) {
+export default function LocationCard({ photo, title, meta, body, exploreHref, book, sizes, driveTime }: LocationCardProps) {
   const hasRealBooking = book.kind === 'booking' && Boolean(book.url) && book.url !== exploreHref
   return (
     <li data-ba-location-card="" className="lk-card flex flex-col">
@@ -45,6 +47,11 @@ export default function LocationCard({ photo, title, meta, body, exploreHref, bo
             {title}
           </Link>
         </h3>
+        {driveTime ? (
+          <p data-ba-location-drive-time="" className="mt-1.5 text-[13px] font-semibold text-[#163822]">
+            {driveTime}
+          </p>
+        ) : null}
         <div data-ba-location-reveal="">
           <div data-ba-location-reveal-inner="">
             {body && <p data-ba-location-body="" className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{body}</p>}

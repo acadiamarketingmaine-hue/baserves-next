@@ -9,11 +9,28 @@ import './phone-swipe.css'
  * and 44px previous/next arrows. Every card stays in the DOM; at 768px and
  * up (and on ?v=1) the list renders exactly as its own grid.
  */
-export default function PhoneSwipe({ count, label, children }: { count: number; label: string; children: ReactNode }) {
+export default function PhoneSwipe({
+  count,
+  label,
+  resetKey,
+  children,
+}: {
+  count: number
+  label: string
+  /** When this changes (e.g. active filters), the swipe row scrolls back to card 1. */
+  resetKey?: string
+  children: ReactNode
+}) {
   const wrap = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(1)
 
   const list = useCallback(() => wrap.current?.querySelector<HTMLElement>(':scope > ul, :scope > ol') ?? null, [])
+
+  useEffect(() => {
+    setIndex(1)
+    const ul = list()
+    if (ul) ul.scrollTo({ left: 0, behavior: 'auto' })
+  }, [resetKey, count, list])
 
   useEffect(() => {
     const ul = list()
