@@ -1202,7 +1202,7 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
         <section
           data-lk-hero-section=""
           data-ba-v2-section="hero"
-          className="relative mt-[76px] flex min-h-[max(540px,calc(100svh-76px))] flex-col justify-between overflow-hidden bg-lake-ink sm:min-h-[600px] lg:mt-[110px] lg:min-h-[max(620px,calc(100svh-110px))]"
+          className="relative flex min-h-[max(616px,100svh)] flex-col justify-between overflow-hidden bg-lake-ink pt-[76px] sm:min-h-[676px] lg:min-h-[max(730px,100svh)] lg:pt-[110px]"
         >
           {/* Background Video — zero play/pause buttons or native controls */}
           <div className="absolute inset-0">
@@ -1224,7 +1224,9 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
             <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.34)_0%,transparent_24%,transparent_72%,rgba(0,0,0,0.42)_100%)]" />
           </div>
 
-          {/* Left-aligned architectural lockup; the hero itself sits below the fixed header (mt-[76px] / lg:mt-[110px]) */}
+          {/* Left-aligned architectural lockup. The film runs up behind the fixed header, which is
+              transparent at the top of the page (John, Dec 18 2026); pt-[76px] / lg:pt-[110px]
+              keep the lockup and the Plan Your Stay bar exactly where they sat below the bar. */}
           <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 items-center px-6 py-9 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
             <div className="max-w-[700px]">
               <div className="mb-1.5 flex flex-wrap items-center gap-x-4 gap-y-0 sm:mb-3.5 sm:gap-x-5">

@@ -721,13 +721,16 @@ html:not([data-ba-v2="1"]) [data-ba-v2-only] {
   display: none !important;
 }
 
-/* Collection header. Solid ink (#1c2520) by default and on no-hero pages.
-   At the top of a page that opens with a hero it uses Delaware North's
-   translucent dark glass (rgba(0,0,0,0.6) + subtle blur) rendered on ::before
-   so the header element itself stays transparent (preserving header-check and
-   avoiding a backdrop-filter containing block for fixed search/drawer children).
-   Once the page scrolls (<html data-ba-scrolled>) it transitions cleanly to
-   solid ink with a subtle bottom hairline. */
+/* Collection header. Solid white by default, after scrolling and on pages
+   with no hero. At the top of a page that opens with a full-bleed hero it is
+   transparent on the photo (John, Dec 18 2026: "i want ba services to have
+   transparent header when scrolled all the way up", visitgrandcanyon.com
+   styling): white logo, white nav labels and chevrons, white icons, the same
+   BOOK NOW button, and a soft dark fade on ::before so the white labels hold
+   at least 4.5:1 on every frame of the hero. The header element stays
+   transparent at the top (header-check reads it), the fade lives on ::before,
+   and <html data-ba-scrolled> (set before paint by src/lib/ba-preview-script.ts)
+   brings back the solid white bar. An open menu keeps its white tab. */
 html[data-ba-v2="1"] [data-ba-parent-header] {
   transition:
     background-color 0.25s ease,
@@ -736,12 +739,22 @@ html[data-ba-v2="1"] [data-ba-parent-header] {
 html[data-ba-v2="1"] [data-ba-parent-header]::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background-color: #ffffff;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+  inset: 0 0 -56px 0;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(6, 12, 8, 0.62) 0%,
+    rgba(6, 12, 8, 0.46) 36%,
+    rgba(6, 12, 8, 0.24) 64%,
+    rgba(6, 12, 8, 0.08) 84%,
+    rgba(6, 12, 8, 0) 100%
+  );
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
+}
+/* Property pages: the fade starts under the 38px collection strip. */
+html[data-ba-v2="1"] [data-ba-property-header="1"]::before {
+  top: 38px;
 }
 html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header] {
   background-color: transparent;
@@ -750,9 +763,55 @@ html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-b
 html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header]::before {
   opacity: 1;
 }
+html[data-ba-v2="1"] [data-ba-hdr-bar] {
+  transition: background-color 0.25s ease;
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] {
+  background-color: transparent;
+}
+html[data-ba-v2="1"] [data-ba-hdr-bar] :is([data-ba-hdr-nav], [data-ba-hdr-nav] svg, [data-ba-hdr-icon], button[data-reader-skip], [data-ba-hdr-text]) {
+  transition:
+    color 0.25s ease,
+    background-color 0.2s ease;
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-nav]:not([aria-expanded="true"]) {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-nav]:not([aria-expanded="true"]) svg {
+  color: rgba(255, 255, 255, 0.9);
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-icon], button[data-reader-skip]) {
+  color: #ffffff !important;
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-text] {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-icon], button[data-reader-skip]):hover {
+    color: #e2c25a !important;
+  }
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-nav]:not([aria-expanded="true"]), [data-ba-hdr-icon], button[data-reader-skip], [data-ba-hdr-logo]):focus-visible {
+  outline-color: #ffffff;
+}
+/* Logo: the original full-colour mark on the white bar, its white cut at the top. */
+html[data-ba-v2="1"] [data-ba-hdr-bar] [data-ba-logo] {
+  transition: opacity 0.25s ease;
+}
+html[data-ba-v2="1"] [data-ba-hdr-bar] [data-ba-logo="white"],
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo="color"] {
+  opacity: 0;
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo="white"] {
+  opacity: 1;
+}
 @media (prefers-reduced-motion: reduce) {
   html[data-ba-v2="1"] [data-ba-parent-header],
-  html[data-ba-v2="1"] [data-ba-parent-header]::before {
+  html[data-ba-v2="1"] [data-ba-parent-header]::before,
+  html[data-ba-v2="1"] [data-ba-hdr-bar],
+  html[data-ba-v2="1"] [data-ba-hdr-bar] :is([data-ba-hdr-nav], [data-ba-hdr-nav] svg, [data-ba-hdr-icon], button[data-reader-skip], [data-ba-hdr-text], [data-ba-logo]) {
     transition: none;
   }
 }

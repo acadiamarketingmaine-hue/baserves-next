@@ -8,7 +8,7 @@ import { ReaderButton } from '@/components/reader'
 import ActionSymbol from '@/components/ActionSymbol'
 import { listedNewForests } from '@/data/new-forests'
 import { locationsByState, searchIndex, secondaryNavLinks } from '@/components/navigation-data'
-import { COLLECTION_LOGO } from './collection-data'
+import { COLLECTION_LOGO, COLLECTION_LOGO_WHITE } from './collection-data'
 import { getPropertyMicrosite } from '@/data/property-microsites'
 import PropertyMicrositeHeader from './PropertyMicrositeHeader'
 
@@ -357,21 +357,40 @@ function CorporateParentHeader({
       data-ba-corporate-header="1"
       className="fixed inset-x-0 top-0 z-50 bg-white text-[#1a1818] shadow-[0_2px_14px_rgba(0,0,0,0.08)]"
     >
-      <div className="relative z-10 mx-auto flex h-[76px] w-full max-w-[1440px] items-stretch px-4 sm:px-6 lg:h-[110px] lg:px-10 xl:px-14">
-        {/* Left: Original full-color BA Services logo with open breathing room */}
+      <div
+        data-ba-hdr-bar=""
+        className="relative z-10 mx-auto flex h-[76px] w-full max-w-[1440px] items-stretch px-4 sm:px-6 lg:h-[110px] lg:px-10 xl:px-14"
+      >
+        {/* Left: Original full-color BA Services logo with open breathing room.
+            At the top of a hero page the white cut of the same mark shows instead
+            (globals.css, "Collection header"); both share one box, so nothing moves. */}
         <Link
           href="/"
           aria-label="BA Services home"
           onClick={handleGoHome}
+          data-ba-hdr-logo=""
           className="my-auto flex shrink-0 items-center py-1 pr-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
         >
-          <Image
-            src={COLLECTION_LOGO.src}
-            alt="BA Services"
-            width={186}
-            height={62}
-            className="h-[44px] w-auto lg:h-[54px] xl:h-[60px]"
-          />
+          <span className="relative block aspect-[1080/695] h-[44px] lg:h-[54px] xl:h-[60px]">
+            <Image
+              src={COLLECTION_LOGO.src}
+              alt="BA Services"
+              width={186}
+              height={62}
+              data-ba-logo="color"
+              className="absolute inset-0 h-full w-full object-contain"
+            />
+            <Image
+              src={COLLECTION_LOGO_WHITE.src}
+              alt=""
+              aria-hidden="true"
+              width={186}
+              height={62}
+              loading="eager"
+              data-ba-logo="white"
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+            />
+          </span>
         </Link>
 
         {/* Right-aligned Niagara Falls / Grand Canyon menu cluster */}
@@ -402,6 +421,7 @@ function CorporateParentHeader({
                   aria-current={pathname === '/experiences' ? 'page' : undefined}
                   aria-expanded={openMenu === 'locations'}
                   onClick={closeDesktopMenu}
+                  data-ba-hdr-nav=""
                   className={navTriggerClass(
                     openMenu === 'locations',
                     openMenu === null && (isRouteActive('/experiences') || isRouteActive('/states')),
@@ -534,6 +554,7 @@ function CorporateParentHeader({
                   aria-current={pathname === '/experiences/categories' ? 'page' : undefined}
                   aria-expanded={openMenu === 'experiences'}
                   onClick={closeDesktopMenu}
+                  data-ba-hdr-nav=""
                   className={navTriggerClass(
                     openMenu === 'experiences',
                     openMenu === null && (isRouteActive('/experiences/categories') || isRouteActive('/campground-planning-guide') || isRouteActive('/guides')),
@@ -651,6 +672,7 @@ function CorporateParentHeader({
                   aria-current={pathname === '/services' ? 'page' : undefined}
                   aria-expanded={openMenu === 'services'}
                   onClick={closeDesktopMenu}
+                  data-ba-hdr-nav=""
                   className={navTriggerClass(
                     openMenu === 'services',
                     openMenu === null && isRouteActive('/services'),
@@ -797,6 +819,7 @@ function CorporateParentHeader({
                   aria-current={pathname === '/about' ? 'page' : undefined}
                   aria-expanded={openMenu === 'about'}
                   onClick={closeDesktopMenu}
+                  data-ba-hdr-nav=""
                   className={navTriggerClass(
                     openMenu === 'about',
                     openMenu === null && (isRouteActive('/about') || isRouteActive('/pricing') || isRouteActive('/careers') || isRouteActive('/contact')),
@@ -906,6 +929,7 @@ function CorporateParentHeader({
               <button
                 type="button"
                 aria-label="Search"
+                data-ba-hdr-icon=""
                 onClick={() => {
                   setOpenMenu(null)
                   setSearchOpen(true)
@@ -922,6 +946,7 @@ function CorporateParentHeader({
               ref={menuButtonRef}
               type="button"
               aria-expanded={menuOpen}
+              data-ba-hdr-icon=""
               onClick={() => setMenuOpen(!menuOpen)}
               className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#1a1818] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:hidden"
             >

@@ -481,18 +481,19 @@ export default function PropertyMicrositeHeader({
       </div>
 
       {/* TIER 2: Crisp White Niagara Falls / Grand Canyon Playful Park Header (38+62=100px mobile, 38+82=120px desktop) */}
-      <div className="relative z-10 h-[62px] bg-white lg:h-[82px]">
+      <div data-ba-hdr-bar="" className="relative z-10 h-[62px] bg-white lg:h-[82px]">
         <div className="mx-auto flex h-full w-full max-w-[1440px] items-stretch px-4 sm:px-6 lg:px-10 xl:px-14">
           {/* Left: Playful National-Park typographic destination wordmark (zero clip-art icons) */}
           <Link
             href={config.href}
             aria-label={`${config.name} home`}
+            data-ba-hdr-logo=""
             className="group my-auto flex shrink-0 flex-col justify-center py-1 pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:pr-4"
           >
-            <span className="ba-park-display block whitespace-nowrap text-[17.5px] font-normal uppercase leading-none tracking-[0.02em] text-[#163822] transition-colors group-hover:text-[#1f4d30] sm:text-[23px] lg:text-[26px]">
+            <span data-ba-hdr-text="" className="ba-park-display block whitespace-nowrap text-[17.5px] font-normal uppercase leading-none tracking-[0.02em] text-[#163822] transition-colors group-hover:text-[#1f4d30] sm:text-[23px] lg:text-[26px]">
               {config.badgeLine1}
             </span>
-            <span className="mt-1 block whitespace-nowrap text-[9.5px] font-bold uppercase leading-none tracking-[0.15em] text-[#3a4a40] sm:text-[10.5px] sm:tracking-[0.22em] lg:text-[11px]">
+            <span data-ba-hdr-text="" className="mt-1 block whitespace-nowrap text-[9.5px] font-bold uppercase leading-none tracking-[0.15em] text-[#3a4a40] sm:text-[10.5px] sm:tracking-[0.22em] lg:text-[11px]">
               {config.badgeLine2}
             </span>
           </Link>
@@ -535,6 +536,7 @@ export default function PropertyMicrositeHeader({
                           href={pillar.href}
                           aria-expanded={isOpen}
                           onClick={() => setOpenPillar(null)}
+                          data-ba-hdr-nav=""
                           className={triggerCls}
                         >
                           <span>{pillar.label}</span>
@@ -545,6 +547,7 @@ export default function PropertyMicrositeHeader({
                           href={pillar.href}
                           aria-expanded={isOpen}
                           onClick={() => setOpenPillar(null)}
+                          data-ba-hdr-nav=""
                           className={triggerCls}
                         >
                           <span>{pillar.label}</span>
@@ -630,6 +633,7 @@ export default function PropertyMicrositeHeader({
                 <button
                   type="button"
                   aria-label="Search"
+                  data-ba-hdr-icon=""
                   onClick={() => {
                     setParksOpen(false)
                     setOpenPillar(null)
@@ -647,6 +651,7 @@ export default function PropertyMicrositeHeader({
                 ref={menuButtonRef}
                 type="button"
                 aria-expanded={menuOpen}
+                data-ba-hdr-icon=""
                 onClick={() => setMenuOpen(!menuOpen)}
                 className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center text-[#1a1818] transition-colors hover:text-[#163822] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] lg:hidden"
               >
