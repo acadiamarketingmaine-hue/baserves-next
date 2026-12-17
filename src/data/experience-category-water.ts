@@ -1,0 +1,288 @@
+/**
+ * Activity experience category details (fishing, swimming, boating, day use).
+ * Every species, facility, and rate below is copied from the park page it links
+ * to. Nothing here is inferred from an outside source.
+ * PURE: relative .ts type import only.
+ */
+
+import type { ExperienceCategoryDetail } from './experience-category-types.ts'
+
+export const ACTIVITY_CATEGORY_DETAILS: Record<string, ExperienceCategoryDetail> = {
+  fishing: {
+    eyebrow: 'On the Water',
+    h1: 'Fishing Our Lakes & Rivers',
+    closingHeading: 'Ready to Fish With Us?',
+    closingText: 'Pick a lake or river below, check open dates, and reserve a site on the water.',
+    faqEyebrow: 'Fishing Questions',
+    detailLabel: 'Water',
+    priceLabel: 'Access',
+    name: 'Fishing',
+    subhead: 'Trout Lakes, Bass Reservoirs & Barrier-Free Piers',
+    description:
+      'Fish the lakes and rivers inside BA Services recreation areas — trout-stocked mountain water, bass reservoirs, and accessible piers on calm lakes.',
+    introLead:
+      'A trout-stocked twenty-five-acre mountain lake, a reservoir with double-lane ramps, and a barrier-free pier a short walk from your campsite — the water is already there when you arrive.',
+    introHeading: 'Why Fish a BA Services Recreation Area',
+    gridHeading: 'Find Your Water',
+    seoTitle: 'Fishing Lakes, Rivers & Piers in 7 States | BA Services',
+    seoDescription:
+      'Fish trout-stocked mountain lakes, bass reservoirs, and river bends across seven states. Piers, ramps, campsites, and lake-by-lake detail.',
+    ctaLabel: 'Find a Lake to Fish',
+    image: '/images/indian-celina/fishing-pier.jpg',
+    extraFacts: [{ key: 'states', value: '7', label: 'States' }],
+    steps: [
+      {
+        step: '01',
+        title: 'Find Your Water',
+        description:
+          'Choose a stocked mountain lake, a bass reservoir, or a river bend. Every park below names the water it sits on, so you know what you are fishing before you book.',
+      },
+      {
+        step: '02',
+        title: 'Check the Season and Motor Rules',
+        description:
+          'Spruce Knob Lake takes non-motorized boats and electric trolling motors, Indian-Celina and Tipsaw are electric-motor lakes, and developed Indiana campgrounds run early April through late October.',
+      },
+      {
+        step: '03',
+        title: 'Book on the Water',
+        description:
+          'Reserve a campsite, cabin, or lodge at the same park and walk to the pier, the bank, or the ramp before the coffee goes cold.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need a boat to fish here?',
+        a: 'No. Indian-Celina Lakes has a barrier-free fishing pier, Spruce Knob Lake has a wooden fishing pier with barrier-free access, and Hardin Ridge has shoreline fishing access for campers and day-use visitors.',
+      },
+      {
+        q: 'What fish are in these waters?',
+        a: 'Tipsaw Lake is known for bass, bluegill, and catfish. Corinth Recreation Area on Lewis Smith Lake fishes well for Kentucky spotted bass and hybrid striped bass, and Spruce Knob Lake is stocked with trout by the West Virginia Division of Natural Resources, with bluegill along the shoreline.',
+      },
+      {
+        q: 'When can I fish at these parks?',
+        a: 'Developed campgrounds in Hoosier National Forest run from early April through late October, Yankee Springs is open all seasons (cabins and group camps in season), and Long Lake runs spring through autumn. Check the park page for season and facility details before you book.',
+      },
+    ],
+    experiences: [
+      { name: 'Corinth Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Lakefront ramp', price: 'Kentucky spotted bass, hybrid striped bass', image: '/images/corinth-boat-ramp.jpg', href: '/experiences/corinth-recreation-area' },
+      { name: 'Indian-Celina Lakes', location: 'Hoosier National Forest, IN', duration: 'Accessible pier', price: 'Stocked coves; electric motors only', image: '/images/indian-celina/fishing-pier.jpg', href: '/indian-celina-lakes-recreation-area' },
+      { name: 'Tipsaw Lake Recreation Area', location: 'Hoosier National Forest, IN', duration: '131-acre lake', price: 'Bass, bluegill, catfish', image: '/images/tipsaw-lake/lake-view.jpg', href: '/tipsaw-lake-recreation-area' },
+      { name: 'Hardin Ridge Recreation Area', location: 'Monroe Lake, IN', duration: '10,750-acre reservoir', price: 'Accessible dock and ramp', image: '/images/hardin-ridge/boat-dock.jpg', href: '/hardin-ridge-recreation-area' },
+      { name: 'Spruce Knob Lake Campground', location: 'Monongahela National Forest, WV', duration: '25-acre stocked lake', price: 'Trout and bluegill; barrier-free pier', image: '/images/monongahela/spruce-knob-panorama.jpg', href: '/monongahela-national-forest/spruce-knob-lake-campground' },
+      { name: 'Meramec State Park', location: 'Meramec River, Sullivan, MO', duration: 'Spring-fed river', price: 'River fishing and float access', image: '/images/meramec-state-park/float-takeout.jpg', href: '/experiences/meramec-state-park' },
+      { name: 'Yankee Springs Recreation Area', location: 'Barry County, MI', duration: '10+ inland lakes', price: 'Accessible fishing piers', image: '/images/yankee-springs/lake-cabins-shore.jpg', href: '/yankee-springs-recreation-area' },
+      { name: 'Burlingame State Park', location: 'Watchaug Pond, Charlestown, RI', duration: 'Freshwater pond', price: 'Pond fishing; boat launch', image: '/images/burlingame-kayaks.png', href: '/experiences/burlingame-state-park' },
+      { name: 'Long Lake Outdoor Center', location: 'Middleville, MI', duration: 'Private lakefront', price: 'Fishing through the warm months', image: '/images/long-lake/dock.jpg', href: '/long-lake-outdoor-center' },
+    ],
+  },
+
+  'swimming-and-beaches': {
+    eyebrow: 'On the Water',
+    h1: 'Swimming & Beaches',
+    closingHeading: 'Ready for a Beach Day?',
+    closingText: 'Choose a swim beach below and reserve a site close enough to walk there.',
+    faqEyebrow: 'Swim Beach Questions',
+    detailLabel: 'Beach',
+    priceLabel: 'Facilities',
+    name: 'Swimming & Beaches',
+    subhead: 'Sandy Beaches, Roped Swim Areas & Warm Showers',
+    description:
+      'Swim from sandy beaches and roped-off swim areas at BA Services lakes and rivers, with bathhouses, dressing rooms, and warm showers at the water’s edge.',
+    introLead:
+      'A roped swim area, a sandy beach, and a bathhouse with warm showers — the three things that turn a hot afternoon at the lake into the best hour of the trip.',
+    introHeading: 'Why Swim at a BA Services Park',
+    gridHeading: 'Pick Your Beach',
+    seoTitle: 'Swimming Beaches & Designated Swim Areas | BA Services',
+    seoDescription:
+      'Sandy beaches, roped swim areas, bathhouses, and warm showers at BA Services lakes and rivers in seven states. Find your swim spot by park.',
+    ctaLabel: 'Find a Swim Beach',
+    image: '/images/tipsaw-lake/beach-swimming.jpg',
+    extraFacts: [{ key: 'states', value: '7', label: 'States' }],
+    steps: [
+      {
+        step: '01',
+        title: 'Choose a Beach or a River',
+        description:
+          'Sandy lake beaches at Tipsaw, Corinth, Clear Creek, Hardin Ridge, and Burlingame, river beaches on the Saco at Canal Bridge, and river swimming on the Meramec.',
+      },
+      {
+        step: '02',
+        title: 'Know the Swim Rules',
+        description:
+          'Swimming is limited to the designated areas inside the roped buoys. No lifeguard is on duty at Clear Creek or Corinth, so swim at your own risk and keep an eye on the kids.',
+      },
+      {
+        step: '03',
+        title: 'Book a Site Steps From the Water',
+        description:
+          'Reserve a campsite or cabin at the same park and walk to the beach in the morning before anyone else is up.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Are the beaches lifeguarded?',
+        a: 'No. Clear Creek and Corinth both post swim-at-your-own-risk notices, and swimming is limited to the designated areas inside the roped buoys at those two beaches.',
+      },
+      {
+        q: 'Which beach is best for young kids?',
+        a: 'Tipsaw Lake pairs a sandy swimming beach with a modern bathhouse, changing facilities, and playground equipment nearby. Corinth has a designated swim area with dressing rooms and warm showers, and Yankee Springs keeps two designated swim areas with picnic facilities.',
+      },
+      {
+        q: 'Can I swim at Burlingame State Park?',
+        a: 'Yes. Burlingame surrounds freshwater Watchaug Pond with its own swimming beach and boat launch, and sits just minutes from the ocean beaches along Block Island Sound.',
+      },
+    ],
+    experiences: [
+      { name: 'Corinth Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Roped swim area', price: 'Dressing rooms and warm showers', image: '/images/corinth-swimming.jpg', href: '/experiences/corinth-recreation-area' },
+      { name: 'Clear Creek Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Sandy beach', price: 'Designated swim area; no lifeguard', image: '/images/clear-creek-swimming.jpg', href: '/experiences/clear-creek-recreation-area' },
+      { name: 'Tipsaw Lake Recreation Area', location: 'Hoosier National Forest, IN', duration: 'Sandy beach', price: 'Bathhouse and changing rooms', image: '/images/tipsaw-lake/beach-swimming.jpg', href: '/tipsaw-lake-recreation-area' },
+      { name: 'Hardin Ridge Recreation Area', location: 'Monroe Lake, IN', duration: 'Designated beach', price: 'Lake swimming on 10,750 acres', image: '/images/hardin-ridge/beach.jpg', href: '/hardin-ridge-recreation-area' },
+      { name: 'Yankee Springs Recreation Area', location: 'Barry County, MI', duration: 'Two swim areas', price: 'Deep Lake and Gun Lake beaches', image: '/images/yankee-springs/lake-cabins-shore.jpg', href: '/yankee-springs-recreation-area' },
+      { name: 'Burlingame State Park', location: 'Watchaug Pond, Charlestown, RI', duration: 'Freshwater beach', price: 'Pond swim; ocean minutes away', image: '/images/burlingame-swimming.png', href: '/experiences/burlingame-state-park' },
+      { name: 'Canal Bridge Campground', location: 'Saco River, Fryeburg, ME', duration: 'Sandy river beach', price: 'Beach steps from your site', image: '/images/canal-bridge/beach-1.jpg', href: '/experiences/canal-bridge' },
+      { name: 'Meramec State Park', location: 'Meramec River, Sullivan, MO', duration: 'Spring-fed river', price: 'Swimming and floating', image: '/images/meramec-state-park/float-takeout.jpg', href: '/experiences/meramec-state-park' },
+      { name: 'Washington State Park', location: 'De Soto, MO', duration: 'Seasonal pool', price: 'Pool plus Big River access', image: '/images/washington-state-park/pool.png', href: '/washington-state-park' },
+      { name: 'Long Lake Outdoor Center', location: 'Middleville, MI', duration: 'Lakefront', price: 'Swimming in the warm months', image: '/images/long-lake/lake.jpg', href: '/long-lake-outdoor-center' },
+    ],
+  },
+
+  'boating-and-boat-launches': {
+    eyebrow: 'On the Water',
+    h1: 'Boat Launches & Ramps',
+    closingHeading: 'Ready to Get on the Water?',
+    closingText: 'Pick your launch below, check open dates, and book a site with the ramp minutes away.',
+    faqEyebrow: 'Launch Questions',
+    detailLabel: 'Launch',
+    priceLabel: 'Water',
+    name: 'Boating & Boat Launches',
+    subhead: 'Boat Ramps, Accessible Docks & Paddlecraft',
+    description:
+      'Launch from double-lane ramps and accessible docks, paddle electric-motor lakes, or rent a canoe or raft for a spring-fed river float.',
+    introLead:
+      'Double-lane ramps with trailer parking, an accessible dock on Indiana’s largest reservoir, and a river outfitter that hands you the canoe — get on the water the day you arrive.',
+    introHeading: 'Why Launch From a BA Services Park',
+    gridHeading: 'Choose Your Launch',
+    seoTitle: 'Boat Launches, Ramps & Kayak Rentals | BA Services',
+    seoDescription:
+      'Double-lane ramps, accessible docks, electric-motor lakes, and canoe or kayak rentals across BA Services recreation areas in seven states.',
+    ctaLabel: 'Find a Boat Launch',
+    image: '/images/indian-celina/boat-launch.jpg',
+    extraFacts: [{ key: 'states', value: '7', label: 'States' }],
+    steps: [
+      {
+        step: '01',
+        title: 'Match the Boat to the Water',
+        description:
+          'Clear Creek and Corinth run double-lane ramps on Lewis Smith Lake, Hardin Ridge has an accessible dock and ramp on Monroe Lake, and Indian-Celina, Tipsaw, and Spruce Knob Lake stay electric-motor or paddle only.',
+      },
+      {
+        step: '02',
+        title: 'Know the Ramp and the Rules',
+        description:
+          'Clear Creek keeps a year-round launch with boat and trailer parking, Corinth keeps a separate launch for campground guests, and each park page has season and facility details.',
+      },
+      {
+        step: '03',
+        title: 'Book and Launch',
+        description:
+          'Reserve a lakeside site, back the trailer in the morning, and skip the day-trip drive home.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need to bring my own boat?',
+        a: 'Not always. Meramec State Park rents canoes, kayaks, and rafts through the Riverstop Store & Float Rentals, Burlingame has kayaks on Watchaug Pond, and Indian-Celina and Tipsaw both launch paddlecraft from their boat launches.',
+      },
+      {
+        q: 'Which lakes allow motorized boats?',
+        a: 'Clear Creek and Corinth both run double-lane ramps on Lewis Smith Lake, and Hardin Ridge has an accessible dock and ramp on Monroe Lake. Indian-Celina and Tipsaw are electric-motor lakes, and Spruce Knob Lake allows non-motorized boats and electric trolling motors.',
+      },
+      {
+        q: 'Where do I park a boat trailer?',
+        a: 'Clear Creek has a year-round boat launch with boat and trailer parking, and Corinth keeps a separate launch for campground users alongside the main day-use ramp.',
+      },
+    ],
+    experiences: [
+      { name: 'Clear Creek Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Double-lane ramp', price: 'Year-round launch; trailer parking', image: '/images/clear-creek-boat-ramp.jpg', href: '/experiences/clear-creek-recreation-area' },
+      { name: 'Corinth Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Double-lane ramp', price: 'Separate launch for campers', image: '/images/corinth-boat-ramp.jpg', href: '/experiences/corinth-recreation-area' },
+      { name: 'Hardin Ridge Recreation Area', location: 'Monroe Lake, IN', duration: 'Accessible dock and ramp', price: "Indiana's largest reservoir", image: '/images/hardin-ridge/boat-dock.jpg', href: '/hardin-ridge-recreation-area' },
+      { name: 'Indian-Celina Lakes', location: 'Hoosier National Forest, IN', duration: 'Public boat launch', price: 'Electric motors and kayaks', image: '/images/indian-celina/boat-launch.jpg', href: '/indian-celina-lakes-recreation-area' },
+      { name: 'Tipsaw Lake Recreation Area', location: 'Hoosier National Forest, IN', duration: 'Boat launch', price: 'Electric motors only; calm water', image: '/images/tipsaw-lake/beach.jpg', href: '/tipsaw-lake-recreation-area' },
+      { name: 'Spruce Knob Lake Campground', location: 'Monongahela National Forest, WV', duration: 'Small boat launch', price: 'Non-motorized and electric trolling', image: '/images/monongahela/spruce-knob-panorama.jpg', href: '/monongahela-national-forest/spruce-knob-lake-campground' },
+      { name: 'Meramec State Park', location: 'Meramec River, Sullivan, MO', duration: 'Canoe, kayak, raft rentals', price: 'Riverstop Store & Float Rentals', image: '/images/meramec-state-park/watercraft-rentals.jpg', href: '/experiences/meramec-state-park' },
+      { name: 'Burlingame State Park', location: 'Watchaug Pond, Charlestown, RI', duration: 'Pond boat launch', price: 'Freshwater launch and kayaks', image: '/images/burlingame-kayaks.png', href: '/experiences/burlingame-state-park' },
+      { name: 'Canal Bridge Campground', location: 'Saco River, Fryeburg, ME', duration: 'River access', price: 'Sandy beach and river launch', image: '/images/canal-bridge/beach-2.jpg', href: '/experiences/canal-bridge' },
+      { name: 'Long Lake Outdoor Center', location: 'Middleville, MI', duration: 'Lakefront dock', price: 'Dock on the lake', image: '/images/long-lake/dock.jpg', href: '/long-lake-outdoor-center' },
+    ],
+  },
+
+  'day-use-and-picnicking': {
+    eyebrow: 'Day Use',
+    h1: 'Day-Use & Picnic Shelters',
+    closingHeading: 'Ready to Reserve a Shelter?',
+    closingText: 'Choose a park below and reserve a shelter, a pavilion, or a site for the weekend.',
+    faqEyebrow: 'Day-Use Questions',
+    detailLabel: 'Shelter',
+    priceLabel: 'Access',
+    name: 'Day-Use & Picnicking',
+    subhead: 'Picnic Shelters, Pavilions & Beach Day Passes',
+    description:
+      'Reserve a picnic shelter or a 100-person pavilion, buy a day pass for the beach, and grill beside the water without booking a night.',
+    introLead:
+      'A shaded shelter for a hundred people, a beach pass for the family, and grills within sight of the water — day use at a BA Services park costs an afternoon and buys the whole day.',
+    introHeading: 'Why Spend the Day With Us',
+    gridHeading: 'Reserve a Shelter',
+    seoTitle: 'Day-Use Areas, Picnic Shelters & Pavilions | BA Services',
+    seoDescription:
+      'Reserve picnic shelters and pavilions, swim for the day, and picnic beside the water at BA Services recreation areas in seven states.',
+    ctaLabel: 'Reserve a Picnic Shelter',
+    image: '/images/corinth-pavilion.jpg',
+    extraFacts: [{ key: 'states', value: '7', label: 'States' }],
+    steps: [
+      {
+        step: '01',
+        title: 'Pick a Shelter or a Beach',
+        description:
+          'Group pavilions at Corinth and Clear Creek, reservable shelters at Tipsaw and Hardin Ridge, the Overlook Pavilion at Meramec, and picnic areas at Burlingame and Yankee Springs.',
+      },
+      {
+        step: '02',
+        title: 'Choose a Day Pass or a Reservation',
+        description:
+          'Clear Creek gives full-day access to its swimming beach, boat ramps, shelters, and picnic areas, and its Seasonal Day Use Pass covers one vehicle with up to five people through December 31 of the year purchased.',
+      },
+      {
+        step: '03',
+        title: 'Reserve and Roll In',
+        description:
+          'Check the park page to reserve a shelter, or add a night at the campground and keep the picnic table all weekend.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I reserve a picnic shelter?',
+        a: 'Yes. Corinth has a reservable group pavilion for up to 100 people with a flush restroom nearby, Clear Creek has three group shelters, Tipsaw has two reservable shelters including one with electric service, and Hardin Ridge picnic shelters start at $50.',
+      },
+      {
+        q: 'Do I have to camp to use the day-use area?',
+        a: 'No. Clear Creek gives full-day access to its swimming beach, boat ramps, shelters, and picnic areas, and its Seasonal Day Use Pass covers one vehicle with up to five people through December 31 of the year it was purchased.',
+      },
+      {
+        q: 'What is there for kids in the day-use area?',
+        a: 'Clear Creek has a children’s playground with basketball and volleyball courts, Tipsaw has playground equipment beside the beach, and Burlingame has a playground, athletic field, and recreation center.',
+      },
+    ],
+    experiences: [
+      { name: 'Corinth Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Group pavilion', price: '100 people; 29 picnic sites', image: '/images/corinth-pavilion.jpg', href: '/experiences/corinth-recreation-area' },
+      { name: 'Clear Creek Recreation Area', location: 'Lewis Smith Lake, Bankhead National Forest, AL', duration: 'Three group shelters', price: 'Large picnic area and playground', image: '/images/clear-creek-shelter.jpg', href: '/experiences/clear-creek-recreation-area' },
+      { name: 'Tipsaw Lake Recreation Area', location: 'Hoosier National Forest, IN', duration: 'Two shelters', price: 'From $40; one with electric', image: '/images/tipsaw-lake/twin-oaks.jpg', href: '/tipsaw-lake-recreation-area' },
+      { name: 'Hardin Ridge Recreation Area', location: 'Monroe Lake, IN', duration: 'Picnic shelters', price: 'From $50', image: '/images/hardin-ridge/shelter.jpg', href: '/hardin-ridge-recreation-area' },
+      { name: 'Yankee Springs Recreation Area', location: 'Barry County, MI', duration: 'Picnic shelters', price: 'Shelters beside two swim areas', image: '/images/yankee-springs/hill-cabins.jpg', href: '/yankee-springs-recreation-area' },
+      { name: 'Meramec State Park', location: 'Sullivan, MO', duration: 'Overlook pavilion', price: 'Contact for rates', image: '/images/meramec-state-park/overlook-pavilion.jpg', href: '/experiences/meramec-state-park' },
+      { name: 'Burlingame State Park', location: 'Charlestown, RI', duration: 'Picnic areas', price: 'CCC-built picnic grounds', image: '/images/burlingame-picnic-area.png', href: '/experiences/burlingame-state-park' },
+      { name: 'Stuart Recreation Area', location: 'Monongahela National Forest, WV', duration: 'Three pavilions', price: 'Up to 100 people; river beach', image: '/images/monongahela/spruce-knob-panorama.jpg', href: '/monongahela-national-forest/stuart-recreation-area' },
+      { name: 'Canal Bridge Campground', location: 'Saco River, Fryeburg, ME', duration: 'Riverside picnic area', price: 'Beach and picnic tables', image: '/images/canal-bridge/beach-1.jpg', href: '/experiences/canal-bridge' },
+    ],
+  },
+}
