@@ -950,7 +950,6 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
   const statsRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const heroVideoRef = useRef<HTMLVideoElement>(null)
-  const [heroReady, setHeroReady] = useState(false)
   const [dockTarget, setDockTarget] = useState('all')
   // Dates are filled in the browser. The server HTML stays free of a check-in
   // so a cached page does not keep yesterday's season dates.
@@ -1175,40 +1174,22 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
     // level too, so a cold-load tap unlocks playback instead of opening fullscreen.
     video.defaultMuted = true
     if (reducedMotion) {
+      // load() re-arms the autoplay attribute, which would race this pause
+      // and win, so autoplay comes off while motion is stopped.
+      video.autoplay = false
       video.pause()
       // Pausing alone leaves whatever frame it stopped on; load() resets the
       // element so its `poster` image shows instead, per spec.
       video.load()
       return
     }
-    // Desktop hero file is 34MB. Starting it during hydration keeps a
-    // connection open, so the page never goes quiet and a cold load misses
-    // document idle. Sources stay out of the tree until the window has loaded
-    // and gone quiet. play() is still the only thing that starts it, so
-    // 'Stop animations' keeps winning. Muted, looping, inline, no controls.
-    let cancelled = false
-    let timer = 0
-    const arm = () => {
-      timer = window.setTimeout(() => {
-        if (!cancelled) setHeroReady(true)
-      }, 800)
-    }
-    if (document.readyState === 'complete') arm()
-    else window.addEventListener('load', arm, { once: true })
-    return () => {
-      cancelled = true
-      window.clearTimeout(timer)
-      window.removeEventListener('load', arm)
-    }
-  }, [reducedMotion, v2])
-
-  useEffect(() => {
-    if (!heroReady || reducedMotion) return
-    const video = heroVideoRef.current
-    if (!video) return
-    video.load()
+    // The hero film loads and plays the moment the page opens (owner
+    // 2026-12-18: every hero video plays on load). The server HTML carries
+    // preload="auto", the real <source> tags and autoplay; never defer it to
+    // window load, a timer or idle time. Muted, looping, inline, no controls.
+    video.autoplay = true
     video.play().catch(() => {})
-  }, [heroReady, reducedMotion, v2])
+  }, [reducedMotion, v2])
 
   return (
     <>
@@ -1227,20 +1208,17 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
           <div className="absolute inset-0">
             <video
               ref={heroVideoRef}
+              autoPlay
               muted
               loop
               playsInline
               {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
-              preload="none"
+              preload="auto"
               poster="/videos/hero-poster.jpg"
               className="absolute inset-0 h-full w-full object-cover"
             >
-              {heroReady ? (
-                <>
-                  <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
-                  <source src="/videos/hero-720.mp4" type="video/mp4" />
-                </>
-              ) : null}
+              <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
+              <source src="/videos/hero-720.mp4" type="video/mp4" />
             </video>
             <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(12,20,15,0.74)_0%,rgba(12,20,15,0.48)_50%,rgba(12,20,15,0.16)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.34)_0%,transparent_24%,transparent_72%,rgba(0,0,0,0.42)_100%)]" />
@@ -1369,32 +1347,27 @@ export default function HomeClient({ featuredDateKey, socialPosts = [], restArea
           <div className="absolute inset-0">
             <video
               ref={heroVideoRef}
-              // No `autoPlay` attribute: the browser re-asserts it after
-              // video.load() (used below to restore the poster), which would
-              // race our own pause and win. Playback is driven entirely by the
-              // effect above instead, so "Stop animations" always wins.
+              // autoplay is in the server HTML so the film starts the moment
+              // the page opens. "Stop animations" takes it off before its
+              // pause and load() (the effect above), so the poster wins.
+              autoPlay
               muted
               loop
               playsInline
               {...({ 'webkit-playsinline': 'true', 'x5-playsinline': 'true' } as unknown as Record<string, string>)}
-              // preload none, and no source until the effect calls play() after
-              // window load. The desktop file is 34MB; fetching it during
-              // hydration held the page open past document idle. The poster
-              // paints immediately. Playback is still muted, looping, and
-              // inline, with no controls.
+              // preload auto and the real sources in the first render: the
+              // film loads and plays the moment the page opens (owner
+              // 2026-12-18). The poster paints until the first frame.
+              // Playback is muted, looping, and inline, with no controls.
               // Desktop source is 2880 wide on purpose. A 1280 frame stretched
               // across 1440 CSS px at 2x (2880 device px) reads soft. Phone
               // stays on the 720 file.
-              preload="none"
+              preload="auto"
               poster="/videos/hero-poster.jpg"
               className="absolute inset-0 w-full h-full object-cover"
             >
-              {heroReady ? (
-                <>
-                  <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
-                  <source src="/videos/hero-720.mp4" type="video/mp4" />
-                </>
-              ) : null}
+              <source src="/videos/hero-2880.mp4" type="video/mp4" media="(min-width: 768px)" />
+              <source src="/videos/hero-720.mp4" type="video/mp4" />
             </video>
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40" />
           </div>
