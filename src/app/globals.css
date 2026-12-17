@@ -730,7 +730,9 @@ html:not([data-ba-v2="1"]) [data-ba-v2-only] {
    at least 4.5:1 on every frame of the hero. The header element stays
    transparent at the top (header-check reads it), the fade lives on ::before,
    and <html data-ba-scrolled> (set before paint by src/lib/ba-preview-script.ts)
-   brings back the solid white bar. An open menu keeps its white tab. */
+   brings back the solid white bar. An open menu keeps its white tab. With the
+   accessibility panel's higher-contrast setting on (html.a11y-contrast, which
+   forces dark link text) the bar stays solid white at the top as well. */
 html[data-ba-v2="1"] [data-ba-parent-header] {
   transition:
     background-color 0.25s ease,
@@ -756,17 +758,17 @@ html[data-ba-v2="1"] [data-ba-parent-header]::before {
 html[data-ba-v2="1"] [data-ba-property-header="1"]::before {
   top: 38px;
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header] {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header] {
   background-color: transparent;
   box-shadow: none;
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header]::before {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-parent-header]::before {
   opacity: 1;
 }
 html[data-ba-v2="1"] [data-ba-hdr-bar] {
   transition: background-color 0.25s ease;
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] {
   background-color: transparent;
 }
 html[data-ba-v2="1"] [data-ba-hdr-bar] :is([data-ba-hdr-nav], [data-ba-hdr-nav] svg, [data-ba-hdr-icon], button[data-reader-skip], [data-ba-hdr-text]) {
@@ -774,26 +776,26 @@ html[data-ba-v2="1"] [data-ba-hdr-bar] :is([data-ba-hdr-nav], [data-ba-hdr-nav] 
     color 0.25s ease,
     background-color 0.2s ease;
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-nav]:not([aria-expanded="true"]) {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-nav]:not([aria-expanded="true"]) {
   color: #ffffff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-nav]:not([aria-expanded="true"]) svg {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-nav]:not([aria-expanded="true"]) svg {
   color: rgba(255, 255, 255, 0.9);
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-icon], button[data-reader-skip]) {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-icon], button[data-reader-skip]) {
   color: #ffffff !important;
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-text] {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-text] {
   color: #ffffff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 @media (hover: hover) and (pointer: fine) {
-  html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-icon], button[data-reader-skip]):hover {
+  html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-icon], button[data-reader-skip]):hover {
     color: #e2c25a !important;
   }
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-nav]:not([aria-expanded="true"]), [data-ba-hdr-icon], button[data-reader-skip], [data-ba-hdr-logo]):focus-visible {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-nav]:not([aria-expanded="true"]), [data-ba-hdr-icon], button[data-reader-skip], [data-ba-hdr-logo]):focus-visible {
   outline-color: #ffffff;
 }
 /* Logo: the original full-colour mark on the white bar, its white cut at the top. */
@@ -801,10 +803,10 @@ html[data-ba-v2="1"] [data-ba-hdr-bar] [data-ba-logo] {
   transition: opacity 0.25s ease;
 }
 html[data-ba-v2="1"] [data-ba-hdr-bar] [data-ba-logo="white"],
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo="color"] {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo="color"] {
   opacity: 0;
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo="white"] {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo="white"] {
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
