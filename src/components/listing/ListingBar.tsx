@@ -40,6 +40,7 @@ export interface ListingBarProps<T extends ListingItem> {
   noun?: [string, string]
   enableDriveTimes?: boolean
   showSort?: boolean
+  showChipCounts?: boolean
   onPickSuggestion?: (item: T) => void
   extraFilterSections?: ReactNode
   extraActiveCount?: number
@@ -58,6 +59,7 @@ export default function ListingBar<T extends ListingItem>({
   noun = ['place', 'places'],
   enableDriveTimes = false,
   showSort = true,
+  showChipCounts = false,
   onPickSuggestion,
   extraFilterSections,
   extraActiveCount = 0,
@@ -324,7 +326,15 @@ export default function ListingBar<T extends ListingItem>({
                     onClick={() => listing.toggleFeature(chip.id)}
                     className={on ? LISTING_CHIP_ON : disabled ? LISTING_CHIP_DISABLED : LISTING_CHIP_OFF}
                   >
-                    {isDesktop ? chip.label : (chip.shortLabel ?? chip.label)}
+                    <span>{isDesktop ? chip.label : (chip.shortLabel ?? chip.label)}</span>
+                    {showChipCounts ? (
+                      <span
+                        data-ba-listing-chip-count=""
+                        className={`tabular-nums text-[13px] ${on ? 'text-white/80' : 'text-[#5b6660]'}`}
+                      >
+                        {count}
+                      </span>
+                    ) : null}
                   </button>
                 )
               })}
