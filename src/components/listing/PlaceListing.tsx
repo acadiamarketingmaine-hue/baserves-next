@@ -81,7 +81,7 @@ export interface PlaceListingProps {
 
 const DEFAULT_SIZES = '(min-width: 1024px) 520px, (min-width: 768px) 60vw, 120vw'
 
-function enrichCard(card: PlaceCardInput, order: number): EnrichedPlaceItem {
+export function enrichPlaceCard(card: PlaceCardInput, order: number): EnrichedPlaceItem {
   const normHref = normalizePlaceHref(card.href)
   const rec = getPlaceByHref(normHref)
   const searchParts: string[] = [
@@ -143,7 +143,7 @@ export default function PlaceListing({
   const v2 = useBaV2()
 
   const enrichedInitial = useMemo<EnrichedPlaceItem[]>(
-    () => items.map((card, i) => enrichCard(card, i)),
+    () => items.map((card, i) => enrichPlaceCard(card, i)),
     [items],
   )
 
@@ -152,7 +152,7 @@ export default function PlaceListing({
     const seenHrefs = new Set(items.map((c) => normalizePlaceHref(c.href)))
     const extras = getRecreationDirectoryPlaces({ includeRestAreas })
       .filter((rec) => !seenHrefs.has(rec.href))
-      .map((rec, i) => enrichCard(directoryRecordToCard(rec), items.length + i))
+      .map((rec, i) => enrichPlaceCard(directoryRecordToCard(rec), items.length + i))
     return [...enrichedInitial, ...extras]
   }, [preset, items, enrichedInitial, includeRestAreas])
 

@@ -8,14 +8,28 @@ import './phone-swipe.css'
  * list inside, then a real "Show all" button (aria-expanded). Every item is
  * in the server HTML; at 768px and up (and on ?v=1) the whole list shows.
  */
-export default function ShowAllList({ total, visible = 5, noun, children }: { total: number; visible?: number; noun: string; children: ReactNode }) {
+export default function ShowAllList({
+  total,
+  visible = 5,
+  noun,
+  expanded,
+  children,
+}: {
+  total: number
+  visible?: number
+  noun: string
+  /** Force all items visible (e.g. while search or filters are active). */
+  expanded?: boolean
+  children: ReactNode
+}) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const hidden = total - visible
+  const isOpen = expanded === true || open
   return (
-    <div data-ba-showall="" data-ba-showall-visible={visible} data-open={open ? '' : undefined} id={id}>
+    <div data-ba-showall="" data-ba-showall-visible={visible} data-open={isOpen ? '' : undefined} id={id}>
       {children}
-      {hidden > 0 && (
+      {!expanded && hidden > 0 && (
         <button
           type="button"
           data-ba-showall-toggle=""

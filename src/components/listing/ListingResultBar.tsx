@@ -99,7 +99,7 @@ export default function ListingResultBar({
               <CloseIcon className="h-3.5 w-3.5 shrink-0" />
             </button>
           ))}
-          {hasAnyFilter ? (
+          {isModified ? (
             <button
               type="button"
               data-ba-listing-clear-all=""

@@ -39,7 +39,17 @@ import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
 import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
 import ActionSymbol, { ModalBookingLabel } from '@/components/ActionSymbol'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import ForestCardListing from '@/components/pages/forests/ForestCardListing'
+import type { PlaceFeatureId } from '@/lib/place-directory'
 import { siblingsFor } from '@/data/experience-links'
+
+const BANKHEAD_OTHER_FEATURES: Record<string, readonly PlaceFeatureId[]> = {
+  'brushy-lake': ['day-use', 'fishing', 'hiking'],
+  houston: ['day-use', 'hiking'],
+  'natural-bridge': ['day-use'],
+  'owl-creek': ['camping'],
+  'flint-creek': ['hiking'],
+}
 
 const SLUG = 'bankhead-national-forest'
 
@@ -205,10 +215,25 @@ export default async function BankheadNationalForestPage() {
         </section>
 
         {/* Other Recreation Areas: day-use sites, not separately bookable. */}
-        <section className={`${block} pt-14 md:pt-24 lg:pt-[120px]`}>
+        <section id="other-recreation-areas" className={`${block} pt-14 md:pt-24 lg:pt-[120px] scroll-mt-28`}>
           <div className={frame}>
             <SectionHeader heading={sections.otherRecreationAreas.heading ?? 'Other Recreation Areas'} />
-            <CardRow columns={3} items={recreationAreas.map((r) => ({ key: r.key, title: r.title, body: r.body }))} />
+            <ForestCardListing
+              syncUrl
+              enableDriveTimes
+              columns={3}
+              toolbarAriaLabel="Filter Bankhead recreation areas"
+              suggestionsHeading="Bankhead recreation areas"
+              items={recreationAreas.map((r) => ({
+                key: r.key,
+                title: r.title ?? '',
+                body: r.body,
+                features: BANKHEAD_OTHER_FEATURES[r.key] ?? [],
+                stateCode: 'AL',
+                stateName: 'Alabama',
+                driveTimeId: 'bankhead-national-forest',
+              }))}
+            />
           </div>
         </section>
 

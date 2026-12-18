@@ -269,25 +269,21 @@ export interface Row {
  * rows, then "Show all". `phonePhoto` opens the section with a real photo.
  * Without these props, and at 768px and up, the section renders as before.
  */
-export function RowSection({
-  id,
-  heading,
-  intro,
-  rows,
-  tinted = false,
-  phone,
-  phonePhoto,
+export function RowEntry({
+  row: r,
+  driveTime,
+  noReveal = false,
 }: {
-  id: string
-  heading: string
-  intro?: string
-  rows: Row[]
-  tinted?: boolean
-  phone?: 'swipe' | { visible: number; noun: string }
-  phonePhoto?: Photo
+  row: Row
+  driveTime?: string | null
+  noReveal?: boolean
 }) {
-  const article = (r: Row) => (
-    <article key={r.key} data-reveal="card" data-ba-row-entry="" className={`grid items-center gap-6 md:gap-10 ${r.photo ? 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]' : 'mx-auto max-w-[760px]'}`}>
+  return (
+    <article
+      data-reveal={noReveal ? undefined : 'card'}
+      data-ba-row-entry=""
+      className={`grid items-center gap-6 md:gap-10 ${r.photo ? 'md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]' : 'mx-auto max-w-[760px]'}`}
+    >
       {r.photo && (
         <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md">
           <Pic photo={r.photo} sizes="(min-width: 768px) 42vw, 100vw" />
@@ -296,6 +292,11 @@ export function RowSection({
       <div>
         {r.meta && <p className="text-xs font-medium uppercase tracking-[0.18em] text-lake-ember">{r.meta}</p>}
         <h3 className="mt-2 font-lake-serif text-[26px] leading-[1.15] text-lake-ink md:text-[32px]">{r.title}</h3>
+        {driveTime ? (
+          <p data-ba-location-drive-time="" className="mt-1.5 text-[13px] font-semibold text-[#163822]">
+            {driveTime}
+          </p>
+        ) : null}
         <p className={`${copy} mt-3`}>{r.body}</p>
         {r.cta && (
           <div className="mt-5">
@@ -305,10 +306,32 @@ export function RowSection({
       </div>
     </article>
   )
+}
+
+export function RowSection({
+  id,
+  heading,
+  intro,
+  rows,
+  tinted = false,
+  phone,
+  phonePhoto,
+  customList,
+}: {
+  id: string
+  heading: string
+  intro?: string
+  rows: Row[]
+  tinted?: boolean
+  phone?: 'swipe' | { visible: number; noun: string }
+  phonePhoto?: Photo
+  /** Optional custom list renderer (e.g. searchable forest row listing). */
+  customList?: ReactNode
+}) {
   const list = phone ? (
     <ul role="list" data-ba-row-list="" className="space-y-10 md:space-y-14">
       {rows.map((r) => (
-        <li key={r.key}>{article(r)}</li>
+        <li key={r.key}><RowEntry row={r} /></li>
       ))}
     </ul>
   ) : null
@@ -322,7 +345,9 @@ export function RowSection({
           <span aria-hidden="true" className="h-px flex-1 bg-lake-line" />
         </div>
         {intro && <p className={`${copy} mx-auto -mt-4 mb-10 max-w-[680px] text-center md:-mt-6 md:mb-14`}>{intro}</p>}
-        {phone === 'swipe' ? (
+        {customList ? (
+          customList
+        ) : phone === 'swipe' ? (
           <PhoneSwipe count={rows.length} label={heading}>
             {list}
           </PhoneSwipe>
@@ -331,7 +356,11 @@ export function RowSection({
             {list}
           </ShowAllList>
         ) : (
-          <div className="space-y-10 md:space-y-14">{rows.map(article)}</div>
+          <div className="space-y-10 md:space-y-14">
+            {rows.map((r) => (
+              <RowEntry key={r.key} row={r} />
+            ))}
+          </div>
         )}
       </div>
     </section>

@@ -12,9 +12,31 @@ import { LakesideShell, SectionActions, frame, h3 } from '@/components/property/
 import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
 import { ALLEGHENY_BRAND, ALLEGHENY_CONTACT, ALLEGHENY_FOOTER_CONTACT, ALLEGHENY_NAV } from './AlleghenyPassFacts'
 import { AlleghenyFooterGate, AlleghenyHeaderGate } from './AlleghenyShellGate'
-import { PhotoCreditLine, WidgetTapTargets, AnglePanel, CardOnPhoto, CenterHero, CenterIntro, FullImage, RowSection, SubNav, TileGrid, type Row, type Tile } from './model-layout'
+import AlleghenyRowListing, { type SearchableRow } from './AlleghenyRowListing'
+import { PhotoCreditLine, WidgetTapTargets, AnglePanel, CardOnPhoto, CenterHero, CenterIntro, FullImage, RowSection, SubNav, TileGrid, type Tile } from './model-layout'
+import type { PlaceFeatureId } from '@/lib/place-directory'
 
 export const HUB_PATH = '/allegheny-national-forest'
+
+const ALLEGHENY_FEATURES_BY_KEY: Record<string, readonly PlaceFeatureId[]> = {
+  buckaloons: ['camping', 'rv', 'group', 'boating', 'hiking', 'pavilions', 'electric-water'],
+  dewdrop: ['camping', 'boating'],
+  'hearts-content': ['camping', 'group', 'hiking'],
+  kiasutha: ['camping', 'rv', 'swimming', 'boating', 'day-use', 'electric-water'],
+  loleta: ['camping', 'group', 'swimming', 'fishing'],
+  'red-bridge': ['camping', 'rv', 'cabins', 'electric-water'],
+  'tracy-ridge': ['camping', 'hiking'],
+  'willow-bay': ['camping', 'rv', 'cabins', 'boating', 'electric-water'],
+  farnsworth: ['cabins'],
+  'kelly-pines': ['camping'],
+  'minister-creek': ['camping', 'hiking'],
+  'pine-grove': ['camping', 'boating', 'hiking'],
+  'handsome-lake': ['camping', 'boating', 'hiking'],
+  'hooks-brook': ['camping', 'boating', 'hiking'],
+  hopewell: ['camping', 'boating', 'hiking'],
+  morrison: ['camping', 'boating', 'hiking'],
+  launches: ['boating'],
+}
 
 const photoOf = (key: string, from: 'areas' | 'more') =>
   content.sections[from].items?.find((i) => i.key === key)?.photo
@@ -125,7 +147,7 @@ export default function AlleghenyHubPage() {
     },
   ]
 
-  const rows = (from: 'areas' | 'more'): Row[] =>
+  const rows = (from: 'areas' | 'more'): SearchableRow[] =>
     (s[from].items ?? []).map((i) => ({
       key: i.key,
       title: i.title!,
@@ -133,7 +155,11 @@ export default function AlleghenyHubPage() {
       body: i.body!,
       photo: i.photo,
       cta: i.href ? { label: 'Book', url: i.href, kind: 'booking' } : undefined,
+      features: ALLEGHENY_FEATURES_BY_KEY[i.key] ?? [],
     }))
+
+  const areaRows = rows('areas')
+  const moreRows = rows('more')
 
   return (
     <main data-ba-allegheny-page="" className="min-h-screen">
@@ -184,15 +210,40 @@ export default function AlleghenyHubPage() {
           ]}
         />
 
-        <RowSection id="campgrounds" heading={s.areas.heading!} intro={s.areas.intro} rows={rows('areas')} phone="swipe" />
+        <RowSection
+          id="campgrounds"
+          heading={s.areas.heading!}
+          intro={s.areas.intro}
+          rows={areaRows}
+          phone="swipe"
+          customList={
+            <AlleghenyRowListing
+              heading={s.areas.heading!}
+              rows={areaRows}
+              phone="swipe"
+              syncUrl
+              toolbarAriaLabel="Filter Allegheny campgrounds and cabins"
+              suggestionsHeading="Allegheny campgrounds"
+            />
+          }
+        />
         <RowSection
           id="more"
           heading={s.more.heading!}
           intro={s.more.intro}
-          rows={rows('more')}
+          rows={moreRows}
           tinted
           phone={{ visible: 4, noun: 'places' }}
           phonePhoto={{ src: '/images/allegheny/kelly-pines-campground.jpg', alt: 'Horse trailers and campers at Kelly Pines Campground in the Allegheny National Forest' }}
+          customList={
+            <AlleghenyRowListing
+              heading={s.more.heading!}
+              rows={moreRows}
+              phone={{ visible: 4, noun: 'places' }}
+              toolbarAriaLabel="Filter more Allegheny places"
+              suggestionsHeading="More Allegheny places"
+            />
+          }
         />
 
         <section id="good-to-know" className="scroll-mt-16 py-14 md:py-20">

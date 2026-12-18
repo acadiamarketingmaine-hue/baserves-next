@@ -31,6 +31,7 @@ import {
   telHref,
 } from '@/components/property/lakeside'
 import ActivityCategoryLinks from '@/components/pages/experiences/ActivityCategoryLinks'
+import ForestCardListing, { type ForestCardEntry } from '@/components/pages/forests/ForestCardListing'
 import { siblingsFor } from '@/data/experience-links'
 import PhoneLeadPhoto from '@/components/property/lakeside/PhoneLeadPhoto'
 import PhoneReadMore from '@/components/property/lakeside/PhoneReadMore'
@@ -81,6 +82,24 @@ export default async function MonongahelaNationalForestPage() {
   const aboutLinks = sections.about.items ?? []
   const ecologyHighlights = (sections.ecologicalDiversity.items ?? []).find((i) => i.key === 'highlights')?.items ?? []
   const campgroundLinks = sections.readyToExplore.items ?? []
+  const campgroundEntries: ForestCardEntry[] = await Promise.all(
+    campgroundLinks.map(async (cg) => {
+      const cgSlug = cg.href?.split('/').filter(Boolean).pop()
+      const cgContent = cgSlug ? await getPropertyContent(cgSlug) : null
+      return {
+        key: cg.key,
+        title: cg.title ?? '',
+        href: cg.href,
+        linkLabel: 'Explore',
+        stateCode: 'WV',
+        stateName: 'West Virginia',
+        driveTimeId: 'monongahela-national-forest',
+        extraSearchText: cgContent
+          ? [cgContent.tagline, cgContent.summary, ...cgContent.features, ...cgContent.stats.map((s) => `${s.value} ${s.label}`)]
+          : undefined,
+      }
+    }),
+  )
   const wildernessAreas = sections.wildernessAreas.items ?? []
   const notableDestinations = sections.notableDestinations.items ?? []
   const bloomingSchedule = sections.bloomingSchedule.items ?? []
@@ -236,10 +255,14 @@ export default async function MonongahelaNationalForestPage() {
           <div className={frame}>
             <PhoneLeadPhoto photo={{ src: '/images/monongahela/entrance-sign.jpg', alt: 'Monongahela National Forest entrance sign' }} />
             <SectionHeader eyebrow={content.tagline} eyebrowRule heading={sections.readyToExplore.heading ?? 'Ready to Explore?'} intro={sections.readyToExplore.intro} />
-            <CardRow
+            <ForestCardListing
+              syncUrl
+              enableDriveTimes
               columns={3}
               phoneSwipe
-              items={campgroundLinks.map((cg) => ({ key: cg.key, title: cg.title, href: cg.href, linkLabel: 'Explore' }))}
+              toolbarAriaLabel="Filter Monongahela campgrounds"
+              suggestionsHeading="Monongahela campgrounds"
+              items={campgroundEntries}
             />
           </div>
         </section>

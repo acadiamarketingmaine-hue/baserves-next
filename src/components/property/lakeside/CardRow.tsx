@@ -18,6 +18,8 @@ export interface CardRowItem {
   href?: string
   /** Visible link text; the card title is added for screen readers. */
   linkLabel?: string
+  /** Optional drive-time readout shown only when a starting location is active. */
+  driveTime?: string | null
 }
 
 export interface CardRowProps {
@@ -30,6 +32,10 @@ export interface CardRowProps {
   showBridge?: boolean
   /** Phones (v2): swipe even when there are four cards or fewer. */
   phoneSwipe?: boolean
+  /** Resets the phone swipe row to card 1 when active filters change. */
+  resetKey?: string
+  /** Omit scroll-reveal attributes on dynamically filtered lists so cards never stay hidden. */
+  noReveal?: boolean
 }
 
 const cols = {
@@ -44,7 +50,9 @@ const sizes = {
 }
 
 /** A row of photo or text cards; photo cards wear the global v2 kinetic hover-reveal interaction UI. */
-export default function CardRow({ items, columns = 3, shape = 'tall', showBridge = true, phoneSwipe = false }: CardRowProps) {
+export default function CardRow({ items, columns = 3, shape = 'tall', showBridge = true, phoneSwipe = false, resetKey, noReveal = false }: CardRowProps) {
+  const revealCard = noReveal ? undefined : 'card'
+  const revealWipe = noReveal ? undefined : 'wipe'
   const list = (
     <ul data-lk-card-row="" data-lk-card-cols={String(columns)} className={`grid gap-x-6 gap-y-12 ${cols[columns]}`}>
       {items.map((item) => {
@@ -54,11 +62,16 @@ export default function CardRow({ items, columns = 3, shape = 'tall', showBridge
 
         if (!item.photo) {
           return (
-            <li key={item.key} data-reveal="card" data-lk-card-item="text" className="lk-card flex flex-col">
+            <li key={item.key} data-reveal={revealCard} data-lk-card-item="text" className="lk-card flex flex-col">
               {item.meta && <p data-lk-card-meta="" className={`${eyebrowClass} mt-6 text-lake-moss`}>{item.meta}</p>}
               {item.title && (
                 <h3 data-lk-card-title="" className={`${h3} ${item.meta ? 'mt-2' : 'mt-5'} text-lake-ink`}>{item.title}</h3>
               )}
+              {item.driveTime ? (
+                <p data-ba-location-drive-time="" className="mt-1.5 text-[13px] font-semibold text-[#163822]">
+                  {item.driveTime}
+                </p>
+              ) : null}
               {item.body && <p data-lk-card-body="" className="mt-3 text-[15px] leading-[1.6] text-lake-mute md:text-base">{item.body}</p>}
               {showBridge && item.title && typeof item.body === 'string' && item.body.length >= 180 ? <SectionBridge heading={item.title} /> : null}
               {item.href && (
@@ -82,12 +95,12 @@ export default function CardRow({ items, columns = 3, shape = 'tall', showBridge
         }`
 
         return (
-          <li key={item.key} data-reveal="card" data-lk-card-item="photo" className="lk-card flex flex-col">
+          <li key={item.key} data-reveal={revealCard} data-lk-card-item="photo" className="lk-card flex flex-col">
             {item.href && !directModal ? (
               <a
                 href={item.href}
                 {...externalProps(item.href)}
-                data-reveal="wipe"
+                data-reveal={revealWipe}
                 data-lk-card-media=""
                 tabIndex={-1}
                 aria-hidden="true"
@@ -96,7 +109,7 @@ export default function CardRow({ items, columns = 3, shape = 'tall', showBridge
                 <Image src={item.photo.src} alt={item.photo.alt} fill loading="lazy" sizes={sizes[columns]} className="object-cover" />
               </a>
             ) : (
-              <div data-reveal="wipe" data-lk-card-media="" className={mediaCls}>
+              <div data-reveal={revealWipe} data-lk-card-media="" className={mediaCls}>
                 <Image src={item.photo.src} alt={item.photo.alt} fill loading="lazy" sizes={sizes[columns]} className="object-cover" />
               </div>
             )}
@@ -119,6 +132,11 @@ export default function CardRow({ items, columns = 3, shape = 'tall', showBridge
                   )}
                 </h3>
               )}
+              {item.driveTime ? (
+                <p data-ba-location-drive-time="" className="mt-1.5 text-[13px] font-semibold text-[#163822]">
+                  {item.driveTime}
+                </p>
+              ) : null}
 
               <div data-lk-card-reveal="">
                 <div data-lk-card-reveal-inner="">
@@ -170,7 +188,7 @@ export default function CardRow({ items, columns = 3, shape = 'tall', showBridge
   )
   // Phones (v2): more than four cards become one swipe row with the next card peeking.
   return items.length > 4 || (phoneSwipe && items.length > 1) ? (
-    <PhoneSwipe count={items.length} label={items.some((i) => i.photo) ? 'cards' : 'items'}>
+    <PhoneSwipe count={items.length} label={items.some((i) => i.photo) ? 'cards' : 'items'} resetKey={resetKey}>
       {list}
     </PhoneSwipe>
   ) : (

@@ -3,7 +3,13 @@ export { default as ListingFilters, type FilterGroupSection, type ListingFilters
 export { default as ListingSearchBox, type ListingSearchBoxProps, type SuggestEntry } from './ListingSearchBox'
 export { default as ListingStateMenu, type ListingStateMenuProps } from './ListingStateMenu'
 export { default as ListingResultBar, type ListingResultBarProps } from './ListingResultBar'
-export { default as PlaceListing, type EnrichedPlaceItem, type PlaceCardInput, type PlaceListingProps } from './PlaceListing'
+export {
+  default as PlaceListing,
+  enrichPlaceCard,
+  type EnrichedPlaceItem,
+  type PlaceCardInput,
+  type PlaceListingProps,
+} from './PlaceListing'
 export { useListing, type ActiveFilterTag, type UseListingOptions, type UseListingReturn } from './useListing'
 export { useDriveTimes, type DriveOriginState, type UseDriveTimesResult } from './useDriveTimes'
 export {
