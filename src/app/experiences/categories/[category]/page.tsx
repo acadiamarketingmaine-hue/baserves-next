@@ -9,11 +9,11 @@ import { ID, ORIGIN, offer, ref, type Node } from '@/lib/schema'
 import { ClosingCta, Eyebrow, Hero, IntroFacts, LakesideShell, SectionActions, SectionHeader, StickyBooking, bandTint, bandWhite, body, frame, h2 as h2Class } from '@/components/property/lakeside'
 import SectionBridge from '@/components/property/lakeside/SectionBridge'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
-import LocationCard from '@/components/pages/experiences/LocationCard'
-import PhoneSwipe from '@/components/property/lakeside/PhoneSwipe'
+import { PlaceListing } from '@/components/listing'
 import ShowAllList from '@/components/property/lakeside/ShowAllList'
 import { BOOKING_ORIGIN } from '@/lib/booking'
 import { EXPERIENCE_CATEGORY_DETAILS as categoryData } from '@/data/experience-category-places'
+import { CATEGORY_SLUG_TO_FEATURE } from '@/lib/place-directory'
 
 /**
  * Offers only from rates the card actually prints on this page ("Free" → 0;
@@ -287,29 +287,25 @@ export default async function CategoryPage({ params }: { params: { category: str
           <div className={frame}>
             <SectionHeader heading={category.gridHeading ?? 'Explore & Reserve by Location'} />
             {(() => {
-              const list = (
-                <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-                  {cards.map((exp) => (
-                    <LocationCard
-                      key={exp.name}
-                      photo={{ src: exp.image, alt: exp.name }}
-                      title={exp.name}
-                      meta={exp.location}
-                      body={`${category.detailLabel}: ${exp.duration} · ${category.priceLabel}: ${exp.price}`}
-                      exploreHref={exp.href}
-                      book={exp.book}
-                      sizes="(min-width: 1024px) 520px, (min-width: 768px) 60vw, 120vw"
-                    />
-                  ))}
-                </ul>
-              )
-              // Phones (v2): three or more locations become one swipe row.
-              return cards.length >= 3 ? (
-                <PhoneSwipe count={cards.length} label="locations">
-                  {list}
-                </PhoneSwipe>
-              ) : (
-                list
+              const presetFeature = CATEGORY_SLUG_TO_FEATURE[params.category]
+              return (
+                <PlaceListing
+                  syncUrl
+                  showCompanyPhone
+                  swipeLabel="locations"
+                  preset={presetFeature ? { has: [presetFeature] } : undefined}
+                  items={cards.map((exp, idx) => ({
+                    key: `${exp.href}#${idx}`,
+                    href: exp.href,
+                    title: exp.name,
+                    meta: exp.location,
+                    body: `${category.detailLabel}: ${exp.duration} · ${category.priceLabel}: ${exp.price}`,
+                    photo: { src: exp.image, alt: exp.name },
+                    book: exp.book,
+                    sizes: '(min-width: 1024px) 520px, (min-width: 768px) 60vw, 120vw',
+                    extraSearchText: [exp.name, exp.location, exp.duration, exp.price],
+                  }))}
+                />
               )
             })()}
           </div>

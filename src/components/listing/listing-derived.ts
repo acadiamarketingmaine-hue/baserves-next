@@ -4,6 +4,7 @@
  */
 
 import {
+  countStates,
   offeredFeatures,
   stateNameFromKey,
   type ListingFeatureOption,
@@ -26,6 +27,28 @@ export interface FilterGroupSection {
   id: string
   label: string
   options: readonly ListingFeatureOption[]
+}
+
+export function deriveStateCounts(
+  items: readonly ListingItem[],
+  allItems: readonly ListingItem[] | undefined,
+  activePool: readonly ListingItem[],
+  query: ListingQuery,
+  defaultsState: string,
+  isWidened: boolean,
+): { allCount: number; states: ListingStateOption[] } {
+  if (!allItems || isWidened) return countStates(activePool, query)
+  const baseCounts = countStates(allItems, query)
+  const itemCounts = countStates(items, query)
+  const itemCountBySlug = new Map(itemCounts.states.map((s) => [s.slug, s.count]))
+  if (defaultsState) {
+    const states = baseCounts.states.map((s) =>
+      s.slug === defaultsState ? { ...s, count: itemCountBySlug.get(s.slug) ?? s.count } : s,
+    )
+    return { allCount: baseCounts.allCount, states }
+  }
+  const states = baseCounts.states.map((s) => ({ ...s, count: itemCountBySlug.get(s.slug) ?? 0 }))
+  return { allCount: itemCounts.allCount, states }
 }
 
 export function deriveOfferedFeatureIds(

@@ -7,6 +7,7 @@
  */
 
 import {
+  breaksPresetQuery,
   buildListingUrl,
   formatResultSummary as formatSummaryCore,
   isQueryModified,
@@ -19,6 +20,7 @@ import {
 } from './listing-url.ts'
 
 export {
+  breaksPresetQuery,
   buildListingUrl,
   isQueryModified,
   normalizeStateKey,

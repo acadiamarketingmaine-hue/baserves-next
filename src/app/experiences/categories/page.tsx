@@ -6,7 +6,6 @@ import { og, twitter } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ORIGIN } from '@/lib/schema'
 import {
-  CardRow,
   ClosingCta,
   Eyebrow,
   Hero,
@@ -15,13 +14,13 @@ import {
   SectionActions,
   SectionHeader,
   StickyBooking,
-  bandTint,
   bandWhite,
   frame,
   h2 as h2Class,
 } from '@/components/property/lakeside'
+import ExperienceCategoriesListing from '@/components/pages/experiences/ExperienceCategoriesListing'
 import { BOOKING_ORIGIN } from '@/lib/booking'
-import { ACTIVITY_SLUGS, EXPERIENCE_CATEGORIES } from '@/data/experience-categories'
+import { EXPERIENCE_CATEGORIES } from '@/data/experience-categories'
 
 const TITLE = 'Experiences by Activity: All 12 Categories | BA Services'
 const DESCRIPTION =
@@ -34,11 +33,6 @@ export const metadata: Metadata = {
   openGraph: og('/experiences/categories', { title: TITLE, description: DESCRIPTION }),
   twitter: twitter(TITLE, DESCRIPTION),
 }
-
-const isActivity = (slug: string) => (ACTIVITY_SLUGS as readonly string[]).includes(slug)
-
-const activityCards = EXPERIENCE_CATEGORIES.filter((c) => isActivity(c.slug))
-const landCards = EXPERIENCE_CATEGORIES.filter((c) => !isActivity(c.slug))
 
 const planningSteps = [
   {
@@ -162,57 +156,37 @@ export default function CategoryIndexPage() {
           />
         </IntroFacts>
 
-        <section id="activity-categories" className={`py-14 md:py-24 lg:py-[120px] ${bandWhite} scroll-mt-28`}>
-          <div className={frame}>
+        <ExperienceCategoriesListing
+          mode="grouped"
+          syncUrl
+          activityHeader={
             <SectionHeader
               eyebrowRule
               eyebrow="On the Water & In the Shade"
               heading="Browse by Activity"
-              intro={<>The four reasons people pick a recreation area over a hotel: a fish, a beach, a boat launch, and a picnic table for the afternoon. Our <Link href="/guides/maine-day-use-parks-swimming-beaches-pavilions-guide" className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink">day-use, beaches and pavilions guide</Link> covers what to bring.</>}
+              intro={
+                <>
+                  The four reasons people pick a recreation area over a hotel: a fish, a beach, a boat launch, and a picnic table for the afternoon. Our{' '}
+                  <Link
+                    href="/guides/maine-day-use-parks-swimming-beaches-pavilions-guide"
+                    className="underline decoration-lake-line decoration-1 underline-offset-4 hover:decoration-lake-ink"
+                  >
+                    day-use, beaches and pavilions guide
+                  </Link>{' '}
+                  covers what to bring.
+                </>
+              }
             />
-            <div className="mt-10">
-              <CardRow
-                columns={2}
-                shape="wide"
-                phoneSwipe
-                items={activityCards.map((c) => ({
-                  key: c.slug,
-                  title: c.name,
-                  meta: `${c.count} locations`,
-                  body: c.blurb,
-                  photo: { src: c.image, alt: c.name },
-                  href: `/experiences/categories/${c.slug}`,
-                  linkLabel: 'Explore',
-                }))}
-              />
-            </div>
-          </div>
-        </section>
-
-        <section className={`py-14 md:py-20 ${bandTint} border-t border-b border-lake-line`}>
-          <div className={frame}>
+          }
+          moreHeader={
             <SectionHeader
               eyebrowRule
               eyebrow="Stays & Group Space"
               heading="More Ways to Spend a Day"
               intro="Camping, cabins, conference space, and the trails and drives that fill the hours between."
             />
-            <div className="mt-10">
-              <CardRow
-                columns={3}
-                shape="wide"
-                items={landCards.map((c) => ({
-                  key: c.slug,
-                  title: c.name,
-                  meta: `${c.count} locations`,
-                  photo: { src: c.image, alt: c.name },
-                  href: `/experiences/categories/${c.slug}`,
-                  linkLabel: 'Explore',
-                }))}
-              />
-            </div>
-          </div>
-        </section>
+          }
+        />
 
         <section className={`py-14 md:py-20 ${bandWhite}`}>
           <div className={frame}>

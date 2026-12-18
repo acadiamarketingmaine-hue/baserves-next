@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  breaksPresetQuery,
   buildListingUrl,
   buildSuggestions,
   countFeatures,
@@ -235,4 +236,18 @@ test('formatResultSummary produces plain-English lines without em dashes', () =>
     { id: 'g2', name: 'RV Guide', features: ['rv'], searchText: [] },
   ]
   assert.equal(formatResultSummary(guides, { q: '', state: '', has: [], sort: 'featured' }, { noun: ['guide', 'guides'] }), '2 guides')
+})
+
+test('breaksPresetQuery distinguishes preset narrowing from preset exit', () => {
+  const catPreset = { has: ['cabins'] }
+  assert.equal(breaksPresetQuery({ q: '', state: '', has: ['cabins'], sort: 'featured' }, catPreset), false)
+  assert.equal(breaksPresetQuery({ q: '', state: 'michigan', has: ['cabins'], sort: 'featured' }, catPreset), false)
+  assert.equal(breaksPresetQuery({ q: 'lake', state: '', has: ['cabins', 'swimming'], sort: 'az' }, catPreset), false)
+  assert.equal(breaksPresetQuery({ q: '', state: 'michigan', has: ['swimming'], sort: 'featured' }, catPreset), true)
+  assert.equal(breaksPresetQuery({ q: '', state: '', has: [], sort: 'featured' }, catPreset), true)
+
+  const statePreset = { state: 'michigan' }
+  assert.equal(breaksPresetQuery({ q: '', state: 'michigan', has: ['cabins'], sort: 'featured' }, statePreset), false)
+  assert.equal(breaksPresetQuery({ q: '', state: 'maine', has: [], sort: 'featured' }, statePreset), true)
+  assert.equal(breaksPresetQuery({ q: '', state: '', has: [], sort: 'featured' }, statePreset), true)
 })

@@ -35,7 +35,6 @@ export default function ListingResultBar({
   sortOptions,
   onSortChange,
   activeTags,
-  hasAnyFilter,
   isModified,
   onRemoveTag,
   onClearAll,

@@ -5,7 +5,6 @@ import { og } from '@/lib/seo'
 import { PageSchema } from '@/components/SchemaMarkup'
 import { ORIGIN, faq } from '@/lib/schema'
 import {
-  CardRow,
   ClosingCta,
   Eyebrow,
   Hero,
@@ -19,14 +18,12 @@ import {
   h2 as h2Class,
 } from '@/components/property/lakeside'
 import { BOOKING_ORIGIN } from '@/lib/booking'
-import { EXPERIENCE_CATEGORIES } from '@/data/experience-categories'
 import { siblingsFor } from '@/data/experience-links'
 import { resolveBookingCta } from '@/components/pages/experiences/bookingLinks'
+import ExperienceCategoriesListing from '@/components/pages/experiences/ExperienceCategoriesListing'
 import { PlaceListing } from '@/components/listing'
 import { EXPERIENCES_LOCATIONS as locations } from '@/data/experiences-locations'
 import ShowAllList from '@/components/property/lakeside/ShowAllList'
-
-const categories = EXPERIENCE_CATEGORIES
 
 const guides = [
   { label: '7-State Campground Planning Guide', url: '/campground-planning-guide' },
@@ -181,18 +178,7 @@ export default async function ExperiencesPage() {
         <section className={`py-14 md:py-24 lg:py-[120px] ${bandWhite}`}>
           <div className={frame}>
             <SectionHeader eyebrowRule eyebrow="Browse" heading="Browse by Experience" />
-            <CardRow
-              columns={3}
-              shape="wide"
-              items={categories.map((c) => ({
-                key: c.slug,
-                title: c.name,
-                meta: `${c.count} locations`,
-                photo: { src: c.image, alt: c.name },
-                href: `/experiences/categories/${c.slug}`,
-                linkLabel: 'Explore',
-              }))}
-            />
+            <ExperienceCategoriesListing mode="flat" syncUrl={false} />
             <SectionActions
               className="mt-10"
               primary={{ label: 'RV & Group Site Finder', url: '/experiences/rv-and-group-finder', kind: 'internal' }}

@@ -89,7 +89,7 @@ export function enrichPlaceCard(card: PlaceCardInput, order: number): EnrichedPl
     ...(card.meta ? [card.meta] : []),
     ...(card.body ? [card.body] : []),
     ...(card.extraSearchText ?? []),
-    ...(rec ? rec.searchText : []),
+    ...(rec ? [rec.name, ...rec.searchText] : []),
   ]
   return {
     id: card.key ?? normHref,
@@ -149,20 +149,27 @@ export default function PlaceListing({
 
   const widenedPool = useMemo<EnrichedPlaceItem[] | undefined>(() => {
     if (!preset) return undefined
+    const directory = getRecreationDirectoryPlaces({ includeRestAreas })
+    if (!preset.state && (preset.has?.length ?? 0) > 0) {
+      return directory.map((rec, i) => enrichPlaceCard(directoryRecordToCard(rec), i))
+    }
     const seenHrefs = new Set(items.map((c) => normalizePlaceHref(c.href)))
-    const extras = getRecreationDirectoryPlaces({ includeRestAreas })
+    const extras = directory
       .filter((rec) => !seenHrefs.has(rec.href))
       .map((rec, i) => enrichPlaceCard(directoryRecordToCard(rec), items.length + i))
     return [...enrichedInitial, ...extras]
   }, [preset, items, enrichedInitial, includeRestAreas])
 
+  const presetState = preset?.state
+  const presetHasKey = (preset?.has ?? []).join(',')
+
   const defaults = useMemo<Partial<ListingQuery> | undefined>(() => {
-    if (!preset) return undefined
+    if (!presetState && !presetHasKey) return undefined
     return {
-      ...(preset.state ? { state: preset.state } : {}),
-      ...(preset.has ? { has: [...preset.has] } : {}),
+      ...(presetState ? { state: presetState } : {}),
+      ...(presetHasKey ? { has: presetHasKey.split(',') } : {}),
     }
-  }, [preset])
+  }, [presetState, presetHasKey])
 
   const listing = useListing({
     items: enrichedInitial,

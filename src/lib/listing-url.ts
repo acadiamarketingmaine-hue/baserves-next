@@ -181,6 +181,24 @@ export function isQueryModified(
   )
 }
 
+/**
+ * True when the visitor has stepped outside a preset page's starting slice
+ * (changed away from a preset state, or turned off a preset feature).
+ */
+export function breaksPresetQuery(
+  query: ListingQuery,
+  defaults: Partial<ListingQuery> = {},
+): boolean {
+  const ds = normalizeStateKey(defaults.state ?? '')
+  if (ds && normalizeStateKey(query.state) !== ds) return true
+  const dh = normalizeHasList(defaults.has)
+  if (dh.length > 0) {
+    const active = new Set(normalizeHasList(query.has))
+    if (!dh.every((f) => active.has(f))) return true
+  }
+  return false
+}
+
 function joinFeatureLabels(labels: readonly string[]): string {
   const lower = labels.map((l) => l.toLowerCase())
   if (lower.length === 0) return ''

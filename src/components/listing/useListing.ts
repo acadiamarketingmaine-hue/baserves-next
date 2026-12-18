@@ -11,11 +11,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   EMPTY_LISTING_QUERY,
+  breaksPresetQuery,
   buildListingUrl,
   buildSuggestions,
   countFeatures,
   countRegions,
-  countStates,
   filterListing,
   formatResultSummary,
   isQueryModified,
@@ -33,6 +33,7 @@ import {
   deriveActiveTags,
   deriveOfferedFeatureIds,
   deriveQuickChips,
+  deriveStateCounts,
   type ActiveFilterTag,
 } from './listing-derived'
 import { useDriveTimes, type DriveOriginState } from './useDriveTimes'
@@ -108,14 +109,15 @@ export function useListing<T extends ListingItem>(opts: UseListingOptions<T>): U
     noun = ['place', 'places'],
   } = opts
 
+  const defaultHasKey = (rawDefaults?.has ?? []).join(',')
   const defaults = useMemo<ListingQuery>(
     () => ({
       q: (rawDefaults?.q ?? '').trim(),
       state: normalizeStateKey(rawDefaults?.state ?? '', regions),
-      has: rawDefaults?.has ? [...rawDefaults.has] : [],
+      has: defaultHasKey ? defaultHasKey.split(',') : [],
       sort: rawDefaults?.sort ?? 'featured',
     }),
-    [rawDefaults?.q, rawDefaults?.state, rawDefaults?.has, rawDefaults?.sort, regions],
+    [rawDefaults?.q, rawDefaults?.state, defaultHasKey, rawDefaults?.sort, regions],
   )
 
   const [query, setQueryState] = useState<ListingQuery>(defaults)
@@ -171,14 +173,16 @@ export function useListing<T extends ListingItem>(opts: UseListingOptions<T>): U
   }, [syncUrl, urlHydrated, query, defaults])
 
   const basePool = allItems ?? items
+  const isWidened = Boolean(allItems) && breaksPresetQuery(query, defaults)
+  const activePool = isWidened && allItems ? allItems : items
   const isModified = useMemo(
     () => isQueryModified(query, defaults) || Boolean(drive.origin),
     [query, defaults, drive.origin],
   )
 
   const shown = useMemo(
-    () => (!isModified && allItems ? [...items] : filterListing(basePool, query, { regions, driveTimes: drive.byId })),
-    [isModified, allItems, items, basePool, query, regions, drive.byId],
+    () => (!isModified && allItems ? [...items] : filterListing(activePool, query, { regions, driveTimes: drive.byId })),
+    [isModified, allItems, items, activePool, query, regions, drive.byId],
   )
 
   const featureIds = useMemo(() => features.map((f) => f.id), [features])
@@ -195,17 +199,18 @@ export function useListing<T extends ListingItem>(opts: UseListingOptions<T>): U
     [offeredFeatureOptions, defaults.has, quickFeatureIds, maxQuickChips],
   )
   const featureCounts = useMemo(
-    () => countFeatures(basePool, query, offeredIds, regions),
-    [basePool, query, offeredIds, regions],
+    () => countFeatures(activePool, query, offeredIds, regions),
+    [activePool, query, offeredIds, regions],
   )
   const { allCount: allStatesCount, states: stateOptions } = useMemo(
-    () => countStates(basePool, query),
-    [basePool, query],
+    () => deriveStateCounts(items, allItems, activePool, query, defaults.state, isWidened),
+    [items, allItems, activePool, query, defaults.state, isWidened],
   )
-  const regionOptions = useMemo(
-    () => (regions && regions.length > 0 ? countRegions(basePool, query, regions) : []),
-    [basePool, query, regions],
-  )
+  const regionOptions = useMemo(() => {
+    if (!regions || regions.length === 0) return []
+    const pool = allItems && !isWidened && defaults.state ? allItems : activePool
+    return countRegions(pool, query, regions)
+  }, [allItems, isWidened, defaults.state, activePool, query, regions])
 
   const featureLabels = useMemo(() => {
     const map: Record<string, string> = {}
@@ -220,8 +225,8 @@ export function useListing<T extends ListingItem>(opts: UseListingOptions<T>): U
   }, [stateOptions])
 
   const suggestions = useMemo(
-    () => (query.q ? buildSuggestions(basePool, query.q, 5) : []),
-    [basePool, query.q],
+    () => (query.q ? buildSuggestions(activePool, query.q, 5) : []),
+    [activePool, query.q],
   )
   const summary = useMemo(
     () => formatResultSummary(shown, query, { noun, featureLabels, regions, stateNames }),
@@ -350,7 +355,7 @@ export function useListing<T extends ListingItem>(opts: UseListingOptions<T>): U
     inputText,
     setInputText,
     shown,
-    totalBaseCount: basePool.length,
+    totalBaseCount: activePool.length,
     isModified,
     hasAnyFilter,
     offeredFeatureOptions,
