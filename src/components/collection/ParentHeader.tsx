@@ -8,7 +8,7 @@ import { ReaderButton } from '@/components/reader'
 import ActionSymbol from '@/components/ActionSymbol'
 import { listedNewForests } from '@/data/new-forests'
 import { locationsByState, searchIndex, secondaryNavLinks } from '@/components/navigation-data'
-import { COLLECTION_LOGO, COLLECTION_LOGO_WHITE } from './collection-data'
+import { COLLECTION_LOGO } from './collection-data'
 import { getPropertyMicrosite } from '@/data/property-microsites'
 import PropertyMicrositeHeader from './PropertyMicrositeHeader'
 
@@ -362,8 +362,10 @@ function CorporateParentHeader({
         className="relative z-10 mx-auto flex h-[76px] w-full max-w-[1440px] items-stretch px-4 sm:px-6 lg:h-[110px] lg:px-10 xl:px-14"
       >
         {/* Left: Original full-color BA Services logo with open breathing room.
-            At the top of a hero page the white cut of the same mark shows instead
-            (globals.css, "Collection header"); both share one box, so nothing moves. */}
+            At the top of a hero page it hangs on a cream tab from the top edge
+            (globals.css, "Logo tab"); the tab is drawn on the span's ::before and the
+            span only moves by transform, so nothing around it shifts. The span's
+            heights must match --ba-logo-h in globals.css. */}
         <Link
           href="/"
           aria-label="BA Services home"
@@ -371,24 +373,13 @@ function CorporateParentHeader({
           data-ba-hdr-logo=""
           className="my-auto flex shrink-0 items-center py-1 pr-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822]"
         >
-          <span className="relative block aspect-[1080/695] h-[44px] lg:h-[54px] xl:h-[60px]">
+          <span data-ba-logo-tab="" className="relative isolate block aspect-[1080/695] h-[44px] lg:h-[54px] xl:h-[60px]">
             <Image
               src={COLLECTION_LOGO.src}
               alt="BA Services"
               width={186}
               height={62}
-              data-ba-logo="color"
-              className="absolute inset-0 h-full w-full object-contain"
-            />
-            <Image
-              src={COLLECTION_LOGO_WHITE.src}
-              alt=""
-              aria-hidden="true"
-              width={186}
-              height={62}
-              loading="eager"
-              data-ba-logo="white"
-              className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+              className="h-full w-full object-contain"
             />
           </span>
         </Link>

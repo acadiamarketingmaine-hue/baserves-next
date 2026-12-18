@@ -490,11 +490,16 @@ export default function PropertyMicrositeHeader({
             data-ba-hdr-logo=""
             className="group my-auto flex shrink-0 flex-col justify-center py-1 pr-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#163822] sm:pr-4"
           >
-            <span data-ba-hdr-text="" className="ba-park-display block whitespace-nowrap text-[17.5px] font-normal uppercase leading-none tracking-[0.02em] text-[#163822] transition-colors group-hover:text-[#1f4d30] sm:text-[23px] lg:text-[26px]">
-              {config.badgeLine1}
-            </span>
-            <span data-ba-hdr-text="" className="mt-1 block whitespace-nowrap text-[9.5px] font-bold uppercase leading-none tracking-[0.15em] text-[#3a4a40] sm:text-[10.5px] sm:tracking-[0.22em] lg:text-[11px]">
-              {config.badgeLine2}
+            {/* At the top of the page this hangs on a cream tab from the bottom of the
+                collection strip (globals.css, "Logo tab"). Its height (line sizes + mt-1)
+                must match --ba-logo-h there. */}
+            <span data-ba-logo-tab="" className="relative isolate block">
+              <span className="ba-park-display block whitespace-nowrap text-[17.5px] font-normal uppercase leading-none tracking-[0.02em] text-[#163822] transition-colors group-hover:text-[#1f4d30] sm:text-[23px] lg:text-[26px]">
+                {config.badgeLine1}
+              </span>
+              <span className="mt-1 block whitespace-nowrap text-[9.5px] font-bold uppercase leading-none tracking-[0.15em] text-[#3a4a40] sm:text-[10.5px] sm:tracking-[0.22em] lg:text-[11px]">
+                {config.badgeLine2}
+              </span>
             </span>
           </Link>
 

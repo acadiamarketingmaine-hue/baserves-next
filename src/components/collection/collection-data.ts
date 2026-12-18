@@ -10,10 +10,6 @@ import { isListed } from '@/data/new-forests'
 export const COLLECTION_NAME = 'BA Services'
 export const COLLECTION_TAGLINE = 'Professional property management for outdoor recreation facilities across America.'
 export const COLLECTION_LOGO = { src: '/images/logo.png', alt: 'BA Services', width: 1080, height: 695 }
-/** The same mark cut in white (traced from logo.png, same 1080x695 frame) for the
- *  transparent header at the top of hero pages. SVG, so it is served from public/
- *  as is (the Cloudflare image loader passes SVGs through). */
-export const COLLECTION_LOGO_WHITE = { src: '/images/logo-white.svg', alt: 'BA Services', width: 1080, height: 695 }
 
 export interface SisterProperty {
   name: string

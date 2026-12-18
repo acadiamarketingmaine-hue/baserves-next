@@ -725,14 +725,15 @@ html:not([data-ba-v2="1"]) [data-ba-v2-only] {
    with no hero. At the top of a page that opens with a full-bleed hero it is
    transparent on the photo (John, Dec 18 2026: "i want ba services to have
    transparent header when scrolled all the way up", visitgrandcanyon.com
-   styling): white logo, white nav labels and chevrons, white icons, the same
-   BOOK NOW button, and a soft dark fade on ::before so the white labels hold
-   at least 4.5:1 on every frame of the hero. The header element stays
-   transparent at the top (header-check reads it), the fade lives on ::before,
-   and <html data-ba-scrolled> (set before paint by src/lib/ba-preview-script.ts)
-   brings back the solid white bar. An open menu keeps its white tab. With the
-   accessibility panel's higher-contrast setting on (html.a11y-contrast, which
-   forces dark link text) the bar stays solid white at the top as well. */
+   styling): the full-colour logo on a cream tab (see "Logo tab" below), white
+   nav labels and chevrons, white icons, the same BOOK NOW button, and a soft
+   dark fade on ::before so the white labels hold at least 4.5:1 on every frame
+   of the hero. The header element stays transparent at the top (header-check
+   reads it), the fade lives on ::before, and <html data-ba-scrolled> (set
+   before paint by src/lib/ba-preview-script.ts) brings back the solid white
+   bar. An open menu keeps its white tab. With the accessibility panel's
+   higher-contrast setting on (html.a11y-contrast, which forces dark link text)
+   the bar stays solid white at the top as well. */
 html[data-ba-v2="1"] [data-ba-parent-header] {
   transition:
     background-color 0.25s ease,
@@ -771,7 +772,7 @@ html[data-ba-v2="1"] [data-ba-hdr-bar] {
 html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] {
   background-color: transparent;
 }
-html[data-ba-v2="1"] [data-ba-hdr-bar] :is([data-ba-hdr-nav], [data-ba-hdr-nav] svg, [data-ba-hdr-icon], button[data-reader-skip], [data-ba-hdr-text]) {
+html[data-ba-v2="1"] [data-ba-hdr-bar] :is([data-ba-hdr-nav], [data-ba-hdr-nav] svg, [data-ba-hdr-icon], button[data-reader-skip]) {
   transition:
     color 0.25s ease,
     background-color 0.2s ease;
@@ -786,34 +787,122 @@ html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-he
 html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-icon], button[data-reader-skip]) {
   color: #ffffff !important;
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-text] {
-  color: #ffffff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
 @media (hover: hover) and (pointer: fine) {
   html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-icon], button[data-reader-skip]):hover {
     color: #e2c25a !important;
   }
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-nav]:not([aria-expanded="true"]), [data-ba-hdr-icon], button[data-reader-skip], [data-ba-hdr-logo]):focus-visible {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] :is([data-ba-hdr-nav]:not([aria-expanded="true"]), [data-ba-hdr-icon], button[data-reader-skip]):focus-visible {
   outline-color: #ffffff;
 }
-/* Logo: the original full-colour mark on the white bar, its white cut at the top. */
-html[data-ba-v2="1"] [data-ba-hdr-bar] [data-ba-logo] {
+/* Logo tab (John, Dec 18 2026, "yes do it" to the cream hanging tab): at the
+   top of a hero page the original full-colour logo (the park wordmark on
+   property pages) hangs on a cream tab from the top edge of the bar, which is
+   the top of the window on the corporate header and the bottom of the green
+   collection strip on property pages. Square top corners, rounded bottom
+   corners, a gold bottom border and a soft shadow; 10px of cream above the
+   logo, 12px below and 16px each side from 1024px up, scaled down below that
+   (narrower on park pages where the wordmark sits close to the nav).
+   The tab is the span's ::before and the span moves only by transform, so the
+   link's box, the nav and the page never move. Once the bar turns solid the
+   tab fades away and the logo glides back to where it sits on the white bar.
+   --ba-bar-h and --ba-logo-h must match the bar and logo heights set in
+   ParentHeader.tsx and PropertyMicrositeHeader.tsx. */
+html[data-ba-v2="1"] [data-ba-hdr-bar] {
+  --ba-tab-pt: 7px;
+  --ba-tab-pb: 9px;
+  --ba-tab-px: 10px;
+  --ba-tab-tx: 0px;
+  --ba-tab-r: 9px;
+  --ba-tab-b: 2px;
+  --ba-tab-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+html[data-ba-v2="1"] [data-ba-corporate-header="1"] [data-ba-hdr-bar] {
+  --ba-bar-h: 76px;
+  --ba-logo-h: 44px;
+}
+/* The park wordmark sits 8px from BOOK NOW on narrow phones, so its tab is slimmer there. */
+html[data-ba-v2="1"] [data-ba-property-header="1"] [data-ba-hdr-bar] {
+  --ba-bar-h: 62px;
+  --ba-logo-h: 31px;
+  --ba-tab-px: 6px;
+  --ba-tab-tx: -3px;
+}
+@media (min-width: 640px) {
+  html[data-ba-v2="1"] [data-ba-property-header="1"] [data-ba-hdr-bar] {
+    --ba-logo-h: 37.5px;
+  }
+}
+@media (min-width: 1024px) {
+  html[data-ba-v2="1"] [data-ba-hdr-bar] {
+    --ba-tab-pt: 10px;
+    --ba-tab-pb: 12px;
+    --ba-tab-px: 16px;
+    --ba-tab-r: 12px;
+    --ba-tab-b: 3px;
+    --ba-tab-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+  /* The tab's left edge lines up with the bar's content edge, the logo 16px in. */
+  html[data-ba-v2="1"] [data-ba-corporate-header="1"] [data-ba-hdr-bar] {
+    --ba-bar-h: 110px;
+    --ba-logo-h: 54px;
+    --ba-tab-tx: 16px;
+  }
+  /* 1024-1279: the park nav starts 16px after the wordmark, so the tab grows left instead. */
+  html[data-ba-v2="1"] [data-ba-property-header="1"] [data-ba-hdr-bar] {
+    --ba-bar-h: 82px;
+    --ba-logo-h: 41px;
+    --ba-tab-px: 16px;
+    --ba-tab-tx: 0px;
+  }
+}
+@media (min-width: 1280px) {
+  html[data-ba-v2="1"] [data-ba-corporate-header="1"] [data-ba-hdr-bar] {
+    --ba-logo-h: 60px;
+  }
+  html[data-ba-v2="1"] [data-ba-property-header="1"] [data-ba-hdr-bar] {
+    --ba-tab-tx: 16px;
+  }
+}
+html[data-ba-v2="1"] [data-ba-hdr-bar] [data-ba-logo-tab] {
+  transition: transform 0.25s ease;
+}
+html[data-ba-v2="1"] [data-ba-hdr-bar] [data-ba-logo-tab]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--ba-tab-pt) * -1);
+  right: calc(var(--ba-tab-px) * -1);
+  bottom: calc((var(--ba-tab-pb) + var(--ba-tab-b)) * -1);
+  left: calc(var(--ba-tab-px) * -1);
+  background-color: #f6f1e4;
+  border-bottom: var(--ba-tab-b) solid var(--accent-gold, #c9a227);
+  border-radius: 0 0 var(--ba-tab-r) var(--ba-tab-r);
+  box-shadow: var(--ba-tab-shadow);
+  opacity: 0;
+  pointer-events: none;
   transition: opacity 0.25s ease;
 }
-html[data-ba-v2="1"] [data-ba-hdr-bar] [data-ba-logo="white"],
-html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo="color"] {
-  opacity: 0;
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo-tab] {
+  transform: translate(var(--ba-tab-tx), calc(var(--ba-tab-pt) - (var(--ba-bar-h) - var(--ba-logo-h)) / 2));
 }
-html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo="white"] {
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-logo-tab]::before {
   opacity: 1;
+}
+/* Keyboard focus on the logo at the top rings the tab itself. */
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-logo]:focus-visible {
+  outline: none;
+}
+html[data-ba-v2="1"]:not([data-ba-scrolled]):not(.a11y-contrast):has([data-lk-hero-section], [data-ba-hero]) [data-ba-hdr-bar] [data-ba-hdr-logo]:focus-visible [data-ba-logo-tab]::before {
+  outline: 2px solid var(--accent-gold, #c9a227);
+  outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-ba-v2="1"] [data-ba-parent-header],
   html[data-ba-v2="1"] [data-ba-parent-header]::before,
   html[data-ba-v2="1"] [data-ba-hdr-bar],
-  html[data-ba-v2="1"] [data-ba-hdr-bar] :is([data-ba-hdr-nav], [data-ba-hdr-nav] svg, [data-ba-hdr-icon], button[data-reader-skip], [data-ba-hdr-text], [data-ba-logo]) {
+  html[data-ba-v2="1"] [data-ba-hdr-bar] :is([data-ba-hdr-nav], [data-ba-hdr-nav] svg, [data-ba-hdr-icon], button[data-reader-skip], [data-ba-logo-tab]),
+  html[data-ba-v2="1"] [data-ba-hdr-bar] [data-ba-logo-tab]::before {
     transition: none;
   }
 }
